@@ -4,7 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const routes = [
-  '/',
+  '/ae',
+  '/us',
   '/services/social-media',
   '/services/branding',
   '/services/web-design',
@@ -40,6 +41,7 @@ async function prerender() {
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="author"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+    .replace(/<link\s+rel="alternate"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^>]*>\s*/gi, '');
 
@@ -49,10 +51,7 @@ async function prerender() {
       .replace('</head>', `    ${head}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
-    const targetFile =
-      route === '/'
-        ? path.resolve(distDir, 'index.html')
-        : path.resolve(distDir, route.replace(/^\//, ''), 'index.html');
+    const targetFile = path.resolve(distDir, route.replace(/^\//, ''), 'index.html');
 
     await fs.mkdir(path.dirname(targetFile), { recursive: true });
     await fs.writeFile(targetFile, outHtml, 'utf-8');
@@ -65,9 +64,9 @@ async function prerender() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...routes.map((route) => {
-      const loc = route === '/' ? `${siteOrigin}/` : `${siteOrigin}${route}`;
-      const priority = route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
-      const changefreq = route === '/' ? 'weekly' : 'monthly';
+      const loc = `${siteOrigin}${route}`;
+      const priority = route === '/ae' || route === '/us' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
+      const changefreq = route === '/ae' || route === '/us' ? 'weekly' : 'monthly';
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,

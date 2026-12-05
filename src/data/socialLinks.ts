@@ -1,4 +1,11 @@
-import { siteConfig } from '@/data/site';
+import {
+  siteConfig,
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY,
+  CONTACT_EMAIL,
+  US_BOOKING_URL,
+  US_BOOKING_PLACEHOLDER,
+} from '@/data/site';
 
 export interface SocialLink {
   name: 'Instagram' | 'Facebook' | 'LinkedIn' | 'Behance';
@@ -43,7 +50,10 @@ export const socialLinks: SocialLink[] = candidateLinks.filter(
   (item): item is SocialLink => Boolean(item.href)
 );
 
-export const WHATSAPP_URL =
-  'https://wa.me/971545391457?text=Hi%20AdGet%20Advertising%2C%20I%27d%20like%20to%20discuss%20a%20project.';
-export const WHATSAPP_DISPLAY = '+971 54 539 1457';
-export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
+export {
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY,
+  CONTACT_EMAIL,
+  US_BOOKING_URL,
+  US_BOOKING_PLACEHOLDER,
+};

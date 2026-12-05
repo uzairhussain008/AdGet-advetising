@@ -1,24 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, ChevronRight, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-
-interface PackageFeature {
-  name: string;
-  included: boolean;
-  price: number;
-  discount?: string;
-  isFree?: boolean;
-}
-
-interface PricingPackage {
-  id: string;
-  title: string;
-  billing: 'monthly' | 'one-time';
-  currency: string;
-  description: string;
-  features: PackageFeature[];
-}
+import { useMarket } from '@/hooks/use-market';
+import {
+  initialMonthlyPackages,
+  initialOneTimePackages,
+  calculatePackageTotal,
+  formatFeaturePrice,
+  getFeatureNumericPrice,
+  USD_PRICE_PLACEHOLDER,
+  type CurrencyCode,
+  type PricingPackage,
+} from '@/data/pricing';
 
 interface PriceChange {
   amount: number;
@@ -26,116 +20,20 @@ interface PriceChange {
   visible: boolean;
 }
 
-const initialMonthlyPackages: PricingPackage[] = [
-  {
-    id: 'monthly-basic',
-    title: 'Basic',
-    billing: 'monthly',
-    currency: 'AED',
-    description: 'Essential monthly social content for startups and small businesses.',
-    features: [
-      { name: '10 Social Media Posts', included: true, price: 300 },
-      { name: 'Social Media Management', included: false, price: 250 },
-      {
-        name: 'Basic Video Editing — 1 video (up to 2 minutes) & 2 short reels',
-        included: false,
-        price: 300,
-      },
-      { name: 'Client Portal Access', included: true, price: 0, isFree: true },
-    ],
-  },
-  {
-    id: 'monthly-standard',
-    title: 'Standard',
-    billing: 'monthly',
-    currency: 'AED',
-    description: 'Consistent monthly posting and account management for growing brands.',
-    features: [
-      { name: '20 Social Media Posts', included: true, price: 500, discount: '17% OFF' },
-      { name: 'Social Media Management', included: true, price: 250 },
-      {
-        name: 'Basic Video Editing — 1 video (up to 2 minutes) & 2 short reels',
-        included: false,
-        price: 300,
-      },
-      { name: 'Client Portal Access', included: true, price: 0, isFree: true },
-    ],
-  },
-  {
-    id: 'monthly-premium',
-    title: 'Premium',
-    billing: 'monthly',
-    currency: 'AED',
-    description: 'Full monthly social media content, management, and video editing.',
-    features: [
-      { name: '30 Social Media Posts', included: true, price: 650, discount: '28% OFF' },
-      { name: 'Social Media Management', included: true, price: 350 },
-      {
-        name: 'Basic Video Editing — 1 video (up to 2 minutes) & 2 short reels',
-        included: true,
-        price: 300,
-      },
-      { name: 'Client Portal Access', included: true, price: 0, isFree: true },
-    ],
-  },
-];
-
-const initialOneTimePackages: PricingPackage[] = [
-  {
-    id: 'onetime-brand',
-    title: 'Brand Identity',
-    billing: 'one-time',
-    currency: 'AED',
-    description: 'Logo, brand guidelines, and print-ready stationery delivered once.',
-    features: [
-      { name: 'Logo Design (1 concept)', included: true, price: 250 },
-      { name: 'Branding Kit', included: true, price: 350 },
-      { name: 'Stationery Design', included: true, price: 200 },
-      { name: 'Landing Page', included: false, price: 400 },
-      { name: 'Full Website', included: false, price: 1200 },
-    ],
-  },
-  {
-    id: 'onetime-launch',
-    title: 'Brand & Landing Page',
-    billing: 'one-time',
-    currency: 'AED',
-    description: 'Multi-concept logo, brand kit, and a conversion-ready landing page.',
-    features: [
-      { name: 'Logo Design (2 concepts)', included: true, price: 450, discount: '10% OFF' },
-      { name: 'Branding Kit', included: true, price: 350 },
-      { name: 'Stationery Design', included: false, price: 200 },
-      { name: 'Landing Page', included: true, price: 400 },
-      { name: 'Full Website', included: false, price: 1200 },
-    ],
-  },
-  {
-    id: 'onetime-complete',
-    title: 'Complete Brand & Website',
-    billing: 'one-time',
-    currency: 'AED',
-    description: 'Full brand identity system paired with a custom responsive website.',
-    features: [
-      { name: 'Logo Design (3 concepts)', included: true, price: 600, discount: '20% OFF' },
-      { name: 'Branding Kit', included: true, price: 350 },
-      { name: 'Stationery Design', included: true, price: 200 },
-      { name: 'Full Website', included: true, price: 1200 },
-      { name: 'Landing Page', included: false, price: 400 },
-    ],
-  },
-];
-
-const calculatePackagePrice = (features: PackageFeature[]): number =>
-  features.reduce((total, feature) => (feature.included ? total + feature.price : total), 0);
-
 const PackagesSection = () => {
   const { toast } = useToast();
+  const { market } = useMarket();
+  const [currency, setCurrency] = useState<CurrencyCode>(market === 'us' ? 'USD' : 'AED');
   const [monthlyPackages, setMonthlyPackages] = useState<PricingPackage[]>(initialMonthlyPackages);
   const [oneTimePackages, setOneTimePackages] = useState<PricingPackage[]>(initialOneTimePackages);
   const [priceChanges, setPriceChanges] = useState<Record<string, PriceChange>>({});
 
-  const showPriceChange = (packageId: string, amount: number, type: 'add' | 'remove') => {
-    if (amount === 0) return;
+  useEffect(() => {
+    setCurrency(market === 'us' ? 'USD' : 'AED');
+  }, [market]);
+
+  const showPriceChange = (packageId: string, amount: number | null, type: 'add' | 'remove') => {
+    if (!amount) return;
     const key = `${packageId}-${Date.now()}`;
     setPriceChanges((prev) => ({
       ...prev,
@@ -172,7 +70,8 @@ const PackagesSection = () => {
         const updatedFeatures = pkg.features.map((feature) => {
           if (feature.name !== featureName) return feature;
           const newIncluded = !feature.included;
-          showPriceChange(packageId, feature.price, newIncluded ? 'add' : 'remove');
+          const numericPrice = getFeatureNumericPrice(feature, currency);
+          showPriceChange(packageId, numericPrice, newIncluded ? 'add' : 'remove');
           return { ...feature, included: newIncluded };
         });
         return { ...pkg, features: updatedFeatures };
@@ -186,11 +85,14 @@ const PackagesSection = () => {
   };
 
   const handleGetStarted = (pkg: PricingPackage) => {
-    const total = calculatePackagePrice(pkg.features);
+    const total = calculatePackageTotal(pkg.features, currency);
     const billingLabel = pkg.billing === 'monthly' ? 'per month' : 'one-time project';
+    const priceSummary =
+      total === null ? USD_PRICE_PLACEHOLDER : `${currency} ${total} (${billingLabel})`;
+
     toast({
       title: `${pkg.title} selected`,
-      description: `Estimated total: ${pkg.currency} ${total} (${billingLabel}). Send us a message below to get started.`,
+      description: `Estimated total: ${priceSummary}. Send us a message below to get started.`,
     });
     const contactEl = document.getElementById('contact');
     if (contactEl) {
@@ -199,7 +101,7 @@ const PackagesSection = () => {
   };
 
   const renderPackageCard = (pkg: PricingPackage) => {
-    const total = calculatePackagePrice(pkg.features);
+    const total = calculatePackageTotal(pkg.features, currency);
     const isMonthly = pkg.billing === 'monthly';
 
     return (
@@ -267,7 +169,7 @@ const PackagesSection = () => {
                             Included
                           </span>
                         )}
-                        {feature.discount && (
+                        {feature.discount && currency === 'AED' && (
                           <span className="text-xs px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-medium">
                             {feature.discount}
                           </span>
@@ -279,9 +181,9 @@ const PackagesSection = () => {
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <div className="text-right">
                       <span className="text-sm font-medium text-blue-400">
-                        {feature.isFree ? 'Free' : `${feature.price} ${pkg.currency}`}
+                        {formatFeaturePrice(feature, currency)}
                       </span>
-                      {!feature.isFree && (
+                      {!feature.isFree && getFeatureNumericPrice(feature, currency) !== null && (
                         <div className="text-[11px] text-gray-300">
                           {isMonthly ? '/month' : 'one-time'}
                         </div>
@@ -310,20 +212,31 @@ const PackagesSection = () => {
             </div>
           </div>
 
-          {/* Price SECOND (exact sum of included items) */}
+          {/* Price SECOND (exact sum of included items, or USD placeholder) */}
           <div className="pt-4 border-t border-white/10 mb-6 relative">
             <p className="text-xs uppercase tracking-wider text-gray-300 mb-1">
               {isMonthly ? 'Monthly total' : 'One-time project total'}
             </p>
-            <div className="flex items-baseline">
-              <span className="text-gray-300 text-lg">{pkg.currency}</span>
-              <span className="text-3xl md:text-4xl font-bold ml-1.5 text-white transition-all duration-300">
-                {total}
-              </span>
-              <span className="text-gray-300 ml-1.5 text-sm">
-                {isMonthly ? '/month' : 'one-time'}
-              </span>
-            </div>
+            {total === null ? (
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl md:text-3xl font-bold text-blue-300">
+                  {USD_PRICE_PLACEHOLDER}
+                </span>
+                <span className="text-gray-300 text-sm">
+                  {isMonthly ? '/month' : 'one-time'}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-baseline">
+                <span className="text-gray-300 text-lg">{currency}</span>
+                <span className="text-3xl md:text-4xl font-bold ml-1.5 text-white transition-all duration-300">
+                  {total}
+                </span>
+                <span className="text-gray-300 ml-1.5 text-sm">
+                  {isMonthly ? '/month' : 'one-time'}
+                </span>
+              </div>
+            )}
 
             <div className="absolute right-0 top-4">
               {Object.entries(priceChanges)
@@ -345,7 +258,7 @@ const PackagesSection = () => {
                       }`}
                     >
                       {change.type === 'add' ? '+' : '-'}
-                      {change.amount} {pkg.currency}
+                      {change.amount} {currency}
                     </span>
                   </div>
                 ))}
@@ -374,7 +287,7 @@ const PackagesSection = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <p className="text-sm uppercase tracking-widest text-blue-400 mb-2">
             Customize Packages
           </p>
@@ -384,6 +297,45 @@ const PackagesSection = () => {
           <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
             Select a monthly content plan or a one-time branding and web project. Toggle items on or off to see your exact total update in real time.
           </p>
+
+          {/* Currency Toggle (AED / USD) */}
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <div
+              role="group"
+              aria-label="Select pricing currency"
+              className="inline-flex items-center rounded-lg border border-white/15 bg-card p-1"
+            >
+              <button
+                type="button"
+                onClick={() => setCurrency('AED')}
+                aria-pressed={currency === 'AED'}
+                className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${
+                  currency === 'AED'
+                    ? 'bg-blue-700 text-white'
+                    : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                AED
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency('USD')}
+                aria-pressed={currency === 'USD'}
+                className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${
+                  currency === 'USD'
+                    ? 'bg-blue-700 text-white'
+                    : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                USD
+              </button>
+            </div>
+            {currency === 'USD' && (
+              <p className="text-xs text-gray-300">
+                USD pricing placeholders shown — contact us for a tailored USD quote.
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Monthly plans */}
@@ -421,7 +373,9 @@ const PackagesSection = () => {
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-muted rounded">
             <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
             <span className="text-sm text-gray-200">
-              Totals equal the exact sum of your selected deliverables
+              {currency === 'AED'
+                ? 'Totals equal the exact sum of your selected deliverables'
+                : 'USD totals will display once USD pricing is finalized'}
             </span>
           </div>
           <p className="text-sm text-gray-300 mt-4">

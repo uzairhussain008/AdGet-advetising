@@ -1,5 +1,6 @@
 import React from 'react';
 import { ClipboardList, Clock, RefreshCw, Rocket } from 'lucide-react';
+import { DELIVERY_TIME_NOTE } from '@/data/site';
 
 const steps = [
   {
@@ -11,9 +12,9 @@ const steps = [
   },
   {
     step: '02',
-    title: 'First Draft in 48 Hours',
+    title: 'First Draft in 48 Working Hours',
     description:
-      'Our creative team gets straight to work and delivers your first design concepts or video cuts within 48 hours.',
+      `${DELIVERY_TIME_NOTE} — our creative team prepares your initial design concepts or video cuts promptly.`,
     icon: Clock,
   },
   {

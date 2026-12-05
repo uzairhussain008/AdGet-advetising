@@ -1,9 +1,20 @@
 
 import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, MessageSquare, Image } from 'lucide-react';
+import { ChevronDown, MessageCircle, Image, Calendar, Mail } from 'lucide-react';
+import { useMarket } from '@/hooks/use-market';
+import {
+  WHATSAPP_URL,
+  CONTACT_EMAIL,
+  US_BOOKING_URL,
+  US_BOOKING_PLACEHOLDER,
+} from '@/data/site';
+import { useToast } from '@/hooks/use-toast';
 
 const HeroSection = () => {
+  const { isUs } = useMarket();
+  const { toast } = useToast();
+
   // Create the circuit animation
   useEffect(() => {
     // Create circuit lines
@@ -54,6 +65,20 @@ const HeroSection = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  const handleUsBookingClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!US_BOOKING_URL) {
+      e.preventDefault();
+      toast({
+        title: `Book a call (${US_BOOKING_PLACEHOLDER})`,
+        description: `Scheduling link is not configured yet. Please use the contact form below or email ${CONTACT_EMAIL}.`,
+      });
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
   
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -128,7 +153,9 @@ const HeroSection = () => {
         <div className="space-y-6">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-adaptive max-w-5xl mx-auto">
             Social Media, Branding &amp; Web Design{' '}
-            <span className="text-gradient">for Growing UAE Businesses</span>
+            <span className="text-gradient">
+              {isUs ? 'for Growing US Businesses' : 'for Growing UAE Businesses'}
+            </span>
           </h1>
 
           <p className="text-xl md:text-2xl font-semibold text-blue-300 max-w-3xl mx-auto">
@@ -144,18 +171,47 @@ const HeroSection = () => {
           animationDelay: '1.4s',
           animationFillMode: 'forwards'
         }}>
-            <Button asChild size="lg" className="text-white font-medium px-8 gap-2 bg-blue-800 hover:bg-blue-700">
-              <a href="#portfolio">
-                <Image size={18} aria-hidden="true" />
-                View Portfolio
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-electric/50 text-adaptive hover:bg-electric/10 gap-2">
-              <a href="#contact">
-                <MessageSquare size={18} aria-hidden="true" />
-                Contact Us
-              </a>
-            </Button>
+            {isUs ? (
+              <>
+                <Button asChild size="lg" className="text-white font-medium px-8 gap-2 bg-blue-800 hover:bg-blue-700">
+                  <a
+                    href={US_BOOKING_URL || '#contact'}
+                    target={US_BOOKING_URL ? '_blank' : undefined}
+                    rel={US_BOOKING_URL ? 'noopener noreferrer' : undefined}
+                    onClick={handleUsBookingClick}
+                  >
+                    <Calendar size={18} aria-hidden="true" />
+                    <span>Book a call</span>
+                    {!US_BOOKING_URL && (
+                      <span className="text-xs text-blue-200 font-normal">
+                        ({US_BOOKING_PLACEHOLDER})
+                      </span>
+                    )}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-electric/50 text-adaptive hover:bg-electric/10 gap-2">
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    <Mail size={18} aria-hidden="true" />
+                    {CONTACT_EMAIL}
+                  </a>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button asChild size="lg" className="text-white font-medium px-8 gap-2 bg-blue-800 hover:bg-blue-700">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle size={18} aria-hidden="true" />
+                    Chat on WhatsApp
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-electric/50 text-adaptive hover:bg-electric/10 gap-2">
+                  <a href="#portfolio">
+                    <Image size={18} aria-hidden="true" />
+                    View Portfolio
+                  </a>
+                </Button>
+              </>
+            )}
           </div>
         </div>
         

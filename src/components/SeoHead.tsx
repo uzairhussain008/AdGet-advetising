@@ -49,6 +49,20 @@ const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
     setMetaTag('name', 'twitter:description', seo.description);
     setMetaTag('name', 'twitter:image', ogImageUrl);
 
+    // Replace route hreflang alternate tags cleanly
+    document.head
+      .querySelectorAll('link[data-seo-hreflang="true"]')
+      .forEach((node) => node.remove());
+
+    (seo.alternates || []).forEach((alt) => {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', alt.hreflang);
+      link.setAttribute('href', alt.href);
+      link.setAttribute('data-seo-hreflang', 'true');
+      document.head.appendChild(link);
+    });
+
     // Replace route JSON-LD scripts cleanly
     document.head
       .querySelectorAll('script[data-seo-jsonld="true"]')

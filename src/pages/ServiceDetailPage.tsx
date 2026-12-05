@@ -8,9 +8,11 @@ import { Button } from '@/components/ui/button';
 import { getServiceBySlug, servicesData } from '@/data/servicesData';
 import { WHATSAPP_URL } from '@/data/socialLinks';
 import NotFound from '@/pages/NotFound';
+import { useMarket } from '@/hooks/use-market';
 
 const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { marketPath } = useMarket();
   const service = getServiceBySlug(slug);
 
   if (!service) {
@@ -29,13 +31,13 @@ const ServiceDetailPage: React.FC = () => {
             <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-300">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link to="/" className="hover:text-blue-400 transition-colors">
+                  <Link to={marketPath} className="hover:text-blue-400 transition-colors">
                     Home
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <a href="/#services" className="hover:text-blue-400 transition-colors">
+                  <a href={`${marketPath}#services`} className="hover:text-blue-400 transition-colors">
                     Services
                   </a>
                 </li>
@@ -74,7 +76,7 @@ const ServiceDetailPage: React.FC = () => {
 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button asChild size="lg" className="bg-blue-700 hover:bg-blue-600 text-white">
-                    <a href="/#packages">
+                    <a href={`${marketPath}#packages`}>
                       Customize in Packages
                       <ArrowRight size={18} className="ml-2" aria-hidden="true" />
                     </a>
@@ -165,18 +167,18 @@ const ServiceDetailPage: React.FC = () => {
                     Ready to build your custom package?
                   </h3>
                   <p className="text-sm text-gray-300 mb-4">
-                    Add or remove deliverables with instant AED pricing on our Packages page.
+                    Add or remove deliverables on our Packages page.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="bg-blue-700 hover:bg-blue-600 text-white">
-                      <a href="/#packages">View Packages</a>
+                      <a href={`${marketPath}#packages`}>View Packages</a>
                     </Button>
                     <Button
                       asChild
                       variant="outline"
                       className="border-white/20 text-white hover:bg-white/10"
                     >
-                      <Link to="/">
+                      <Link to={marketPath}>
                         <ArrowLeft size={16} className="mr-2" aria-hidden="true" />
                         Back to Home
                       </Link>

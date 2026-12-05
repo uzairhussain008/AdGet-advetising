@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip } from '@/components/ui/tooltip';
 import { useToast } from '@/hooks/use-toast';
+import { useMarket } from '@/hooks/use-market';
 import { 
   FileText, 
   Upload, 
@@ -33,6 +34,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { marketPath } = useMarket();
   const isPremium = false;
   
   // This effect will run once on mount to handle responsive sidebar
@@ -64,7 +66,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       title: "Logged out",
       description: "You have been logged out successfully.",
     });
-    navigate("/");
+    navigate(marketPath);
   };
   
   const navItems = [
@@ -174,7 +176,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         <div className="flex flex-col h-full">
           {/* Sidebar Header */}
           <div className="p-4">
-            <Link to="/" className="flex items-center mb-6">
+            <Link to={marketPath} className="flex items-center mb-6">
               <img 
                 src="/lovable-uploads/fca6d227-0f99-427c-af47-662cd3a6ece5.png" 
                 alt="AdGet Advertising" 
@@ -229,7 +231,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 <Button 
                   variant="outline"
                   className="w-full text-xs border-electric/30 text-gray-300 hover:bg-electric/10"
-                  onClick={() => navigate("/#packages")}
+                  onClick={() => navigate(`${marketPath}#packages`)}
                 >
                   <CreditCard size={15} className="mr-2" />
                   View Packages
@@ -286,7 +288,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             </span>
           </div>
           <div>
-            <Link to="/">
+            <Link to={marketPath}>
               <Button 
                 variant="ghost" 
                 className="text-gray-400 hover:text-white hover:bg-dark-light"

@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { MenuIcon, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
+import { useMarket } from '@/hooks/use-market';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -18,7 +19,8 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const { market, marketPath } = useMarket();
+  const isMarketHome = location.pathname === '/ae' || location.pathname === '/us';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,17 +65,29 @@ const Navbar = () => {
         Skip to main content
       </a>
 
-      <div className="container mx-auto px-4 flex items-center justify-between relative z-10">
+      <div className="container mx-auto px-4 flex items-center justify-between relative z-10 gap-3">
         {/* Logo */}
-        <a href={isHome ? '#home' : '/'} className="flex items-center group relative z-50">
-          <img
-            src="/images/logo-navbar.webp"
-            alt="AdGet Advertising"
-            width={320}
-            height={206}
-            className="h-[3.5rem] md:h-[4rem] w-auto transition-transform duration-300 group-hover:scale-105"
-          />
-        </a>
+        {isMarketHome ? (
+          <a href="#home" className="flex items-center group relative z-50">
+            <img
+              src="/images/logo-navbar.webp"
+              alt="AdGet Advertising"
+              width={320}
+              height={206}
+              className="h-[3.2rem] md:h-[3.8rem] w-auto transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
+        ) : (
+          <Link to={marketPath} className="flex items-center group relative z-50">
+            <img
+              src="/images/logo-navbar.webp"
+              alt="AdGet Advertising"
+              width={320}
+              height={206}
+              className="h-[3.2rem] md:h-[3.8rem] w-auto transition-transform duration-300 group-hover:scale-105"
+            />
+          </Link>
+        )}
 
         {/* Single responsive navigation (inline on desktop, full-screen drawer on mobile) */}
         <nav
@@ -87,11 +101,11 @@ const Navbar = () => {
               : 'opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto'
           )}
         >
-          <ul className="flex flex-col md:flex-row items-center gap-7 md:gap-6 lg:gap-8">
+          <ul className="flex flex-col md:flex-row items-center gap-6 md:gap-5 lg:gap-7">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
-                  href={isHome ? `#${item.id}` : `/#${item.id}`}
+                  href={isMarketHome ? `#${item.id}` : `${marketPath}#${item.id}`}
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative group py-1"
                 >
@@ -103,12 +117,45 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* Dashboard CTA & Mobile menu toggle */}
-        <div className="flex items-center gap-3 relative z-50">
+        {/* Market Switcher (AE / US), Dashboard CTA & Mobile menu toggle */}
+        <div className="flex items-center gap-2 sm:gap-3 relative z-50">
+          <div
+            role="group"
+            aria-label="Select market"
+            className="inline-flex items-center rounded-md border border-white/15 bg-dark-lighter/80 p-0.5 text-xs font-semibold"
+          >
+            <Link
+              to="/ae"
+              aria-current={market === 'ae' ? 'page' : undefined}
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'px-2.5 py-1 rounded transition-colors',
+                market === 'ae'
+                  ? 'bg-blue-700 text-white'
+                  : 'text-gray-300 hover:text-white'
+              )}
+            >
+              AE
+            </Link>
+            <Link
+              to="/us"
+              aria-current={market === 'us' ? 'page' : undefined}
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                'px-2.5 py-1 rounded transition-colors',
+                market === 'us'
+                  ? 'bg-blue-700 text-white'
+                  : 'text-gray-300 hover:text-white'
+              )}
+            >
+              US
+            </Link>
+          </div>
+
           <Button
             asChild
             variant="outline"
-            className="bg-transparent border border-electric hover:bg-electric/10 text-white text-xs sm:text-sm"
+            className="bg-transparent border border-electric hover:bg-electric/10 text-white text-xs sm:text-sm px-3 sm:px-4"
           >
             <Link to="/dashboard">Client Dashboard</Link>
           </Button>

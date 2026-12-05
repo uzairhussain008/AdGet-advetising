@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { useMarket } from '@/hooks/use-market';
 
 const NotFound = () => {
   const location = useLocation();
+  const { marketPath } = useMarket();
 
   useEffect(() => {
     console.error('404 Error: User attempted to access non-existent route:', location.pathname);
@@ -18,7 +20,7 @@ const NotFound = () => {
           The page you requested could not be found. Explore our services or return to the homepage.
         </p>
         <Button asChild className="bg-blue-700 hover:bg-blue-600 text-white">
-          <Link to="/">Return to Home</Link>
+          <Link to={marketPath}>Return to Home</Link>
         </Button>
       </div>
     </div>

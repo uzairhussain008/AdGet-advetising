@@ -4,9 +4,12 @@ import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/socialLinks';
+import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/site';
+import { useMarket } from '@/hooks/use-market';
 
 const PrivacyPolicyPage: React.FC = () => {
+  const { marketPath } = useMarket();
+
   return (
     <div className="min-h-screen bg-dark text-white">
       <Navbar />
@@ -14,7 +17,7 @@ const PrivacyPolicyPage: React.FC = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mb-8">
             <Link
-              to="/"
+              to={marketPath}
               className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
             >
               <ArrowLeft size={16} aria-hidden="true" />
@@ -58,14 +61,36 @@ const PrivacyPolicyPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-bold text-white mb-2">4. Sharing &amp; Third-Party Services</h2>
                 <p>
-                  If you click external links such as WhatsApp or Behance, those platforms process data under their own privacy policies. [List any third-party tools, hosting providers, or CRM services used by AdGet Advertising.]
+                  If you click external links such as WhatsApp or Behance, those platforms process data under their own privacy policies. [List any third-party tools, hosting providers, or scheduling/CRM services used by AdGet Advertising.]
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-white mb-2">5. Your Rights &amp; Contact</h2>
+                <h2 className="text-xl font-bold text-white mb-2">5. Notice for US Visitors (Editable Draft)</h2>
+                <p className="mb-3">
+                  For visitors accessing our website from the United States:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-gray-200">
+                  <li>
+                    <strong>Data Collected via Contact Form:</strong> When you fill out our contact form, we collect only the details you voluntarily enter: your name, email address, subject, and message description.
+                  </li>
+                  <li>
+                    <strong>How to Request Deletion or Access:</strong> You may request that we confirm, update, or delete any personal inquiry information you submitted through the contact form by emailing{' '}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
+                      {CONTACT_EMAIL}
+                    </a>{' '}
+                    with the subject line &ldquo;Data Deletion Request&rdquo;.
+                  </li>
+                  <li>
+                    <strong>State Privacy Disclosures:</strong> [Confirm applicable US state privacy disclosures, verification steps, and response timelines before publishing.]
+                  </li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-bold text-white mb-2">6. Contact Us</h2>
                 <p>
-                  To request access, correction, or deletion of personal inquiry details you have sent us, please contact{' '}
+                  For any privacy questions or requests, please contact{' '}
                   <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
                     {CONTACT_EMAIL}
                   </a>{' '}
@@ -78,7 +103,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <Link to="/terms" className="text-blue-400 hover:underline">
                 Read Terms of Service
               </Link>
-              <Link to="/" className="text-gray-300 hover:text-white">
+              <Link to={marketPath} className="text-gray-300 hover:text-white">
                 Return to AdGet Advertising
               </Link>
             </div>

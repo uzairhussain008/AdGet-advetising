@@ -1,11 +1,21 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { socialLinks, WHATSAPP_URL, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '@/data/socialLinks';
+import { socialLinks } from '@/data/socialLinks';
+import {
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY,
+  CONTACT_EMAIL,
+  SUPPORT_HOURS,
+  DELIVERY_TIME_NOTE,
+} from '@/data/site';
 import { servicesData } from '@/data/servicesData';
 import SocialIcon from '@/components/SocialIcon';
+import { useMarket } from '@/hooks/use-market';
 
 const Footer = () => {
+  const { marketPath } = useMarket();
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -30,6 +40,9 @@ const Footer = () => {
             </div>
             <p className="text-gray-300 mb-4">
               Helping brands grow through creative impact. Fast delivery. Creative quality. Affordable growth.
+            </p>
+            <p className="text-xs text-gray-300 mb-4">
+              {DELIVERY_TIME_NOTE}.
             </p>
             <div className="flex items-center gap-3 mt-4">
               {socialLinks.map((social) => (
@@ -96,6 +109,14 @@ const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li className="pt-2 text-xs text-gray-300">
+                <span className="text-white font-medium">{SUPPORT_HOURS.ae.label}:</span>{' '}
+                {SUPPORT_HOURS.ae.timeZone} — {SUPPORT_HOURS.ae.hours}
+              </li>
+              <li className="text-xs text-gray-300">
+                <span className="text-white font-medium">{SUPPORT_HOURS.us.label}:</span>{' '}
+                {SUPPORT_HOURS.us.timeZone} — {SUPPORT_HOURS.us.hours}
+              </li>
             </ul>
           </div>
 
@@ -111,22 +132,32 @@ const Footer = () => {
             <h3 className="text-lg font-bold text-white mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <a href="/#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <Link to="/ae" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  UAE Market (/ae)
+                </Link>
+              </li>
+              <li>
+                <Link to="/us" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  US Market (/us)
+                </Link>
+              </li>
+              <li>
+                <a href={`${marketPath}#how-it-works`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="/#packages" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href={`${marketPath}#packages`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Packages
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href={`${marketPath}#faq`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="/#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href={`${marketPath}#contact`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Contact Us
                 </a>
               </li>

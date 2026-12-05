@@ -26,6 +26,10 @@ export async function render(url: string, origin?: string): Promise<{ html: stri
     `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
     `<meta name="author" content="AdGet Advertising" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
+    ...(seo.alternates || []).map(
+      (alt) =>
+        `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hreflang)}" href="${escapeHtmlAttr(alt.href)}" data-seo-hreflang="true" />`
+    ),
     `<meta property="og:type" content="${escapeHtmlAttr(seo.ogType || 'website')}" />`,
     `<meta property="og:site_name" content="AdGet Advertising" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,

@@ -4,9 +4,12 @@ import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/socialLinks';
+import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/site';
+import { useMarket } from '@/hooks/use-market';
 
 const TermsPage: React.FC = () => {
+  const { marketPath } = useMarket();
+
   return (
     <div className="min-h-screen bg-dark text-white">
       <Navbar />
@@ -14,7 +17,7 @@ const TermsPage: React.FC = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mb-8">
             <Link
-              to="/"
+              to={marketPath}
               className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
             >
               <ArrowLeft size={16} aria-hidden="true" />
@@ -78,7 +81,7 @@ const TermsPage: React.FC = () => {
               <Link to="/privacy" className="text-blue-400 hover:underline">
                 Read Privacy Policy
               </Link>
-              <Link to="/" className="text-gray-300 hover:text-white">
+              <Link to={marketPath} className="text-gray-300 hover:text-white">
                 Return to AdGet Advertising
               </Link>
             </div>

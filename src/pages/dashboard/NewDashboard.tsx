@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import ModernSidebar from '@/components/dashboard/ModernSidebar';
 import UploadedFilesCard from '@/components/dashboard/UploadedFilesCard';
+import { useMarket } from '@/hooks/use-market';
 
 const NewDashboard = () => {
   const navigate = useNavigate();
+  const { marketPath } = useMarket();
   const [activeTab, setActiveTab] = useState('overview');
 
   // Neutral demo project items
@@ -110,7 +112,7 @@ const NewDashboard = () => {
               Demo preview
             </span>
           </div>
-          <Button variant="dark" className="flex items-center gap-2" onClick={() => navigate('/')}>
+          <Button variant="dark" className="flex items-center gap-2" onClick={() => navigate(marketPath)}>
             <ExternalLink size={16} />
             Back to Website
           </Button>
@@ -291,7 +293,7 @@ const NewDashboard = () => {
                     variant="blue"
                     size="lg"
                     className="w-full font-medium"
-                    onClick={() => navigate('/#packages')}
+                    onClick={() => navigate(`${marketPath}#packages`)}
                   >
                     View Service Packages
                   </Button>
