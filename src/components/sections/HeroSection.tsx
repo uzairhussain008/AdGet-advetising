@@ -73,14 +73,14 @@ const HeroSection = () => {
               key={i}
               className="neon-particle"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                width: `${Math.random() * 3 + 1}px`,
-                height: `${Math.random() * 30 + 5}px`,
-                opacity: Math.random() * 0.4 + 0.1,
-                animationDuration: `${Math.random() * 20 + 10}s`,
-                animationDelay: `${Math.random() * 5}s`,
-                transform: `rotate(${Math.random() * 360}deg)`
+                left: `${(i * 37) % 100}%`,
+                top: `${(i * 53) % 100}%`,
+                width: `${(i % 3) + 1}px`,
+                height: `${((i * 7) % 25) + 8}px`,
+                opacity: 0.15 + ((i % 4) * 0.08),
+                animationDuration: `${((i * 3) % 15) + 12}s`,
+                animationDelay: `${(i % 5) * 0.8}s`,
+                transform: `rotate(${(i * 42) % 360}deg)`
               }}
             ></div>
           ))}
@@ -126,38 +126,17 @@ const HeroSection = () => {
       {/* Content */}
       <div className="container mx-auto px-4 relative z-10 text-center">
         <div className="space-y-6">
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-extrabold leading-tight text-adaptive">
-            <div className="overflow-hidden">
-              <span className="block opacity-0 animate-fade-in" style={{
-              animationDelay: '0.2s',
-              animationFillMode: 'forwards'
-            }}>
-                Fast Delivery.
-              </span>
-            </div>
-            <div className="overflow-hidden">
-              <span style={{
-              animationDelay: '0.5s',
-              animationFillMode: 'forwards'
-            }} className="block text-gradient opacity-0 animate-fade-in">
-                Creative Quality.
-              </span>
-            </div>
-            <div className="overflow-hidden">
-              <span className="block opacity-0 animate-fade-in" style={{
-              animationDelay: '0.8s',
-              animationFillMode: 'forwards'
-            }}>
-                Affordable Growth.
-              </span>
-            </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-adaptive max-w-5xl mx-auto">
+            Social Media, Branding &amp; Web Design{' '}
+            <span className="text-gradient">for Growing UAE Businesses</span>
           </h1>
+
+          <p className="text-xl md:text-2xl font-semibold text-blue-300 max-w-3xl mx-auto">
+            Fast Delivery. Creative Quality. Affordable Growth.
+          </p>
           
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto opacity-0 animate-fade-in" style={{
-          animationDelay: '1.1s',
-          animationFillMode: 'forwards'
-        }}>
-            We transform your brand's vision into captivating digital experiences
+          <p className="text-base md:text-lg text-gray-300 max-w-3xl mx-auto">
+            We transform your brand&apos;s vision into captivating digital experiences
             that connect, engage, and convert your audience.
           </p>
           

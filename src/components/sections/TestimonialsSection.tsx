@@ -78,7 +78,7 @@ const TestimonialsSection = () => {
         <div className="glass-card p-6 md:p-8 rounded-xl border border-blue-500/20 max-w-4xl mx-auto">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             <img
-              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&h=400&q=80"
+              src="/images/founder-uzair.webp"
               alt="Uzair Hussain, Founder and Creative Director at AdGet Advertising"
               width={400}
               height={400}

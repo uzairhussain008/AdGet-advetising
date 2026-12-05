@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { socialLinks, WHATSAPP_URL, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '@/data/socialLinks';
+import { servicesData } from '@/data/servicesData';
 import SocialIcon from '@/components/SocialIcon';
 
 const Footer = () => {
@@ -18,10 +20,10 @@ const Footer = () => {
           <div>
             <div className="mb-4">
               <img
-                src="/lovable-uploads/fca6d227-0f99-427c-af47-662cd3a6ece5.png"
+                src="/images/logo-footer.webp"
                 alt="AdGet Advertising"
-                width={1920}
-                height={1920}
+                width={240}
+                height={240}
                 loading="lazy"
                 className="h-20 w-auto"
               />
@@ -48,21 +50,14 @@ const Footer = () => {
           <div>
             <h2 className="text-lg font-bold text-white mb-4">Services</h2>
             <ul className="space-y-2">
-              {[
-                'Social Media Design',
-                'Social Media Management',
-                'Video Editing',
-                'Logo & Branding',
-                'Website Design',
-                'Marketing Campaigns',
-              ].map((service) => (
-                <li key={service}>
-                  <a
-                    href="#services"
+              {servicesData.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={service.path}
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
                   >
-                    {service}
-                  </a>
+                    {service.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -116,22 +111,22 @@ const Footer = () => {
             <h2 className="text-lg font-bold text-white mb-4">Quick Links</h2>
             <ul className="space-y-2">
               <li>
-                <a href="#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#packages" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#packages" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Packages
                 </a>
               </li>
               <li>
-                <a href="#faq" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#faq" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Contact Us
                 </a>
               </li>

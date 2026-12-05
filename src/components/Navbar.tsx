@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { MenuIcon, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -17,6 +17,8 @@ const navItems = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,12 +65,12 @@ const Navbar = () => {
 
       <div className="container mx-auto px-4 flex items-center justify-between relative z-10">
         {/* Logo */}
-        <a href="#home" className="flex items-center group relative z-50">
+        <a href={isHome ? '#home' : '/'} className="flex items-center group relative z-50">
           <img
-            src="/lovable-uploads/63f0a7c3-a7b0-4908-80b2-b85709d2f668.png"
+            src="/images/logo-navbar.webp"
             alt="AdGet Advertising"
-            width={1920}
-            height={1237}
+            width={320}
+            height={206}
             className="h-[3.5rem] md:h-[4rem] w-auto transition-transform duration-300 group-hover:scale-105"
           />
         </a>
@@ -89,7 +91,7 @@ const Navbar = () => {
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={isHome ? `#${item.id}` : `/#${item.id}`}
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative group py-1"
                 >

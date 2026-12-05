@@ -8,37 +8,37 @@ const portfolioItems = [
     id: 1,
     title: 'Brand Identity for Fashion Label',
     category: 'Branding',
-    image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-fashion.webp',
   },
   {
     id: 2,
     title: 'Social Media Campaign for Restaurant',
     category: 'Social Media',
-    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-restaurant.webp',
   },
   {
     id: 3,
     title: 'E-commerce Website Design',
     category: 'Website',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-ecommerce.webp',
   },
   {
     id: 4,
     title: 'Product Launch Video',
     category: 'Video',
-    image: 'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-video.webp',
   },
   {
     id: 5,
     title: 'Instagram Stories Template',
     category: 'Social Media',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-ecommerce.webp',
   },
   {
     id: 6,
     title: 'Corporate Branding Package',
     category: 'Branding',
-    image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&h=600&q=80',
+    image: '/images/portfolio-fashion.webp',
   },
 ];
 

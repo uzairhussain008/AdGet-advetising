@@ -1,17 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import HeroSection from '@/components/sections/HeroSection';
-import TrustedBySection from '@/components/sections/TrustedBySection';
-import ServicesSection from '@/components/sections/ServicesSection';
-import HowItWorksSection from '@/components/sections/HowItWorksSection';
-import PortfolioSection from '@/components/sections/PortfolioSection';
-import PackagesSection from '@/components/sections/PackagesSection';
-import TestimonialsSection from '@/components/sections/TestimonialsSection';
-import FaqSection from '@/components/sections/FaqSection';
-import DashboardPreviewSection from '@/components/sections/DashboardPreviewSection';
-import ContactSection from '@/components/sections/ContactSection';
+
+const TrustedBySection = lazy(() => import('@/components/sections/TrustedBySection'));
+const ServicesSection = lazy(() => import('@/components/sections/ServicesSection'));
+const HowItWorksSection = lazy(() => import('@/components/sections/HowItWorksSection'));
+const PortfolioSection = lazy(() => import('@/components/sections/PortfolioSection'));
+const PackagesSection = lazy(() => import('@/components/sections/PackagesSection'));
+const TestimonialsSection = lazy(() => import('@/components/sections/TestimonialsSection'));
+const FaqSection = lazy(() => import('@/components/sections/FaqSection'));
+const DashboardPreviewSection = lazy(() => import('@/components/sections/DashboardPreviewSection'));
+const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
+const Footer = lazy(() => import('@/components/Footer'));
+const WhatsAppButton = lazy(() => import('@/components/WhatsAppButton'));
 
 const Index = () => {
   // Intersection Observer for scroll animations
@@ -51,36 +52,27 @@ const Index = () => {
     };
   }, []);
 
-  // Update title and meta tags for SEO
-  useEffect(() => {
-    document.title = 'AdGet Advertising | Creative Design Agency';
-
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Fast Delivery. Creative Quality. Affordable Growth. AdGet Advertising is a creative design agency specializing in social media, branding, website design, and marketing campaigns.'
-      );
-    }
-  }, []);
-
   return (
     <div className="min-h-screen">
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <TrustedBySection />
-        <ServicesSection />
-        <HowItWorksSection />
-        <PortfolioSection />
-        <PackagesSection />
-        <TestimonialsSection />
-        <FaqSection />
-        <DashboardPreviewSection />
-        <ContactSection />
+        <Suspense fallback={<div className="min-h-[40vh] bg-dark" aria-hidden="true" />}>
+          <TrustedBySection />
+          <ServicesSection />
+          <HowItWorksSection />
+          <PortfolioSection />
+          <PackagesSection />
+          <TestimonialsSection />
+          <FaqSection />
+          <DashboardPreviewSection />
+          <ContactSection />
+        </Suspense>
       </main>
-      <Footer />
-      <WhatsAppButton />
+      <Suspense fallback={null}>
+        <Footer />
+        <WhatsAppButton />
+      </Suspense>
     </div>
   );
 };
