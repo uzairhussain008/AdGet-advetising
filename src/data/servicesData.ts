@@ -15,8 +15,6 @@ export interface ServiceDetail {
   deliverables: string[];
   idealFor: string[];
   outcomes: { label: string; value: string }[];
-  image: string;
-  imageAlt: string;
 }
 
 export const servicesData: ServiceDetail[] = [
@@ -33,28 +31,26 @@ export const servicesData: ServiceDetail[] = [
     heroSubtitle:
       'Consistent visual feeds, Arabic & English copywriting, and strategic monthly publishing built to grow your reach and enquiries.',
     overview:
-      'Your social media presence is often the first impression customers get of your business. Our social media team pairs thumb-stopping graphic design with structured content calendars, hashtag research, and hands-off Instagram and Facebook management tailored to UAE audiences.',
+      'Your social media presence is often the first impression customers get of your business. Our social media service pairs thumb-stopping graphic design with structured content calendars and Instagram and Facebook management tailored to UAE audiences.',
     startingPrice: '300 AED / 10 posts (or from 750 AED/month)',
     numericPrice: '750',
     turnaround: 'First drafts in 48 hours',
     deliverables: [
-      'Custom feed posts, carousels, and Instagram Stories templates aligned with your brand kit',
-      'Bilingual English & Arabic caption copywriting and localized hashtag strategy',
-      'Monthly content calendar planning, scheduling, and community inbox moderation',
-      'Monthly reach, engagement, and follower growth reporting inside your client portal',
+      'Custom feed posts, carousels, and Stories templates aligned with your brand kit',
+      'Bilingual English & Arabic caption copywriting and localized hashtag planning',
+      'Monthly content calendar planning, scheduling, and profile management',
+      'Design feedback and progress tracking inside your client portal',
     ],
     idealFor: [
-      'Restaurants, cafes, and hospitality venues across Dubai and Abu Dhabi',
-      'Salons, clinics, and lifestyle retail brands launching seasonal offers',
-      'B2B startups building consistent authority on Instagram and LinkedIn',
+      'Restaurants, cafes, and hospitality venues across the UAE',
+      'Salons, clinics, and retail brands launching seasonal offers',
+      'Startups and service businesses building consistent brand visibility',
     ],
     outcomes: [
       { label: 'Draft Turnaround', value: '48 Hours' },
-      { label: 'Monthly Post Bundles', value: '10–30+' },
+      { label: 'Monthly Post Bundles', value: '10–30' },
       { label: 'Languages', value: 'EN & AR' },
     ],
-    image: '/images/portfolio-restaurant.webp',
-    imageAlt: 'Social media campaign graphics designed for a UAE restaurant brand',
   },
   {
     slug: 'branding',
@@ -67,30 +63,28 @@ export const servicesData: ServiceDetail[] = [
     eyebrow: 'Branding & Identity',
     heroTitle: 'Logo Design & Complete Brand Identity Systems',
     heroSubtitle:
-      'Distinctive logos, cohesive color & typography systems, and print-ready stationery that make your business instantly recognizable.',
+      'Distinctive logos, cohesive color & typography systems, and print-ready stationery that make your business recognizable.',
     overview:
-      'Strong branding builds trust before you ever speak to a prospect. Whether you are launching a new venture in the UAE or refreshing an established company, we craft versatile visual identities that work seamlessly from a mobile favicon to storefront signage.',
+      'Strong branding builds trust before you speak to a prospect. Whether you are launching a new venture in the UAE or refreshing an established company, we craft versatile visual identities across digital and print.',
     startingPrice: '250 AED (Logo) / 350 AED (Full Branding Kit)',
     numericPrice: '250',
     turnaround: 'Initial concepts in 48 hours',
     deliverables: [
-      '1 to 3 original logo concepts with unlimited refinements on the chosen direction',
-      'Complete brand style guide covering color palette, typography, and logo usage rules',
-      'Print-ready business cards, letterheads, and packaging or menu stationery assets',
-      'Full vector and raster source files (AI, EPS, SVG, PDF, PNG) with full ownership',
+      '1 to 3 logo concepts tailored to your brand positioning',
+      'Brand style guide covering color palette, typography, and logo usage rules',
+      'Print-ready business cards, letterheads, and stationery design assets',
+      'Vector and raster source files alongside ready-to-use exports',
     ],
     idealFor: [
-      'New UAE startups preparing for launch and investor pitches',
+      'New UAE startups preparing for launch',
       'Fashion, beauty, and consumer brands upgrading outdated visuals',
-      'Corporate and real estate firms standardizing multi-channel collateral',
+      'Corporate and real estate firms standardizing collateral',
     ],
     outcomes: [
       { label: 'Initial Concepts', value: '48 Hours' },
-      { label: 'File Formats', value: 'AI / SVG / PDF' },
-      { label: 'Revisions', value: 'Unlimited' },
+      { label: 'Logo Starting Price', value: '250 AED' },
+      { label: 'Branding Kit', value: '350 AED' },
     ],
-    image: '/images/portfolio-fashion.webp',
-    imageAlt: 'Logo and corporate brand identity system showcase',
   },
   {
     slug: 'web-design',
@@ -103,30 +97,28 @@ export const servicesData: ServiceDetail[] = [
     eyebrow: 'Web & Digital Design',
     heroTitle: 'Responsive Websites & High-Converting Landing Pages',
     heroSubtitle:
-      'Fast-loading, mobile-first websites engineered to turn ad clicks and organic search visitors into WhatsApp leads and paying customers.',
+      'Fast-loading, mobile-first websites engineered to turn ad clicks and organic search visitors into inquiries.',
     overview:
-      'A great ad campaign falls flat if your website is slow or confusing on mobile. We design and build modern, responsive websites and campaign landing pages focused on clear messaging, accessibility, fast page loads, and direct lead capture.',
+      'We design and build responsive websites and campaign landing pages focused on clear messaging, accessibility, fast page loads, and direct lead capture for UAE businesses.',
     startingPrice: '400 AED (Landing Page) / 1,200 AED (Full Website)',
     numericPrice: '1200',
-    turnaround: 'Wireframe & first concept in 48–72 hours',
+    turnaround: 'First concept in 48 hours',
     deliverables: [
       'Mobile-first responsive UI/UX design tailored for desktop, tablet, and smartphone',
-      'SEO-ready structure with semantic headings, metadata, and fast WebP assets',
-      'Lead capture forms, WhatsApp click-to-chat integration, and analytics tracking',
-      'Post-launch walkthrough and asset handoff inside your client dashboard',
+      'SEO-ready structure with semantic headings, metadata, and optimized assets',
+      'Lead capture forms and WhatsApp click-to-chat integration',
+      'Asset handoff and project tracking inside your client dashboard',
     ],
     idealFor: [
-      'Service businesses needing a dedicated landing page for Google or Meta ads',
-      'Growing SMEs replacing slow template sites with a modern brand home',
-      'E-commerce and SaaS brands launching new product lines',
+      'Service businesses needing a dedicated landing page for ad campaigns',
+      'Growing SMEs replacing slow sites with a modern brand home',
+      'E-commerce and tech brands launching new offers',
     ],
     outcomes: [
-      { label: 'Landing Page', value: 'From 400 AED' },
-      { label: 'Full Website', value: 'From 1,200 AED' },
+      { label: 'Landing Page', value: '400 AED' },
+      { label: 'Full Website', value: '1,200 AED' },
       { label: 'Optimization', value: 'Mobile + SEO' },
     ],
-    image: '/images/portfolio-ecommerce.webp',
-    imageAlt: 'Responsive e-commerce and business website interface design',
   },
   {
     slug: 'video',
@@ -139,30 +131,28 @@ export const servicesData: ServiceDetail[] = [
     eyebrow: 'Video Production',
     heroTitle: 'Video Editing, Motion Graphics & Short-Form Reels',
     heroSubtitle:
-      'Turn raw footage and product clips into high-retention Instagram Reels, TikToks, and brand promos built for modern feeds.',
+      'Turn raw footage and product clips into engaging short-form reels and promotional videos ready for social feeds.',
     overview:
-      'Short-form video drives the highest organic reach and lowest ad costs across Instagram, TikTok, and YouTube Shorts. Send us your raw clips or product shots and our editors handle pacing, color grading, bilingual captions, sound design, and motion titles.',
+      'Send us your raw clips or product shots and our editors handle pacing, color correction, captions, sound mixing, and motion titles formatted for social platforms.',
     startingPrice: 'From 300 AED (1 promo video + 2 short reels)',
     numericPrice: '300',
     turnaround: 'First cut delivered in 48 hours',
     deliverables: [
-      '1 horizontal or vertical promotional video (up to 2 minutes) plus 2 short-form Reels',
-      'Dynamic hook pacing, animated lower-thirds, and on-screen kinetic captions',
-      'Color correction, licensed background audio, and clean sound mixing',
-      'Platform-ready 9:16 vertical, 1:1 square, and 16:9 widescreen MP4 exports',
+      '1 video (up to 2 minutes) and 2 short reels with clean editing',
+      'On-screen titles, captions, and visual pacing for social feeds',
+      'Color balance and audio cleanup for clear playback',
+      'Vertical and widescreen MP4 exports ready to publish',
     ],
     idealFor: [
-      'Restaurants, gyms, and clinics showcasing behind-the-scenes clips',
-      'Real estate agents and automotive dealers presenting property or inventory tours',
-      'E-commerce brands testing multiple video hooks for paid social ads',
+      'Restaurants, salons, and retail brands showcasing products or offers',
+      'Real estate and service businesses presenting walkthroughs',
+      'Brands testing video creatives for social campaigns',
     ],
     outcomes: [
       { label: 'First Cut', value: '48 Hours' },
       { label: 'Aspect Ratios', value: '9:16 & 16:9' },
       { label: 'Starter Bundle', value: '300 AED' },
     ],
-    image: '/images/portfolio-video.webp',
-    imageAlt: 'Video editing timeline and product launch motion graphics preview',
   },
   {
     slug: 'marketing',
@@ -175,30 +165,28 @@ export const servicesData: ServiceDetail[] = [
     eyebrow: 'Growth & Campaigns',
     heroTitle: 'Performance-Focused Digital Marketing Campaigns in the UAE',
     heroSubtitle:
-      'Pair conversion-tested ad creatives with structured Meta, Google, and TikTok campaign execution to grow leads predictably.',
+      'Pair conversion-focused ad creatives with structured campaign execution to grow customer inquiries.',
     overview:
-      'Great creative and smart media buying belong together. Instead of juggling separate freelancers for ad graphics, video hooks, and campaign setup, AdGet gives you one coordinated team that tests creatives rapidly and tracks real business inquiries.',
-    startingPrice: 'Custom monthly retainers from 1,500 AED',
+      'Great creative and structured campaign management belong together. AdGet coordinates ad graphics, video cuts, and landing page alignment in one place so you can launch campaigns faster.',
+    startingPrice: 'Custom monthly packages from 1,500 AED',
     numericPrice: '1500',
-    turnaround: 'Campaign launch kit in 48–72 hours',
+    turnaround: 'First campaign drafts in 48 hours',
     deliverables: [
-      'Multi-format static, carousel, and video ad creatives built for A/B testing',
-      'Audience segmentation, retargeting funnels, and seasonal offer positioning',
-      'Landing page alignment and WhatsApp / lead form conversion tracking',
-      'Transparent weekly check-ins and live campaign status in the client portal',
+      'Multi-format static and video ad creatives built for testing',
+      'Campaign structure aligned with your monthly offers and promotions',
+      'Landing page alignment and WhatsApp / lead form call-to-action setup',
+      'Live campaign tracking inside your client portal',
     ],
     idealFor: [
-      'Local UAE businesses looking for consistent WhatsApp and form leads',
-      'E-commerce stores scaling seasonal promotions and product drops',
-      'Startups validating new offers with fast creative iteration',
+      'UAE businesses seeking consistent WhatsApp and form inquiries',
+      'Retail and hospitality brands promoting seasonal offers',
+      'Startups launching new products or services',
     ],
     outcomes: [
-      { label: 'Launch Kit', value: '48–72 Hours' },
+      { label: 'First Drafts', value: '48 Hours' },
       { label: 'Ad Formats', value: 'Static + Video' },
-      { label: 'Reporting', value: 'Live Portal' },
+      { label: 'Tracking', value: 'Client Portal' },
     ],
-    image: '/images/portfolio-restaurant.webp',
-    imageAlt: 'Digital marketing campaign creatives and performance analytics',
   },
 ];
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Layers, Tag } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -93,22 +93,26 @@ const ServiceDetailPage: React.FC = () => {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="glass-card p-3 rounded-xl overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width={800}
-                    height={600}
-                    className="w-full h-auto rounded-lg object-cover aspect-[4/3]"
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-3 mt-4">
-                  {service.outcomes.map((outcome) => (
-                    <div key={outcome.label} className="glass-card p-4 rounded-lg text-center">
-                      <p className="text-lg font-bold text-blue-400">{outcome.value}</p>
-                      <p className="text-xs text-gray-300 mt-1">{outcome.label}</p>
+                <div className="glass-card p-6 md:p-8 rounded-xl border border-blue-500/20">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-11 h-11 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400">
+                      <Layers size={22} aria-hidden="true" />
                     </div>
-                  ))}
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-blue-400">
+                        Service Highlights
+                      </p>
+                      <h2 className="text-lg font-bold text-white">{service.name}</h2>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    {service.outcomes.map((outcome) => (
+                      <div key={outcome.label} className="bg-dark/70 border border-white/10 p-4 rounded-lg text-center">
+                        <p className="text-base md:text-lg font-bold text-blue-400">{outcome.value}</p>
+                        <p className="text-xs text-gray-300 mt-1">{outcome.label}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

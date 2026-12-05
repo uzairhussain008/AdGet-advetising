@@ -167,26 +167,28 @@ const ContactSection = () => {
                 </a>
               </div>
 
-              <div className="mt-6">
-                <h4 className="text-sm uppercase tracking-widest text-blue-400 mb-3">
-                  Social Channels
-                </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.ariaLabel}
-                      className="glass-card p-3 rounded-lg flex items-center justify-center gap-2 text-gray-200 hover:text-white hover:border-blue-400/50 transition-colors"
-                    >
-                      <SocialIcon name={social.name} size={18} className="text-blue-400" />
-                      <span className="text-sm font-medium">{social.name}</span>
-                    </a>
-                  ))}
+              {socialLinks.length > 0 && (
+                <div className="mt-6">
+                  <h4 className="text-sm uppercase tracking-widest text-blue-400 mb-3">
+                    Social Channels
+                  </h4>
+                  <div className="flex flex-wrap gap-3">
+                    {socialLinks.map((social) => (
+                      <a
+                        key={social.name}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.ariaLabel}
+                        className="glass-card px-4 py-3 rounded-lg flex items-center justify-center gap-2 text-gray-200 hover:text-white hover:border-blue-400/50 transition-colors"
+                      >
+                        <SocialIcon name={social.name} size={18} className="text-blue-400" />
+                        <span className="text-sm font-medium">{social.name}</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="glass-card p-6 rounded-lg border-l-2 border-blue-500">
