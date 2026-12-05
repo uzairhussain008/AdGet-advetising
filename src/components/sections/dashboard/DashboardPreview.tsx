@@ -94,26 +94,26 @@ const DashboardPreview: React.FC = () => {
             <div className="flex justify-between items-center mb-3">
               <h4 className="text-white font-medium">Recent Activity</h4>
               {/* View All button is kept sharp (no blur) */}
-              <span className="text-blue-500 text-sm">View All</span>
+              <span className="text-blue-400 text-sm">View All</span>
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-center text-sm">
                 <div className="flex items-center">
-                  <div className="text-blue-500 mr-2">
-                    <MessageSquare size={16} />
+                  <div className="text-blue-400 mr-2">
+                    <MessageSquare size={16} aria-hidden="true" />
                   </div>
-                  <span className="text-gray-300">New feedback received</span>
+                  <span className="text-gray-200">New feedback received</span>
                 </div>
-                <span className="text-gray-500">2h ago</span>
+                <span className="text-gray-300">2h ago</span>
               </div>
               <div className="flex justify-between items-center text-sm">
                 <div className="flex items-center">
-                  <div className="text-green-500 mr-2">
-                    <FileText size={16} />
+                  <div className="text-emerald-400 mr-2">
+                    <FileText size={16} aria-hidden="true" />
                   </div>
-                  <span className="text-gray-300">Project status updated</span>
+                  <span className="text-gray-200">Project status updated</span>
                 </div>
-                <span className="text-gray-500">1d ago</span>
+                <span className="text-gray-300">1d ago</span>
               </div>
             </div>
           </div>

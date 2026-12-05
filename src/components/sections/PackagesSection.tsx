@@ -178,9 +178,9 @@ const PackagesSection = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h3 className="text-sm uppercase tracking-widest text-primary mb-2">Customize Packages</h3>
-          <h2 className="text-3xl md:text-4xl font-bold">Choose Your <span className="text-primary">Perfect Plan</span></h2>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm uppercase tracking-widest text-blue-400 mb-2">Customize Packages</p>
+          <h2 className="text-3xl md:text-4xl font-bold">Choose Your <span className="text-gradient">Perfect Plan</span></h2>
+          <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
             Start with a base package and add only what you need. Watch your total update in real-time as you customize.
           </p>
         </div>
@@ -197,7 +197,7 @@ const PackagesSection = () => {
             >
               {/* Popular tag */}
               {pkg.isPopular && (
-                <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-xs px-3 py-1 rounded-full font-medium z-10">
+                <div className="absolute top-4 right-4 bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-medium z-10">
                   Most Popular
                 </div>
               )}
@@ -258,30 +258,33 @@ const PackagesSection = () => {
                       >
                         <div className="flex items-center gap-3 flex-1">
                           <button
+                            type="button"
                             onClick={() => toggleFeature(pkg.id, feature.name)}
-                            className={`w-5 h-5 rounded border-2 transition-all duration-200 flex items-center justify-center ${
+                            aria-label={`${feature.included ? 'Remove' : 'Add'} ${feature.name} in ${pkg.title} package`}
+                            aria-pressed={feature.included}
+                            className={`w-5 h-5 rounded border-2 transition-all duration-200 flex items-center justify-center flex-shrink-0 ${
                               feature.included
-                                ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90'
-                                : 'border-border hover:border-primary/50 hover:bg-primary/5'
+                                ? 'border-blue-500 bg-blue-600 text-white hover:bg-blue-500'
+                                : 'border-border hover:border-blue-400 hover:bg-blue-500/10'
                             }`}
                           >
-                            {feature.included ? <Check size={12} /> : <div className="w-3 h-3 border border-muted-foreground/30 rounded" />}
+                            {feature.included ? <Check size={12} aria-hidden="true" /> : <div className="w-3 h-3 border border-gray-400 rounded" />}
                           </button>
                           
                           <div className="flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className={`text-sm font-medium ${
-                                feature.included ? 'text-foreground' : 'text-muted-foreground'
+                                feature.included ? 'text-foreground' : 'text-gray-300'
                               }`}>
                                 {feature.name}
                               </span>
                               {feature.included && (
-                                <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full font-medium">
-                                  Required
+                                <span className="text-xs px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded-full font-medium">
+                                  Included
                                 </span>
                               )}
                               {feature.discount && (
-                                <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-600 rounded-full font-medium">
+                                <span className="text-xs px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full font-medium">
                                   {feature.discount}
                                 </span>
                               )}
@@ -291,23 +294,25 @@ const PackagesSection = () => {
                         
                         <div className="flex items-center gap-2">
                           <div className="text-right">
-                            <span className="text-sm font-medium text-primary">
+                            <span className="text-sm font-medium text-blue-400">
                               {feature.price} {pkg.currency}
                             </span>
                             {feature.name.includes('Client Portal') && (
-                              <div className="text-xs text-primary/70">/monthly</div>
+                              <div className="text-xs text-blue-300">/monthly</div>
                             )}
                           </div>
                           
                           <button
+                            type="button"
                             onClick={() => toggleFeature(pkg.id, feature.name)}
+                            aria-label={`${feature.included ? 'Remove' : 'Add'} ${feature.name}`}
                             className={`w-6 h-6 rounded-full transition-all duration-200 flex items-center justify-center ${
                               feature.included
-                                ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20'
-                                : 'bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20'
+                                ? 'bg-red-500/15 text-red-400 hover:bg-red-500/25'
+                                : 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
                             }`}
                           >
-                            {feature.included ? <Minus size={12} /> : <Plus size={12} />}
+                            {feature.included ? <Minus size={12} aria-hidden="true" /> : <Plus size={12} aria-hidden="true" />}
                           </button>
                         </div>
                       </div>
@@ -334,13 +339,17 @@ const PackagesSection = () => {
         {/* Additional info */}
         <div className="text-center mt-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
-            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-            <span className="text-sm text-muted-foreground">
+            <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span className="text-sm text-gray-200">
               Prices update instantly when you add or remove features
             </span>
           </div>
-          <p className="text-sm text-muted-foreground mt-4">
-            Need a custom solution? <button onClick={() => document.getElementById('contact')?.scrollIntoView({behavior: 'smooth'})} className="text-primary hover:underline transition-all font-medium">Contact us</button> for personalized plans.
+          <p className="text-sm text-gray-300 mt-4">
+            Need a custom solution?{' '}
+            <a href="#contact" className="text-blue-400 hover:underline transition-all font-medium">
+              Contact us
+            </a>{' '}
+            for personalized plans.
           </p>
         </div>
       </div>

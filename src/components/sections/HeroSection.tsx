@@ -4,18 +4,6 @@ import { Button } from '@/components/ui/button';
 import { ChevronDown, MessageSquare, Image } from 'lucide-react';
 
 const HeroSection = () => {
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({
-      behavior: 'smooth'
-    });
-  };
-  
-  const scrollToPortfolio = () => {
-    document.getElementById('portfolio')?.scrollIntoView({
-      behavior: 'smooth'
-    });
-  };
-
   // Create the circuit animation
   useEffect(() => {
     // Create circuit lines
@@ -165,7 +153,7 @@ const HeroSection = () => {
             </div>
           </h1>
           
-          <p className="text-lg md:text-xl text-adaptive-muted max-w-3xl mx-auto opacity-0 animate-fade-in" style={{
+          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto opacity-0 animate-fade-in" style={{
           animationDelay: '1.1s',
           animationFillMode: 'forwards'
         }}>
@@ -177,13 +165,17 @@ const HeroSection = () => {
           animationDelay: '1.4s',
           animationFillMode: 'forwards'
         }}>
-            <Button size="lg" onClick={scrollToPortfolio} className="text-white font-medium px-8 gap-2 bg-blue-800 hover:bg-blue-700">
-              <Image size={18} />
-              View Portfolio
+            <Button asChild size="lg" className="text-white font-medium px-8 gap-2 bg-blue-800 hover:bg-blue-700">
+              <a href="#portfolio">
+                <Image size={18} aria-hidden="true" />
+                View Portfolio
+              </a>
             </Button>
-            <Button size="lg" variant="outline" className="border-electric/50 text-adaptive hover:bg-electric/10 gap-2" onClick={scrollToContact}>
-              <MessageSquare size={18} />
-              Contact Us
+            <Button asChild size="lg" variant="outline" className="border-electric/50 text-adaptive hover:bg-electric/10 gap-2">
+              <a href="#contact">
+                <MessageSquare size={18} aria-hidden="true" />
+                Contact Us
+              </a>
             </Button>
           </div>
         </div>

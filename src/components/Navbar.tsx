@@ -3,122 +3,130 @@ import { cn } from '@/lib/utils';
 import { MenuIcon, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'services', label: 'Services' },
+  { id: 'how-it-works', label: 'How It Works' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'packages', label: 'Packages' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'contact', label: 'Contact' },
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: 'smooth'
-    });
-    setMobileMenuOpen(false);
-  };
-  return <header className={cn('fixed top-0 w-full z-50 transition-all duration-300 ease-in-out', isScrolled ? 'bg-dark/80 backdrop-blur-lg py-3 shadow-sm border-b border-gray-200/20 dark:border-electric/10' : 'bg-transparent py-5')}>
-      <div className="container mx-auto px-4 flex items-center justify-between">
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  return (
+    <header
+      className={cn(
+        'fixed top-0 w-full z-50 transition-all duration-300 ease-in-out',
+        isScrolled ? 'py-3' : 'py-5'
+      )}
+    >
+      {/* Background bar kept separate so fixed mobile nav is not clipped by backdrop-filter */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          'absolute inset-0 transition-all duration-300 pointer-events-none',
+          isScrolled
+            ? 'bg-dark/80 backdrop-blur-lg shadow-sm border-b border-electric/10'
+            : 'bg-transparent'
+        )}
+      />
+
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:font-medium focus:outline-none focus:ring-2 focus:ring-blue-300"
+      >
+        Skip to main content
+      </a>
+
+      <div className="container mx-auto px-4 flex items-center justify-between relative z-10">
         {/* Logo */}
-        <a href="#home" className="flex items-center group">
-          <img alt="AdGet Advertising" className="h-[3.5rem] md:h-[4rem] w-auto transition-transform duration-300 group-hover:scale-105" src="/lovable-uploads/63f0a7c3-a7b0-4908-80b2-b85709d2f668.png" />
+        <a href="#home" className="flex items-center group relative z-50">
+          <img
+            src="/lovable-uploads/63f0a7c3-a7b0-4908-80b2-b85709d2f668.png"
+            alt="AdGet Advertising"
+            width={1920}
+            height={1237}
+            className="h-[3.5rem] md:h-[4rem] w-auto transition-transform duration-300 group-hover:scale-105"
+          />
         </a>
 
-        {/* Desktop Navigation - centered */}
-        <nav className="hidden md:flex justify-center flex-1">
-          <div className="flex space-x-8">
-            {[{
-            id: 'home',
-            label: 'Home'
-          }, {
-            id: 'about',
-            label: 'About'
-          }, {
-            id: 'services',
-            label: 'Services'
-          }, {
-            id: 'portfolio',
-            label: 'Portfolio'
-          }, {
-            id: 'packages',
-            label: 'Packages'
-          }, {
-            id: 'why-us',
-            label: 'Why Us'
-          }, {
-            id: 'contact',
-            label: 'Contact'
-          }].map(item => <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-gray-300 hover:text-electric transition-colors duration-200 text-sm uppercase tracking-wider relative group">
-                {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-electric transition-all duration-300 group-hover:w-full"></span>
-              </button>)}
-          </div>
+        {/* Single responsive navigation (inline on desktop, full-screen drawer on mobile) */}
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={cn(
+            'fixed inset-0 bg-dark/95 backdrop-blur-lg z-40 flex flex-col items-center justify-center transition-all duration-300 ease-in-out',
+            'md:static md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex-row md:flex-1 md:justify-center md:opacity-100 md:pointer-events-auto md:z-auto',
+            mobileMenuOpen
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto'
+          )}
+        >
+          <ul className="flex flex-col md:flex-row items-center gap-7 md:gap-6 lg:gap-8">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative group py-1"
+                >
+                  {item.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        {/* Dashboard Login Button */}
-        <div className="flex items-center gap-4">
-          <Link to="/dashboard">
-            <Button variant="outline" className="bg-transparent border border-electric hover:bg-electric/10 text-white">
-              Client Dashboard
-            </Button>
-          </Link>
-          
-          {/* Mobile menu button */}
-          <Button variant="ghost" size="icon" className="md:hidden text-white hover:text-electric hover:bg-transparent ml-2" onClick={toggleMobileMenu}>
-            {mobileMenuOpen ? <X size={24} /> : <MenuIcon size={24} />}
+        {/* Dashboard CTA & Mobile menu toggle */}
+        <div className="flex items-center gap-3 relative z-50">
+          <Button
+            asChild
+            variant="outline"
+            className="bg-transparent border border-electric hover:bg-electric/10 text-white text-xs sm:text-sm"
+          >
+            <Link to="/dashboard">Client Dashboard</Link>
           </Button>
-        </div>
 
-        {/* Mobile Navigation */}
-        <div className={cn('fixed inset-0 bg-dark/95 backdrop-blur-lg z-50 flex flex-col items-center justify-center md:hidden transition-all duration-300 ease-in-out', mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none')}>
-          <nav className="flex flex-col space-y-8 items-center">
-            {[{
-            id: 'home',
-            label: 'Home'
-          }, {
-            id: 'about',
-            label: 'About'
-          }, {
-            id: 'services',
-            label: 'Services'
-          }, {
-            id: 'portfolio',
-            label: 'Portfolio'
-          }, {
-            id: 'packages',
-            label: 'Packages'
-          }, {
-            id: 'why-us',
-            label: 'Why Us'
-          }, {
-            id: 'contact',
-            label: 'Contact'
-          }].map(item => <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-gray-300 hover:text-electric transition-colors duration-200 text-xl tracking-wider relative group">
-                {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-electric transition-all duration-300 group-hover:w-full"></span>
-              </button>)}
-            
-            <Link to="/dashboard" className="mt-6">
-              <Button variant="outline" className="bg-transparent border border-electric hover:bg-electric/10 text-white">
-                Client Dashboard
-              </Button>
-            </Link>
-          </nav>
-          
-          <Button variant="ghost" size="icon" className="absolute top-5 right-5 text-white hover:text-electric hover:bg-transparent" onClick={toggleMobileMenu}>
-            <X size={24} />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="md:hidden text-white hover:text-blue-400 hover:bg-transparent"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="primary-navigation"
+          >
+            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <MenuIcon size={24} aria-hidden="true" />}
           </Button>
         </div>
       </div>
-    </header>;
+    </header>
+  );
 };
+
 export default Navbar;

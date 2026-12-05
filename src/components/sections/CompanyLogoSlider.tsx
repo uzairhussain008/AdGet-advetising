@@ -66,8 +66,8 @@ const CompanyLogoSlider = () => {
   return (
     <div className="py-16 relative z-10 w-full overflow-hidden">
       <div className="text-center mb-8">
-        <h3 className="text-sm uppercase tracking-widest text-blue-800 mb-2 animate-on-scroll">Our Clients</h3>
-        <p className="text-xl md:text-2xl font-light text-gray-300 animate-on-scroll">
+        <p className="text-sm uppercase tracking-widest text-blue-400 mb-2 animate-on-scroll">Our Clients</p>
+        <p className="text-xl md:text-2xl font-light text-gray-200 animate-on-scroll">
           Trusted by innovative brands
         </p>
       </div>
@@ -94,8 +94,8 @@ const CompanyLogoSlider = () => {
                     className="flex-shrink-0 group transition-all duration-300"
                   >
                     <div className="w-32 flex flex-col items-center justify-center">
-                      <IconComponent className="w-12 h-12 text-gray-400/70 group-hover:text-white transition-all duration-300" />
-                      <p className="mt-3 text-xs font-medium text-gray-400/70 group-hover:text-white transition-colors duration-300">
+                      <IconComponent className="w-12 h-12 text-gray-300 group-hover:text-white transition-all duration-300" aria-hidden="true" />
+                      <p className="mt-3 text-xs font-medium text-gray-300 group-hover:text-white transition-colors duration-300">
                         {company.name}
                       </p>
                     </div>
@@ -105,7 +105,7 @@ const CompanyLogoSlider = () => {
             </div>
             
             {/* Duplicated set of logos to create seamless infinite scroll */}
-            <div className="flex gap-16 py-4">
+            <div className="flex gap-16 py-4" aria-hidden="true">
               {companyLogos.map((company, index) => {
                 const IconComponent = company.icon;
                 return (
@@ -114,8 +114,8 @@ const CompanyLogoSlider = () => {
                     className="flex-shrink-0 group transition-all duration-300"
                   >
                     <div className="w-32 flex flex-col items-center justify-center">
-                      <IconComponent className="w-12 h-12 text-gray-400/70 group-hover:text-white transition-all duration-300" />
-                      <p className="mt-3 text-xs font-medium text-gray-400/70 group-hover:text-white transition-colors duration-300">
+                      <IconComponent className="w-12 h-12 text-gray-300 group-hover:text-white transition-all duration-300" />
+                      <p className="mt-3 text-xs font-medium text-gray-300 group-hover:text-white transition-colors duration-300">
                         {company.name}
                       </p>
                     </div>

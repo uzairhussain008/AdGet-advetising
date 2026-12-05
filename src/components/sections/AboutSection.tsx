@@ -18,8 +18,11 @@ const AboutSection = () => {
             <div className="relative h-96 rounded-lg overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-dark to-transparent z-10"></div>
               <img 
-                src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7" 
+                src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&h=600&q=80" 
                 alt="Creative workspace with digital design elements" 
+                width={800}
+                height={600}
+                loading="lazy"
                 className="w-full h-full object-cover object-center" 
               />
             </div>

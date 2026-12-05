@@ -126,7 +126,7 @@
   }
   
   .text-gradient {
-    background-image: linear-gradient(to right, #1e40af, rgba(30, 64, 175, 0.7));
+    background-image: linear-gradient(to right, #3b82f6, #60a5fa);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -160,6 +160,14 @@
   .animate-on-scroll.animate-fade-in {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
   
   /* Grid pattern for backgrounds */
