@@ -46,50 +46,50 @@ interface Order {
   notes?: string;
 }
 
-// Mock data
+// Neutral demo orders
 const mockOrders: Order[] = [
   {
     id: 'ORD-001',
-    clientName: 'Ahmed Hassan',
-    clientEmail: 'ahmed.hassan@example.com',
-    clientPhone: '+971 50 123 4567',
-    packageService: 'Standard Package',
-    orderDate: '2024-01-15',
+    clientName: 'Sample Client A',
+    clientEmail: 'client-a@example.com',
+    clientPhone: '+971 50 000 0001',
+    packageService: 'Standard Monthly Plan',
+    orderDate: 'Sample Date 1',
     paymentStatus: 'Paid',
-    paymentAmount: 1500,
-    totalAmount: 1500,
+    paymentAmount: 750,
+    totalAmount: 750,
     deliveryStatus: 'Delivered',
-    deliveredBy: 'Sarah Connor',
-    deliveryDate: '2024-01-20',
+    deliveredBy: 'Demo Team Member',
+    deliveryDate: 'Sample Delivery 1',
     deliveryTime: '14:30',
-    notes: 'Client requested early delivery'
+    notes: 'Sample order record for preview'
   },
   {
     id: 'ORD-002',
-    clientName: 'Fatima Al-Zahra',
-    clientEmail: 'fatima.zahra@example.com',
-    clientPhone: '+971 55 987 6543',
-    packageService: 'Premium Package',
-    orderDate: '2024-01-18',
+    clientName: 'Sample Client B',
+    clientEmail: 'client-b@example.com',
+    clientPhone: '+971 50 000 0002',
+    packageService: 'Complete Brand & Website',
+    orderDate: 'Sample Date 2',
     paymentStatus: 'Partial',
-    paymentAmount: 1200,
-    totalAmount: 2400,
+    paymentAmount: 1175,
+    totalAmount: 2350,
     deliveryStatus: 'In Process',
-    deliveredBy: 'John Smith',
-    notes: 'Waiting for final payment'
+    deliveredBy: 'Demo Team Member',
+    notes: 'Sample in-progress record'
   },
   {
     id: 'ORD-003',
-    clientName: 'Mohammed Ali',
-    clientEmail: 'mohammed.ali@example.com',
-    clientPhone: '+971 52 456 7890',
-    packageService: 'Basic Package',
-    orderDate: '2024-01-20',
+    clientName: 'Sample Client C',
+    clientEmail: 'client-c@example.com',
+    clientPhone: '+971 50 000 0003',
+    packageService: 'Basic Monthly Plan',
+    orderDate: 'Sample Date 3',
     paymentStatus: 'Unpaid',
     paymentAmount: 0,
-    totalAmount: 600,
+    totalAmount: 300,
     deliveryStatus: 'Canceled',
-    notes: 'Client requested cancellation'
+    notes: 'Sample canceled record'
   }
 ];
 
@@ -136,8 +136,13 @@ const AdminDashboard = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-            <p className="text-gray-600 mt-1">Manage your service business operations</p>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-100 border border-blue-300 text-blue-800 text-xs font-medium">
+                Demo preview
+              </span>
+            </div>
+            <p className="text-gray-600 mt-1">Sample layout for service order management</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">

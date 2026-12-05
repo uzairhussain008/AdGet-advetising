@@ -8,21 +8,21 @@ import ModernSidebar from '@/components/dashboard/ModernSidebar';
 const CalendarEventPage = () => {
   const { eventId } = useParams();
   
-  // Mock event data
+  // Neutral demo event data
   const event = {
     id: eventId,
-    title: eventId === "1" ? "Instagram Story" : 
-           eventId === "2" ? "Facebook Post" : "Blog Post",
+    title: eventId === "1" ? "Instagram Story (Sample)" : 
+           eventId === "2" ? "Facebook Post (Sample)" : "Reel Cut (Sample)",
     description: eventId === "1" ? "Product showcase" : 
-                 eventId === "2" ? "Special promotion" : "Industry insights",
-    month: "MAY",
-    day: eventId === "1" ? 5 : 
-         eventId === "2" ? 8 : 12,
-    year: 2025,
-    time: "10:00 AM - 11:00 AM",
-    location: "Online",
-    attendees: ["Sarah Miller", "John Davis"],
-    notes: "Prepare all assets in advance. Content must follow brand guidelines."
+                 eventId === "2" ? "Seasonal promotion" : "Short-form edit",
+    month: "DAY",
+    day: eventId === "1" ? "01" : 
+         eventId === "2" ? "05" : "10",
+    year: "Sample schedule",
+    time: "Sample time slot",
+    location: "Client Portal",
+    attendees: ["Demo Client", "Creative Team (Demo)"],
+    notes: "Sample schedule entry showing how upcoming deliverables are tracked in the portal."
   };
   
   return (
@@ -33,18 +33,23 @@ const CalendarEventPage = () => {
       {/* Main Content */}
       <div className="flex-1 overflow-auto ml-0 md:ml-64">
         {/* Top Bar */}
-        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between pl-16 md:pl-4">
-          <div className="flex items-center">
+        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between gap-4 pl-16 md:pl-4">
+          <div className="flex items-center gap-3">
             <img 
-              src="/lovable-uploads/756c5a6b-b54b-491e-9d84-8635b4b6785e.png" 
-              alt="AdGet" 
-              className="h-6 mr-2"
+              src="/images/logo-navbar.webp" 
+              alt="AdGet Advertising" 
+              width={100}
+              height={64}
+              className="h-6 w-auto"
             />
             <h1 className="text-xl font-bold text-white">Calendar Event</h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+              Demo preview
+            </span>
           </div>
           
           <Link to="/dashboard">
-            <Button variant="ghost" className="text-gray-400 hover:text-white">
+            <Button variant="ghost" className="text-gray-300 hover:text-white">
               <ArrowLeft size={16} className="mr-2" />
               Back to Dashboard
             </Button>
@@ -54,10 +59,10 @@ const CalendarEventPage = () => {
         <div className="p-4 sm:p-6">
           {/* Event Header */}
           <div className="flex flex-col sm:flex-row gap-6 mb-6">
-            <div className="sm:min-w-24 h-24 bg-blue-600/20 rounded-md flex flex-col items-center justify-center">
-              <span className="text-blue-500 font-bold">{event.month}</span>
+            <div className="sm:min-w-28 h-24 px-3 bg-blue-600/20 rounded-md flex flex-col items-center justify-center">
+              <span className="text-blue-400 text-xs font-bold">{event.month}</span>
               <span className="text-2xl text-white font-bold">{event.day}</span>
-              <span className="text-sm text-gray-400">{event.year}</span>
+              <span className="text-[11px] text-gray-300">{event.year}</span>
             </div>
             
             <div className="flex-1">

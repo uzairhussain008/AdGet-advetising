@@ -22,15 +22,20 @@ const FileUploadPage = () => {
       {/* Use the shared ModernSidebar component for consistent UI */}
       <div className="flex flex-col md:ml-72 flex-1 bg-[#000000]">
         {/* Top Bar - Keep consistent with other pages */}
-        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between pl-16 md:pl-6">
-          <h1 className="text-xl font-bold text-white">
+        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between gap-4 pl-16 md:pl-6">
+          <div className="flex items-center gap-3">
             <img 
-              src="/lovable-uploads/756c5a6b-b54b-491e-9d84-8635b4b6785e.png" 
-              alt="AdGet" 
-              className="h-6 inline mr-3" 
+              src="/images/logo-navbar.webp" 
+              alt="AdGet Advertising" 
+              width={100}
+              height={64}
+              className="h-6 w-auto" 
             />
-            File Upload Center
-          </h1>
+            <h1 className="text-xl font-bold text-white">File Upload Center</h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+              Demo preview
+            </span>
+          </div>
           <Button 
             variant="dark" 
             className="flex items-center gap-2"

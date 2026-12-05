@@ -100,27 +100,23 @@ const ModernSidebar = () => {
     path: '/dashboard/help'
   }];
 
-  // Premium features
-  const premiumItems = [{
+  // Portal sections
+  const portalItems = [{
     name: 'Live Chat',
     icon: <MessageSquare size={20} />,
     path: '/dashboard/chat',
-    premium: true
   }, {
     name: 'Analytics',
     icon: <FileText size={20} />,
     path: '/dashboard/analytics',
-    premium: true
   }, {
     name: 'Video Feedback',
     icon: <FileText size={20} />,
     path: '/dashboard/video',
-    premium: true
   }, {
     name: 'Brand Assets',
     icon: <FileText size={20} />,
     path: '/dashboard/assets',
-    premium: true
   }];
   const blurClass = isBlurred ? 'blur-sm transition-all duration-300' : 'blur-0 transition-all duration-300';
 
@@ -154,8 +150,11 @@ const ModernSidebar = () => {
         {/* Sidebar Header */}
         <div className="p-6 flex items-center justify-between border-b border-[#1a1a1a]">
           <Link to="/" className="flex items-center">
-            <img alt="AdGet" className="h-8 object-fill" src="/lovable-uploads/1c3d70e2-f9f5-401c-aede-ac1638784f6b.png" />
+            <img alt="AdGet Advertising" className="h-8 w-auto object-contain" width={128} height={82} src="/images/logo-navbar.webp" />
           </Link>
+          <span className="inline-flex items-center px-2 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[11px] font-medium">
+            Demo preview
+          </span>
         </div>
         
         {/* Navigation Menu */}
@@ -195,18 +194,15 @@ const ModernSidebar = () => {
           })}
           </nav>
           
-          {/* Premium Features */}
+          {/* Portal Tools */}
           <div className="mt-6 px-3">
-            <h3 className={`px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 ${blurClass}`}>
-              Premium Features
+            <h3 className={`px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 ${blurClass}`}>
+              Portal Views
             </h3>
             <nav className="space-y-1">
-              {premiumItems.map(item => <Link key={item.path} to={item.path} className="flex items-center px-4 py-3 text-sm text-gray-400 rounded-md hover:bg-[#1a1a1a] hover:text-white group transition-colors" title={`${item.name} (Premium Feature)`}>
+              {portalItems.map(item => <Link key={item.path} to={item.path} className="flex items-center px-4 py-3 text-sm text-gray-400 rounded-md hover:bg-[#1a1a1a] hover:text-white group transition-colors" title={item.name}>
                   <span className="mr-3 transition-transform group-hover:scale-110">{item.icon}</span>
                   <span className={blurClass}>{item.name}</span>
-                  <span className="ml-auto bg-blue-600/80 text-xs px-1.5 py-0.5 rounded text-white group-hover:bg-blue-500 transition-colors">
-                    PRO
-                  </span>
                 </Link>)}
             </nav>
           </div>
@@ -215,27 +211,22 @@ const ModernSidebar = () => {
         {/* Sidebar Footer */}
         <div className="p-5 border-t border-[#1a1a1a]">
           <div className="bg-[#1a1a1a] rounded-md p-4 mb-4">
-            <p className={`text-white text-sm font-medium ${blurClass}`}>Unlock Premium</p>
+            <p className={`text-white text-sm font-medium ${blurClass}`}>Service Packages</p>
             <Link to="/dashboard/upgrade">
-              <button className="mt-2 w-full py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-all hover:shadow-md hover:shadow-blue-900/30" onClick={() => {
-              toast({
-                title: "Premium",
-                description: "Upgrade to premium to unlock all features."
-              });
-            }}>
-                Upgrade Now
+              <button className="mt-2 w-full py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-all hover:shadow-md hover:shadow-blue-900/30">
+                View Packages
               </button>
             </Link>
           </div>
           
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="h-9 w-9 rounded-full bg-blue-600 flex items-center justify-center text-white">
-                U
+              <div className="h-9 w-9 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-semibold">
+                DC
               </div>
               <div className="ml-3">
-                <p className={`text-white text-sm font-medium ${blurClass}`}>User Name</p>
-                <p className="text-gray-500 text-xs">user@example.com</p>
+                <p className={`text-white text-sm font-medium ${blurClass}`}>Demo Client</p>
+                <p className="text-gray-400 text-xs">demo@example.com</p>
               </div>
             </div>
             <div className="flex space-x-2">
@@ -243,7 +234,7 @@ const ModernSidebar = () => {
                 <button className="p-2 text-gray-400 hover:text-white rounded-md hover:bg-[#1a1a1a] transition-colors" onClick={() => {
                 toast({
                   title: "Settings",
-                  description: "Settings button clicked."
+                  description: "Settings preview clicked."
                 });
               }} title="Settings">
                   <Settings size={18} />

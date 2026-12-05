@@ -9,6 +9,8 @@ import SeoHead from '@/components/SeoHead';
 
 const Index = lazy(() => import('./pages/Index'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 const NewDashboard = lazy(() => import('./pages/dashboard/NewDashboard'));
@@ -38,6 +40,8 @@ export const AppShell: React.FC = () => {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="/dashboard" element={<NewDashboard />} />
           <Route path="/dashboard/classic" element={<Dashboard />} />
           <Route path="/dashboard/files" element={<FileUploadPage />} />

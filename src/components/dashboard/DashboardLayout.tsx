@@ -13,7 +13,6 @@ import {
   Bell, 
   Mail, 
   Users, 
-  Lock, 
   CreditCard, 
   FileVideo, 
   Database, 
@@ -30,11 +29,11 @@ type DashboardLayoutProps = {
 
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [newNotifications, setNewNotifications] = useState(2);
+  const [newNotifications] = useState(2);
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [isPremium, setIsPremium] = useState(false);
+  const isPremium = false;
   
   // This effect will run once on mount to handle responsive sidebar
   useEffect(() => {
@@ -211,9 +210,6 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   >
                     <item.icon size={18} />
                     <span>{item.name}</span>
-                    {item.premium && (
-                      <span className="premium-badge text-[10px] py-0.5 px-1.5 ml-auto">PRO</span>
-                    )}
                     {item.badge && (
                       <span className="ml-auto bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
                         {item.badge}
@@ -226,39 +222,19 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             
             <Separator className="my-6 bg-electric/10" />
             
-            {/* Subscription Info */}
+            {/* Portal Info */}
             <div className="px-4">
-              {isPremium ? (
-                <div className="bg-electric/10 rounded-md p-3 border border-electric/30">
-                  <p className="text-white text-sm font-medium">Pro Plan</p>
-                  <p className="text-gray-400 text-xs">Subscription active</p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <p className="text-white text-sm">Upgrade to Premium</p>
-                  <Button 
-                    onClick={() => {
-                      setIsPremium(true);
-                      toast({
-                        title: "Subscription upgraded",
-                        description: "You are now on the Pro plan!"
-                      });
-                    }}
-                    className="w-full bg-electric hover:bg-electric-dark"
-                  >
-                    <Lock size={15} className="mr-2" />
-                    Unlock Premium
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    className="w-full mt-2 text-xs border-electric/30 text-gray-300 hover:bg-electric/10"
-                    onClick={() => navigate("/dashboard#plans")}
-                  >
-                    <CreditCard size={15} className="mr-2" />
-                    View Plans
-                  </Button>
-                </div>
-              )}
+              <div className="space-y-3">
+                <p className="text-white text-sm">Client Portal Demo</p>
+                <Button 
+                  variant="outline"
+                  className="w-full text-xs border-electric/30 text-gray-300 hover:bg-electric/10"
+                  onClick={() => navigate("/#packages")}
+                >
+                  <CreditCard size={15} className="mr-2" />
+                  View Packages
+                </Button>
+              </div>
             </div>
           </div>
           
@@ -266,12 +242,12 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <div className="p-4 border-t border-electric/10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-full bg-electric/20 flex items-center justify-center text-white">
-                  U
+                <div className="h-8 w-8 rounded-full bg-electric/20 flex items-center justify-center text-white text-xs font-semibold">
+                  DC
                 </div>
                 <div>
-                  <p className="text-white text-sm font-medium">User Name</p>
-                  <p className="text-gray-500 text-xs">user@example.com</p>
+                  <p className="text-white text-sm font-medium">Demo Client</p>
+                  <p className="text-gray-400 text-xs">demo@example.com</p>
                 </div>
               </div>
               <div className="flex gap-1">
@@ -295,16 +271,19 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       <div className="flex-1 overflow-x-hidden overflow-y-auto bg-dark">
         {/* Top Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between p-4 bg-dark-lighter border-b border-electric/10">
-          <div className="flex items-center">
+          <div className="flex items-center gap-3">
             <Button
               onClick={toggleSidebar}
               variant="ghost"
               size="icon"
-              className="mr-4 text-white hover:text-electric hover:bg-transparent"
+              className="mr-1 text-white hover:text-electric hover:bg-transparent"
             >
               <Menu size={20} />
             </Button>
-            <h1 className="text-xl font-bold text-white">Adget Dashboard</h1>
+            <h1 className="text-xl font-bold text-white">Client Dashboard</h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+              Demo preview
+            </span>
           </div>
           <div>
             <Link to="/">

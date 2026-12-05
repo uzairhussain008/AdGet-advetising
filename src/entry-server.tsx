@@ -4,6 +4,9 @@ import { renderToPipeableStream } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { AppProviders, AppShell } from './App';
 import { getSeoForRoute } from './data/seoConfig';
+import { SITE_URL } from './data/site';
+
+export { SITE_URL };
 
 const escapeHtmlAttr = (str: string) =>
   str
@@ -13,8 +16,8 @@ const escapeHtmlAttr = (str: string) =>
     .replace(/>/g, '&gt;');
 
 export async function render(url: string, origin?: string): Promise<{ html: string; head: string }> {
-  const seo = getSeoForRoute(url, origin);
-  const siteUrl = (origin || 'https://adget.ae').replace(/\/$/, '');
+  const siteUrl = (origin || SITE_URL).replace(/\/$/, '');
+  const seo = getSeoForRoute(url, siteUrl);
   const canonicalUrl = `${siteUrl}${seo.canonicalPath}`;
   const ogImageUrl = `${siteUrl}/og-image.png`;
 

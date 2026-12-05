@@ -9,24 +9,24 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 const ProjectDetailsPage = () => {
   const { projectId } = useParams();
   
-  // Mock data for project details
+  // Neutral demo data for project details
   const project = {
     id: projectId,
-    name: projectId === "1" ? "Instagram Campaign" : 
-          projectId === "2" ? "Facebook Ads Design" : 
-          projectId === "3" ? "Website Redesign" : "Logo Update",
+    name: projectId === "1" ? "Instagram Campaign (Sample)" : 
+          projectId === "2" ? "Facebook Ads Design (Sample)" : 
+          projectId === "3" ? "Website Redesign (Sample)" : "Logo Update (Sample)",
     status: projectId === "2" ? "Done" : projectId === "3" ? "To Do" : "In Progress",
-    dueDate: projectId === "1" ? "May 10, 2025" : 
-             projectId === "2" ? "May 1, 2025" : 
-             projectId === "3" ? "May 20, 2025" : "May 15, 2025",
-    description: "This project aims to increase brand awareness and engagement through strategic social media content.",
-    assignedTo: ["Sarah Miller", "John Davis"],
+    dueDate: projectId === "1" ? "Sample milestone: Week 2" : 
+             projectId === "2" ? "Sample milestone: Week 1" : 
+             projectId === "3" ? "Sample milestone: Week 4" : "Sample milestone: Week 3",
+    description: "Sample project entry illustrating how deliverables, tasks, and file uploads are organized in the portal preview.",
+    assignedTo: ["Creative Team (Demo)", "Account Lead (Demo)"],
     progress: projectId === "2" ? 100 : projectId === "3" ? 0 : 65,
     tasks: [
-      { id: 1, name: "Research and planning", status: "Done" },
-      { id: 2, name: "Content creation", status: projectId === "2" ? "Done" : "In Progress" },
-      { id: 3, name: "Client approval", status: projectId === "2" ? "Done" : "To Do" },
-      { id: 4, name: "Publication", status: projectId === "2" ? "Done" : "To Do" }
+      { id: 1, name: "Brief & research", status: "Done" },
+      { id: 2, name: "Concept creation", status: projectId === "2" ? "Done" : "In Progress" },
+      { id: 3, name: "Client review", status: projectId === "2" ? "Done" : "To Do" },
+      { id: 4, name: "Final delivery", status: projectId === "2" ? "Done" : "To Do" }
     ]
   };
 
@@ -64,18 +64,23 @@ const ProjectDetailsPage = () => {
       {/* Main Content */}
       <div className="flex-1 overflow-auto ml-0 md:ml-64">
         {/* Top Bar */}
-        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between pl-16 md:pl-4">
-          <div className="flex items-center">
+        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between gap-4 pl-16 md:pl-4">
+          <div className="flex items-center gap-3">
             <img 
-              src="/lovable-uploads/756c5a6b-b54b-491e-9d84-8635b4b6785e.png" 
-              alt="AdGet" 
-              className="h-6 mr-2"
+              src="/images/logo-navbar.webp" 
+              alt="AdGet Advertising" 
+              width={100}
+              height={64}
+              className="h-6 w-auto"
             />
             <h1 className="text-xl font-bold text-white">Project Details</h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+              Demo preview
+            </span>
           </div>
           
           <Link to="/dashboard">
-            <Button variant="ghost" className="text-gray-400 hover:text-white">
+            <Button variant="ghost" className="text-gray-300 hover:text-white">
               <ArrowLeft size={16} className="mr-2" />
               Back to Dashboard
             </Button>

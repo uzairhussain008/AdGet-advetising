@@ -4,16 +4,18 @@ const DashboardPreview: React.FC = () => {
   return <div className="relative">
       <div className="bg-[#101830] rounded-xl overflow-hidden border border-blue-800/20 shadow-lg shadow-blue-900/30">
         {/* Browser-like header with dots */}
-        <div className="bg-[#0c1429] py-2 px-4 flex items-center">
+        <div className="bg-[#0c1429] py-2 px-4 flex items-center justify-between gap-2">
           <div className="flex space-x-2">
             <div className="h-3 w-3 bg-red-500 rounded-full"></div>
             <div className="h-3 w-3 bg-yellow-500 rounded-full"></div>
             <div className="h-3 w-3 bg-green-500 rounded-full"></div>
           </div>
-          <div className="mx-auto bg-[#1c2542] rounded-full px-4 py-1 text-sm text-gray-400">
-            dashboard.adget.ae
+          <div className="bg-[#1c2542] rounded px-3 py-1 text-xs text-gray-300">
+            Client Portal Preview
           </div>
-          <div className="w-8"></div> {/* Spacer to balance the dots */}
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+            Demo preview
+          </span>
         </div>
         
         {/* Dashboard content with blur effect */}
@@ -25,7 +27,7 @@ const DashboardPreview: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white">Campaign Dashboard</h3>
-                <p className="text-gray-400 text-sm">Welcome back, Client</p>
+                <p className="text-gray-300 text-sm">Sample workspace view</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -33,8 +35,8 @@ const DashboardPreview: React.FC = () => {
               <div className="text-blue-500">
                 <Bell size={20} />
               </div>
-              <div className="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white">
-                U
+              <div className="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                DC
               </div>
             </div>
           </div>

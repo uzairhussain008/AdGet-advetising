@@ -48,7 +48,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-white mb-4">Services</h2>
+            <h3 className="text-lg font-bold text-white mb-4">Services</h3>
             <ul className="space-y-2">
               {servicesData.map((service) => (
                 <li key={service.slug}>
@@ -64,7 +64,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-white mb-4">Connect</h2>
+            <h3 className="text-lg font-bold text-white mb-4">Connect</h3>
             <ul className="space-y-2">
               <li>
                 <a
@@ -108,7 +108,7 @@ const Footer = () => {
             >
               <ArrowUp size={18} className="text-white" aria-hidden="true" />
             </button>
-            <h2 className="text-lg font-bold text-white mb-4">Quick Links</h2>
+            <h3 className="text-lg font-bold text-white mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
                 <a href="/#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
@@ -129,6 +129,16 @@ const Footer = () => {
                 <a href="/#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Contact Us
                 </a>
+              </li>
+              <li>
+                <Link to="/privacy" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  Terms of Service
+                </Link>
               </li>
             </ul>
             <p className="text-gray-300 mt-8 text-sm">

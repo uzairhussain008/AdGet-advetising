@@ -1,9 +1,9 @@
 import { faqData } from '@/data/faqData';
 import { socialLinks, CONTACT_EMAIL } from '@/data/socialLinks';
 import { getServiceBySlug, type ServiceDetail } from '@/data/servicesData';
+import { SITE_URL } from '@/data/site';
 
-export const DEFAULT_SITE_URL =
-  (typeof process !== 'undefined' && process.env?.APP_URL) || 'https://adget.ae';
+export const DEFAULT_SITE_URL = SITE_URL;
 
 export interface RouteSeo {
   title: string;
@@ -66,7 +66,7 @@ export const buildServiceSchema = (service: ServiceDetail, siteUrl: string) => (
 });
 
 export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
-  const siteUrl = (origin || DEFAULT_SITE_URL).replace(/\/$/, '');
+  const siteUrl = (origin || SITE_URL).replace(/\/$/, '');
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
 
   if (cleanPath === '/') {
@@ -94,11 +94,33 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     }
   }
 
+  if (cleanPath === '/privacy') {
+    return {
+      title: 'Privacy Policy | AdGet Advertising',
+      description:
+        'Draft Privacy Policy explaining how AdGet Advertising handles contact form submissions and inquiry information.',
+      canonicalPath: '/privacy',
+      ogType: 'website',
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
+  if (cleanPath === '/terms') {
+    return {
+      title: 'Terms of Service | AdGet Advertising',
+      description:
+        'Draft Terms of Service for creative, social media, branding, video editing, and web design projects with AdGet Advertising.',
+      canonicalPath: '/terms',
+      ogType: 'website',
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
   if (cleanPath.startsWith('/dashboard')) {
     return {
-      title: 'Client Dashboard | AdGet Advertising',
+      title: 'Client Portal Demo | AdGet Advertising',
       description:
-        'Track active campaigns, upload brand files, and review design drafts inside your AdGet Advertising client portal.',
+        'Interactive demo preview of the AdGet Advertising client portal layout for tracking projects, files, and content schedules.',
       canonicalPath: cleanPath,
       ogType: 'website',
       jsonLd: [buildOrganizationSchema(siteUrl)],
@@ -114,3 +136,4 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     jsonLd: [buildOrganizationSchema(siteUrl)],
   };
 };
+

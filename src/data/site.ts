@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://adgetadvertising.pages.dev';
+
 export interface SiteConfig {
   name: string;
   foundingYear: number | null;
@@ -21,3 +23,4 @@ export const siteConfig: SiteConfig = {
     behance: 'https://www.behance.net/adgetadvertising',
   },
 };
+

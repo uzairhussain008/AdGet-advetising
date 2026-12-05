@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adget.ae/sitemap.xml
+Sitemap: https://adgetadvertising.pages.dev/sitemap.xml
+

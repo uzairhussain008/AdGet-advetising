@@ -8,26 +8,26 @@ import ModernSidebar from '@/components/dashboard/ModernSidebar';
 const FeedbackDetailsPage = () => {
   const { feedbackId } = useParams();
   
-  // Mock feedback data
+  // Neutral demo feedback data
   const feedback = {
     id: feedbackId,
     text: feedbackId === "1" 
-      ? "The new Instagram post design looks great! Ready for posting." 
-      : "Please provide feedback on the Facebook cover image options.",
+      ? "Sample post draft uploaded for review." 
+      : "Please review the updated banner layout options.",
     daysAgo: feedbackId === "1" ? 2 : 5,
-    author: "Sarah Miller",
-    position: "Art Director",
+    author: "Demo Reviewer",
+    position: "Sample Role",
     status: feedbackId === "1" ? "Approved" : "Awaiting Feedback",
     responses: [
       {
         id: 1,
-        text: "Thanks for the feedback. I've made the requested adjustments to the color palette.",
-        author: "John Davis",
-        position: "Graphic Designer",
+        text: "Thanks for the note. Updated layout variations have been uploaded.",
+        author: "Design Team (Demo)",
+        position: "Sample Role",
         daysAgo: 1
       }
     ],
-    project: feedbackId === "1" ? "Instagram Campaign" : "Facebook Ads Design"
+    project: feedbackId === "1" ? "Instagram Campaign (Sample)" : "Facebook Ads Design (Sample)"
   };
   
   return (
@@ -38,18 +38,23 @@ const FeedbackDetailsPage = () => {
       {/* Main Content */}
       <div className="flex-1 overflow-auto ml-0 md:ml-64">
         {/* Top Bar */}
-        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between pl-16 md:pl-4">
-          <div className="flex items-center">
+        <div className="sticky top-0 z-10 bg-[#0a0a0a] border-b border-[#1a1a1a] p-4 flex items-center justify-between gap-4 pl-16 md:pl-4">
+          <div className="flex items-center gap-3">
             <img 
-              src="/lovable-uploads/756c5a6b-b54b-491e-9d84-8635b4b6785e.png" 
-              alt="AdGet" 
-              className="h-6 mr-2"
+              src="/images/logo-navbar.webp" 
+              alt="AdGet Advertising" 
+              width={100}
+              height={64}
+              className="h-6 w-auto"
             />
             <h1 className="text-xl font-bold text-white">Feedback Details</h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-medium">
+              Demo preview
+            </span>
           </div>
           
           <Link to="/dashboard">
-            <Button variant="ghost" className="text-gray-400 hover:text-white">
+            <Button variant="ghost" className="text-gray-300 hover:text-white">
               <ArrowLeft size={16} className="mr-2" />
               Back to Dashboard
             </Button>

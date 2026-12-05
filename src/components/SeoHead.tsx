@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { getSeoForRoute } from '@/data/seoConfig';
+import { SITE_URL } from '@/data/site';
 
 interface SeoHeadProps {
   pathname: string;
@@ -27,10 +28,10 @@ const setCanonicalLink = (href: string) => {
 
 const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
   useEffect(() => {
-    const origin = window.location.origin;
-    const seo = getSeoForRoute(pathname, origin);
-    const canonicalUrl = `${origin}${seo.canonicalPath}`;
-    const ogImageUrl = `${origin}/og-image.png`;
+    const baseUrl = SITE_URL.replace(/\/$/, '');
+    const seo = getSeoForRoute(pathname, baseUrl);
+    const canonicalUrl = `${baseUrl}${seo.canonicalPath}`;
+    const ogImageUrl = `${baseUrl}/og-image.png`;
 
     document.title = seo.title;
     setMetaTag('name', 'description', seo.description);

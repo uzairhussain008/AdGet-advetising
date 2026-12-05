@@ -10,6 +10,8 @@ const routes = [
   '/services/web-design',
   '/services/video',
   '/services/marketing',
+  '/privacy',
+  '/terms',
 ];
 
 async function prerender() {
@@ -29,8 +31,8 @@ async function prerender() {
 
   const template = await fs.readFile(path.resolve(distDir, 'index.html'), 'utf-8');
   const entryPath = path.resolve(ssrOutDir, 'entry-server.js');
-  const { render } = await import(pathToFileURL(entryPath).href);
-  const siteOrigin = process.env.APP_URL || 'https://adget.ae';
+  const { render, SITE_URL } = await import(pathToFileURL(entryPath).href);
+  const siteOrigin = SITE_URL.replace(/\/$/, '');
 
   // Strip the default SEO tags from template so each prerendered route gets its own exact head tags
   const cleanTemplate = template
@@ -56,6 +58,33 @@ async function prerender() {
     await fs.writeFile(targetFile, outHtml, 'utf-8');
     console.log(`Prerendered ${route} -> ${path.relative(rootDir, targetFile)}`);
   }
+
+  // Keep dist/sitemap.xml and dist/robots.txt synced to SITE_URL
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...routes.map((route) => {
+      const loc = route === '/' ? `${siteOrigin}/` : `${siteOrigin}${route}`;
+      const priority = route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
+      const changefreq = route === '/' ? 'weekly' : 'monthly';
+      return [
+        '  <url>',
+        `    <loc>${loc}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        `    <changefreq>${changefreq}</changefreq>`,
+        `    <priority>${priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    }),
+    '</urlset>',
+    '',
+  ].join('\n');
+
+  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`;
+
+  await fs.writeFile(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  await fs.writeFile(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 
   await fs.rm(ssrOutDir, { recursive: true, force: true });
 }

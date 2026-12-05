@@ -151,7 +151,7 @@ export const servicesData: ServiceDetail[] = [
     outcomes: [
       { label: 'First Cut', value: '48 Hours' },
       { label: 'Aspect Ratios', value: '9:16 & 16:9' },
-      { label: 'Starter Bundle', value: '300 AED' },
+      { label: 'Video Bundle', value: '300 AED' },
     ],
   },
   {
