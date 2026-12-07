@@ -1,0 +1,792 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { ExternalLink, MessageSquare, Plus, Save, Users } from 'lucide-react';
+import PortalShell from '@/components/dashboard/PortalShell';
+import NotFound from '@/pages/NotFound';
+import { usePortalAuth } from '@/hooks/usePortalAuth';
+import { useToast } from '@/hooks/use-toast';
+import {
+  sanitizeHref,
+  supabase,
+  type ItemComment,
+  type ItemKind,
+  type ItemStatus,
+  type PortalItem,
+  type PortalLink,
+  type Profile,
+  type WebsiteProgress,
+  type WebsiteStage,
+} from '@/lib/supabase';
+
+const itemKinds: ItemKind[] = ['post', 'reel', 'page', 'report', 'other'];
+const itemStatuses: ItemStatus[] = [
+  'planned',
+  'in_progress',
+  'awaiting_approval',
+  'changes_requested',
+  'approved',
+  'published',
+];
+const webStages: WebsiteStage[] = ['brief', 'design', 'build', 'review', 'live'];
+
+const formatStatusLabel = (status: ItemStatus) => status.replace(/_/g, ' ');
+
+const PortalAdminPage: React.FC = () => {
+  const { isDemoMode, loading: authLoading, session, profile } = usePortalAuth();
+  const { toast } = useToast();
+
+  const [clientsLoading, setClientsLoading] = useState(false);
+  const [clients, setClients] = useState<Profile[]>([]);
+  const [selectedClientId, setSelectedClientId] = useState<string>('');
+
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [items, setItems] = useState<PortalItem[]>([]);
+  const [links, setLinks] = useState<PortalLink[]>([]);
+  const [commentsByItem, setCommentsByItem] = useState<Record<string, ItemComment[]>>({});
+
+  // Add item form
+  const [newItemKind, setNewItemKind] = useState<ItemKind>('post');
+  const [newItemTitle, setNewItemTitle] = useState('');
+  const [newItemMonth, setNewItemMonth] = useState(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+  });
+  const [newItemScheduledFor, setNewItemScheduledFor] = useState('');
+  const [newItemPreviewUrl, setNewItemPreviewUrl] = useState('');
+  const [newItemStatus, setNewItemStatus] = useState<ItemStatus>('awaiting_approval');
+  const [addingItem, setAddingItem] = useState(false);
+
+  // Add link form
+  const [newLinkLabel, setNewLinkLabel] = useState('');
+  const [newLinkUrl, setNewLinkUrl] = useState('');
+  const [newLinkMonth, setNewLinkMonth] = useState(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+  });
+  const [addingLink, setAddingLink] = useState(false);
+
+  // Website stage form
+  const [webStage, setWebStage] = useState<WebsiteStage>('brief');
+  const [webNote, setWebNote] = useState('');
+  const [savingWeb, setSavingWeb] = useState(false);
+
+  // Comments
+  const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const [postingCommentItemId, setPostingCommentItemId] = useState<string | null>(null);
+  const [updatingStatusItemId, setUpdatingStatusItemId] = useState<string | null>(null);
+
+  const isAdmin = !isDemoMode && Boolean(session) && profile?.role === 'admin';
+
+  const loadClients = useCallback(async () => {
+    if (!isAdmin || !supabase) return;
+    setClientsLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, full_name, role, plan')
+        .eq('role', 'client')
+        .order('full_name', { ascending: true });
+
+      if (error) throw error;
+      const list = (data as Profile[] | null) ?? [];
+      setClients(list);
+      setSelectedClientId((prev) => prev || list[0]?.id || '');
+    } catch (err) {
+      toast({
+        title: 'Could not load clients',
+        description: err instanceof Error ? err.message : 'Unable to fetch client profiles.',
+        variant: 'destructive',
+      });
+    } finally {
+      setClientsLoading(false);
+    }
+  }, [isAdmin, toast]);
+
+  const loadClientDetails = useCallback(
+    async (clientId: string) => {
+      if (!isAdmin || !supabase || !clientId) return;
+      setDetailLoading(true);
+      try {
+        const [itemsRes, linksRes, webRes] = await Promise.all([
+          supabase
+            .from('items')
+            .select('id, client_id, kind, title, month, status, preview_url, scheduled_for')
+            .eq('client_id', clientId)
+            .order('scheduled_for', { ascending: true, nullsFirst: false }),
+          supabase
+            .from('links')
+            .select('id, client_id, label, url, month')
+            .eq('client_id', clientId)
+            .order('month', { ascending: false, nullsFirst: false }),
+          supabase
+            .from('website_progress')
+            .select('client_id, stage, note')
+            .eq('client_id', clientId)
+            .maybeSingle(),
+        ]);
+
+        if (itemsRes.error) throw itemsRes.error;
+        if (linksRes.error) throw linksRes.error;
+        if (webRes.error) throw webRes.error;
+
+        const fetchedItems = (itemsRes.data as PortalItem[] | null) ?? [];
+        setItems(fetchedItems);
+        setLinks((linksRes.data as PortalLink[] | null) ?? []);
+
+        const wp = webRes.data as WebsiteProgress | null;
+        setWebStage(wp?.stage ?? 'brief');
+        setWebNote(wp?.note ?? '');
+
+        if (fetchedItems.length > 0) {
+          const itemIds = fetchedItems.map((it) => it.id);
+          const commentsRes = await supabase
+            .from('comments')
+            .select('id, item_id, author_id, body, created_at')
+            .in('item_id', itemIds)
+            .order('created_at', { ascending: true });
+
+          if (commentsRes.error) throw commentsRes.error;
+          const grouped: Record<string, ItemComment[]> = {};
+          for (const row of (commentsRes.data as ItemComment[] | null) ?? []) {
+            if (!grouped[row.item_id]) grouped[row.item_id] = [];
+            grouped[row.item_id].push(row);
+          }
+          setCommentsByItem(grouped);
+        } else {
+          setCommentsByItem({});
+        }
+      } catch (err) {
+        toast({
+          title: 'Could not load client workspace',
+          description: err instanceof Error ? err.message : 'Unable to load selected client data.',
+          variant: 'destructive',
+        });
+      } finally {
+        setDetailLoading(false);
+      }
+    },
+    [isAdmin, toast]
+  );
+
+  useEffect(() => {
+    if (isAdmin) {
+      void loadClients();
+    }
+  }, [isAdmin, loadClients]);
+
+  useEffect(() => {
+    if (isAdmin && selectedClientId) {
+      void loadClientDetails(selectedClientId);
+    }
+  }, [isAdmin, selectedClientId, loadClientDetails]);
+
+  if (!authLoading && (isDemoMode || (session && profile?.role !== 'admin'))) {
+    return <NotFound />;
+  }
+
+  const handleAddItem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase || !selectedClientId) return;
+    const title = newItemTitle.trim();
+    if (!title) return;
+
+    const previewTrimmed = newItemPreviewUrl.trim();
+    if (previewTrimmed && !sanitizeHref(previewTrimmed)) {
+      toast({
+        title: 'Invalid preview URL',
+        description: 'Use a valid https:// or http:// URL for the preview link.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setAddingItem(true);
+    try {
+      const { error } = await supabase.from('items').insert({
+        client_id: selectedClientId,
+        kind: newItemKind,
+        title,
+        month: newItemMonth || null,
+        scheduled_for: newItemScheduledFor || null,
+        preview_url: previewTrimmed || null,
+        status: newItemStatus,
+      });
+
+      if (error) throw error;
+      toast({ title: 'Item added', description: `"${title}" has been added.` });
+      setNewItemTitle('');
+      setNewItemPreviewUrl('');
+      setNewItemScheduledFor('');
+      await loadClientDetails(selectedClientId);
+    } catch (err) {
+      toast({
+        title: 'Could not add item',
+        description: err instanceof Error ? err.message : 'Insert failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setAddingItem(false);
+    }
+  };
+
+  const handleStatusChange = async (itemId: string, status: ItemStatus) => {
+    if (!supabase || !selectedClientId) return;
+    setUpdatingStatusItemId(itemId);
+    try {
+      const { error } = await supabase.from('items').update({ status }).eq('id', itemId);
+      if (error) throw error;
+      setItems((prev) => prev.map((it) => (it.id === itemId ? { ...it, status } : it)));
+      toast({ title: 'Status updated', description: `Changed to ${formatStatusLabel(status)}.` });
+    } catch (err) {
+      toast({
+        title: 'Could not update status',
+        description: err instanceof Error ? err.message : 'Update failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setUpdatingStatusItemId(null);
+    }
+  };
+
+  const handleAddLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase || !selectedClientId) return;
+    const label = newLinkLabel.trim();
+    const url = newLinkUrl.trim();
+    if (!label || !sanitizeHref(url)) {
+      toast({
+        title: 'Check link details',
+        description: 'Provide a label and a valid https:// or http:// URL.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setAddingLink(true);
+    try {
+      const { error } = await supabase.from('links').insert({
+        client_id: selectedClientId,
+        label,
+        url,
+        month: newLinkMonth || null,
+      });
+
+      if (error) throw error;
+      toast({ title: 'Link added', description: `"${label}" is now visible to the client.` });
+      setNewLinkLabel('');
+      setNewLinkUrl('');
+      await loadClientDetails(selectedClientId);
+    } catch (err) {
+      toast({
+        title: 'Could not add link',
+        description: err instanceof Error ? err.message : 'Insert failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setAddingLink(false);
+    }
+  };
+
+  const handleSaveWebsiteProgress = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase || !selectedClientId) return;
+    setSavingWeb(true);
+    try {
+      const { error } = await supabase.from('website_progress').upsert(
+        {
+          client_id: selectedClientId,
+          stage: webStage,
+          note: webNote.trim() || null,
+        },
+        { onConflict: 'client_id' }
+      );
+
+      if (error) throw error;
+      toast({ title: 'Website progress saved', description: `Stage set to ${webStage}.` });
+    } catch (err) {
+      toast({
+        title: 'Could not save website progress',
+        description: err instanceof Error ? err.message : 'Upsert failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSavingWeb(false);
+    }
+  };
+
+  const handlePostComment = async (e: React.FormEvent, itemId: string) => {
+    e.preventDefault();
+    if (!supabase || !session?.user?.id) return;
+    const body = (commentDrafts[itemId] || '').trim();
+    if (!body) return;
+
+    setPostingCommentItemId(itemId);
+    try {
+      const { error } = await supabase.from('comments').insert({
+        item_id: itemId,
+        author_id: session.user.id,
+        body,
+      });
+
+      if (error) throw error;
+      setCommentDrafts((prev) => ({ ...prev, [itemId]: '' }));
+      toast({ title: 'Comment posted' });
+      await loadClientDetails(selectedClientId);
+    } catch (err) {
+      toast({
+        title: 'Could not post comment',
+        description: err instanceof Error ? err.message : 'Insert failed.',
+        variant: 'destructive',
+      });
+    } finally {
+      setPostingCommentItemId(null);
+    }
+  };
+
+  const selectedClient = clients.find((c) => c.id === selectedClientId) ?? null;
+
+  return (
+    <PortalShell>
+      <div className="space-y-8">
+        <div className="pb-6 border-b border-brand-cyan/15">
+          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">Admin</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Client management</h1>
+          <p className="text-sm text-brand-mist mt-1">
+            Add items, update deliverable statuses, manage shared links, set website stage, and respond to comments.
+          </p>
+        </div>
+
+        {/* Client selector */}
+        <section aria-label="Client list" className="glass-card rounded-2xl border border-brand-cyan/20 p-5">
+          <div className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+            <Users size={16} className="text-brand-cyan" aria-hidden="true" />
+            <span>Clients</span>
+          </div>
+
+          {clientsLoading ? (
+            <div className="h-14 rounded-xl bg-brand-abyss/60 animate-pulse" />
+          ) : clients.length === 0 ? (
+            <p className="text-sm text-brand-mist">No client profiles found yet.</p>
+          ) : (
+            <div className="flex flex-wrap gap-2.5">
+              {clients.map((client) => {
+                const active = client.id === selectedClientId;
+                return (
+                  <button
+                    key={client.id}
+                    type="button"
+                    onClick={() => setSelectedClientId(client.id)}
+                    aria-pressed={active}
+                    className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                      active
+                        ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
+                        : 'bg-brand-abyss/70 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                    }`}
+                  >
+                    <span>{client.full_name || 'Unnamed client'}</span>
+                    {client.plan && (
+                      <span className={`ml-2 text-xs ${active ? 'text-brand-abyss/80' : 'text-brand-mist'}`}>
+                        ({client.plan})
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {selectedClient && (
+          <>
+            {detailLoading ? (
+              <div className="space-y-4 animate-pulse">
+                <div className="h-44 rounded-2xl bg-brand-navy/60" />
+                <div className="h-44 rounded-2xl bg-brand-navy/60" />
+              </div>
+            ) : (
+              <div className="space-y-8">
+                {/* Website Progress + Add Link + Add Item */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Website Stage Form */}
+                  <form
+                    onSubmit={(e) => void handleSaveWebsiteProgress(e)}
+                    className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                  >
+                    <h2 className="text-lg font-bold text-white">Website progress</h2>
+
+                    <div>
+                      <label htmlFor="admin-web-stage" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Stage
+                      </label>
+                      <select
+                        id="admin-web-stage"
+                        value={webStage}
+                        onChange={(e) => setWebStage(e.target.value as WebsiteStage)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none capitalize"
+                      >
+                        {webStages.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-web-note" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Note
+                      </label>
+                      <textarea
+                        id="admin-web-note"
+                        value={webNote}
+                        onChange={(e) => setWebNote(e.target.value)}
+                        placeholder="Optional website milestone note..."
+                        className="w-full min-h-[76px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={savingWeb}
+                      className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                    >
+                      <Save size={15} aria-hidden="true" />
+                      <span>{savingWeb ? 'Saving...' : 'Save website stage'}</span>
+                    </button>
+                  </form>
+
+                  {/* Add Shared Link Form */}
+                  <form
+                    onSubmit={(e) => void handleAddLink(e)}
+                    className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                  >
+                    <h2 className="text-lg font-bold text-white">Add shared link</h2>
+
+                    <div>
+                      <label htmlFor="admin-link-label" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Label
+                      </label>
+                      <input
+                        id="admin-link-label"
+                        type="text"
+                        required
+                        value={newLinkLabel}
+                        onChange={(e) => setNewLinkLabel(e.target.value)}
+                        placeholder="Monthly report / Brand Drive folder"
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-link-url" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        URL
+                      </label>
+                      <input
+                        id="admin-link-url"
+                        type="url"
+                        required
+                        value={newLinkUrl}
+                        onChange={(e) => setNewLinkUrl(e.target.value)}
+                        placeholder="https://drive.google.com/..."
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-link-month" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Month
+                      </label>
+                      <input
+                        id="admin-link-month"
+                        type="date"
+                        value={newLinkMonth}
+                        onChange={(e) => setNewLinkMonth(e.target.value)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={addingLink}
+                      className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                    >
+                      <Plus size={15} aria-hidden="true" />
+                      <span>{addingLink ? 'Adding...' : 'Add link'}</span>
+                    </button>
+                  </form>
+                </div>
+
+                {/* Add Item Form */}
+                <form
+                  onSubmit={(e) => void handleAddItem(e)}
+                  className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                >
+                  <h2 className="text-lg font-bold text-white">
+                    Add item for {selectedClient.full_name || 'client'}
+                  </h2>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                      <label htmlFor="admin-item-kind" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Kind
+                      </label>
+                      <select
+                        id="admin-item-kind"
+                        value={newItemKind}
+                        onChange={(e) => setNewItemKind(e.target.value as ItemKind)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                      >
+                        {itemKinds.map((k) => (
+                          <option key={k} value={k}>
+                            {k}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label htmlFor="admin-item-title" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Title
+                      </label>
+                      <input
+                        id="admin-item-title"
+                        type="text"
+                        required
+                        value={newItemTitle}
+                        onChange={(e) => setNewItemTitle(e.target.value)}
+                        placeholder="e.g., Offer carousel post"
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-item-month" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Month
+                      </label>
+                      <input
+                        id="admin-item-month"
+                        type="date"
+                        value={newItemMonth}
+                        onChange={(e) => setNewItemMonth(e.target.value)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-item-scheduled" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Scheduled for
+                      </label>
+                      <input
+                        id="admin-item-scheduled"
+                        type="date"
+                        value={newItemScheduledFor}
+                        onChange={(e) => setNewItemScheduledFor(e.target.value)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="admin-item-status" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Status
+                      </label>
+                      <select
+                        id="admin-item-status"
+                        value={newItemStatus}
+                        onChange={(e) => setNewItemStatus(e.target.value as ItemStatus)}
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                      >
+                        {itemStatuses.map((s) => (
+                          <option key={s} value={s}>
+                            {formatStatusLabel(s)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="sm:col-span-2 lg:col-span-3">
+                      <label htmlFor="admin-item-preview" className="block text-xs font-medium text-brand-mist mb-1.5">
+                        Preview URL
+                      </label>
+                      <input
+                        id="admin-item-preview"
+                        type="url"
+                        value={newItemPreviewUrl}
+                        onChange={(e) => setNewItemPreviewUrl(e.target.value)}
+                        placeholder="https://drive.google.com/..."
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={addingItem}
+                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                  >
+                    <Plus size={15} aria-hidden="true" />
+                    <span>{addingItem ? 'Adding...' : 'Add item'}</span>
+                  </button>
+                </form>
+
+                {/* Client Items & Comments */}
+                <section aria-label="Client deliverables" className="space-y-4">
+                  <h2 className="text-xl font-bold text-white">Deliverables &amp; comments</h2>
+                  {items.length === 0 ? (
+                    <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
+                      No items created for this client yet.
+                    </div>
+                  ) : (
+                    items.map((item) => {
+                      const safePreview = sanitizeHref(item.preview_url);
+                      const thread = commentsByItem[item.id] ?? [];
+                      const draftComment = commentDrafts[item.id] || '';
+                      return (
+                        <article
+                          key={item.id}
+                          className="glass-card rounded-2xl border border-brand-cyan/20 p-5 space-y-4"
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-brand-mist mb-1">
+                                <span className="font-semibold text-brand-cyan">{item.kind}</span>
+                                {item.scheduled_for && (
+                                  <>
+                                    <span aria-hidden="true">·</span>
+                                    <span>Scheduled: {item.scheduled_for}</span>
+                                  </>
+                                )}
+                              </div>
+                              <h3 className="text-base font-bold text-white">{item.title}</h3>
+                              {safePreview && (
+                                <a
+                                  href={safePreview}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-xs font-medium text-brand-cyan hover:underline mt-1"
+                                >
+                                  <span>Preview URL</span>
+                                  <ExternalLink size={12} aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <label htmlFor={`status-${item.id}`} className="sr-only">
+                                Status for {item.title}
+                              </label>
+                              <select
+                                id={`status-${item.id}`}
+                                disabled={updatingStatusItemId === item.id}
+                                value={item.status}
+                                onChange={(e) =>
+                                  void handleStatusChange(item.id, e.target.value as ItemStatus)
+                                }
+                                className="min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/30 px-3 text-xs font-semibold text-white focus:border-brand-cyan focus:outline-none"
+                              >
+                                {itemStatuses.map((s) => (
+                                  <option key={s} value={s}>
+                                    {formatStatusLabel(s)}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-brand-cyan/15 space-y-3">
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-cyan">
+                              <MessageSquare size={13} aria-hidden="true" />
+                              <span>Comments ({thread.length})</span>
+                            </div>
+
+                            {thread.length > 0 && (
+                              <ul className="space-y-2 bg-brand-abyss/60 rounded-xl p-3 border border-brand-cyan/10">
+                                {thread.map((c) => (
+                                  <li key={c.id} className="text-xs sm:text-sm">
+                                    <span className="font-semibold text-white">
+                                      {c.author_id === session?.user?.id ? 'You (Admin)' : 'Client'}:{' '}
+                                    </span>
+                                    <span className="text-brand-mist">{c.body}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
+                            <form
+                              onSubmit={(e) => void handlePostComment(e, item.id)}
+                              className="flex flex-col sm:flex-row gap-2"
+                            >
+                              <input
+                                type="text"
+                                value={draftComment}
+                                onChange={(e) =>
+                                  setCommentDrafts((prev) => ({
+                                    ...prev,
+                                    [item.id]: e.target.value,
+                                  }))
+                                }
+                                placeholder="Write a comment..."
+                                className="flex-1 min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                              />
+                              <button
+                                type="submit"
+                                disabled={postingCommentItemId === item.id}
+                                className="min-h-[40px] px-4 py-2 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white text-xs font-semibold transition-colors shrink-0"
+                              >
+                                {postingCommentItemId === item.id ? 'Posting...' : 'Post comment'}
+                              </button>
+                            </form>
+                          </div>
+                        </article>
+                      );
+                    })
+                  )}
+                </section>
+
+                {/* Existing Links */}
+                <section aria-label="Client shared links" className="space-y-3">
+                  <h2 className="text-xl font-bold text-white">Shared links</h2>
+                  {links.length === 0 ? (
+                    <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
+                      No links added for this client yet.
+                    </div>
+                  ) : (
+                    <div className="glass-card rounded-2xl border border-brand-cyan/20 divide-y divide-brand-cyan/10 overflow-hidden">
+                      {links.map((linkRow) => {
+                        const safeUrl = sanitizeHref(linkRow.url);
+                        return (
+                          <div
+                            key={linkRow.id}
+                            className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                          >
+                            <div>
+                              <p className="text-sm font-semibold text-white">{linkRow.label}</p>
+                              {linkRow.month && (
+                                <p className="text-xs text-brand-mist">Month: {linkRow.month}</p>
+                              )}
+                            </div>
+                            {safeUrl && (
+                              <a
+                                href={safeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-cyan hover:underline"
+                              >
+                                <span>Open</span>
+                                <ExternalLink size={12} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </PortalShell>
+  );
+};
+
+export default PortalAdminPage;

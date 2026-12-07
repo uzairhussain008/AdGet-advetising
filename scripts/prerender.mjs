@@ -18,8 +18,10 @@ const sitemapRoutes = [
 const routes = [
   ...sitemapRoutes,
   '/dashboard/',
+  '/dashboard/login/',
   '/dashboard/calendar/',
   '/dashboard/files/',
+  '/dashboard/admin/',
 ];
 
 async function prerender() {

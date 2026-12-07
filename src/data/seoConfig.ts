@@ -165,10 +165,22 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
 
   if (cleanPath === '/dashboard') {
     return {
-      title: 'This Month — Client Portal Preview | AdGet',
+      title: 'This Month — Client Portal | AdGet Advertising',
       description:
-        'Static demo preview of the upcoming AdGet Advertising Client portal (coming soon) to review designs, share files, and see the content calendar.',
+        'Client portal overview for monthly posts, reels, website progress, and items awaiting approval.',
       canonicalPath: '/dashboard/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
+  if (cleanPath === '/dashboard/login') {
+    return {
+      title: 'Sign In — Client Portal | AdGet Advertising',
+      description:
+        'Sign in to your AdGet Advertising client portal account.',
+      canonicalPath: '/dashboard/login/',
       ogType: 'website',
       noindex: true,
       jsonLd: [buildOrganizationSchema(siteUrl)],
@@ -177,9 +189,9 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
 
   if (cleanPath === '/dashboard/calendar') {
     return {
-      title: 'Calendar — Client Portal Preview | AdGet',
+      title: 'Calendar — Client Portal | AdGet Advertising',
       description:
-        'Static demo calendar view inside the AdGet Advertising Client portal preview.',
+        'Content calendar grouped by week for your scheduled deliverables.',
       canonicalPath: '/dashboard/calendar/',
       ogType: 'website',
       noindex: true,
@@ -189,10 +201,22 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
 
   if (cleanPath === '/dashboard/files') {
     return {
-      title: 'Files — Client Portal Preview | AdGet',
+      title: 'Files — Client Portal | AdGet Advertising',
       description:
-        'Static demo shared files view inside the AdGet Advertising Client portal preview.',
+        'Shared Google Drive links and monthly reports grouped by month.',
       canonicalPath: '/dashboard/files/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
+  if (cleanPath === '/dashboard/admin') {
+    return {
+      title: 'Admin — Client Portal | AdGet Advertising',
+      description:
+        'Admin portal for managing client deliverables, links, comments, and website milestones.',
+      canonicalPath: '/dashboard/admin/',
       ogType: 'website',
       noindex: true,
       jsonLd: [buildOrganizationSchema(siteUrl)],

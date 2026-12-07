@@ -4,6 +4,7 @@ import { Toaster as Sonner } from '@/components/ui/sonner';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from '@/hooks/use-theme';
+import { PortalAuthProvider } from '@/hooks/usePortalAuth';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import SeoHead from '@/components/SeoHead';
 import Index from './pages/Index';
@@ -13,8 +14,10 @@ import TermsPage from './pages/TermsPage';
 import NotFound from './pages/NotFound';
 
 const NewDashboard = lazy(() => import('./pages/dashboard/NewDashboard'));
+const PortalLoginPage = lazy(() => import('./pages/dashboard/PortalLoginPage'));
 const PortalCalendarPage = lazy(() => import('./pages/dashboard/PortalCalendarPage'));
 const FileUploadPage = lazy(() => import('./pages/dashboard/FileUploadPage'));
+const PortalAdminPage = lazy(() => import('./pages/dashboard/PortalAdminPage'));
 
 const queryClient = new QueryClient();
 
@@ -39,8 +42,10 @@ export const AppShell: React.FC = () => {
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/dashboard" element={<NewDashboard />} />
+          <Route path="/dashboard/login" element={<PortalLoginPage />} />
           <Route path="/dashboard/calendar" element={<PortalCalendarPage />} />
           <Route path="/dashboard/files" element={<FileUploadPage />} />
+          <Route path="/dashboard/admin" element={<PortalAdminPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -51,7 +56,9 @@ export const AppShell: React.FC = () => {
 export const AppProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <ThemeProvider defaultTheme="dark" storageKey="adget-ui-theme">
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>{children}</TooltipProvider>
+      <PortalAuthProvider>
+        <TooltipProvider>{children}</TooltipProvider>
+      </PortalAuthProvider>
     </QueryClientProvider>
   </ThemeProvider>
 );
