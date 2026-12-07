@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { getSeoForRoute } from '@/data/seoConfig';
-import { SITE_URL } from '@/data/site';
+import { BRAND_NAME, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/data/site';
 
 interface SeoHeadProps {
   pathname: string;
@@ -14,6 +14,12 @@ const setMetaTag = (attr: 'name' | 'property', key: string, content: string) => 
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+};
+
+const removeMetaTag = (attr: 'name' | 'property', key: string) => {
+  document.head
+    .querySelectorAll(`meta[${attr}="${key}"]`)
+    .forEach((node) => node.remove());
 };
 
 const setCanonicalLink = (href: string) => {
@@ -37,33 +43,35 @@ const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
     setMetaTag('name', 'description', seo.description);
     setCanonicalLink(canonicalUrl);
 
+    if (seo.noindex) {
+      setMetaTag('name', 'robots', 'noindex, nofollow');
+    } else {
+      removeMetaTag('name', 'robots');
+    }
+
+    const verificationToken = GOOGLE_SITE_VERIFICATION.trim();
+    if (verificationToken) {
+      setMetaTag('name', 'google-site-verification', verificationToken);
+    } else {
+      removeMetaTag('name', 'google-site-verification');
+    }
+
     setMetaTag('property', 'og:type', seo.ogType || 'website');
     setMetaTag('property', 'og:title', seo.title);
     setMetaTag('property', 'og:description', seo.description);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:image', ogImageUrl);
-    setMetaTag('property', 'og:site_name', 'AdGet Advertising');
+    setMetaTag('property', 'og:site_name', BRAND_NAME);
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', seo.title);
     setMetaTag('name', 'twitter:description', seo.description);
     setMetaTag('name', 'twitter:image', ogImageUrl);
 
-    // Replace route hreflang alternate tags cleanly
     document.head
       .querySelectorAll('link[data-seo-hreflang="true"]')
       .forEach((node) => node.remove());
 
-    (seo.alternates || []).forEach((alt) => {
-      const link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', alt.hreflang);
-      link.setAttribute('href', alt.href);
-      link.setAttribute('data-seo-hreflang', 'true');
-      document.head.appendChild(link);
-    });
-
-    // Replace route JSON-LD scripts cleanly
     document.head
       .querySelectorAll('script[data-seo-jsonld="true"]')
       .forEach((node) => node.remove());

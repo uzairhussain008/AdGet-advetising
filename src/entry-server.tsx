@@ -4,7 +4,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { AppProviders, AppShell } from './App';
 import { getSeoForRoute } from './data/seoConfig';
-import { SITE_URL } from './data/site';
+import { BRAND_NAME, GOOGLE_SITE_VERIFICATION, SITE_URL } from './data/site';
 
 export { SITE_URL };
 
@@ -20,18 +20,19 @@ export async function render(url: string, origin?: string): Promise<{ html: stri
   const seo = getSeoForRoute(url, siteUrl);
   const canonicalUrl = `${siteUrl}${seo.canonicalPath}`;
   const ogImageUrl = `${siteUrl}/og-image.png`;
+  const verificationToken = GOOGLE_SITE_VERIFICATION.trim();
 
-  const head = [
+  const headTags = [
     `<title>${escapeHtmlAttr(seo.title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
-    `<meta name="author" content="AdGet Advertising" />`,
+    `<meta name="author" content="${escapeHtmlAttr(BRAND_NAME)}" />`,
+    seo.noindex ? `<meta name="robots" content="noindex, nofollow" />` : null,
+    verificationToken
+      ? `<meta name="google-site-verification" content="${escapeHtmlAttr(verificationToken)}" />`
+      : null,
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
-    ...(seo.alternates || []).map(
-      (alt) =>
-        `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hreflang)}" href="${escapeHtmlAttr(alt.href)}" data-seo-hreflang="true" />`
-    ),
     `<meta property="og:type" content="${escapeHtmlAttr(seo.ogType || 'website')}" />`,
-    `<meta property="og:site_name" content="AdGet Advertising" />`,
+    `<meta property="og:site_name" content="${escapeHtmlAttr(BRAND_NAME)}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`,
@@ -46,7 +47,9 @@ export async function render(url: string, origin?: string): Promise<{ html: stri
       (schema) =>
         `<script type="application/ld+json" data-seo-jsonld="true">${JSON.stringify(schema)}</script>`
     ),
-  ].join('\n    ');
+  ].filter(Boolean);
+
+  const head = headTags.join('\n    ');
 
   const html = await new Promise<string>((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -59,7 +62,10 @@ export async function render(url: string, origin?: string): Promise<{ html: stri
 
     const { pipe } = renderToPipeableStream(
       <AppProviders>
-        <StaticRouter location={url}>
+        <StaticRouter
+          location={url}
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <AppShell />
         </StaticRouter>
       </AppProviders>,

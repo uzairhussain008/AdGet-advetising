@@ -3,9 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 import { FileText, Upload, MessageSquare, Calendar, Bell, Mail, Users, Settings, LogOut, Menu, X } from 'lucide-react';
 import FileUploadOverlay from './FileUploadOverlay';
-import { useMarket } from '@/hooks/use-market';
 const ModernSidebar = () => {
-  const { marketPath } = useMarket();
   const [notifications, setNotifications] = useState(2);
   const [isBlurred, setIsBlurred] = useState(true);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -151,7 +149,7 @@ const ModernSidebar = () => {
           transition-transform duration-300 ease-in-out z-40`} onMouseEnter={handleUnblur} onClick={handleUnblur}>
         {/* Sidebar Header */}
         <div className="p-6 flex items-center justify-between border-b border-[#1a1a1a]">
-          <Link to={marketPath} className="flex items-center">
+          <Link to="/" className="flex items-center">
             <img alt="AdGet Advertising" className="h-8 w-auto object-contain" width={128} height={82} src="/images/logo-navbar.webp" />
           </Link>
           <span className="inline-flex items-center px-2 py-0.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[11px] font-medium">

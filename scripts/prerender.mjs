@@ -4,15 +4,15 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const routes = [
-  '/ae',
-  '/us',
-  '/services/social-media',
-  '/services/branding',
-  '/services/web-design',
-  '/services/video',
-  '/services/marketing',
-  '/privacy',
-  '/terms',
+  '/',
+  '/services/social-media/',
+  '/services/social-media-management/',
+  '/services/video/',
+  '/services/branding/',
+  '/services/web-design/',
+  '/services/marketing/',
+  '/privacy/',
+  '/terms/',
 ];
 
 async function prerender() {
@@ -40,6 +40,8 @@ async function prerender() {
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="author"[^>]*>\s*/gi, '')
+    .replace(/<meta\s+name="robots"[^>]*>\s*/gi, '')
+    .replace(/<meta\s+name="google-site-verification"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="alternate"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:[^>]*>\s*/gi, '')
@@ -51,22 +53,25 @@ async function prerender() {
       .replace('</head>', `    ${head}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
-    const targetFile = path.resolve(distDir, route.replace(/^\//, ''), 'index.html');
+    const cleanSegment = route.replace(/^\/|\/$/g, '');
+    const targetFile = cleanSegment
+      ? path.resolve(distDir, cleanSegment, 'index.html')
+      : path.resolve(distDir, 'index.html');
 
     await fs.mkdir(path.dirname(targetFile), { recursive: true });
     await fs.writeFile(targetFile, outHtml, 'utf-8');
     console.log(`Prerendered ${route} -> ${path.relative(rootDir, targetFile)}`);
   }
 
-  // Keep dist/sitemap.xml and dist/robots.txt synced to SITE_URL
+  // Keep dist/sitemap.xml and dist/robots.txt synced to SITE_URL with trailing-slash final 200 URLs
   const lastmod = new Date().toISOString().slice(0, 10);
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...routes.map((route) => {
       const loc = `${siteOrigin}${route}`;
-      const priority = route === '/ae' || route === '/us' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
-      const changefreq = route === '/ae' || route === '/us' ? 'weekly' : 'monthly';
+      const priority = route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
+      const changefreq = route === '/' ? 'weekly' : 'monthly';
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,

@@ -12,11 +12,9 @@ import {
   Clock,
   AlertCircle,
 } from 'lucide-react';
-import { useMarket } from '@/hooks/use-market';
 
 const Dashboard = () => {
   const navigate = useNavigate();
-  const { marketPath } = useMarket();
 
   // Neutral demo project status data
   const projects = [
@@ -220,7 +218,7 @@ const Dashboard = () => {
             </p>
             <Button
               className="w-full bg-electric hover:bg-electric-dark"
-              onClick={() => navigate(`${marketPath}#packages`)}
+              onClick={() => navigate('/#packages')}
             >
               View Packages
             </Button>

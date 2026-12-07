@@ -1,34 +1,33 @@
 import React from 'react';
-import { ClipboardList, Clock, RefreshCw, Rocket } from 'lucide-react';
-import { DELIVERY_TIME_NOTE } from '@/data/site';
+import { ClipboardList, FileCheck2, RefreshCw, Rocket } from 'lucide-react';
 
 const steps = [
   {
     step: '01',
     title: 'Share Your Brief',
     description:
-      'Tell us about your brand, campaign goals, and visual references through our quick brief form, WhatsApp, or your client portal.',
+      'Tell us about your brand, goals, and visual references via WhatsApp, email, or our contact form.',
     icon: ClipboardList,
   },
   {
     step: '02',
-    title: 'First Draft in 48 Working Hours',
+    title: 'Concept & First Drafts',
     description:
-      `${DELIVERY_TIME_NOTE} — our creative team prepares your initial design concepts or video cuts promptly.`,
-    icon: Clock,
+      'Our creative team prepares your initial design concepts, web layouts, or video edits for review.',
+    icon: FileCheck2,
   },
   {
     step: '03',
-    title: 'Fast Revisions',
+    title: 'Feedback & Revisions',
     description:
-      'Leave direct feedback on every asset and request refinements until the typography, colors, and messaging hit the mark.',
+      'Share direct feedback on every asset so we can refine typography, layout, and messaging together.',
     icon: RefreshCw,
   },
   {
     step: '04',
     title: 'Final Delivery',
     description:
-      'Download organized, ready-to-publish files and editable source assets built for social, print, and web launch.',
+      'Receive organized, ready-to-publish exports and source files built for social, print, and web launch.',
     icon: Rocket,
   },
 ];
@@ -42,10 +41,10 @@ const HowItWorksSection = () => {
             How It Works
           </p>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Simple Process, <span className="text-gradient">Fast Results</span>
+            Simple Process, <span className="text-gradient">Clear Workflow</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            From your initial brief to launch-ready creatives, our four-step workflow keeps every deliverable clear and on schedule.
+            From your initial brief to launch-ready creatives, our four-step workflow keeps every deliverable structured.
           </p>
         </div>
 

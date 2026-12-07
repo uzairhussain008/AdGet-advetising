@@ -1,18 +1,17 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/sections/HeroSection';
-
-const TrustedBySection = lazy(() => import('@/components/sections/TrustedBySection'));
-const ServicesSection = lazy(() => import('@/components/sections/ServicesSection'));
-const HowItWorksSection = lazy(() => import('@/components/sections/HowItWorksSection'));
-const PortfolioSection = lazy(() => import('@/components/sections/PortfolioSection'));
-const PackagesSection = lazy(() => import('@/components/sections/PackagesSection'));
-const TestimonialsSection = lazy(() => import('@/components/sections/TestimonialsSection'));
-const FaqSection = lazy(() => import('@/components/sections/FaqSection'));
-const DashboardPreviewSection = lazy(() => import('@/components/sections/DashboardPreviewSection'));
-const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
-const Footer = lazy(() => import('@/components/Footer'));
-const WhatsAppButton = lazy(() => import('@/components/WhatsAppButton'));
+import TrustedBySection from '@/components/sections/TrustedBySection';
+import ServicesSection from '@/components/sections/ServicesSection';
+import HowItWorksSection from '@/components/sections/HowItWorksSection';
+import PortfolioSection from '@/components/sections/PortfolioSection';
+import PackagesSection from '@/components/sections/PackagesSection';
+import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import FaqSection from '@/components/sections/FaqSection';
+import DashboardPreviewSection from '@/components/sections/DashboardPreviewSection';
+import ContactSection from '@/components/sections/ContactSection';
+import Footer from '@/components/Footer';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const Index = () => {
   // Intersection Observer for scroll animations
@@ -57,22 +56,18 @@ const Index = () => {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <Suspense fallback={<div className="min-h-[40vh] bg-dark" aria-hidden="true" />}>
-          <TrustedBySection />
-          <ServicesSection />
-          <HowItWorksSection />
-          <PortfolioSection />
-          <PackagesSection />
-          <TestimonialsSection />
-          <FaqSection />
-          <DashboardPreviewSection />
-          <ContactSection />
-        </Suspense>
+        <TrustedBySection />
+        <ServicesSection />
+        <HowItWorksSection />
+        <PortfolioSection />
+        <PackagesSection />
+        <TestimonialsSection />
+        <FaqSection />
+        <DashboardPreviewSection />
+        <ContactSection />
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-        <WhatsAppButton />
-      </Suspense>
+      <Footer />
+      <WhatsAppButton />
     </div>
   );
 };

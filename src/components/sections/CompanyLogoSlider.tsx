@@ -1,9 +1,22 @@
 import React from 'react';
 import { Building2 } from 'lucide-react';
 import { clients } from '@/data/clients';
+import { SHOW_CLIENT_PLACEHOLDERS } from '@/data/site';
+
+const placeholderClients = Array.from({ length: 6 }, (_, index) => ({
+  id: `placeholder-client-${index + 1}`,
+  name: 'Client Logo Placeholder',
+}));
 
 const CompanyLogoSlider = () => {
-  if (clients.length === 0) {
+  const displayClients =
+    clients.length > 0
+      ? clients
+      : SHOW_CLIENT_PLACEHOLDERS
+        ? placeholderClients
+        : [];
+
+  if (displayClients.length === 0) {
     return null;
   }
 
@@ -20,12 +33,12 @@ const CompanyLogoSlider = () => {
 
       <div className="max-w-full bg-dark-lighter border border-white/10 rounded-xl p-6 md:p-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {clients.map((client) => (
+          {displayClients.map((client) => (
             <div
               key={client.id}
               className="flex flex-col items-center justify-center p-4 rounded-lg border border-white/10 bg-dark/50 text-center min-h-[104px]"
             >
-              {client.logoUrl ? (
+              {'logoUrl' in client && client.logoUrl ? (
                 <img
                   src={client.logoUrl}
                   alt={client.name}

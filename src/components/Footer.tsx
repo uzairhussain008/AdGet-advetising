@@ -3,19 +3,16 @@ import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { socialLinks } from '@/data/socialLinks';
 import {
+  BRAND_NAME,
   WHATSAPP_URL,
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
-  SUPPORT_HOURS,
-  DELIVERY_TIME_NOTE,
+  FOOTER_SERVING_LINE,
 } from '@/data/site';
 import { servicesData } from '@/data/servicesData';
 import SocialIcon from '@/components/SocialIcon';
-import { useMarket } from '@/hooks/use-market';
 
 const Footer = () => {
-  const { marketPath } = useMarket();
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -31,33 +28,35 @@ const Footer = () => {
             <div className="mb-4">
               <img
                 src="/images/logo-footer.webp"
-                alt="AdGet Advertising"
+                alt={BRAND_NAME}
                 width={240}
                 height={240}
                 loading="lazy"
                 className="h-20 w-auto"
               />
             </div>
-            <p className="text-gray-300 mb-4">
-              Helping brands grow through creative impact. Fast delivery. Creative quality. Affordable growth.
+            <p className="text-gray-300 mb-3">
+              Helping brands grow through creative impact.
             </p>
-            <p className="text-xs text-gray-300 mb-4">
-              {DELIVERY_TIME_NOTE}.
+            <p className="text-sm text-blue-300 font-medium mb-4">
+              {FOOTER_SERVING_LINE}
             </p>
-            <div className="flex items-center gap-3 mt-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.ariaLabel}
-                  className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-blue-400 hover:bg-blue-600/20 transition-colors duration-200"
-                >
-                  <SocialIcon name={social.name} size={16} />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex items-center gap-3 mt-4">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-blue-400 hover:bg-blue-600/20 transition-colors duration-200"
+                  >
+                    <SocialIcon name={social.name} size={16} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div>
@@ -109,14 +108,6 @@ const Footer = () => {
                   </a>
                 </li>
               ))}
-              <li className="pt-2 text-xs text-gray-300">
-                <span className="text-white font-medium">{SUPPORT_HOURS.ae.label}:</span>{' '}
-                {SUPPORT_HOURS.ae.timeZone} — {SUPPORT_HOURS.ae.hours}
-              </li>
-              <li className="text-xs text-gray-300">
-                <span className="text-white font-medium">{SUPPORT_HOURS.us.label}:</span>{' '}
-                {SUPPORT_HOURS.us.timeZone} — {SUPPORT_HOURS.us.hours}
-              </li>
             </ul>
           </div>
 
@@ -132,48 +123,43 @@ const Footer = () => {
             <h3 className="text-lg font-bold text-white mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/ae" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  UAE Market (/ae)
+                <Link to="/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  Home
                 </Link>
               </li>
               <li>
-                <Link to="/us" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  US Market (/us)
-                </Link>
-              </li>
-              <li>
-                <a href={`${marketPath}#how-it-works`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href={`${marketPath}#packages`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#packages" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Packages
                 </a>
               </li>
               <li>
-                <a href={`${marketPath}#faq`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#faq" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href={`${marketPath}#contact`} className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Contact Us
                 </a>
               </li>
               <li>
-                <Link to="/privacy" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <Link to="/privacy/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <Link to="/terms/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
                   Terms of Service
                 </Link>
               </li>
             </ul>
             <p className="text-gray-300 mt-8 text-sm">
-              © {new Date().getFullYear()} AdGet Advertising. All rights reserved.
+              © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
             </p>
           </div>
         </div>

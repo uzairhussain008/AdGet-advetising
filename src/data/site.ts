@@ -1,60 +1,35 @@
 export const SITE_URL = 'https://adgetadvertising.pages.dev';
+export const BRAND_NAME = 'AdGet Advertising';
+export const SITE_TAGLINE = 'Fast Delivery. Creative Quality. Affordable Growth.';
+export const FOOTER_SERVING_LINE = 'Serving brands in the UAE, USA and beyond.';
 
-export type MarketCode = 'ae' | 'us';
-
-export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
-export const WHATSAPP_NUMBER = '+971545391457';
 export const WHATSAPP_DISPLAY = '+971 54 539 1457';
+export const WHATSAPP_NUMBER = '+971545391457';
 export const WHATSAPP_URL =
   'https://wa.me/971545391457?text=Hi%20AdGet%20Advertising%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
 
-export const US_BOOKING_URL: string | null = null;
-export const US_BOOKING_PLACEHOLDER = 'booking link - set';
+export const FORM_ENDPOINT = '';
+export const SHOW_CLIENT_PLACEHOLDERS = true;
+export const GOOGLE_SITE_VERIFICATION = '';
 
-export const DELIVERY_TIME_NOTE = 'First draft within 48 working hours';
-
-export interface SupportHoursEntry {
-  market: MarketCode;
-  label: string;
-  timeZone: string;
-  hours: string;
-}
-
-export const SUPPORT_HOURS: Record<MarketCode, SupportHoursEntry> = {
-  ae: {
-    market: 'ae',
-    label: 'UAE Support',
-    timeZone: 'Gulf Standard Time (GST)',
-    hours: '[Support hours to be confirmed by AdGet]',
-  },
-  us: {
-    market: 'us',
-    label: 'US Support',
-    timeZone: 'US Eastern (ET)',
-    hours: '[Support hours to be confirmed by AdGet]',
-  },
-};
+export const socials = {
+  behance: 'https://www.behance.net/adgetadvertising',
+  instagram: '',
+  facebook: '',
+  linkedin: '',
+} as const;
 
 export interface SiteConfig {
   name: string;
   foundingYear: number | null;
   projectCount: number | null;
-  socialLinks: {
-    instagram: string | null;
-    facebook: string | null;
-    linkedin: string | null;
-    behance: string | null;
-  };
+  socialLinks: typeof socials;
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'AdGet Advertising',
+  name: BRAND_NAME,
   foundingYear: null,
   projectCount: null,
-  socialLinks: {
-    instagram: null,
-    facebook: null,
-    linkedin: null,
-    behance: 'https://www.behance.net/adgetadvertising',
-  },
+  socialLinks: socials,
 };

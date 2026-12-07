@@ -6,13 +6,11 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { Button } from '@/components/ui/button';
 import { getServiceBySlug, servicesData } from '@/data/servicesData';
-import { WHATSAPP_URL } from '@/data/socialLinks';
+import { WHATSAPP_URL } from '@/data/site';
 import NotFound from '@/pages/NotFound';
-import { useMarket } from '@/hooks/use-market';
 
 const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { marketPath } = useMarket();
   const service = getServiceBySlug(slug);
 
   if (!service) {
@@ -31,13 +29,13 @@ const ServiceDetailPage: React.FC = () => {
             <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-300">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link to={marketPath} className="hover:text-blue-400 transition-colors">
+                  <Link to="/" className="hover:text-blue-400 transition-colors">
                     Home
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <a href={`${marketPath}#services`} className="hover:text-blue-400 transition-colors">
+                  <a href="/#services" className="hover:text-blue-400 transition-colors">
                     Services
                   </a>
                 </li>
@@ -76,8 +74,8 @@ const ServiceDetailPage: React.FC = () => {
 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button asChild size="lg" className="bg-blue-700 hover:bg-blue-600 text-white">
-                    <a href={`${marketPath}#packages`}>
-                      Customize in Packages
+                    <a href="/#packages">
+                      View Packages
                       <ArrowRight size={18} className="ml-2" aria-hidden="true" />
                     </a>
                   </Button>
@@ -96,25 +94,27 @@ const ServiceDetailPage: React.FC = () => {
 
               <div className="lg:col-span-5">
                 <div className="glass-card p-6 md:p-8 rounded-xl border border-blue-500/20">
-                  <div className="flex items-center gap-3 mb-6">
+                  <div className="flex items-center gap-3 mb-4">
                     <div className="w-11 h-11 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400">
                       <Layers size={22} aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-xs uppercase tracking-widest text-blue-400">
-                        Service Highlights
+                        Service Scope
                       </p>
                       <h2 className="text-lg font-bold text-white">{service.name}</h2>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
-                    {service.outcomes.map((outcome) => (
-                      <div key={outcome.label} className="bg-dark/70 border border-white/10 p-4 rounded-lg text-center">
-                        <p className="text-base md:text-lg font-bold text-blue-400">{outcome.value}</p>
-                        <p className="text-xs text-gray-300 mt-1">{outcome.label}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                    Every project is scoped to your brand guidelines, target channels, and campaign goals.
+                  </p>
+                  <a
+                    href="/#contact"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    Request a custom brief
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -164,21 +164,21 @@ const ServiceDetailPage: React.FC = () => {
 
                 <div className="p-5 rounded-lg bg-dark border border-blue-500/20">
                   <h3 className="text-lg font-bold text-white mb-2">
-                    Ready to build your custom package?
+                    Ready to discuss your scope?
                   </h3>
                   <p className="text-sm text-gray-300 mb-4">
-                    Add or remove deliverables on our Packages page.
+                    Explore our packages or send your brief directly.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="bg-blue-700 hover:bg-blue-600 text-white">
-                      <a href={`${marketPath}#packages`}>View Packages</a>
+                      <a href="/#packages">View Packages</a>
                     </Button>
                     <Button
                       asChild
                       variant="outline"
                       className="border-white/20 text-white hover:bg-white/10"
                     >
-                      <Link to={marketPath}>
+                      <Link to="/">
                         <ArrowLeft size={16} className="mr-2" aria-hidden="true" />
                         Back to Home
                       </Link>
@@ -196,7 +196,7 @@ const ServiceDetailPage: React.FC = () => {
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">
               Explore More <span className="text-gradient">Services</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {otherServices.map((other) => (
                 <Link
                   key={other.slug}

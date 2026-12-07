@@ -9,41 +9,5 @@ export interface PortfolioItem {
 
 export const portfolioCategories = ['All', 'Social Media', 'Video', 'Branding', 'Website'] as const;
 
-export const portfolioItems: PortfolioItem[] = [
-  {
-    id: 'placeholder-1',
-    title: 'Project - add real work',
-    category: 'Branding',
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-2',
-    title: 'Project - add real work',
-    category: 'Social Media',
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-3',
-    title: 'Project - add real work',
-    category: 'Website',
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-4',
-    title: 'Project - add real work',
-    category: 'Video',
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-5',
-    title: 'Project - add real work',
-    category: 'Social Media',
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-6',
-    title: 'Project - add real work',
-    category: 'Branding',
-    isPlaceholder: true,
-  },
-];
+// Add verified client portfolio projects here.
+export const portfolioItems: PortfolioItem[] = [];

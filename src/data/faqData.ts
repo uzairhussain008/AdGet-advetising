@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/site';
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -24,18 +26,17 @@ export const faqData: FaqItem[] = [
     id: 'files',
     question: 'What file formats and source files will I receive?',
     answer:
-      'You receive web- and print-ready exports (PNG, JPG, PDF, MP4) alongside editable source files (AI, PSD, Figma, or Premiere project files depending on the deliverable) once approved.',
+      'Deliverables include ready-to-publish exports alongside editable source files as agreed in your project scope.',
   },
   {
     id: 'languages',
     question: 'Which languages do you design campaigns in?',
     answer:
-      'Our creative team produces campaigns in English and Arabic—including right-to-left typography and localized social copy—and can adapt layouts for bilingual or regional markets upon request.',
+      'We produce campaigns in English and Arabic and adapt layouts for regional audiences upon request.',
   },
   {
     id: 'contact',
     question: 'How can I contact your team to get started?',
-    answer:
-      'You can message us instantly on WhatsApp using the chat button, email adget.advertising@gmail.com, or submit the contact form below. Most inquiries receive a response within a few hours.',
+    answer: `You can message us on WhatsApp at ${WHATSAPP_DISPLAY}, email ${CONTACT_EMAIL}, or submit the contact form below.`,
   },
 ];

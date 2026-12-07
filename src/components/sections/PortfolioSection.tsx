@@ -1,17 +1,27 @@
 import React, { useState } from 'react';
 import { Image } from 'lucide-react';
-import { portfolioCategories, portfolioItems } from '@/data/portfolio';
-import { siteConfig } from '@/data/site';
+import { portfolioCategories, portfolioItems, type PortfolioItem } from '@/data/portfolio';
+import { socials } from '@/data/site';
+
+const placeholderPortfolioItems: PortfolioItem[] = [
+  { id: 'placeholder-1', title: 'Project - add real work', category: 'Branding', isPlaceholder: true },
+  { id: 'placeholder-2', title: 'Project - add real work', category: 'Social Media', isPlaceholder: true },
+  { id: 'placeholder-3', title: 'Project - add real work', category: 'Website', isPlaceholder: true },
+  { id: 'placeholder-4', title: 'Project - add real work', category: 'Video', isPlaceholder: true },
+  { id: 'placeholder-5', title: 'Project - add real work', category: 'Social Media', isPlaceholder: true },
+  { id: 'placeholder-6', title: 'Project - add real work', category: 'Branding', isPlaceholder: true },
+];
 
 const PortfolioSection = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const sourceItems = portfolioItems.length > 0 ? portfolioItems : placeholderPortfolioItems;
 
   const filteredItems =
     activeCategory === 'All'
-      ? portfolioItems
-      : portfolioItems.filter((item) => item.category === activeCategory);
+      ? sourceItems
+      : sourceItems.filter((item) => item.category === activeCategory);
 
-  const behanceUrl = siteConfig.socialLinks.behance;
+  const behanceUrl = socials.behance.trim();
 
   return (
     <section id="portfolio" className="section-padding bg-dark">
@@ -24,7 +34,7 @@ const PortfolioSection = () => {
             Our <span className="text-gradient">Portfolio</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto animate-on-scroll">
-            Explore our creative work across social media, branding, video, and web design.
+            Selected work across social media, branding, video, and web design.
           </p>
 
           <div

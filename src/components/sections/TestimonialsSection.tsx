@@ -2,15 +2,12 @@ import React from 'react';
 import { Star, Quote } from 'lucide-react';
 import { testimonials } from '@/data/testimonials';
 import { teamMembers } from '@/data/team';
-import { siteConfig } from '@/data/site';
 
 const TestimonialsSection = () => {
   const hasTestimonials = testimonials.length > 0;
   const hasTeam = teamMembers.length > 0;
-  const hasFoundingYear = siteConfig.foundingYear !== null;
-  const hasProjectCount = siteConfig.projectCount !== null;
 
-  if (!hasTestimonials && !hasTeam && !hasFoundingYear && !hasProjectCount) {
+  if (!hasTestimonials && !hasTeam) {
     return null;
   }
 
@@ -60,49 +57,33 @@ const TestimonialsSection = () => {
           </>
         )}
 
-        {(hasTeam || hasFoundingYear || hasProjectCount) && (
+        {hasTeam && (
           <div className="space-y-6 max-w-4xl mx-auto">
-            {(hasFoundingYear || hasProjectCount) && (
-              <div className="flex flex-wrap justify-center gap-4">
-                {hasFoundingYear && (
-                  <div className="glass-card px-5 py-3 rounded-lg text-center">
-                    <span className="text-sm text-gray-300">Established {siteConfig.foundingYear}</span>
-                  </div>
-                )}
-                {hasProjectCount && (
-                  <div className="glass-card px-5 py-3 rounded-lg text-center">
-                    <span className="text-sm text-gray-300">{siteConfig.projectCount}+ Projects</span>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {hasTeam &&
-              teamMembers.map((member) => (
-                <div
-                  key={member.id}
-                  className="glass-card p-6 md:p-8 rounded-xl border border-blue-500/20"
-                >
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                    {member.photoUrl && (
-                      <img
-                        src={member.photoUrl}
-                        alt={member.photoAlt || member.name}
-                        width={400}
-                        height={400}
-                        loading="lazy"
-                        className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-2 border-blue-400 flex-shrink-0"
-                      />
-                    )}
-                    <div className="text-center sm:text-left">
-                      <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
-                        {member.name} — {member.role}
-                      </h3>
-                      <p className="text-gray-300 leading-relaxed">{member.bio}</p>
-                    </div>
+            {teamMembers.map((member) => (
+              <div
+                key={member.id}
+                className="glass-card p-6 md:p-8 rounded-xl border border-blue-500/20"
+              >
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                  {member.photoUrl && (
+                    <img
+                      src={member.photoUrl}
+                      alt={member.photoAlt || member.name}
+                      width={400}
+                      height={400}
+                      loading="lazy"
+                      className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-2 border-blue-400 flex-shrink-0"
+                    />
+                  )}
+                  <div className="text-center sm:text-left">
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                      {member.name} — {member.role}
+                    </h3>
+                    <p className="text-gray-300 leading-relaxed">{member.bio}</p>
                   </div>
                 </div>
-              ))}
+              </div>
+            ))}
           </div>
         )}
       </div>

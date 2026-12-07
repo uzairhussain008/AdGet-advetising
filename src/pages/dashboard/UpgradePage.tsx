@@ -3,11 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ModernSidebar from '@/components/dashboard/ModernSidebar';
-import { useMarket } from '@/hooks/use-market';
 
 const UpgradePage = () => {
-  const { marketPath } = useMarket();
-
   return (
     <div className="flex flex-col md:flex-row h-screen bg-[#000000]">
       <ModernSidebar />
@@ -67,7 +64,7 @@ const UpgradePage = () => {
                   Basic Video Editing &amp; Short Reels
                 </li>
               </ul>
-              <a href={`${marketPath}#packages`}>
+              <a href="/#packages">
                 <Button className="w-full bg-blue-700 hover:bg-blue-600 text-white">
                   Configure Monthly Plan
                   <ArrowRight size={16} className="ml-2" />
@@ -94,7 +91,7 @@ const UpgradePage = () => {
                   Landing Page or Full Website
                 </li>
               </ul>
-              <a href={`${marketPath}#packages`}>
+              <a href="/#packages">
                 <Button variant="outline" className="w-full border-blue-500/40 text-white hover:bg-blue-500/10">
                   Configure One-Time Project
                   <ArrowRight size={16} className="ml-2" />
