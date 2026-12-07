@@ -107,7 +107,7 @@ export const demoApprovalItems: ApprovalItem[] = [
     category: 'Post',
     dueDateLabel: `Target date: ${formatShortDate(2)}`,
     summary: 'Draft visual frames and caption copy ready for your sign-off before scheduling.',
-    previewUrl: '/images/portfolio/adget-rebrand-stand-out.webp',
+    previewUrl: 'https://drive.google.com/',
     previewLabel: 'Open sample visual preview',
   },
   {
@@ -116,7 +116,7 @@ export const demoApprovalItems: ApprovalItem[] = [
     category: 'Reel',
     dueDateLabel: `Target date: ${formatShortDate(4)}`,
     summary: 'Edited vertical cut from your supplied clips with on-screen titles and captions.',
-    previewUrl: '/images/portfolio/adget-rebrand-getting-noticed.webp',
+    previewUrl: 'https://drive.google.com/',
     previewLabel: 'Open sample frame preview',
   },
 ];

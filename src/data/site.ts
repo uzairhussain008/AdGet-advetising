@@ -15,6 +15,7 @@ export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
 
 export const FORM_ENDPOINT = '';
 export const SHOW_CLIENT_PLACEHOLDERS = true;
+export const SHOW_PORTFOLIO_SAMPLES = true;
 export const GOOGLE_SITE_VERIFICATION = '';
 
 export const socials = {
