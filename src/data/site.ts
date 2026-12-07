@@ -24,6 +24,15 @@ export const socials = {
   linkedin: '',
 } as const;
 
+export interface PaymentMethod {
+  label: string;
+  details: string;
+  url: string;
+}
+
+export const ADVANCE_PERCENT = 40;
+export const PAYMENT_METHODS: PaymentMethod[] = [];
+
 export interface SiteConfig {
   name: string;
   foundingYear: number | null;

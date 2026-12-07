@@ -1,9 +1,11 @@
 export interface MonthlyPlan {
   id: string;
   title: string;
+  priceAed: number;
   price: string;
   period: string;
   description: string;
+  headline: string;
   badge?: string;
   features: string[];
 }
@@ -11,122 +13,140 @@ export interface MonthlyPlan {
 export interface PlanAddOn {
   id: string;
   title: string;
+  priceAed: number;
   price: string;
   note?: string;
 }
 
 export interface OneTimeProject {
   id: string;
+  icon: 'logo' | 'brand' | 'templates' | 'reel' | 'seo' | 'website';
   title: string;
-  details?: string;
+  details: string;
+  startingPriceAed: number | null;
   price: string;
 }
+
+export const formatAed = (amount: number): string =>
+  `AED ${amount.toLocaleString('en-US')}`;
 
 export const monthlyPlans: MonthlyPlan[] = [
   {
     id: 'monthly-basic',
     title: 'Basic',
+    priceAed: 2000,
     price: 'AED 2,000',
     period: '/month',
-    description: 'Perfect for startups and small businesses.',
+    description: 'For startups and small businesses.',
+    headline: '5 posts · 5 reels',
     features: [
-      '5 social media posts',
-      '5 Instagram reels',
-      'Facebook page management',
-      'Instagram account management',
+      'Facebook and Instagram management',
       'Captions and hashtag research',
-      'Monthly content calendar',
-      'Post and reel scheduling',
-      'Client portal access (launching soon)',
+      'Monthly content calendar and scheduling',
+      'Client portal access',
     ],
   },
   {
     id: 'monthly-standard',
     title: 'Standard',
+    priceAed: 4000,
     price: 'AED 4,000',
     period: '/month',
-    description: 'Ideal for growing businesses looking to build a strong online presence.',
+    description: 'For growing brands building presence.',
+    headline: '15 posts · 8 reels',
     badge: 'Recommended',
     features: [
-      '15 posts',
-      '8 reels',
-      'Facebook page management',
-      'Instagram account management',
+      'Facebook and Instagram management',
       'Captions and hashtag research',
-      'Monthly content calendar',
-      'Post and reel scheduling',
+      'Monthly content calendar and scheduling',
+      'Client portal access',
       'Basic audience engagement',
       'Monthly performance report',
-      'Client portal access (launching soon)',
     ],
   },
   {
     id: 'monthly-premium',
     title: 'Premium',
+    priceAed: 8000,
     price: 'AED 8,000',
     period: '/month',
-    description: 'Complete digital presence for established and ambitious brands.',
+    description: 'Complete digital presence for brands.',
+    headline: '25 posts · 12 reels',
     features: [
-      '25 posts',
-      '12 reels',
-      'Facebook page management',
-      'Instagram account management',
+      'Facebook and Instagram management',
       'Captions and hashtag research',
-      'Monthly content calendar',
-      'Post and reel scheduling',
+      'Monthly content calendar and scheduling',
       'Audience engagement',
       'Monthly performance report',
-      'Priority support',
-      'Client portal access (launching soon)',
+      'Priority support & client portal access',
     ],
   },
 ];
 
-export const planAddOns: PlanAddOn[] = [
-  {
-    id: 'addon-meta-ads',
-    title: 'Meta Ads management',
-    price: 'AED 2,000 /month',
-    note: 'Ad budget separate',
-  },
-  {
-    id: 'addon-extra-reel',
-    title: 'Extra reel',
-    price: 'AED 200 each',
-  },
-];
+export const metaAdsAddOn: PlanAddOn = {
+  id: 'addon-meta-ads',
+  title: 'Meta Ads management',
+  priceAed: 2000,
+  price: '+AED 2,000 /month',
+  note: 'ad budget separate',
+};
+
+export const extraReelAddOn = {
+  id: 'addon-extra-reel',
+  title: 'Extra reels',
+  unitPriceAed: 200,
+  min: 0,
+  max: 10,
+  unitLabel: 'AED 200 each',
+};
 
 export const oneTimeProjects: OneTimeProject[] = [
   {
     id: 'onetime-logo',
+    icon: 'logo',
     title: 'Logo design',
+    details: 'Custom logo concepts and vector files',
+    startingPriceAed: 800,
     price: 'from AED 800',
   },
   {
     id: 'onetime-brand-identity',
+    icon: 'brand',
     title: 'Brand identity',
-    details: 'logo, colours, fonts, basic guidelines, stationery',
+    details: 'Logo, colours, fonts, basic guidelines, stationery',
+    startingPriceAed: 2000,
     price: 'from AED 2,000',
   },
   {
     id: 'onetime-social-templates',
-    title: 'Social media template set',
-    details: '8 posts',
+    icon: 'templates',
+    title: 'Social media template set (10 posts)',
+    details: 'Reusable branded post templates',
+    startingPriceAed: 700,
     price: 'from AED 700',
   },
   {
     id: 'onetime-reel-editing',
+    icon: 'reel',
     title: 'Reel editing',
+    details: 'Edited from your provided footage',
+    startingPriceAed: 200,
     price: 'from AED 200 per reel',
   },
   {
     id: 'onetime-website-seo',
+    icon: 'seo',
     title: 'Website SEO',
+    details: 'On-page and technical SEO setup',
+    startingPriceAed: 2000,
     price: 'from AED 2,000',
   },
   {
     id: 'onetime-website-design',
+    icon: 'website',
     title: 'Website design and development',
+    details: 'Custom scope, design, and build',
+    startingPriceAed: null,
     price: 'Custom quote',
   },
 ];
@@ -135,6 +155,7 @@ export const pricingNote =
   'Prices in AED, excluding VAT where applicable. Ad budget is paid by you directly to Meta.';
 
 export const draftPricingTerms: string[] = [
+  'Work starts after the 40% advance.',
   'Plans are billed monthly in advance.',
   'Social media management covers Facebook and Instagram.',
   'Reels are based on client-provided footage and professional shooting is not included.',
