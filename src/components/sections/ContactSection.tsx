@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { Phone, Mail, CheckCircle2, AlertCircle, Info, MessageCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { allSocialLinks } from '@/data/socialLinks';
 import {
@@ -55,7 +55,6 @@ const ContactSection = () => {
     e.preventDefault();
     setStatus({ type: 'idle' });
 
-    // Honeypot check: ignore automated spam submissions silently without confirming delivery
     if (formData.website.trim() !== '') {
       return;
     }
@@ -132,27 +131,26 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-dark">
+    <section id="contact" className="section-padding bg-brand-navy/40 border-t border-brand-cyan/10">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-widest text-blue-400 mb-2">
-            Contact Us
+        <div className="text-center mb-14">
+          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
+            Contact us
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Get In <span className="text-gradient">Touch</span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+            Get in <span className="text-gradient">touch</span>
           </h2>
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            Have a project in mind? Reach out to us and let&apos;s discuss how we can help your brand stand out.
+          <p className="text-brand-mist max-w-2xl mx-auto">
+            Have a project in mind? Reach out and let&apos;s discuss how we can help your brand stand out.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="glass-card p-8 rounded-lg animate-fade-in">
-            <h3 className="text-2xl font-bold mb-6 text-white">Send Us a Message</h3>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="glass-card p-8 rounded-2xl">
+            <h3 className="text-2xl font-bold mb-6 text-white">Send us a message</h3>
 
             <form onSubmit={handleSubmit} noValidate>
               <div className="space-y-4">
-                {/* Honeypot anti-spam field */}
                 <div className="sr-only" aria-hidden="true">
                   <Label htmlFor="contact-website">Company Website</Label>
                   <Input
@@ -167,12 +165,12 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name" className="text-white">Name</Label>
                   <Input
                     id="name"
                     name="name"
                     placeholder="Your name"
-                    className="bg-dark-light border-gray-700 focus:border-blue-400 focus:ring-blue-400/30"
+                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -180,13 +178,13 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email" className="text-white">Email</Label>
                   <Input
                     id="email"
                     name="email"
                     type="email"
                     placeholder="Your email"
-                    className="bg-dark-light border-gray-700 focus:border-blue-400 focus:ring-blue-400/30"
+                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -194,12 +192,12 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="subject">Subject</Label>
+                  <Label htmlFor="subject" className="text-white">Subject</Label>
                   <Input
                     id="subject"
                     name="subject"
                     placeholder="What's this about?"
-                    className="bg-dark-light border-gray-700 focus:border-blue-400 focus:ring-blue-400/30"
+                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                     value={formData.subject}
                     onChange={handleChange}
                     required
@@ -207,12 +205,12 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="message">Message</Label>
+                  <Label htmlFor="message" className="text-white">Message</Label>
                   <Textarea
                     id="message"
                     name="message"
                     placeholder="Tell us about your project..."
-                    className="bg-dark-light border-gray-700 focus:border-blue-400 focus:ring-blue-400/30 min-h-[120px]"
+                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan min-h-[120px]"
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -220,9 +218,9 @@ const ContactSection = () => {
                 </div>
 
                 {!FORM_ENDPOINT.trim() && status.type === 'idle' && (
-                  <p className="text-xs text-gray-300">
+                  <p className="text-xs text-brand-mist">
                     Submitting opens your email app with your message prefilled for{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-cyan hover:underline">
                       {CONTACT_EMAIL}
                     </a>
                     .
@@ -234,7 +232,7 @@ const ContactSection = () => {
                     role="status"
                     className="flex items-start gap-2.5 p-3.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-sm text-emerald-200"
                   >
-                    <CheckCircle2 size={18} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{status.message}</span>
                   </div>
                 )}
@@ -242,12 +240,12 @@ const ContactSection = () => {
                 {status.type === 'mailto' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-blue-500/15 border border-blue-400/30 text-sm text-blue-100"
+                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-brand-cyan/15 border border-brand-cyan/35 text-sm text-white"
                   >
-                    <Info size={18} className="mt-0.5 flex-shrink-0 text-blue-300" aria-hidden="true" />
+                    <Info size={18} className="mt-0.5 shrink-0 text-brand-cyan" aria-hidden="true" />
                     <div className="space-y-1">
                       <p>{status.message}</p>
-                      <a href={status.mailtoHref} className="inline-block text-blue-300 underline font-medium">
+                      <a href={status.mailtoHref} className="inline-block text-brand-cyan underline font-medium">
                         Click here if your email app did not open
                       </a>
                     </div>
@@ -259,25 +257,26 @@ const ContactSection = () => {
                     role="alert"
                     className="flex items-start gap-2.5 p-3.5 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200"
                   >
-                    <AlertCircle size={18} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{status.message}</span>
                   </div>
                 )}
 
-                <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-700 hover:bg-blue-600 text-white">
-                  {isSubmitting ? 'Sending...' : FORM_ENDPOINT.trim() ? 'Send Message' : 'Open Prefilled Email'}
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold py-6"
+                >
+                  {isSubmitting ? 'Sending...' : FORM_ENDPOINT.trim() ? 'Send message' : 'Open prefilled email'}
                 </Button>
               </div>
             </form>
           </div>
 
-          <div
-            className="space-y-8 animate-fade-in"
-            style={{ animationDelay: '0.2s' }}
-          >
+          <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold mb-6 text-white">Connect With Us</h3>
-              <p className="text-gray-300 mb-8">
+              <h3 className="text-2xl font-bold mb-4 text-white">Connect with us</h3>
+              <p className="text-brand-mist mb-6">
                 Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
               </p>
 
@@ -286,34 +285,34 @@ const ContactSection = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 glass-card p-4 rounded-lg hover:border-blue-400/50 transition-colors group border border-blue-500/30"
+                  className="flex items-center gap-4 glass-card p-4 rounded-xl group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors">
                     <Phone size={20} aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="font-bold text-white">WhatsApp</h4>
-                    <p className="text-gray-300">{WHATSAPP_DISPLAY}</p>
+                    <p className="text-brand-mist">{WHATSAPP_DISPLAY}</p>
                   </div>
                 </a>
 
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-4 glass-card p-4 rounded-lg hover:border-blue-400/50 transition-colors group"
+                  className="flex items-center gap-4 glass-card p-4 rounded-xl group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors">
                     <Mail size={20} aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="font-bold text-white">Email</h4>
-                    <p className="text-gray-300">{CONTACT_EMAIL}</p>
+                    <p className="text-brand-mist">{CONTACT_EMAIL}</p>
                   </div>
                 </a>
               </div>
 
               <div className="mt-6">
-                <h4 className="text-sm uppercase tracking-widest text-blue-400 mb-3">
-                  Social Channels
+                <h4 className="text-sm font-medium tracking-wider text-brand-cyan mb-3">
+                  Social channels
                 </h4>
                 <div className="flex flex-wrap gap-3">
                   {allSocialLinks.map((social) =>
@@ -324,9 +323,9 @@ const ContactSection = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.ariaLabel}
-                        className="glass-card px-4 py-3 rounded-lg flex items-center justify-center gap-2 text-gray-200 hover:text-white hover:border-blue-400/50 transition-colors"
+                        className="glass-card px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-white hover:border-brand-cyan/50 transition-colors"
                       >
-                        <SocialIcon name={social.name} size={18} className="text-blue-400" />
+                        <SocialIcon name={social.name} size={18} className="text-brand-cyan" />
                         <span className="text-sm font-medium">{social.name}</span>
                       </a>
                     ) : (
@@ -335,9 +334,9 @@ const ContactSection = () => {
                           tabIndex={0}
                           role="img"
                           aria-label={`${social.name}: Link coming soon`}
-                          className="glass-card px-4 py-3 rounded-lg flex items-center justify-center gap-2 text-gray-500 border border-white/5 cursor-not-allowed opacity-70"
+                          className="glass-card px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-brand-mist/60 border border-white/10 cursor-not-allowed"
                         >
-                          <SocialIcon name={social.name} size={18} className="text-gray-500" />
+                          <SocialIcon name={social.name} size={18} className="text-brand-mist/50" />
                           <span className="text-sm font-medium">{social.name}</span>
                         </span>
                       </Tooltip>
@@ -347,16 +346,20 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-lg border-l-2 border-blue-500">
-              <h3 className="text-lg font-bold text-white mb-2">Ready to elevate your brand?</h3>
-              <p className="text-gray-300 mb-4">
-                Start a conversation with our team about your next campaign or brand launch.
+            <div className="glass-card p-6 rounded-2xl border border-brand-cyan/25">
+              <h3 className="text-lg font-bold text-white mb-2">Ready to grow your brand?</h3>
+              <p className="text-brand-mist mb-4 text-sm">
+                Start a conversation with our team about your next campaign, website, or social media plan.
               </p>
-              <Button asChild className="bg-blue-700 hover:bg-blue-600 text-white">
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                  Chat on WhatsApp
-                </a>
-              </Button>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2.5 transition-colors"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>Let&apos;s talk</span>
+              </a>
             </div>
           </div>
         </div>

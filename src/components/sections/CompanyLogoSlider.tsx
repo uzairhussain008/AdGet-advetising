@@ -19,7 +19,7 @@ const CompanyLogoSlider = () => {
   const renderSlot = (item: (typeof items)[number], keyPrefix: string) => (
     <div
       key={`${keyPrefix}-${item.id}`}
-      className="flex-shrink-0 w-44 h-20 rounded-lg border border-dashed border-white/25 bg-dark/40 flex items-center justify-center px-4 mx-3"
+      className="flex-shrink-0 w-40 h-14 rounded-lg border border-dashed border-brand-cyan/25 bg-brand-abyss/50 flex items-center justify-center px-4 mx-2.5"
     >
       {'logoUrl' in item && item.logoUrl ? (
         <img
@@ -28,10 +28,10 @@ const CompanyLogoSlider = () => {
           width={140}
           height={48}
           loading="lazy"
-          className="max-h-10 w-auto object-contain"
+          className="max-h-9 w-auto object-contain"
         />
       ) : (
-        <span className="text-xs font-medium tracking-wide text-gray-400">
+        <span className="text-xs font-medium tracking-wide text-brand-mist">
           {item.name}
         </span>
       )}
@@ -39,17 +39,15 @@ const CompanyLogoSlider = () => {
   );
 
   return (
-    <div className="py-12 relative z-10 w-full">
-      <div className="text-center mb-8">
-        <p className="text-sm uppercase tracking-widest text-blue-400 mb-2 animate-on-scroll">
-          Our Clients
-        </p>
-        <p className="text-xl md:text-2xl font-light text-gray-200 animate-on-scroll">
+    <section
+      aria-label="Brands we work with"
+      className="py-6 bg-brand-navy/60 border-y border-brand-cyan/15 overflow-hidden"
+    >
+      <div className="container mx-auto px-4">
+        <p className="text-center text-xs font-medium tracking-wider text-brand-cyan mb-4">
           Brands we collaborate with
         </p>
-      </div>
 
-      <div className="max-w-full bg-dark-lighter border border-white/10 rounded-xl py-6 px-2">
         <div className="marquee-wrapper">
           <div className="marquee-track">
             <div className="flex items-center">
@@ -61,7 +59,7 @@ const CompanyLogoSlider = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

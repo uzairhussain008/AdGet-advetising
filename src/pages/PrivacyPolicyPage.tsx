@@ -8,28 +8,28 @@ import { BRAND_NAME, CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/data/site';
 
 const PrivacyPolicyPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-dark text-white">
+    <div className="min-h-screen bg-brand-abyss text-white">
       <Navbar />
-      <main id="main-content" className="pt-28 pb-20">
+      <main id="main-content" className="pt-12 pb-20">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mb-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-brand-cyan hover:text-white transition-colors"
             >
               <ArrowLeft size={16} aria-hidden="true" />
-              Back to Home
+              Back to home
             </Link>
           </div>
 
-          <div className="glass-card p-8 md:p-10 rounded-xl border border-white/10">
-            <div className="inline-block px-3 py-1 rounded bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-medium uppercase tracking-wider mb-4">
-              Editable Draft
+          <div className="glass-card p-8 md:p-10 rounded-2xl border border-brand-cyan/20">
+            <div className="inline-block px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-brand-cyan text-xs font-medium mb-4">
+              Editable draft
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
               Privacy Policy
             </h1>
-            <p className="text-sm text-gray-300 mb-8">
+            <p className="text-sm text-brand-mist mb-8">
               Last updated: [Date to be confirmed by AdGet Advertising]
             </p>
 

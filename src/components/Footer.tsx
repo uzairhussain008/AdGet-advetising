@@ -22,24 +22,27 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-dark-lighter py-12 border-t border-white/5">
+    <footer className="bg-brand-navy py-14 border-t border-brand-cyan/15">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="mb-4">
-              <img
-                src="/images/logo-footer.webp"
-                alt={BRAND_NAME}
-                width={240}
-                height={240}
-                loading="lazy"
-                className="h-20 w-auto"
-              />
+              <picture>
+                <source srcSet="/images/logo-full.webp" type="image/webp" />
+                <img
+                  src="/images/logo-full.png"
+                  alt={BRAND_NAME}
+                  width={813}
+                  height={329}
+                  loading="lazy"
+                  className="h-11 w-auto"
+                />
+              </picture>
             </div>
-            <p className="text-gray-300 mb-3">
+            <p className="text-brand-mist mb-3">
               Helping brands grow through creative impact.
             </p>
-            <p className="text-sm text-blue-300 font-medium mb-4">
+            <p className="text-sm text-brand-cyan font-medium mb-4">
               {FOOTER_SERVING_LINE}
             </p>
             <div className="flex items-center gap-3 mt-4">
@@ -51,7 +54,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.ariaLabel}
-                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-blue-400 hover:bg-blue-600/20 transition-colors duration-200"
+                    className="w-10 h-10 rounded-full bg-brand-abyss/60 border border-brand-cyan/25 flex items-center justify-center text-white hover:text-brand-abyss hover:bg-brand-cyan hover:border-brand-cyan transition-colors duration-200"
                   >
                     <SocialIcon name={social.name} size={16} />
                   </a>
@@ -61,7 +64,7 @@ const Footer = () => {
                       tabIndex={0}
                       role="img"
                       aria-label={`${social.name}: Link coming soon`}
-                      className="w-9 h-9 rounded-full bg-white/[0.02] border border-white/10 flex items-center justify-center text-gray-500 cursor-not-allowed"
+                      className="w-10 h-10 rounded-full bg-brand-abyss/30 border border-white/10 flex items-center justify-center text-brand-mist/50 cursor-not-allowed"
                     >
                       <SocialIcon name={social.name} size={16} />
                     </span>
@@ -73,12 +76,12 @@ const Footer = () => {
 
           <div>
             <h3 className="text-lg font-bold text-white mb-4">Services</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={service.path}
-                    className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
+                    className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
                   >
                     {service.title}
                   </Link>
@@ -89,13 +92,13 @@ const Footer = () => {
 
           <div>
             <h3 className="text-lg font-bold text-white mb-4">Connect</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
+                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
                 >
                   WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
@@ -103,7 +106,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
+                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
                 >
                   Email: {CONTACT_EMAIL}
                 </a>
@@ -115,7 +118,7 @@ const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
+                      className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
                     >
                       {social.name}: {social.handle}
                     </a>
@@ -123,7 +126,7 @@ const Footer = () => {
                     <Tooltip text="Link coming soon">
                       <span
                         tabIndex={0}
-                        className="text-gray-500 cursor-not-allowed inline-block"
+                        className="text-brand-mist/60 cursor-not-allowed inline-block"
                       >
                         {social.name}: Link coming soon
                       </span>
@@ -139,54 +142,54 @@ const Footer = () => {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="absolute right-0 top-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-blue-700 hover:bg-blue-600"
+              className="absolute right-0 top-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-brand-cobalt hover:bg-brand-azure text-white"
             >
-              <ArrowUp size={18} className="text-white" aria-hidden="true" />
+              <ArrowUp size={18} aria-hidden="true" />
             </button>
-            <h3 className="text-lg font-bold text-white mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <h3 className="text-lg font-bold text-white mb-4">Quick links</h3>
+            <ul className="space-y-2.5">
               <li>
-                <Link to="/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <Link to="/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
                   Home
                 </Link>
               </li>
               <li>
-                <a href="/#how-it-works" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  How It Works
+                <a href="/#how-it-works" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                  How it works
                 </a>
               </li>
               <li>
-                <a href="/#portfolio" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  Portfolio
+                <a href="/#portfolio" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                  Work
                 </a>
               </li>
               <li>
-                <a href="/#pricing" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#pricing" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
                   Pricing
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                <a href="/#faq" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="/#contact" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  Contact Us
+                <a href="/#contact" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                  Contact
                 </a>
               </li>
               <li>
-                <Link to="/privacy/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  Privacy Policy
+                <Link to="/privacy/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                  Privacy policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms/" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  Terms of Service
+                <Link to="/terms/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                  Terms of service
                 </Link>
               </li>
             </ul>
-            <p className="text-gray-300 mt-8 text-sm">
+            <p className="text-brand-mist mt-8 text-sm">
               © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
             </p>
           </div>

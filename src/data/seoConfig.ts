@@ -30,7 +30,7 @@ export const buildOrganizationSchema = (siteUrl: string) => ({
   '@type': 'Organization',
   name: BRAND_NAME,
   url: `${siteUrl}/`,
-  logo: `${siteUrl}/images/logo-navbar.webp`,
+  logo: `${siteUrl}/images/logo-full.webp`,
   email: CONTACT_EMAIL,
   telephone: WHATSAPP_NUMBER,
   areaServed: [

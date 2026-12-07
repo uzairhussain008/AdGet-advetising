@@ -1,20 +1,18 @@
 import React, { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/sections/HeroSection';
-import TrustedBySection from '@/components/sections/TrustedBySection';
+import CompanyLogoSlider from '@/components/sections/CompanyLogoSlider';
 import ServicesSection from '@/components/sections/ServicesSection';
-import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import PortfolioSection from '@/components/sections/PortfolioSection';
+import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import PackagesSection from '@/components/sections/PackagesSection';
-import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FaqSection from '@/components/sections/FaqSection';
-import DashboardPreviewSection from '@/components/sections/DashboardPreviewSection';
+import BrandPollSection from '@/components/sections/BrandPollSection';
 import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const Index = () => {
-  // Intersection Observer for scroll animations
   useEffect(() => {
     const hiddenElements = document.querySelectorAll('.animate-on-scroll');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,18 +50,17 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-brand-abyss text-white">
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <TrustedBySection />
+        <CompanyLogoSlider />
         <ServicesSection />
-        <HowItWorksSection />
         <PortfolioSection />
+        <HowItWorksSection />
         <PackagesSection />
-        <TestimonialsSection />
         <FaqSection />
-        <DashboardPreviewSection />
+        <BrandPollSection />
         <ContactSection />
       </main>
       <Footer />

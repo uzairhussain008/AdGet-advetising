@@ -1,50 +1,52 @@
 import React from 'react';
-import { ClipboardList, FileCheck2, RefreshCw, Rocket } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ClipboardList, FileCheck2, RefreshCw } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const steps = [
   {
     step: '01',
-    title: 'Share Your Brief',
+    title: 'Brief',
     description:
-      'Tell us about your brand, goals, and visual references via WhatsApp, email, or our contact form.',
+      'Share your brand goals, target audience, and visual references via WhatsApp, email, or our inquiry form.',
     icon: ClipboardList,
   },
   {
     step: '02',
-    title: 'Concept & First Drafts',
+    title: 'First draft',
     description:
-      'Our creative team prepares your initial design concepts, web layouts, or video edits for review.',
+      'Our creative team prepares your initial posts, reel cuts, brand concepts, or website layouts for review.',
     icon: FileCheck2,
   },
   {
     step: '03',
-    title: 'Feedback & Revisions',
+    title: 'Revisions',
     description:
-      'Share direct feedback on every asset so we can refine typography, layout, and messaging together.',
+      'Send focused feedback on copy, layout, and creative direction so every detail fits your brand.',
     icon: RefreshCw,
   },
   {
     step: '04',
-    title: 'Final Delivery',
+    title: 'Approve',
     description:
-      'Receive organized, ready-to-publish exports and source files built for social, print, and web launch.',
-    icon: Rocket,
+      'Sign off on final ready-to-publish deliverables and explore how campaign tracking works in our client portal preview.',
+    icon: CheckCircle2,
+    portalLink: true,
   },
 ];
 
 const HowItWorksSection = () => {
   return (
-    <section id="how-it-works" className="section-padding bg-dark-lighter">
+    <section id="how-it-works" className="section-padding bg-brand-navy/60 border-y border-brand-cyan/10">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-widest text-blue-400 mb-2">
-            How It Works
+        <div className="text-center mb-14">
+          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
+            How it works
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Simple Process, <span className="text-gradient">Clear Workflow</span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+            Simple process, <span className="text-gradient">clear workflow</span>
           </h2>
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            From your initial brief to launch-ready creatives, our four-step workflow keeps every deliverable structured.
+          <p className="text-brand-mist max-w-2xl mx-auto">
+            From your initial brief to final sign-off, a structured four-step workflow keeps every deliverable clear.
           </p>
         </div>
 
@@ -54,22 +56,36 @@ const HowItWorksSection = () => {
             return (
               <div
                 key={item.step}
-                className="glass-card p-6 rounded-lg hover-scale card-highlight group flex flex-col"
+                className="glass-card p-6 rounded-2xl card-highlight group flex flex-col"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                    <IconComponent size={24} aria-hidden="true" />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors duration-200">
+                    <IconComponent size={20} aria-hidden="true" />
                   </div>
-                  <span className="text-sm font-bold tracking-widest text-blue-400">
-                    STEP {item.step}
+                  <span className="text-sm font-bold tracking-wider text-brand-cyan tabular-nums">
+                    {item.step}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-300 transition-colors duration-300">
+
+                <h3 className="text-xl font-bold mb-2.5 text-white">
                   {item.title}
                 </h3>
-                <p className="text-gray-300 text-sm leading-relaxed">
+
+                <p className="text-brand-mist text-sm leading-relaxed flex-grow">
                   {item.description}
                 </p>
+
+                {item.portalLink && (
+                  <div className="mt-4 pt-3 border-t border-brand-cyan/15">
+                    <Link
+                      to="/dashboard/"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-cyan hover:text-white transition-colors"
+                    >
+                      <span>Open client portal preview</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
               </div>
             );
           })}

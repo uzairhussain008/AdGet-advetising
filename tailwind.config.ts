@@ -19,7 +19,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -55,15 +55,23 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))'
         },
+        brand: {
+          abyss: '#020911',
+          navy: '#061F35',
+          cyan: '#3FD6FF',
+          azure: '#1EA4E0',
+          cobalt: '#075AA1',
+          mist: '#A7B6CB',
+        },
         electric: {
-          DEFAULT: '#1e40af', // Changed from #0FA0CE to blue-800
-          light: '#3b82f6',   // Changed to blue-500
-          dark: '#1e3a8a'     // Changed to blue-900
+          DEFAULT: '#1EA4E0',
+          light: '#3FD6FF',
+          dark: '#075AA1'
         },
         dark: {
-          DEFAULT: '#0a0a0a',
-          lighter: '#121212', 
-          light: '#1a1a1a'
+          DEFAULT: '#020911',
+          lighter: '#061F35',
+          light: '#0A2945'
         }
       },
       borderRadius: {
