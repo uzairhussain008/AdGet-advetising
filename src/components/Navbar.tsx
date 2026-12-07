@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { MenuIcon, X } from 'lucide-react';
+import { ChevronDown, MenuIcon, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
 import { BRAND_NAME } from '@/data/site';
+import { services } from '@/data/services';
 
 const navItems = [
   { id: 'home', label: 'Home' },
-  { id: 'services', label: 'Services' },
+  { id: 'services', label: 'Services', hasDropdown: true },
   { id: 'how-it-works', label: 'How It Works' },
   { id: 'portfolio', label: 'Portfolio' },
-  { id: 'packages', label: 'Packages' },
+  { id: 'pricing', label: 'Pricing' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -66,53 +67,78 @@ const Navbar = () => {
 
       <div className="container mx-auto px-4 flex items-center justify-between relative z-10 gap-3">
         {/* Logo */}
-        {isHome ? (
-          <a href="#home" className="flex items-center group relative z-50">
-            <img
-              src="/images/logo-navbar.webp"
-              alt={BRAND_NAME}
-              width={320}
-              height={206}
-              className="h-[3.2rem] md:h-[3.8rem] w-auto transition-transform duration-300 group-hover:scale-105"
-            />
-          </a>
-        ) : (
-          <a href="/" className="flex items-center group relative z-50">
-            <img
-              src="/images/logo-navbar.webp"
-              alt={BRAND_NAME}
-              width={320}
-              height={206}
-              className="h-[3.2rem] md:h-[3.8rem] w-auto transition-transform duration-300 group-hover:scale-105"
-            />
-          </a>
-        )}
+        <a href={isHome ? '#home' : '/'} className="flex items-center group relative z-50">
+          <img
+            src="/images/logo-navbar.webp"
+            alt={BRAND_NAME}
+            width={320}
+            height={206}
+            className="h-[3.2rem] md:h-[3.8rem] w-auto transition-transform duration-300 group-hover:scale-105"
+          />
+        </a>
 
         {/* Single responsive navigation (inline on desktop, full-screen drawer on mobile) */}
         <nav
           id="primary-navigation"
           aria-label="Primary navigation"
           className={cn(
-            'fixed inset-0 bg-dark/95 backdrop-blur-lg z-40 flex flex-col items-center justify-center transition-all duration-300 ease-in-out',
+            'fixed inset-0 bg-dark/95 backdrop-blur-lg z-40 flex flex-col items-center justify-center transition-all duration-300 ease-in-out overflow-y-auto py-16 md:py-0 md:overflow-visible',
             'md:static md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex-row md:flex-1 md:justify-center md:opacity-100 md:pointer-events-auto md:z-auto',
             mobileMenuOpen
               ? 'opacity-100 pointer-events-auto'
               : 'opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto'
           )}
         >
-          <ul className="flex flex-col md:flex-row items-center gap-6 md:gap-5 lg:gap-7">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={isHome ? `#${item.id}` : `/#${item.id}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative group py-1"
-                >
-                  {item.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-                </a>
-              </li>
-            ))}
+          <ul className="flex flex-col md:flex-row items-center gap-5 md:gap-5 lg:gap-7">
+            {navItems.map((item) =>
+              item.hasDropdown ? (
+                <li key={item.id} className="relative group text-center md:text-left">
+                  <a
+                    href={isHome ? `#${item.id}` : `/#${item.id}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1 text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative py-1"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown size={14} className="hidden md:inline-block" aria-hidden="true" />
+                    <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                  </a>
+
+                  <ul
+                    aria-label="Services pages"
+                    className={cn(
+                      'mt-2 space-y-1.5 text-sm md:space-y-0 md:mt-0',
+                      'md:absolute md:left-0 md:top-full md:pt-3 md:w-72',
+                      'md:opacity-0 md:pointer-events-none md:group-hover:opacity-100 md:group-hover:pointer-events-auto md:group-focus-within:opacity-100 md:group-focus-within:pointer-events-auto md:transition-opacity md:duration-200'
+                    )}
+                  >
+                    <div className="md:bg-dark-lighter md:border md:border-white/10 md:rounded-lg md:p-2 md:shadow-xl">
+                      {services.map((service) => (
+                        <li key={service.slug}>
+                          <Link
+                            to={service.path}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block px-3 py-1.5 md:py-2 rounded text-gray-300 hover:text-white hover:bg-white/5 transition-colors text-sm"
+                          >
+                            {service.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </div>
+                  </ul>
+                </li>
+              ) : (
+                <li key={item.id}>
+                  <a
+                    href={isHome ? `#${item.id}` : `/#${item.id}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-gray-200 hover:text-blue-400 transition-colors duration-200 text-xl md:text-sm md:uppercase tracking-wider relative group py-1"
+                  >
+                    {item.label}
+                    <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                  </a>
+                </li>
+              )
+            )}
           </ul>
         </nav>
 

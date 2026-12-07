@@ -1,25 +1,29 @@
 import React, { useState } from 'react';
-import { Image } from 'lucide-react';
-import { portfolioCategories, portfolioItems, type PortfolioItem } from '@/data/portfolio';
+import { ExternalLink } from 'lucide-react';
+import {
+  portfolioCategories,
+  portfolioItems,
+  type PortfolioCategory,
+} from '@/data/portfolio';
 import { socials } from '@/data/site';
 
-const placeholderPortfolioItems: PortfolioItem[] = [
-  { id: 'placeholder-1', title: 'Project - add real work', category: 'Branding', isPlaceholder: true },
-  { id: 'placeholder-2', title: 'Project - add real work', category: 'Social Media', isPlaceholder: true },
-  { id: 'placeholder-3', title: 'Project - add real work', category: 'Website', isPlaceholder: true },
-  { id: 'placeholder-4', title: 'Project - add real work', category: 'Video', isPlaceholder: true },
-  { id: 'placeholder-5', title: 'Project - add real work', category: 'Social Media', isPlaceholder: true },
-  { id: 'placeholder-6', title: 'Project - add real work', category: 'Branding', isPlaceholder: true },
-];
-
 const PortfolioSection = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-  const sourceItems = portfolioItems.length > 0 ? portfolioItems : placeholderPortfolioItems;
+  const populatedCategories = portfolioCategories.filter((cat) =>
+    portfolioItems.some((item) => item.category === cat)
+  );
+  const filterOptions: Array<'All' | PortfolioCategory> =
+    populatedCategories.length > 1
+      ? ['All', ...populatedCategories]
+      : populatedCategories;
+
+  const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>(
+    populatedCategories.length > 1 ? 'All' : (populatedCategories[0] ?? 'All')
+  );
 
   const filteredItems =
     activeCategory === 'All'
-      ? sourceItems
-      : sourceItems.filter((item) => item.category === activeCategory);
+      ? portfolioItems
+      : portfolioItems.filter((item) => item.category === activeCategory);
 
   const behanceUrl = socials.behance.trim();
 
@@ -34,65 +38,74 @@ const PortfolioSection = () => {
             Our <span className="text-gradient">Portfolio</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto animate-on-scroll">
-            Selected work across social media, branding, video, and web design.
+            Selected brand and social media work created by AdGet Advertising.
           </p>
 
-          <div
-            className="flex flex-wrap justify-center gap-3 mt-8"
-            role="group"
-            aria-label="Filter portfolio by category"
-          >
-            {portfolioCategories.map((category) => (
-              <button
-                type="button"
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
-                className={`px-4 py-2 rounded-full text-sm transition-all duration-300 mx-1 ${
-                  activeCategory === category
-                    ? 'bg-blue-700 text-white shadow-sm'
-                    : 'bg-dark-light text-gray-200 hover:bg-blue-900/40'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          {filterOptions.length > 0 && (
+            <div
+              className="flex flex-wrap justify-center gap-3 mt-8"
+              role="group"
+              aria-label="Filter portfolio by category"
+            >
+              {filterOptions.map((category) => (
+                <button
+                  type="button"
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={activeCategory === category}
+                  className={`px-4 py-2 rounded-full text-sm transition-all duration-300 mx-1 ${
+                    activeCategory === category
+                      ? 'bg-blue-700 text-white shadow-sm'
+                      : 'bg-dark-light text-gray-200 hover:bg-blue-900/40'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {filteredItems.map((item, index) => (
             <div
               key={item.id}
-              className="group relative overflow-hidden rounded-xl aspect-[4/3] opacity-0 animate-fade-in shadow-sm hover:shadow-md transition-all duration-300 portfolio-item border border-white/10"
+              className="group relative overflow-hidden rounded-xl aspect-[4/5] opacity-0 animate-fade-in shadow-sm hover:shadow-md transition-all duration-300 portfolio-item border border-white/10"
               style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.alt || item.title}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <div className="w-full h-full bg-dark-lighter grid-pattern flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400 mb-3">
-                    <Image size={24} aria-hidden="true" />
-                  </div>
-                  <span className="text-xs uppercase tracking-widest text-blue-300 mb-1">
-                    Placeholder
-                  </span>
-                </div>
-              )}
+              <img
+                src={item.image}
+                alt={item.alt}
+                width={1080}
+                height={1350}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-transparent opacity-80"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/25 to-transparent opacity-90"></div>
 
               <div className="absolute inset-0 flex flex-col justify-end p-4 transition-all duration-300">
-                <div className="backdrop-blur-sm bg-black/50 p-3 rounded-lg">
-                  <h3 className="text-white font-semibold mb-1 text-base">{item.title}</h3>
-                  <span className="text-blue-300 text-sm">{item.category}</span>
+                <div className="backdrop-blur-sm bg-black/60 p-3.5 rounded-lg border border-white/10">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-blue-300 text-xs font-medium uppercase tracking-wider">
+                      {item.category}
+                    </span>
+                    {item.year && (
+                      <span className="text-gray-300 text-xs">{item.year}</span>
+                    )}
+                  </div>
+                  <h3 className="text-white font-semibold text-base">{item.title}</h3>
+                  <p className="text-gray-300 text-xs mt-1">{item.client}</p>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-blue-300 hover:text-blue-200 mt-2"
+                    >
+                      View project <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -107,22 +120,8 @@ const PortfolioSection = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-medium transition-colors"
             >
-              <span className="text-sm">View more on Behance</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17L17 7" />
-              </svg>
+              <span className="text-sm">More work on Behance</span>
+              <ExternalLink size={15} aria-hidden="true" />
             </a>
           </div>
         )}

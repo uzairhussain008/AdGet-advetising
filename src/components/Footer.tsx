@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { socialLinks } from '@/data/socialLinks';
+import { allSocialLinks } from '@/data/socialLinks';
 import {
   BRAND_NAME,
   WHATSAPP_URL,
@@ -9,8 +9,9 @@ import {
   CONTACT_EMAIL,
   FOOTER_SERVING_LINE,
 } from '@/data/site';
-import { servicesData } from '@/data/servicesData';
+import { services } from '@/data/services';
 import SocialIcon from '@/components/SocialIcon';
+import { Tooltip } from '@/components/ui/tooltip';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -41,9 +42,9 @@ const Footer = () => {
             <p className="text-sm text-blue-300 font-medium mb-4">
               {FOOTER_SERVING_LINE}
             </p>
-            {socialLinks.length > 0 && (
-              <div className="flex items-center gap-3 mt-4">
-                {socialLinks.map((social) => (
+            <div className="flex items-center gap-3 mt-4">
+              {allSocialLinks.map((social) =>
+                social.href ? (
                   <a
                     key={social.name}
                     href={social.href}
@@ -54,21 +55,32 @@ const Footer = () => {
                   >
                     <SocialIcon name={social.name} size={16} />
                   </a>
-                ))}
-              </div>
-            )}
+                ) : (
+                  <Tooltip key={social.name} text="Link coming soon">
+                    <span
+                      tabIndex={0}
+                      role="img"
+                      aria-label={`${social.name}: Link coming soon`}
+                      className="w-9 h-9 rounded-full bg-white/[0.02] border border-white/10 flex items-center justify-center text-gray-500 cursor-not-allowed"
+                    >
+                      <SocialIcon name={social.name} size={16} />
+                    </span>
+                  </Tooltip>
+                )
+              )}
+            </div>
           </div>
 
           <div>
             <h3 className="text-lg font-bold text-white mb-4">Services</h3>
             <ul className="space-y-2">
-              {servicesData.map((service) => (
+              {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={service.path}
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
                   >
-                    {service.name}
+                    {service.title}
                   </Link>
                 </li>
               ))}
@@ -96,16 +108,27 @@ const Footer = () => {
                   Email: {CONTACT_EMAIL}
                 </a>
               </li>
-              {socialLinks.map((social) => (
+              {allSocialLinks.map((social) => (
                 <li key={social.name}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
-                  >
-                    {social.name}: {social.handle}
-                  </a>
+                  {social.href ? (
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-300 hover:text-blue-400 transition-colors duration-200"
+                    >
+                      {social.name}: {social.handle}
+                    </a>
+                  ) : (
+                    <Tooltip text="Link coming soon">
+                      <span
+                        tabIndex={0}
+                        className="text-gray-500 cursor-not-allowed inline-block"
+                      >
+                        {social.name}: Link coming soon
+                      </span>
+                    </Tooltip>
+                  )}
                 </li>
               ))}
             </ul>
@@ -133,8 +156,13 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/#packages" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
-                  Packages
+                <a href="/#portfolio" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  Portfolio
+                </a>
+              </li>
+              <li>
+                <a href="/#pricing" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+                  Pricing
                 </a>
               </li>
               <li>

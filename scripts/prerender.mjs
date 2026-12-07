@@ -6,11 +6,11 @@ import { build } from 'vite';
 const routes = [
   '/',
   '/services/social-media/',
-  '/services/social-media-management/',
   '/services/video/',
   '/services/branding/',
   '/services/web-design/',
-  '/services/marketing/',
+  '/services/seo/',
+  '/services/meta-ads/',
   '/privacy/',
   '/terms/',
 ];

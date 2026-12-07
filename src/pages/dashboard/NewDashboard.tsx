@@ -291,7 +291,7 @@ const NewDashboard = () => {
                     variant="blue"
                     size="lg"
                     className="w-full font-medium"
-                    onClick={() => navigate('/#packages')}
+                    onClick={() => navigate('/#pricing')}
                   >
                     View Service Packages
                   </Button>

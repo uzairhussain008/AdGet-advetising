@@ -231,7 +231,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 <Button 
                   variant="outline"
                   className="w-full text-xs border-electric/30 text-gray-300 hover:bg-electric/10"
-                  onClick={() => navigate("/#packages")}
+                  onClick={() => navigate("/#pricing")}
                 >
                   <CreditCard size={15} className="mr-2" />
                   View Packages

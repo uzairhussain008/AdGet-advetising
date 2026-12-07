@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { socialLinks } from '@/data/socialLinks';
+import { allSocialLinks } from '@/data/socialLinks';
 import {
   WHATSAPP_URL,
   WHATSAPP_DISPLAY,
@@ -13,6 +13,15 @@ import {
   FORM_ENDPOINT,
 } from '@/data/site';
 import SocialIcon from '@/components/SocialIcon';
+import { Tooltip } from '@/components/ui/tooltip';
+
+type SubmissionStatus =
+  | { type: 'idle' }
+  | { type: 'success'; message: string }
+  | { type: 'mailto'; message: string; mailtoHref: string }
+  | { type: 'error'; message: string };
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -20,8 +29,10 @@ const ContactSection = () => {
     email: '',
     subject: '',
     message: '',
+    website: '', // honeypot field
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<SubmissionStatus>({ type: 'idle' });
   const { toast } = useToast();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -32,15 +43,50 @@ const ContactSection = () => {
     }));
   };
 
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(formData.subject.trim() || 'Project Inquiry — AdGet Advertising');
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+    );
+    return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setStatus({ type: 'idle' });
+
+    // Honeypot check: ignore automated spam submissions silently without confirming delivery
+    if (formData.website.trim() !== '') {
+      return;
+    }
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !EMAIL_PATTERN.test(email) || !subject || !message) {
+      const validationMsg = 'Please fill in your name, a valid email address, subject, and message.';
+      setStatus({ type: 'error', message: validationMsg });
+      toast({
+        title: 'Check form fields',
+        description: validationMsg,
+        variant: 'destructive',
+      });
+      return;
+    }
+
     const endpoint = FORM_ENDPOINT.trim();
 
     if (!endpoint) {
+      const mailtoHref = buildMailtoHref();
+      const notice = `No online form endpoint is configured yet, so your message was not submitted to a server. Your email client has been prepared to send directly to ${CONTACT_EMAIL}.`;
+      setStatus({ type: 'mailto', message: notice, mailtoHref });
       toast({
-        title: 'Direct contact recommended',
-        description: `Online form endpoint is not configured yet. Please email ${CONTACT_EMAIL} or message us on WhatsApp at ${WHATSAPP_DISPLAY}.`,
+        title: 'Opening email client',
+        description: `Prefilled an email to ${CONTACT_EMAIL}.`,
       });
+      window.location.href = mailtoHref;
       return;
     }
 
@@ -52,27 +98,32 @@ const ContactSection = () => {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ name, email, subject, message }),
       });
 
       if (!response.ok) {
         throw new Error(`Form submission failed (${response.status})`);
       }
 
+      const successMsg = 'Your inquiry has been submitted. Thank you for reaching out to AdGet Advertising.';
+      setStatus({ type: 'success', message: successMsg });
       toast({
         title: 'Message sent',
-        description: 'Thank you for reaching out. We have received your inquiry.',
+        description: successMsg,
       });
       setFormData({
         name: '',
         email: '',
         subject: '',
         message: '',
+        website: '',
       });
     } catch {
+      const errorMsg = `We could not deliver your inquiry online. Please email ${CONTACT_EMAIL} or message us on WhatsApp at ${WHATSAPP_DISPLAY}.`;
+      setStatus({ type: 'error', message: errorMsg });
       toast({
-        title: 'Could not submit form',
-        description: `Please reach out directly via ${CONTACT_EMAIL} or WhatsApp at ${WHATSAPP_DISPLAY}.`,
+        title: 'Submission failed',
+        description: errorMsg,
         variant: 'destructive',
       });
     } finally {
@@ -99,8 +150,22 @@ const ContactSection = () => {
           <div className="glass-card p-8 rounded-lg animate-fade-in">
             <h3 className="text-2xl font-bold mb-6 text-white">Send Us a Message</h3>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <div className="space-y-4">
+                {/* Honeypot anti-spam field */}
+                <div className="sr-only" aria-hidden="true">
+                  <Label htmlFor="contact-website">Company Website</Label>
+                  <Input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div>
                   <Label htmlFor="name">Name</Label>
                   <Input
@@ -154,18 +219,53 @@ const ContactSection = () => {
                   />
                 </div>
 
-                {!FORM_ENDPOINT.trim() && (
+                {!FORM_ENDPOINT.trim() && status.type === 'idle' && (
                   <p className="text-xs text-gray-300">
-                    Form endpoint not yet configured — you can also reach us directly at{' '}
+                    Submitting opens your email app with your message prefilled for{' '}
                     <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
                       {CONTACT_EMAIL}
-                    </a>{' '}
-                    or via WhatsApp.
+                    </a>
+                    .
                   </p>
                 )}
 
+                {status.type === 'success' && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-sm text-emerald-200"
+                  >
+                    <CheckCircle2 size={18} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <span>{status.message}</span>
+                  </div>
+                )}
+
+                {status.type === 'mailto' && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-blue-500/15 border border-blue-400/30 text-sm text-blue-100"
+                  >
+                    <Info size={18} className="mt-0.5 flex-shrink-0 text-blue-300" aria-hidden="true" />
+                    <div className="space-y-1">
+                      <p>{status.message}</p>
+                      <a href={status.mailtoHref} className="inline-block text-blue-300 underline font-medium">
+                        Click here if your email app did not open
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {status.type === 'error' && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200"
+                  >
+                    <AlertCircle size={18} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <span>{status.message}</span>
+                  </div>
+                )}
+
                 <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-700 hover:bg-blue-600 text-white">
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {isSubmitting ? 'Sending...' : FORM_ENDPOINT.trim() ? 'Send Message' : 'Open Prefilled Email'}
                 </Button>
               </div>
             </form>
@@ -178,7 +278,7 @@ const ContactSection = () => {
             <div>
               <h3 className="text-2xl font-bold mb-6 text-white">Connect With Us</h3>
               <p className="text-gray-300 mb-8">
-                Reach out through WhatsApp or email to discuss new campaigns, branding, websites, or ongoing social media management.
+                Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
               </p>
 
               <div className="space-y-4">
@@ -211,13 +311,13 @@ const ContactSection = () => {
                 </a>
               </div>
 
-              {socialLinks.length > 0 && (
-                <div className="mt-6">
-                  <h4 className="text-sm uppercase tracking-widest text-blue-400 mb-3">
-                    Social Channels
-                  </h4>
-                  <div className="flex flex-wrap gap-3">
-                    {socialLinks.map((social) => (
+              <div className="mt-6">
+                <h4 className="text-sm uppercase tracking-widest text-blue-400 mb-3">
+                  Social Channels
+                </h4>
+                <div className="flex flex-wrap gap-3">
+                  {allSocialLinks.map((social) =>
+                    social.href ? (
                       <a
                         key={social.name}
                         href={social.href}
@@ -229,10 +329,22 @@ const ContactSection = () => {
                         <SocialIcon name={social.name} size={18} className="text-blue-400" />
                         <span className="text-sm font-medium">{social.name}</span>
                       </a>
-                    ))}
-                  </div>
+                    ) : (
+                      <Tooltip key={social.name} text="Link coming soon">
+                        <span
+                          tabIndex={0}
+                          role="img"
+                          aria-label={`${social.name}: Link coming soon`}
+                          className="glass-card px-4 py-3 rounded-lg flex items-center justify-center gap-2 text-gray-500 border border-white/5 cursor-not-allowed opacity-70"
+                        >
+                          <SocialIcon name={social.name} size={18} className="text-gray-500" />
+                          <span className="text-sm font-medium">{social.name}</span>
+                        </span>
+                      </Tooltip>
+                    )
+                  )}
                 </div>
-              )}
+              </div>
             </div>
 
             <div className="glass-card p-6 rounded-lg border-l-2 border-blue-500">

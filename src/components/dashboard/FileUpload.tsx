@@ -178,7 +178,9 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFileUploadComplete }) => {
                   <div className="h-12 w-12 rounded bg-dark overflow-hidden flex-shrink-0">
                     <img 
                       src={file.preview} 
-                      alt={file.file.name} 
+                      alt={file.file.name}
+                      width={48}
+                      height={48}
                       className="h-full w-full object-cover"
                     />
                   </div>

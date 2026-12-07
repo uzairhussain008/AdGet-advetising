@@ -218,7 +218,7 @@ const Dashboard = () => {
             </p>
             <Button
               className="w-full bg-electric hover:bg-electric-dark"
-              onClick={() => navigate('/#packages')}
+              onClick={() => navigate('/#pricing')}
             >
               View Packages
             </Button>

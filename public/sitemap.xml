@@ -13,12 +13,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://adgetadvertising.pages.dev/services/social-media-management/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://adgetadvertising.pages.dev/services/video/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -37,7 +31,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://adgetadvertising.pages.dev/services/marketing/</loc>
+    <loc>https://adgetadvertising.pages.dev/services/seo/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://adgetadvertising.pages.dev/services/meta-ads/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

@@ -19,7 +19,7 @@ const FaqSection = () => {
             Frequently Asked <span className="text-gradient">Questions</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            Quick answers about revisions, turnaround times, billing, deliverables, languages, and how to reach us.
+            Answers about monthly plans, one-time projects, Meta Ads, Website SEO, and working with AdGet Advertising.
           </p>
         </div>
 

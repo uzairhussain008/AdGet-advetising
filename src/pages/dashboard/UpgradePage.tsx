@@ -64,7 +64,7 @@ const UpgradePage = () => {
                   Basic Video Editing &amp; Short Reels
                 </li>
               </ul>
-              <a href="/#packages">
+              <a href="/#pricing">
                 <Button className="w-full bg-blue-700 hover:bg-blue-600 text-white">
                   Configure Monthly Plan
                   <ArrowRight size={16} className="ml-2" />
@@ -91,7 +91,7 @@ const UpgradePage = () => {
                   Landing Page or Full Website
                 </li>
               </ul>
-              <a href="/#packages">
+              <a href="/#pricing">
                 <Button variant="outline" className="w-full border-blue-500/40 text-white hover:bg-blue-500/10">
                   Configure One-Time Project
                   <ArrowRight size={16} className="ml-2" />

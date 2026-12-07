@@ -1,6 +1,6 @@
 import { faqData } from '@/data/faqData';
 import { socialLinks } from '@/data/socialLinks';
-import { getServiceBySlug, type ServiceDetail } from '@/data/servicesData';
+import { getServiceBySlug, type ServiceItem } from '@/data/services';
 import {
   SITE_URL,
   BRAND_NAME,
@@ -59,10 +59,10 @@ export const buildFaqSchema = () => ({
   })),
 });
 
-export const buildServiceSchema = (service: ServiceDetail, siteUrl: string) => ({
+export const buildServiceSchema = (service: ServiceItem, siteUrl: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: service.name,
+  name: service.title,
   serviceType: service.serviceType,
   description: service.seoDescription,
   url: `${siteUrl}${service.path}`,
@@ -79,6 +79,31 @@ export const buildServiceSchema = (service: ServiceDetail, siteUrl: string) => (
     {
       '@type': 'Country',
       name: 'US',
+    },
+  ],
+});
+
+export const buildBreadcrumbSchema = (service: ServiceItem, siteUrl: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Services',
+      item: `${siteUrl}/#services`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: service.title,
+      item: `${siteUrl}${service.path}`,
     },
   ],
 });
@@ -107,7 +132,11 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
         description: service.seoDescription,
         canonicalPath: service.path,
         ogType: 'website',
-        jsonLd: [buildOrganizationSchema(siteUrl), buildServiceSchema(service, siteUrl)],
+        jsonLd: [
+          buildOrganizationSchema(siteUrl),
+          buildServiceSchema(service, siteUrl),
+          buildBreadcrumbSchema(service, siteUrl),
+        ],
       };
     }
   }
@@ -127,7 +156,7 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     return {
       title: 'Terms of Service | AdGet Advertising',
       description:
-        'Terms of Service for social media, branding, video editing, marketing, and website design projects with AdGet Advertising.',
+        'Terms of Service for social media, branding, video editing, marketing, SEO, and website design projects with AdGet Advertising.',
       canonicalPath: '/terms/',
       ogType: 'website',
       jsonLd: [buildOrganizationSchema(siteUrl)],

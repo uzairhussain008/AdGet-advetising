@@ -7,6 +7,10 @@ export const WHATSAPP_DISPLAY = '+971 54 539 1457';
 export const WHATSAPP_NUMBER = '+971545391457';
 export const WHATSAPP_URL =
   'https://wa.me/971545391457?text=Hi%20AdGet%20Advertising%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+export const buildWhatsAppQuoteUrl = (subject: string): string =>
+  `https://wa.me/971545391457?text=${encodeURIComponent(
+    `Hi AdGet Advertising, I'd like a quote for ${subject}.`
+  )}`;
 export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
 
 export const FORM_ENDPOINT = '';
