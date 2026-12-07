@@ -9,10 +9,9 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with AdGet Advertising on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold px-4 py-3 shadow-[0_8px_24px_rgba(63,214,255,0.35)] transition-all duration-200 hover:scale-105"
+      className="fixed bottom-4 right-4 z-40 w-[44px] h-[44px] inline-flex items-center justify-center rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] shadow-[0_8px_24px_rgba(43,227,139,0.32)] transition-all duration-200 hover:scale-105"
     >
-      <MessageCircle size={18} aria-hidden="true" />
-      <span className="text-sm">WhatsApp</span>
+      <MessageCircle size={20} aria-hidden="true" />
     </a>
   );
 };

@@ -12,9 +12,10 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: '2rem',
+      padding: '1.5rem',
       screens: {
-        '2xl': '1400px'
+        xl: '1120px',
+        '2xl': '1120px'
       }
     },
     extend: {
@@ -62,6 +63,8 @@ export default {
           azure: '#1EA4E0',
           cobalt: '#075AA1',
           mist: '#A7B6CB',
+          green: '#2BE38B',
+          'green-strong': '#12B76A',
         },
         electric: {
           DEFAULT: '#1EA4E0',

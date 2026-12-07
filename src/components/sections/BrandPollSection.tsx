@@ -26,22 +26,22 @@ const BrandPollSection = () => {
   return (
     <section
       id="brand-poll"
-      className="py-16 md:py-20 bg-brand-abyss relative overflow-hidden"
+      className="py-[56px] md:py-[88px] px-4 bg-brand-abyss relative overflow-hidden"
     >
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto glass-card rounded-2xl p-8 md:p-10 text-center border border-brand-cyan/20">
-          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
+      <div className="container mx-auto">
+        <div className="max-w-[760px] mx-auto glass-card rounded-2xl p-6 text-center border border-brand-cyan/20">
+          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
             Quick check
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+          <h2 className="font-bold text-white mb-2">
             Is your brand getting noticed?
           </h2>
-          <p className="text-sm md:text-base text-brand-mist mb-8">
+          <p className="text-sm text-brand-mist mb-5">
             Pick the option that sounds closest to where your marketing is right now.
           </p>
 
           <div
-            className="flex flex-wrap items-center justify-center gap-4"
+            className="flex flex-wrap items-center justify-center gap-3"
             role="group"
             aria-label="Is your brand getting noticed?"
           >
@@ -54,13 +54,21 @@ const BrandPollSection = () => {
                   type="button"
                   onClick={() => setSelected(option.label)}
                   aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 border ${
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 border ${
                     isSelected
-                      ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_24px_rgba(63,214,255,0.38)]'
-                      : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-brand-cyan/60 hover:bg-brand-navy'
+                      ? 'bg-brand-navy border-[#2BE38B] text-white shadow-[0_0_20px_rgba(43,227,139,0.24)]'
+                      : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-[#2BE38B]/60 hover:bg-brand-navy'
                   }`}
                 >
-                  <IconComponent size={18} aria-hidden="true" />
+                  <IconComponent
+                    size={19}
+                    aria-hidden="true"
+                    className={
+                      isSelected
+                        ? 'fill-[#2BE38B] text-[#04152A]'
+                        : 'text-[#2BE38B]/60 fill-transparent'
+                    }
+                  />
                   <span>{option.label}</span>
                 </button>
               );
@@ -68,7 +76,7 @@ const BrandPollSection = () => {
           </div>
 
           {selected && (
-            <div className="mt-7 pt-6 border-t border-brand-cyan/15 flex flex-col items-center gap-3">
+            <div className="mt-5 pt-4 border-t border-brand-cyan/15 flex flex-col sm:flex-row items-center justify-center gap-3">
               <p className="text-sm text-brand-mist">
                 Selected: <span className="text-white font-semibold">{selected}</span>
               </p>
@@ -76,9 +84,9 @@ const BrandPollSection = () => {
                 href={buildPollWhatsAppUrl(selected)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-6 py-3 transition-all duration-200 shadow-[0_0_24px_rgba(63,214,255,0.35)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
               >
-                <MessageCircle size={16} aria-hidden="true" />
+                <MessageCircle size={15} aria-hidden="true" />
                 <span>Let&apos;s fix that</span>
               </a>
             </div>

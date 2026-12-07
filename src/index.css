@@ -10,6 +10,8 @@
     --azure: #1ea4e0;
     --cobalt: #075aa1;
     --mist: #a7b6cb;
+    --green: #2be38b;
+    --green-strong: #12b76a;
     --brand-gradient: linear-gradient(135deg, #3fd6ff 0%, #075aa1 100%);
 
     --background: 212 79% 4%;
@@ -47,6 +49,7 @@
   body {
     background-color: var(--abyss);
     color: #ffffff;
+    font-size: 16px;
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -61,6 +64,11 @@
   h6 {
     font-weight: 700;
     letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.2;
   }
 
   :focus-visible {
@@ -101,12 +109,12 @@
   }
 
   .section-padding {
-    padding: 5.5rem 1rem;
+    padding: 3.5rem 1rem;
   }
 
   @media (min-width: 768px) {
     .section-padding {
-      padding: 7rem 2rem;
+      padding: 5.5rem 1.5rem;
     }
   }
 
@@ -466,6 +474,16 @@
   }
 }
 
+@keyframes hero-float-var {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--hero-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(calc(var(--hero-amp, 8px) * -1)) rotate(var(--hero-rotate, 0deg));
+  }
+}
+
 .animate-hero-float-left {
   animation-name: hero-float-left;
   animation-timing-function: ease-in-out;
@@ -474,6 +492,12 @@
 
 .animate-hero-float-right {
   animation-name: hero-float-right;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.animate-hero-float-var {
+  animation-name: hero-float-var;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
@@ -548,6 +572,7 @@
 
   .animate-hero-float-left,
   .animate-hero-float-right,
+  .animate-hero-float-var,
   .animate-float-slow,
   .animate-portal-chip,
   .neon-particle,

@@ -7,74 +7,76 @@ import ServiceMiniGraphic from '@/components/ServiceMiniGraphic';
 interface HeroCardSpec {
   slug: ServiceSlug;
   label: string;
-  side: 'left' | 'right';
+  positionStyle: React.CSSProperties;
+  rotate: string;
+  amplitude: string;
   duration: string;
   delay: string;
   parallaxFactor: number;
-  offsetClass: string;
 }
 
-const leftCards: HeroCardSpec[] = [
+const heroCards: HeroCardSpec[] = [
   {
     slug: 'social-media',
     label: 'Social media',
-    side: 'left',
-    duration: '6.5s',
+    positionStyle: { top: '6%', left: '3%' },
+    rotate: '-4deg',
+    amplitude: '8px',
+    duration: '6.2s',
     delay: '0s',
     parallaxFactor: 0.7,
-    offsetClass: 'translate-x-2',
   },
   {
     slug: 'video',
     label: 'Reels & video',
-    side: 'left',
-    duration: '8s',
-    delay: '-2.2s',
+    positionStyle: { top: '36%', left: '11%' },
+    rotate: '3deg',
+    amplitude: '11px',
+    duration: '8.4s',
+    delay: '-2.1s',
     parallaxFactor: 1,
-    offsetClass: '-translate-x-2',
   },
   {
     slug: 'branding',
     label: 'Logo & branding',
-    side: 'left',
-    duration: '7.2s',
-    delay: '-4.1s',
+    positionStyle: { top: '64%', left: '2%' },
+    rotate: '-2deg',
+    amplitude: '7px',
+    duration: '7.1s',
+    delay: '-4.3s',
     parallaxFactor: 0.6,
-    offsetClass: 'translate-x-3',
   },
-];
-
-const rightCards: HeroCardSpec[] = [
   {
     slug: 'web-design',
     label: 'Website',
-    side: 'right',
-    duration: '7s',
-    delay: '-1.1s',
+    positionStyle: { top: '10%', right: '9%' },
+    rotate: '4deg',
+    amplitude: '10px',
+    duration: '7.8s',
+    delay: '-1.2s',
     parallaxFactor: -0.7,
-    offsetClass: '-translate-x-2',
   },
   {
     slug: 'seo',
     label: 'Website SEO',
-    side: 'right',
-    duration: '8.6s',
-    delay: '-3.4s',
+    positionStyle: { top: '42%', right: '2%' },
+    rotate: '-3deg',
+    amplitude: '12px',
+    duration: '9.1s',
+    delay: '-3.5s',
     parallaxFactor: -1,
-    offsetClass: 'translate-x-2',
   },
   {
     slug: 'meta-ads',
     label: 'Meta ads',
-    side: 'right',
-    duration: '6.2s',
-    delay: '-0.6s',
+    positionStyle: { top: '68%', right: '12%' },
+    rotate: '2deg',
+    amplitude: '6px',
+    duration: '5.8s',
+    delay: '-0.7s',
     parallaxFactor: -0.65,
-    offsetClass: '-translate-x-3',
   },
 ];
-
-const allHeroCards = [...leftCards, ...rightCards];
 
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -118,7 +120,7 @@ const HeroSection = () => {
       const rect = section.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      const maxShift = 12;
+      const maxShift = 10;
       section.style.setProperty('--parallax-x', `${(nx * maxShift).toFixed(2)}px`);
       section.style.setProperty('--parallax-y', `${(ny * maxShift).toFixed(2)}px`);
     };
@@ -143,24 +145,28 @@ const HeroSection = () => {
   const renderFloatingCard = (card: HeroCardSpec) => (
     <div
       key={card.slug}
-      className={card.offsetClass}
+      className="hidden lg:block absolute z-10 pointer-events-none"
       style={{
+        ...card.positionStyle,
         transform: `translate3d(calc(var(--parallax-x, 0px) * ${card.parallaxFactor}), calc(var(--parallax-y, 0px) * ${Math.abs(
           card.parallaxFactor
         )}), 0)`,
         transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
       }}
+      aria-hidden="true"
     >
       <div
-        className={`hero-float-card rounded-2xl p-3 w-44 xl:w-48 ${
-          card.side === 'left' ? 'animate-hero-float-left' : 'animate-hero-float-right'
-        }`}
-        style={{
-          animationDuration: card.duration,
-          animationDelay: card.delay,
-        }}
+        className="hero-float-card rounded-2xl p-2.5 w-36 xl:w-[152px] animate-hero-float-var"
+        style={
+          {
+            '--hero-rotate': card.rotate,
+            '--hero-amp': card.amplitude,
+            animationDuration: card.duration,
+            animationDelay: card.delay,
+          } as React.CSSProperties
+        }
       >
-        <p className="text-xs font-semibold text-white mb-2 truncate">{card.label}</p>
+        <p className="text-[11px] font-semibold text-white mb-1.5 truncate">{card.label}</p>
         <ServiceMiniGraphic slug={card.slug} compact />
       </div>
     </div>
@@ -169,9 +175,9 @@ const HeroSection = () => {
   const renderStripCard = (card: HeroCardSpec, keyPrefix: string) => (
     <div
       key={`${keyPrefix}-${card.slug}`}
-      className="hero-float-card rounded-2xl p-3 w-44 shrink-0 mx-2"
+      className="hero-float-card rounded-2xl p-2.5 w-36 shrink-0 mx-2"
     >
-      <p className="text-xs font-semibold text-white mb-2 truncate">{card.label}</p>
+      <p className="text-[11px] font-semibold text-white mb-1.5 truncate">{card.label}</p>
       <ServiceMiniGraphic slug={card.slug} compact />
     </div>
   );
@@ -180,7 +186,7 @@ const HeroSection = () => {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[calc(100svh-72px)] pt-[72px] pb-16 sm:pb-20 flex flex-col items-center justify-center overflow-hidden bg-brand-abyss"
+      className="relative min-h-[calc(100svh-72px)] py-12 lg:py-16 flex flex-col items-center justify-center overflow-hidden bg-brand-abyss"
     >
       {/* Neon Dark Theme Background (Abyss, Navy, Cyan glow, Grid pattern) */}
       <div className="absolute inset-0 bg-brand-abyss" aria-hidden="true">
@@ -243,53 +249,43 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Main 3-Zone Hero Stage on >=1024px: Left Cards | Clear Centered Copy | Right Cards */}
-      <div className="container mx-auto px-4 relative z-10 w-full max-w-[1440px]">
-        <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)_200px] xl:grid-cols-[230px_minmax(0,1fr)_230px] items-center gap-6">
-          {/* Left Floating Cards (1024px+) */}
-          <div className="hidden lg:flex flex-col items-start gap-6 py-4" aria-hidden="true">
-            {leftCards.map(renderFloatingCard)}
-          </div>
+      {/* Desktop Scattered Floating Cards Stage (>=1024px) */}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 lg:min-h-[520px] xl:min-h-[540px] flex flex-col items-center justify-center">
+        {heroCards.map(renderFloatingCard)}
 
-          {/* Centered Copy & CTAs */}
-          <div className="text-center max-w-3xl mx-auto space-y-6 py-4">
-            <h1 className="text-[clamp(2.25rem,4.6vw,4.25rem)] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
-              Make your brand impossible to ignore.
-            </h1>
+        {/* Centered Copy & CTAs (constrained so it never overlaps perimeter floating cards) */}
+        <div className="relative z-20 text-center max-w-[470px] xl:max-w-[560px] mx-auto space-y-5 py-4">
+          <h1 className="text-[clamp(2.2rem,4.3vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
+            Make your brand impossible to ignore.
+          </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-brand-mist max-w-2xl mx-auto leading-relaxed">
-              Social media marketing, performance marketing, branding, websites and full account management, for brands that want to be remembered.
-            </p>
+          <p className="text-base sm:text-lg text-brand-mist max-w-xl mx-auto leading-relaxed">
+            Social media marketing, performance marketing, branding, websites and full account management, for brands that want to be remembered.
+          </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-base px-8 py-3.5 transition-all duration-200 shadow-[0_0_24px_rgba(63,214,255,0.32)] hover:shadow-[0_0_32px_rgba(63,214,255,0.5)]"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>Let&apos;s talk</span>
-              </a>
-              <a
-                href="#portfolio"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold text-base px-8 py-3.5 transition-all duration-200"
-              >
-                <ImageIcon size={18} className="text-brand-cyan" aria-hidden="true" />
-                <span>See our work</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Floating Cards (1024px+) */}
-          <div className="hidden lg:flex flex-col items-end gap-6 py-4" aria-hidden="true">
-            {rightCards.map(renderFloatingCard)}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-base px-7 py-3 transition-all duration-200 shadow-[0_0_24px_rgba(63,214,255,0.32)] hover:shadow-[0_0_32px_rgba(63,214,255,0.5)]"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>Let&apos;s talk</span>
+            </a>
+            <a
+              href="#portfolio"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold text-base px-7 py-3 transition-all duration-200"
+            >
+              <ImageIcon size={18} className="text-brand-cyan" aria-hidden="true" />
+              <span>See our work</span>
+            </a>
           </div>
         </div>
 
         {/* Below 1024px: Slow auto-scrolling horizontal strip under the buttons */}
         <div
-          className="lg:hidden mt-10 hero-strip-wrapper overflow-hidden"
+          className="lg:hidden mt-8 w-full hero-strip-wrapper overflow-hidden"
           onTouchStart={() => setStripPaused(true)}
           onTouchEnd={() => setStripPaused(false)}
           onTouchCancel={() => setStripPaused(false)}
@@ -300,22 +296,22 @@ const HeroSection = () => {
             style={stripPaused ? { animationPlayState: 'paused' } : undefined}
           >
             <div className="flex items-center">
-              {allHeroCards.map((card) => renderStripCard(card, 'hero-primary'))}
+              {heroCards.map((card) => renderStripCard(card, 'hero-primary'))}
             </div>
             <div className="flex items-center">
-              {allHeroCards.map((card) => renderStripCard(card, 'hero-dup'))}
+              {heroCards.map((card) => renderStripCard(card, 'hero-dup'))}
             </div>
           </div>
         </div>
 
         {/* Subtle Scroll Indicator */}
-        <div className="hidden lg:flex justify-center mt-8">
+        <div className="hidden lg:flex justify-center mt-6 relative z-20">
           <a
             href="#services"
             aria-label="Scroll to services"
             className="p-2 rounded-full text-brand-cyan/80 hover:text-brand-cyan transition-colors"
           >
-            <ChevronDown size={28} aria-hidden="true" />
+            <ChevronDown size={26} aria-hidden="true" />
           </a>
         </div>
       </div>

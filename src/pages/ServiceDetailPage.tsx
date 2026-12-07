@@ -68,22 +68,22 @@ const ServiceDetailPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <a
-                    href="/#pricing"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold px-7 py-3.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
-                  >
-                    <span>See plans</span>
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </a>
+                <div className="flex flex-col sm:flex-row gap-3.5">
                   <a
                     href={buildWhatsAppQuoteUrl(service.title)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy text-white font-semibold px-7 py-3.5 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold px-7 py-3 transition-colors"
                   >
-                    <MessageCircle size={18} className="text-brand-cyan" aria-hidden="true" />
+                    <MessageCircle size={18} aria-hidden="true" />
                     <span>Get a quote</span>
+                  </a>
+                  <a
+                    href="/#pricing"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold px-7 py-3 transition-colors"
+                  >
+                    <span>See plans</span>
+                    <ArrowRight size={18} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -116,18 +116,18 @@ const ServiceDetailPage: React.FC = () => {
         {/* What's Included, Not Included & Who It's For */}
         <section className="py-16 bg-brand-navy/60 border-y border-brand-cyan/10">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="glass-card p-8 rounded-2xl space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="glass-card p-6 rounded-2xl space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-white mb-6">
+                  <h2 className="text-2xl font-bold text-white mb-5">
                     What&apos;s included
                   </h2>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3.5">
                     {service.included.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-white/90">
+                      <li key={item} className="flex items-start gap-3 text-white/90 text-[15px]">
                         <CheckCircle2
-                          size={20}
-                          className="text-brand-cyan mt-0.5 shrink-0"
+                          size={18}
+                          className="text-[#2BE38B] mt-0.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -137,15 +137,15 @@ const ServiceDetailPage: React.FC = () => {
                 </div>
 
                 {service.notIncluded && service.notIncluded.length > 0 && (
-                  <div className="pt-6 border-t border-brand-cyan/15">
-                    <h2 className="text-xl font-bold text-white mb-4">
+                  <div className="pt-5 border-t border-brand-cyan/15">
+                    <h2 className="text-xl font-bold text-white mb-3.5">
                       Not included
                     </h2>
-                    <ul className="space-y-3">
+                    <ul className="space-y-2.5">
                       {service.notIncluded.map((item) => (
                         <li key={item} className="flex items-start gap-3 text-brand-mist text-sm">
                           <XCircle
-                            size={18}
+                            size={17}
                             className="text-brand-mist/80 mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
@@ -157,17 +157,17 @@ const ServiceDetailPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="glass-card p-8 rounded-2xl flex flex-col justify-between">
+              <div className="glass-card p-6 rounded-2xl flex flex-col justify-between gap-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-white mb-6">
+                  <h2 className="text-2xl font-bold text-white mb-5">
                     Who it&apos;s for
                   </h2>
-                  <ul className="space-y-4 mb-8">
+                  <ul className="space-y-3.5 mb-6">
                     {service.whoItsFor.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-white/90">
+                      <li key={item} className="flex items-start gap-3 text-white/90 text-[15px]">
                         <CheckCircle2
-                          size={20}
-                          className="text-brand-cyan mt-0.5 shrink-0"
+                          size={18}
+                          className="text-[#2BE38B] mt-0.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -185,18 +185,18 @@ const ServiceDetailPage: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <a
-                      href="/#pricing"
-                      className="inline-flex items-center justify-center rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2.5 transition-colors"
-                    >
-                      See plans
-                    </a>
-                    <a
                       href={buildWhatsAppQuoteUrl(service.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-full border border-brand-cyan/40 text-white hover:bg-brand-navy font-semibold text-sm px-5 py-2.5 transition-colors"
+                      className="inline-flex items-center justify-center rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
                     >
                       Get a quote
+                    </a>
+                    <a
+                      href="/#pricing"
+                      className="inline-flex items-center justify-center rounded-full border border-brand-cyan/40 text-white hover:bg-brand-navy hover:border-brand-cyan font-semibold text-sm px-5 py-2.5 transition-colors"
+                    >
+                      See plans
                     </a>
                   </div>
                 </div>

@@ -403,10 +403,10 @@ const PortfolioSection: React.FC = () => {
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
             Our work
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-white">
+          <h2 className="font-bold mb-3 text-white">
             Selected <span className="text-gradient">portfolio</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto">
+          <p className="text-brand-mist max-w-2xl mx-auto text-base">
             Brand, social media, video, and web projects by AdGet Advertising.
           </p>
 
@@ -737,7 +737,7 @@ const PortfolioSection: React.FC = () => {
                     href={selectedWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm px-5 py-2.5 transition-colors"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
                   >
                     <MessageCircle size={16} aria-hidden="true" />
                     <span>Get something like this</span>

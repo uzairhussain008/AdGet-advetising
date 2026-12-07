@@ -134,19 +134,19 @@ const PortalSection: React.FC = () => {
   return (
     <section
       id="portal"
-      className="py-16 md:py-20 px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden"
+      className="py-[56px] md:py-[88px] px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-tr from-brand-cobalt/15 via-transparent to-brand-cyan/10 pointer-events-none" />
 
-      <div className="container mx-auto max-w-6xl relative z-10">
-        <div className="text-center mb-10 md:mb-12">
+      <div className="container mx-auto max-w-[1120px] relative z-10">
+        <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
             Client portal
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+          <h2 className="font-bold text-white mb-3">
             Your <span className="text-gradient">client portal</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto">
+          <p className="text-brand-mist max-w-2xl mx-auto text-base">
             Approve designs, see your content calendar and find your files, in one place.
           </p>
         </div>

@@ -114,7 +114,7 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
 
   if (cleanPath === '/') {
     return {
-      title: 'AdGet Advertising | Digital Marketing, Branding & Social Media Agency',
+      title: 'AdGet Advertising | Digital Marketing & Branding Agency',
       description:
         'Social media marketing, performance marketing, branding, websites, and full account management for brands that want to be remembered.',
       canonicalPath: '/',

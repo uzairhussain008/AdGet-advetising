@@ -240,16 +240,16 @@ const PackagesSection: React.FC = () => {
   };
 
   return (
-    <section id="pricing" className="py-12 md:py-14 px-4 bg-brand-abyss relative overflow-hidden">
+    <section id="pricing" className="py-[56px] md:py-[88px] px-4 bg-brand-abyss relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-brand-cobalt/10 via-transparent to-brand-cyan/5 pointer-events-none" />
 
-      <div className="container mx-auto max-w-6xl relative z-10">
+      <div className="container mx-auto max-w-[1120px] relative z-10">
         {/* Compact Header + Segmented Switch */}
         <div className="text-center mb-6">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
             Pricing &amp; plans
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+          <h2 className="font-bold text-white mb-4">
             Pick how you want to <span className="text-gradient">work</span>
           </h2>
 
@@ -370,7 +370,7 @@ const PackagesSection: React.FC = () => {
                       >
                         <Check
                           size={14}
-                          className="text-emerald-400 mt-1 shrink-0"
+                          className="text-[#2BE38B] mt-1 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -406,7 +406,7 @@ const PackagesSection: React.FC = () => {
                     aria-hidden="true"
                     className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                       includeMetaAds
-                        ? 'bg-emerald-500 border-emerald-500 text-brand-abyss'
+                        ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
                         : 'border-brand-mist/60 bg-transparent'
                     }`}
                   >
@@ -437,7 +437,7 @@ const PackagesSection: React.FC = () => {
                       aria-hidden="true"
                       className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                         extraReels > 0
-                          ? 'bg-emerald-500 border-emerald-500 text-brand-abyss'
+                          ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
                           : 'border-brand-mist/60 bg-transparent'
                       }`}
                     >
@@ -494,7 +494,7 @@ const PackagesSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openModal('monthly')}
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
                 >
                   Get started
                 </button>
@@ -502,7 +502,7 @@ const PackagesSection: React.FC = () => {
                   href={askQuestionHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-2 py-2 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-sm font-medium text-white hover:text-brand-cyan transition-colors whitespace-nowrap"
                 >
                   <MessageCircle size={15} aria-hidden="true" />
                   <span>Ask a question</span>
@@ -560,7 +560,7 @@ const PackagesSection: React.FC = () => {
                         aria-hidden="true"
                         className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                           isChecked
-                            ? 'bg-emerald-500 border-emerald-500 text-brand-abyss'
+                            ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
                             : 'border-brand-mist/60 bg-transparent'
                         }`}
                       >
@@ -590,7 +590,7 @@ const PackagesSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openModal('one-time')}
-                className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
               >
                 Get a quote
               </button>
@@ -690,7 +690,7 @@ const PackagesSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setHasContinued(true)}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm px-4 py-3 transition-colors"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-4 py-3 transition-colors"
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 <span>WhatsApp</span>

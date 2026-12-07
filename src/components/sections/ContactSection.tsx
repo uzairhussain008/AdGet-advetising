@@ -133,24 +133,116 @@ const ContactSection = () => {
   return (
     <section id="contact" className="section-padding bg-brand-navy/40 border-t border-brand-cyan/10">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
             Contact us
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+          <h2 className="font-bold mb-3 text-white">
             Get in <span className="text-gradient">touch</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto">
+          <p className="text-brand-mist max-w-2xl mx-auto text-base">
             Have a project in mind? Reach out and let&apos;s discuss how we can help your brand stand out.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div className="glass-card p-8 rounded-2xl">
-            <h3 className="text-2xl font-bold mb-6 text-white">Send us a message</h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left column: Info (WhatsApp, Email, Social icons) */}
+          <div className="lg:col-span-5 space-y-5">
+            <div>
+              <h3 className="text-xl font-bold mb-2 text-white">Connect with us</h3>
+              <p className="text-sm text-brand-mist mb-4 leading-relaxed">
+                Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
+              </p>
+
+              <div className="space-y-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 glass-card p-3.5 rounded-2xl group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#2BE38B]/15 border border-[#2BE38B]/30 flex items-center justify-center text-[#2BE38B] group-hover:bg-[#2BE38B] group-hover:text-[#04152A] transition-colors shrink-0">
+                    <Phone size={18} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-white">WhatsApp</h4>
+                    <p className="text-sm text-brand-mist truncate">{WHATSAPP_DISPLAY}</p>
+                  </div>
+                </a>
+
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-3.5 glass-card p-3.5 rounded-2xl group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors shrink-0">
+                    <Mail size={18} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-white">Email</h4>
+                    <p className="text-sm text-brand-mist truncate">{CONTACT_EMAIL}</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-medium tracking-wider text-brand-cyan mb-2.5">
+                Social channels
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {allSocialLinks.map((social) =>
+                  social.href ? (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.ariaLabel}
+                      className="glass-card px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 text-white hover:border-brand-cyan/50 transition-colors"
+                    >
+                      <SocialIcon name={social.name} size={15} className="text-brand-cyan" />
+                      <span className="text-xs font-medium">{social.name}</span>
+                    </a>
+                  ) : (
+                    <Tooltip key={social.name} text="Link coming soon">
+                      <span
+                        tabIndex={0}
+                        role="img"
+                        aria-label={`${social.name}: Link coming soon`}
+                        className="glass-card px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 text-brand-mist/60 border border-white/10 cursor-not-allowed"
+                      >
+                        <SocialIcon name={social.name} size={15} className="text-brand-mist/50" />
+                        <span className="text-xs font-medium">{social.name}</span>
+                      </span>
+                    </Tooltip>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="glass-card p-5 rounded-2xl border border-brand-cyan/25">
+              <h3 className="text-base font-bold text-white mb-1.5">Ready to grow your brand?</h3>
+              <p className="text-brand-mist mb-3.5 text-sm">
+                Start a conversation with our team about your next campaign, website, or social media plan.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2 transition-colors"
+              >
+                <MessageCircle size={15} aria-hidden="true" />
+                <span>Let&apos;s talk</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right column: Compact form with 44px inputs */}
+          <div className="lg:col-span-7 glass-card p-5 md:p-6 rounded-2xl">
+            <h3 className="text-xl font-bold mb-4 text-white">Send us a message</h3>
 
             <form onSubmit={handleSubmit} noValidate>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <div className="sr-only" aria-hidden="true">
                   <Label htmlFor="contact-website">Company Website</Label>
                   <Input
@@ -164,40 +256,48 @@ const ContactSection = () => {
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="name" className="text-white">Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <Label htmlFor="name" className="text-xs font-medium text-white">
+                      Name
+                    </Label>
+                    <Input
+                      id="name"
+                      name="name"
+                      placeholder="Your name"
+                      className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="email" className="text-xs font-medium text-white">
+                      Email
+                    </Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="Your email"
+                      className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <Label htmlFor="email" className="text-white">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Your email"
-                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="subject" className="text-white">Subject</Label>
+                  <Label htmlFor="subject" className="text-xs font-medium text-white">
+                    Subject
+                  </Label>
                   <Input
                     id="subject"
                     name="subject"
                     placeholder="What's this about?"
-                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
+                    className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                     value={formData.subject}
                     onChange={handleChange}
                     required
@@ -205,12 +305,14 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="message" className="text-white">Message</Label>
+                  <Label htmlFor="message" className="text-xs font-medium text-white">
+                    Message
+                  </Label>
                   <Textarea
                     id="message"
                     name="message"
                     placeholder="Tell us about your project..."
-                    className="mt-1.5 bg-brand-abyss/80 border-brand-cyan/25 text-white placeholder:text-brand-mist/60 focus:border-brand-cyan min-h-[120px]"
+                    className="mt-1 bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan min-h-[100px]"
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -230,7 +332,7 @@ const ContactSection = () => {
                 {status.type === 'success' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-sm text-emerald-200"
+                    className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-sm text-emerald-200"
                   >
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{status.message}</span>
@@ -240,7 +342,7 @@ const ContactSection = () => {
                 {status.type === 'mailto' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-brand-cyan/15 border border-brand-cyan/35 text-sm text-white"
+                    className="flex items-start gap-2.5 p-3 rounded-lg bg-brand-cyan/15 border border-brand-cyan/35 text-sm text-white"
                   >
                     <Info size={18} className="mt-0.5 shrink-0 text-brand-cyan" aria-hidden="true" />
                     <div className="space-y-1">
@@ -255,7 +357,7 @@ const ContactSection = () => {
                 {status.type === 'error' && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200"
+                    className="flex items-start gap-2.5 p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200"
                   >
                     <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{status.message}</span>
@@ -265,102 +367,12 @@ const ContactSection = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold py-6"
+                  className="w-full h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm"
                 >
                   {isSubmitting ? 'Sending...' : FORM_ENDPOINT.trim() ? 'Send message' : 'Open prefilled email'}
                 </Button>
               </div>
             </form>
-          </div>
-
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-4 text-white">Connect with us</h3>
-              <p className="text-brand-mist mb-6">
-                Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
-              </p>
-
-              <div className="space-y-4">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 glass-card p-4 rounded-xl group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors">
-                    <Phone size={20} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white">WhatsApp</h4>
-                    <p className="text-brand-mist">{WHATSAPP_DISPLAY}</p>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-4 glass-card p-4 rounded-xl group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors">
-                    <Mail size={20} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white">Email</h4>
-                    <p className="text-brand-mist">{CONTACT_EMAIL}</p>
-                  </div>
-                </a>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-sm font-medium tracking-wider text-brand-cyan mb-3">
-                  Social channels
-                </h4>
-                <div className="flex flex-wrap gap-3">
-                  {allSocialLinks.map((social) =>
-                    social.href ? (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={social.ariaLabel}
-                        className="glass-card px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-white hover:border-brand-cyan/50 transition-colors"
-                      >
-                        <SocialIcon name={social.name} size={18} className="text-brand-cyan" />
-                        <span className="text-sm font-medium">{social.name}</span>
-                      </a>
-                    ) : (
-                      <Tooltip key={social.name} text="Link coming soon">
-                        <span
-                          tabIndex={0}
-                          role="img"
-                          aria-label={`${social.name}: Link coming soon`}
-                          className="glass-card px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-brand-mist/60 border border-white/10 cursor-not-allowed"
-                        >
-                          <SocialIcon name={social.name} size={18} className="text-brand-mist/50" />
-                          <span className="text-sm font-medium">{social.name}</span>
-                        </span>
-                      </Tooltip>
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl border border-brand-cyan/25">
-              <h3 className="text-lg font-bold text-white mb-2">Ready to grow your brand?</h3>
-              <p className="text-brand-mist mb-4 text-sm">
-                Start a conversation with our team about your next campaign, website, or social media plan.
-              </p>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2.5 transition-colors"
-              >
-                <MessageCircle size={16} aria-hidden="true" />
-                <span>Let&apos;s talk</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
