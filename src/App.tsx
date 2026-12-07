@@ -12,18 +12,14 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFound from './pages/NotFound';
 
-const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 const NewDashboard = lazy(() => import('./pages/dashboard/NewDashboard'));
+const PortalCalendarPage = lazy(() => import('./pages/dashboard/PortalCalendarPage'));
 const FileUploadPage = lazy(() => import('./pages/dashboard/FileUploadPage'));
-const UpgradePage = lazy(() => import('./pages/dashboard/UpgradePage'));
-const ProjectDetailsPage = lazy(() => import('./pages/dashboard/ProjectDetailsPage'));
-const FeedbackDetailsPage = lazy(() => import('./pages/dashboard/FeedbackDetailsPage'));
-const CalendarEventPage = lazy(() => import('./pages/dashboard/CalendarEventPage'));
 
 const queryClient = new QueryClient();
 
 const RouteFallback = () => (
-  <div className="min-h-screen bg-dark flex items-center justify-center text-gray-300">
+  <div className="min-h-screen bg-brand-abyss flex items-center justify-center text-brand-mist">
     <span className="text-sm tracking-wide">Loading...</span>
   </div>
 );
@@ -43,24 +39,8 @@ export const AppShell: React.FC = () => {
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/dashboard" element={<NewDashboard />} />
-          <Route path="/dashboard/classic" element={<Dashboard />} />
+          <Route path="/dashboard/calendar" element={<PortalCalendarPage />} />
           <Route path="/dashboard/files" element={<FileUploadPage />} />
-          <Route path="/dashboard/feedback" element={<NewDashboard />} />
-          <Route path="/dashboard/calendar" element={<NewDashboard />} />
-          <Route path="/dashboard/notifications" element={<NewDashboard />} />
-          <Route path="/dashboard/contact" element={<NewDashboard />} />
-          <Route path="/dashboard/team" element={<NewDashboard />} />
-          <Route path="/dashboard/help" element={<NewDashboard />} />
-          <Route path="/dashboard/chat" element={<NewDashboard />} />
-          <Route path="/dashboard/analytics" element={<NewDashboard />} />
-          <Route path="/dashboard/video" element={<NewDashboard />} />
-          <Route path="/dashboard/assets" element={<NewDashboard />} />
-          <Route path="/dashboard/projects" element={<NewDashboard />} />
-          <Route path="/dashboard/projects/:projectId" element={<ProjectDetailsPage />} />
-          <Route path="/dashboard/feedback/:feedbackId" element={<FeedbackDetailsPage />} />
-          <Route path="/dashboard/calendar/:eventId" element={<CalendarEventPage />} />
-          <Route path="/dashboard/upgrade" element={<UpgradePage />} />
-          <Route path="/dashboard/settings" element={<NewDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

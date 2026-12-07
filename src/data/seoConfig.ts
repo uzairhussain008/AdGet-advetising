@@ -163,12 +163,36 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     };
   }
 
-  if (cleanPath.startsWith('/dashboard')) {
+  if (cleanPath === '/dashboard') {
     return {
-      title: 'Client Portal Demo | AdGet Advertising',
+      title: 'This Month — Client Portal Preview | AdGet',
       description:
-        'Interactive demo preview of the AdGet Advertising client portal layout for tracking projects, files, and content schedules.',
-      canonicalPath: withTrailingSlash(cleanPath),
+        'Static demo preview of the upcoming AdGet Advertising Client portal (coming soon) to review designs, share files, and see the content calendar.',
+      canonicalPath: '/dashboard/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
+  if (cleanPath === '/dashboard/calendar') {
+    return {
+      title: 'Calendar — Client Portal Preview | AdGet',
+      description:
+        'Static demo calendar view inside the AdGet Advertising Client portal preview.',
+      canonicalPath: '/dashboard/calendar/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
+  if (cleanPath === '/dashboard/files') {
+    return {
+      title: 'Files — Client Portal Preview | AdGet',
+      description:
+        'Static demo shared files view inside the AdGet Advertising Client portal preview.',
+      canonicalPath: '/dashboard/files/',
       ogType: 'website',
       noindex: true,
       jsonLd: [buildOrganizationSchema(siteUrl)],

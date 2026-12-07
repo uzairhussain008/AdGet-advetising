@@ -3,7 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
-const routes = [
+const sitemapRoutes = [
   '/',
   '/services/social-media/',
   '/services/video/',
@@ -13,6 +13,13 @@ const routes = [
   '/services/meta-ads/',
   '/privacy/',
   '/terms/',
+];
+
+const routes = [
+  ...sitemapRoutes,
+  '/dashboard/',
+  '/dashboard/calendar/',
+  '/dashboard/files/',
 ];
 
 async function prerender() {
@@ -63,12 +70,12 @@ async function prerender() {
     console.log(`Prerendered ${route} -> ${path.relative(rootDir, targetFile)}`);
   }
 
-  // Keep dist/sitemap.xml and dist/robots.txt synced to SITE_URL with trailing-slash final 200 URLs
+  // Keep dist/sitemap.xml and dist/robots.txt synced to SITE_URL with trailing-slash public 200 URLs only (/dashboard excluded)
   const lastmod = new Date().toISOString().slice(0, 10);
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...routes.map((route) => {
+    ...sitemapRoutes.map((route) => {
       const loc = `${siteOrigin}${route}`;
       const priority = route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4';
       const changefreq = route === '/' ? 'weekly' : 'monthly';
