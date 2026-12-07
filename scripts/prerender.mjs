@@ -21,6 +21,7 @@ const routes = [
   '/dashboard/login/',
   '/dashboard/calendar/',
   '/dashboard/files/',
+  '/dashboard/account/',
   '/dashboard/admin/',
 ];
 

@@ -18,10 +18,10 @@ const FeaturesList: React.FC<FeaturesListProps> = ({ features, showButtons = tru
       {showButtons && (
         <div className="flex flex-wrap gap-4 mt-8">
           <Link
-            to="/dashboard/"
+            to="/dashboard/login/"
             className="px-6 py-3 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold transition-colors"
           >
-            Open Client portal (preview)
+            Open client portal
           </Link>
         </div>
       )}

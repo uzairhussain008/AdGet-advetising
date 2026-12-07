@@ -1,12 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, FileSpreadsheet, FolderOpen, MessageCircle } from 'lucide-react';
+import { ExternalLink, FileSpreadsheet, FolderOpen } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
+import {
+  PortalGhostSampleCard,
+  PortalNeedHelpCard,
+} from '@/components/dashboard/PortalNeedHelpCard';
 import {
   demoFileMonths,
   demoMonthlyReportRow,
   demoPortalProfile,
 } from '@/data/demoPortal';
-import { WHATSAPP_URL } from '@/data/site';
+import { filesSamples } from '@/data/portalSamples';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { sanitizeHref, supabase, type PortalLink } from '@/lib/supabase';
@@ -28,7 +32,7 @@ const formatMonthHeading = (monthValue: string | null): string => {
 };
 
 const FileUploadPage: React.FC = () => {
-  const { isDemoMode, session } = usePortalAuth();
+  const { isDemoMode, session, profile } = usePortalAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [links, setLinks] = useState<PortalLink[]>([]);
@@ -89,38 +93,28 @@ const FileUploadPage: React.FC = () => {
   if (isDemoMode) {
     return (
       <PortalShell>
-        <div className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-cyan/15">
-            <div>
-              <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
-                Shared folders
-              </p>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Files</h1>
-              <p className="text-sm text-brand-mist mt-1">
-                Sample Google Drive links grouped by month. {demoPortalProfile.disclaimer}
-              </p>
-            </div>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="self-start sm:self-center inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)] whitespace-nowrap"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Need help?</span>
-            </a>
+        <div className="space-y-6">
+          <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4">
+            <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
+              Shared folders
+            </p>
+            <h1 className="text-2xl font-extrabold text-white">Files</h1>
+            <p className="text-xs sm:text-sm text-brand-mist mt-1">
+              Google Drive links grouped by month. {demoPortalProfile.disclaimer}
+            </p>
           </div>
 
-          <section aria-label="Monthly report" className="gradient-border-card rounded-2xl p-5 sm:p-6">
+          <section aria-label="Monthly report" className="gradient-border-card rounded-2xl p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan shrink-0">
-                  <FileSpreadsheet size={20} aria-hidden="true" />
+                <div className="w-10 h-10 rounded-xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan shrink-0">
+                  <FileSpreadsheet size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white">{demoMonthlyReportRow.title}</h2>
-                  <p className="text-sm text-brand-mist mt-0.5">{demoMonthlyReportRow.subtitle}</p>
+                  <h2 className="text-base font-bold text-white">{demoMonthlyReportRow.title}</h2>
+                  <p className="text-xs sm:text-sm text-brand-mist mt-0.5">
+                    {demoMonthlyReportRow.subtitle}
+                  </p>
                 </div>
               </div>
 
@@ -128,7 +122,7 @@ const FileUploadPage: React.FC = () => {
                 href={demoMonthlyReportRow.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-brand-cyan/45 bg-brand-abyss/70 hover:bg-brand-navy text-white font-semibold text-sm transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/45 bg-brand-abyss/70 hover:bg-brand-navy text-white font-semibold text-sm transition-colors shrink-0"
               >
                 <span>Open in Google Drive</span>
                 <ExternalLink size={14} className="text-brand-cyan" aria-hidden="true" />
@@ -136,15 +130,15 @@ const FileUploadPage: React.FC = () => {
             </div>
           </section>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             {demoFileMonths.map((group) => (
               <section
                 key={group.id}
                 aria-labelledby={`files-${group.id}`}
                 className="glass-card rounded-2xl border border-brand-cyan/20 overflow-hidden"
               >
-                <div className="px-6 py-4 bg-brand-navy/90 border-b border-brand-cyan/15">
-                  <h2 id={`files-${group.id}`} className="text-lg font-bold text-white">
+                <div className="px-5 py-3.5 bg-brand-navy/90 border-b border-brand-cyan/15">
+                  <h2 id={`files-${group.id}`} className="text-base font-bold text-white">
                     {group.monthLabel}
                   </h2>
                 </div>
@@ -153,16 +147,16 @@ const FileUploadPage: React.FC = () => {
                   {group.files.map((file) => (
                     <div
                       key={file.id}
-                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                     >
                       <div className="flex items-start gap-3">
                         <FolderOpen
-                          size={18}
+                          size={17}
                           className="text-brand-cyan mt-0.5 shrink-0"
                           aria-hidden="true"
                         />
                         <div>
-                          <p className="font-semibold text-white">{file.title}</p>
+                          <p className="font-semibold text-sm text-white">{file.title}</p>
                           <p className="text-xs text-brand-mist mt-0.5">
                             {file.kind} · {file.updatedLabel}
                           </p>
@@ -184,6 +178,11 @@ const FileUploadPage: React.FC = () => {
               </section>
             ))}
           </div>
+
+          <PortalNeedHelpCard
+            clientName={demoPortalProfile.greetingName}
+            plan={demoPortalProfile.planLabel}
+          />
         </div>
       </PortalShell>
     );
@@ -191,51 +190,41 @@ const FileUploadPage: React.FC = () => {
 
   return (
     <PortalShell>
-      <div className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-cyan/15">
-          <div>
-            <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
-              Shared folders
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Files</h1>
-            <p className="text-sm text-brand-mist mt-1">
-              Shared links and reports grouped by month.
-            </p>
-          </div>
-
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start sm:self-center inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)] whitespace-nowrap"
-          >
-            <MessageCircle size={16} aria-hidden="true" />
-            <span>Need help?</span>
-          </a>
+      <div className="space-y-6">
+        <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4">
+          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
+            Shared folders
+          </p>
+          <h1 className="text-2xl font-extrabold text-white">Files</h1>
+          <p className="text-xs sm:text-sm text-brand-mist mt-1">
+            Shared links and reports grouped by month.
+          </p>
         </div>
 
         {loading ? (
-          <div className="space-y-5 animate-pulse" aria-busy="true" aria-label="Loading files">
-            <div className="h-36 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
-            <div className="h-36 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
+          <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading files">
+            <div className="h-32 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
+            <div className="h-32 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
           </div>
         ) : groupedLinks.length === 0 ? (
-          <div className="glass-card rounded-2xl border border-brand-cyan/20 p-8 text-center">
-            <p className="text-base font-semibold text-white">No shared links yet.</p>
-            <p className="text-sm text-brand-mist mt-1">
-              Your shared Google Drive folders and monthly report links will appear here.
-            </p>
+          <div className="space-y-3">
+            <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-center">
+              <p className="text-base font-semibold text-white">No shared links yet.</p>
+            </div>
+            {filesSamples.map((sample) => (
+              <PortalGhostSampleCard key={sample.id} sample={sample} />
+            ))}
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {groupedLinks.map((group) => (
               <section
                 key={group.id}
                 aria-labelledby={`files-${group.id}`}
                 className="glass-card rounded-2xl border border-brand-cyan/20 overflow-hidden"
               >
-                <div className="px-6 py-4 bg-brand-navy/90 border-b border-brand-cyan/15">
-                  <h2 id={`files-${group.id}`} className="text-lg font-bold text-white">
+                <div className="px-5 py-3.5 bg-brand-navy/90 border-b border-brand-cyan/15">
+                  <h2 id={`files-${group.id}`} className="text-base font-bold text-white">
                     {group.monthLabel}
                   </h2>
                 </div>
@@ -246,16 +235,16 @@ const FileUploadPage: React.FC = () => {
                     return (
                       <div
                         key={row.id}
-                        className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                       >
                         <div className="flex items-start gap-3">
                           <FolderOpen
-                            size={18}
+                            size={17}
                             className="text-brand-cyan mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
                           <div>
-                            <p className="font-semibold text-white">{row.label}</p>
+                            <p className="font-semibold text-sm text-white">{row.label}</p>
                           </div>
                         </div>
 
@@ -280,6 +269,8 @@ const FileUploadPage: React.FC = () => {
             ))}
           </div>
         )}
+
+        <PortalNeedHelpCard clientName={profile?.full_name} plan={profile?.plan} />
       </div>
     </PortalShell>
   );

@@ -30,8 +30,7 @@ const PortalLoginPage: React.FC = () => {
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
-      const msg = 'Please enter both your email address and password.';
-      setErrorMsg(msg);
+      setErrorMsg('Please enter both your email address and password.');
       return;
     }
 
@@ -72,8 +71,8 @@ const PortalLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-brand-abyss text-white flex flex-col justify-center px-4 py-12">
-      <div className="w-full max-w-md mx-auto space-y-6">
+    <div className="min-h-screen bg-brand-abyss text-white flex flex-col justify-center px-4 py-10">
+      <div className="w-full max-w-md mx-auto space-y-5">
         <div className="flex items-center justify-between">
           <Link to="/" aria-label={`${BRAND_NAME} home`}>
             <picture>
@@ -83,7 +82,7 @@ const PortalLoginPage: React.FC = () => {
                 alt={BRAND_NAME}
                 width={813}
                 height={329}
-                className="h-9 w-auto"
+                className="h-8 w-auto"
               />
             </picture>
           </Link>
@@ -97,14 +96,14 @@ const PortalLoginPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 sm:p-8 space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-brand-cyan">
-              <Lock size={14} aria-hidden="true" />
-              <span>Client portal</span>
+        <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 sm:p-6 space-y-5">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-cyan">
+              <Lock size={13} aria-hidden="true" />
+              <span>Client login</span>
             </div>
             <h1 className="text-2xl font-extrabold text-white">Sign in to your portal</h1>
-            <p className="text-sm text-brand-mist">
+            <p className="text-xs sm:text-sm text-brand-mist">
               Enter the email and password provided for your AdGet Advertising account.
             </p>
           </div>
@@ -125,9 +124,9 @@ const PortalLoginPage: React.FC = () => {
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
               <div>
-                <label htmlFor="portal-email" className="block text-sm font-medium text-white mb-1.5">
+                <label htmlFor="portal-email" className="block text-xs font-medium text-white mb-1">
                   Email
                 </label>
                 <input
@@ -139,12 +138,15 @@ const PortalLoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full min-h-[44px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-4 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                  className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="portal-password" className="block text-sm font-medium text-white mb-1.5">
+                <label
+                  htmlFor="portal-password"
+                  className="block text-xs font-medium text-white mb-1"
+                >
                   Password
                 </label>
                 <input
@@ -156,16 +158,16 @@ const PortalLoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full min-h-[44px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-4 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                  className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
 
               {errorMsg && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 p-3.5 rounded-xl bg-red-500/15 border border-red-500/35 text-sm text-red-200"
+                  className="flex items-start gap-2 p-3 rounded-xl bg-red-500/15 border border-red-500/35 text-xs sm:text-sm text-red-200"
                 >
-                  <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{errorMsg}</span>
                 </div>
               )}
@@ -173,15 +175,15 @@ const PortalLoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[46px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm px-6 py-3 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
+                className="w-full min-h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm px-6 py-2.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
               >
                 {submitting ? 'Signing in...' : 'Sign in'}
               </button>
             </form>
           )}
 
-          <div className="pt-4 border-t border-brand-cyan/15 text-center">
-            <p className="text-sm text-brand-mist">
+          <div className="pt-3 border-t border-brand-cyan/15 text-center">
+            <p className="text-xs sm:text-sm text-brand-mist">
               Forgot your password?{' '}
               <a
                 href={WHATSAPP_URL}
@@ -189,7 +191,7 @@ const PortalLoginPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-semibold text-brand-cyan hover:text-white transition-colors"
               >
-                <MessageCircle size={14} aria-hidden="true" />
+                <MessageCircle size={13} aria-hidden="true" />
                 <span>Message us on WhatsApp</span>
               </a>
             </p>

@@ -27,8 +27,7 @@ const steps = [
   {
     step: '04',
     title: 'Approve',
-    description:
-      'Review designs, share files, and see the content calendar inside our upcoming Client portal (preview).',
+    description: 'Approve in your client portal.',
     icon: CheckCircle2,
     portalLink: true,
   },
@@ -76,18 +75,12 @@ const HowItWorksSection = () => {
                 </p>
 
                 {item.portalLink && (
-                  <div className="mt-4 pt-3 border-t border-brand-cyan/15 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-brand-mist">Client portal (preview)</span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-brand-cyan">
-                        Coming soon
-                      </span>
-                    </div>
+                  <div className="mt-4 pt-3 border-t border-brand-cyan/15">
                     <Link
-                      to="/dashboard/"
+                      to="/dashboard/login/"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-cyan hover:text-white transition-colors"
                     >
-                      <span>Open Client portal (preview)</span>
+                      <span>Open client portal</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>

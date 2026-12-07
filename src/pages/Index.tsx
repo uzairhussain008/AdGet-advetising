@@ -6,6 +6,7 @@ import ServicesSection from '@/components/sections/ServicesSection';
 import PortfolioSection from '@/components/sections/PortfolioSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import PackagesSection from '@/components/sections/PackagesSection';
+import PortalSection from '@/components/sections/PortalSection';
 import FaqSection from '@/components/sections/FaqSection';
 import BrandPollSection from '@/components/sections/BrandPollSection';
 import ContactSection from '@/components/sections/ContactSection';
@@ -59,6 +60,7 @@ const Index = () => {
         <PortfolioSection />
         <HowItWorksSection />
         <PackagesSection />
+        <PortalSection />
         <FaqSection />
         <BrandPollSection />
         <ContactSection />

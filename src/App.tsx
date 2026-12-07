@@ -17,6 +17,7 @@ const NewDashboard = lazy(() => import('./pages/dashboard/NewDashboard'));
 const PortalLoginPage = lazy(() => import('./pages/dashboard/PortalLoginPage'));
 const PortalCalendarPage = lazy(() => import('./pages/dashboard/PortalCalendarPage'));
 const FileUploadPage = lazy(() => import('./pages/dashboard/FileUploadPage'));
+const PortalAccountPage = lazy(() => import('./pages/dashboard/PortalAccountPage'));
 const PortalAdminPage = lazy(() => import('./pages/dashboard/PortalAdminPage'));
 
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ export const AppShell: React.FC = () => {
           <Route path="/dashboard/login" element={<PortalLoginPage />} />
           <Route path="/dashboard/calendar" element={<PortalCalendarPage />} />
           <Route path="/dashboard/files" element={<FileUploadPage />} />
+          <Route path="/dashboard/account" element={<PortalAccountPage />} />
           <Route path="/dashboard/admin" element={<PortalAdminPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

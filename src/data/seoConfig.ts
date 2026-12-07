@@ -211,6 +211,18 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     };
   }
 
+  if (cleanPath === '/dashboard/account') {
+    return {
+      title: 'Account — Client Portal | AdGet Advertising',
+      description:
+        'View your client portal account details, current plan, and support options.',
+      canonicalPath: '/dashboard/account/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [buildOrganizationSchema(siteUrl)],
+    };
+  }
+
   if (cleanPath === '/dashboard/admin') {
     return {
       title: 'Admin — Client Portal | AdGet Advertising',

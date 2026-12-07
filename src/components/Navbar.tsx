@@ -138,12 +138,28 @@ const Navbar = () => {
                 </li>
               )
             )}
+            <li className="md:hidden pt-2">
+              <Link
+                to="/dashboard/login/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan transition-colors duration-200 text-base font-medium px-6 py-2.5 whitespace-nowrap"
+              >
+                Client login
+              </Link>
+            </li>
           </ul>
         </nav>
 
-        {/* Right slot: empty language switcher container + primary pill + mobile menu button */}
-        <div className="flex items-center gap-3 relative z-50 shrink-0">
+        {/* Right slot: empty language switcher container + Client login ghost link + primary pill + mobile menu button */}
+        <div className="flex items-center gap-2.5 sm:gap-3 relative z-50 shrink-0">
           <div id="language-switcher-slot" className="hidden sm:flex items-center min-w-[1px]" aria-hidden="true" />
+
+          <Link
+            to="/dashboard/login/"
+            className="hidden md:inline-flex items-center justify-center rounded-full border border-brand-cyan/30 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-sm px-4 py-2 transition-colors duration-200 whitespace-nowrap shrink-0"
+          >
+            Client login
+          </Link>
 
           <a
             href={WHATSAPP_URL}

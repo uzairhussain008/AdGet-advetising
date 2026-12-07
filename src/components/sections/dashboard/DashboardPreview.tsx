@@ -12,10 +12,10 @@ const DashboardPreview: React.FC = () => {
             <span className="h-2.5 w-2.5 bg-brand-mist rounded-full" />
           </div>
           <div className="text-xs text-brand-mist font-medium">
-            Client portal (preview)
+            Client portal
           </div>
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-brand-cyan text-xs font-semibold">
-            Coming soon
+            Workspace
           </span>
         </div>
 

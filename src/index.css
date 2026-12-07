@@ -519,6 +519,22 @@
   animation-play-state: paused;
 }
 
+@keyframes portal-chip-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-portal-chip {
+  animation-name: portal-chip-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -533,6 +549,7 @@
   .animate-hero-float-left,
   .animate-hero-float-right,
   .animate-float-slow,
+  .animate-portal-chip,
   .neon-particle,
   .neon-grid-line,
   .circuit-line,
