@@ -7,13 +7,15 @@ import {
   WHATSAPP_URL,
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
-  FOOTER_SERVING_LINE,
 } from '@/data/site';
 import { services } from '@/data/services';
 import SocialIcon from '@/components/SocialIcon';
 import { Tooltip } from '@/components/ui/tooltip';
+import { useI18n } from '@/i18n/useI18n';
 
 const Footer = () => {
+  const { t } = useI18n();
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -25,7 +27,7 @@ const Footer = () => {
     <footer className="bg-brand-navy py-14 border-t border-brand-cyan/15">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
+          <div className="min-w-0">
             <div className="mb-4">
               <picture>
                 <source srcSet="/images/logo-full.webp" type="image/webp" />
@@ -40,12 +42,12 @@ const Footer = () => {
               </picture>
             </div>
             <p className="text-brand-mist mb-3">
-              Helping brands grow through creative impact.
+              {t('footer.tagline')}
             </p>
             <p className="text-sm text-brand-cyan font-medium mb-4">
-              {FOOTER_SERVING_LINE}
+              {t('footer.serving')}
             </p>
-            <div className="flex items-center gap-3 mt-4">
+            <div className="flex flex-wrap items-center gap-3 mt-4">
               {allSocialLinks.map((social) =>
                 social.href ? (
                   <a
@@ -59,11 +61,11 @@ const Footer = () => {
                     <SocialIcon name={social.name} size={16} />
                   </a>
                 ) : (
-                  <Tooltip key={social.name} text="Link coming soon">
+                  <Tooltip key={social.name} text={t('contact.linkComingSoon')}>
                     <span
                       tabIndex={0}
                       role="img"
-                      aria-label={`${social.name}: Link coming soon`}
+                      aria-label={t('contact.socialComingSoonAria', { name: social.name })}
                       className="w-10 h-10 rounded-full bg-brand-abyss/30 border border-white/10 flex items-center justify-center text-brand-mist/50 cursor-not-allowed"
                     >
                       <SocialIcon name={social.name} size={16} />
@@ -74,8 +76,8 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-lg font-bold text-white mb-4">Services</h3>
+          <div className="min-w-0">
+            <h3 className="text-lg font-bold text-white mb-4">{t('footer.servicesHeading')}</h3>
             <ul className="space-y-2.5">
               {services.map((service) => (
                 <li key={service.slug}>
@@ -83,32 +85,32 @@ const Footer = () => {
                     to={service.path}
                     className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
                   >
-                    {service.title}
+                    {t(`services.${service.slug}.title`)}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-lg font-bold text-white mb-4">Connect</h3>
+          <div className="min-w-0">
+            <h3 className="text-lg font-bold text-white mb-4">{t('footer.connectHeading')}</h3>
             <ul className="space-y-2.5">
               <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
+                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
                 >
-                  WhatsApp: {WHATSAPP_DISPLAY}
+                  {t('footer.whatsappPrefix', { number: WHATSAPP_DISPLAY })}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
+                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
                 >
-                  Email: {CONTACT_EMAIL}
+                  {t('footer.emailPrefix', { email: CONTACT_EMAIL })}
                 </a>
               </li>
               {allSocialLinks.map((social) => (
@@ -118,17 +120,17 @@ const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
+                      className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
                     >
                       {social.name}: {social.handle}
                     </a>
                   ) : (
-                    <Tooltip text="Link coming soon">
+                    <Tooltip text={t('contact.linkComingSoon')}>
                       <span
                         tabIndex={0}
                         className="text-brand-mist/60 cursor-not-allowed inline-block"
                       >
-                        {social.name}: Link coming soon
+                        {t('contact.socialComingSoonAria', { name: social.name })}
                       </span>
                     </Tooltip>
                   )}
@@ -137,60 +139,60 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="relative">
+          <div className="relative min-w-0">
             <button
               type="button"
               onClick={scrollToTop}
-              aria-label="Back to top"
-              className="absolute right-0 top-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-brand-cobalt hover:bg-brand-azure text-white"
+              aria-label={t('footer.backToTopAria')}
+              className="absolute end-0 top-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-brand-cobalt hover:bg-brand-azure text-white"
             >
               <ArrowUp size={18} aria-hidden="true" />
             </button>
-            <h3 className="text-lg font-bold text-white mb-4">Quick links</h3>
+            <h3 className="text-lg font-bold text-white mb-4 pe-12">{t('footer.quickLinksHeading')}</h3>
             <ul className="space-y-2.5">
               <li>
                 <Link to="/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Home
+                  {t('footer.links.home')}
                 </Link>
               </li>
               <li>
                 <a href="/#how-it-works" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  How it works
+                  {t('footer.links.howItWorks')}
                 </a>
               </li>
               <li>
                 <a href="/#portfolio" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Work
+                  {t('footer.links.work')}
                 </a>
               </li>
               <li>
                 <a href="/#pricing" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Pricing
+                  {t('footer.links.pricing')}
                 </a>
               </li>
               <li>
                 <a href="/#faq" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  FAQ
+                  {t('footer.links.faq')}
                 </a>
               </li>
               <li>
                 <a href="/#contact" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Contact
+                  {t('footer.links.contact')}
                 </a>
               </li>
               <li>
                 <Link to="/privacy/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Privacy policy
+                  {t('footer.links.privacy')}
                 </Link>
               </li>
               <li>
                 <Link to="/terms/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
-                  Terms of service
+                  {t('footer.links.terms')}
                 </Link>
               </li>
             </ul>
             <p className="text-brand-mist mt-8 text-sm">
-              © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
+              {t('footer.copyright', { year: String(new Date().getFullYear()), brand: BRAND_NAME })}
             </p>
           </div>
         </div>

@@ -21,6 +21,7 @@ import {
   type PortfolioItem,
 } from '@/data/portfolio';
 import { SHOW_PORTFOLIO_SAMPLES, WHATSAPP_NUMBER, socials } from '@/data/site';
+import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/supabase';
 
 interface DisplayPortfolioItem extends PortfolioItem {
@@ -45,6 +46,16 @@ const categoryIcons: Record<PortfolioCategory, React.ReactNode> = {
   Websites: <Globe size={32} className="text-brand-cyan" aria-hidden="true" />,
   'Ad creatives': <Megaphone size={32} className="text-brand-cyan" aria-hidden="true" />,
   SEO: <Search size={32} className="text-brand-cyan" aria-hidden="true" />,
+};
+
+const categoryTabKeyMap: Record<'All' | PortfolioCategory, string> = {
+  All: 'portfolio.tabs.all',
+  'Social media': 'portfolio.tabs.socialMedia',
+  'Reels & video': 'portfolio.tabs.reelsVideo',
+  Branding: 'portfolio.tabs.branding',
+  Websites: 'portfolio.tabs.websites',
+  'Ad creatives': 'portfolio.tabs.adCreatives',
+  SEO: 'portfolio.tabs.seo',
 };
 
 const samplePortfolioItems: DisplayPortfolioItem[] = [
@@ -172,61 +183,6 @@ const getVideoEmbedSrc = (rawUrl: string): { isMp4: boolean; embedSrc: string | 
   }
 };
 
-const buildSlidesForItem = (item: DisplayPortfolioItem): MediaSlide[] => {
-  if (item.isSample) {
-    return [
-      {
-        type: 'sample',
-        alt: item.title,
-        gradient: item.sampleGradient,
-        category: item.category,
-      },
-    ];
-  }
-
-  const slides: MediaSlide[] = [];
-
-  if (item.video) {
-    const { isMp4, embedSrc } = getVideoEmbedSrc(item.video);
-    if (embedSrc) {
-      slides.push({
-        type: 'video',
-        src: embedSrc,
-        isMp4,
-        embedSrc,
-        alt: `${item.title} video`,
-        category: item.category,
-      });
-    }
-  }
-
-  const rawImages = [item.cover, ...(item.gallery ?? [])];
-  const seen = new Set<string>();
-  rawImages.forEach((rawPath, index) => {
-    const safeSrc = sanitizeHref(rawPath);
-    if (safeSrc && !seen.has(safeSrc)) {
-      seen.add(safeSrc);
-      slides.push({
-        type: 'image',
-        src: safeSrc,
-        alt: `${item.title} — image ${index + 1}`,
-        category: item.category,
-      });
-    }
-  });
-
-  if (slides.length === 0) {
-    slides.push({
-      type: 'sample',
-      alt: item.title,
-      gradient: 'from-[#061F35] via-[#0B3760] to-[#075AA1]',
-      category: item.category,
-    });
-  }
-
-  return slides;
-};
-
 const defaultDisplayItems: DisplayPortfolioItem[] =
   portfolioItems.length > 0
     ? portfolioItems
@@ -235,6 +191,8 @@ const defaultDisplayItems: DisplayPortfolioItem[] =
       : [];
 
 const PortfolioSection: React.FC = () => {
+  const { t, lang } = useI18n();
+  const isRtl = lang === 'ar';
   const displayItems = defaultDisplayItems;
 
   const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
@@ -245,6 +203,23 @@ const PortfolioSection: React.FC = () => {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+
+  const getItemTitle = useCallback(
+    (item: DisplayPortfolioItem) =>
+      item.isSample ? t(`portfolio.samples.${item.id}.title`) : item.title,
+    [t]
+  );
+
+  const getItemDescription = useCallback(
+    (item: DisplayPortfolioItem) =>
+      item.isSample ? t('portfolio.modal.sampleNote') : item.description,
+    [t]
+  );
+
+  const getCategoryLabel = useCallback(
+    (cat: 'All' | PortfolioCategory) => t(categoryTabKeyMap[cat]),
+    [t]
+  );
 
   const populatedCategories = useMemo(
     () =>
@@ -273,10 +248,66 @@ const PortfolioSection: React.FC = () => {
 
   const hasMoreOnAll = activeCategory === 'All' && filteredItems.length > 8 && !showAll;
 
-  const slides = useMemo(
-    () => (selectedItem ? buildSlidesForItem(selectedItem) : []),
-    [selectedItem]
-  );
+  const slides = useMemo<MediaSlide[]>(() => {
+    if (!selectedItem) return [];
+    const resolvedTitle = getItemTitle(selectedItem);
+
+    if (selectedItem.isSample) {
+      return [
+        {
+          type: 'sample',
+          alt: resolvedTitle,
+          gradient: selectedItem.sampleGradient,
+          category: selectedItem.category,
+        },
+      ];
+    }
+
+    const built: MediaSlide[] = [];
+
+    if (selectedItem.video) {
+      const { isMp4, embedSrc } = getVideoEmbedSrc(selectedItem.video);
+      if (embedSrc) {
+        built.push({
+          type: 'video',
+          src: embedSrc,
+          isMp4,
+          embedSrc,
+          alt: t('portfolio.modal.videoLabel', { title: resolvedTitle }),
+          category: selectedItem.category,
+        });
+      }
+    }
+
+    const rawImages = [selectedItem.cover, ...(selectedItem.gallery ?? [])];
+    const seen = new Set<string>();
+    rawImages.forEach((rawPath, index) => {
+      const safeSrc = sanitizeHref(rawPath);
+      if (safeSrc && !seen.has(safeSrc)) {
+        seen.add(safeSrc);
+        built.push({
+          type: 'image',
+          src: safeSrc,
+          alt: t('portfolio.modal.imageLabel', {
+            title: resolvedTitle,
+            index: String(index + 1),
+          }),
+          category: selectedItem.category,
+        });
+      }
+    });
+
+    if (built.length === 0) {
+      built.push({
+        type: 'sample',
+        alt: resolvedTitle,
+        gradient: 'from-[#061F35] via-[#0B3760] to-[#075AA1]',
+        category: selectedItem.category,
+      });
+    }
+
+    return built;
+  }, [selectedItem, getItemTitle, t]);
 
   const openModal = (item: DisplayPortfolioItem, trigger: HTMLButtonElement) => {
     lastTriggerRef.current = trigger;
@@ -327,13 +358,21 @@ const PortfolioSection: React.FC = () => {
 
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        goPrevSlide();
+        if (isRtl) {
+          goNextSlide();
+        } else {
+          goPrevSlide();
+        }
         return;
       }
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        goNextSlide();
+        if (isRtl) {
+          goPrevSlide();
+        } else {
+          goNextSlide();
+        }
         return;
       }
 
@@ -364,7 +403,7 @@ const PortfolioSection: React.FC = () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedItem, closeModal, goPrevSlide, goNextSlide]);
+  }, [selectedItem, closeModal, goPrevSlide, goNextSlide, isRtl]);
 
   if (displayItems.length === 0) {
     return null;
@@ -373,9 +412,11 @@ const PortfolioSection: React.FC = () => {
   const behanceUrl = sanitizeHref(socials.behance);
   const currentSlide = slides[activeSlideIndex] ?? slides[0];
   const safeSelectedLink = selectedItem?.link ? sanitizeHref(selectedItem.link) : null;
+  const selectedTitle = selectedItem ? getItemTitle(selectedItem) : '';
+  const selectedDescription = selectedItem ? getItemDescription(selectedItem) : undefined;
   const selectedWhatsAppHref = selectedItem
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        `Hi AdGet Advertising, I'd like to get something like "${selectedItem.title}".`
+        t('portfolio.modal.whatsappSimilar', { title: selectedTitle })
       )}`
     : '';
 
@@ -390,9 +431,17 @@ const PortfolioSection: React.FC = () => {
     touchStartX.current = null;
 
     if (deltaX > 40) {
-      goPrevSlide();
+      if (isRtl) {
+        goNextSlide();
+      } else {
+        goPrevSlide();
+      }
     } else if (deltaX < -40) {
-      goNextSlide();
+      if (isRtl) {
+        goPrevSlide();
+      } else {
+        goNextSlide();
+      }
     }
   };
 
@@ -401,13 +450,14 @@ const PortfolioSection: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
-            Our work
+            {t('portfolio.eyebrow')}
           </p>
           <h2 className="font-bold mb-3 text-white">
-            Selected <span className="text-gradient">portfolio</span>
+            {t('portfolio.titleStart')}{' '}
+            <span className="text-gradient">{t('portfolio.titleAccent')}</span>
           </h2>
           <p className="text-brand-mist max-w-2xl mx-auto text-base">
-            Brand, social media, video, and web projects by AdGet Advertising.
+            {t('portfolio.subtitle')}
           </p>
 
           {filterTabs.length > 1 && (
@@ -415,7 +465,7 @@ const PortfolioSection: React.FC = () => {
               <div
                 className="flex flex-wrap justify-center gap-2.5"
                 role="group"
-                aria-label="Filter portfolio by category"
+                aria-label={t('portfolio.filterAria')}
               >
                 {filterTabs.map((category) => (
                   <button
@@ -432,11 +482,11 @@ const PortfolioSection: React.FC = () => {
                         : 'bg-brand-navy text-white border border-brand-cyan/20 hover:border-brand-cyan/50'
                     }`}
                   >
-                    {category}
+                    {getCategoryLabel(category)}
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-brand-mist">More projects are being added.</p>
+              <p className="text-xs text-brand-mist">{t('portfolio.moreBeingAdded')}</p>
             </div>
           )}
         </div>
@@ -447,13 +497,14 @@ const PortfolioSection: React.FC = () => {
             const safeCover = item.cover ? sanitizeHref(item.cover) : null;
             const hasVideo = Boolean(item.video && sanitizeHref(item.video));
             const galleryCount = item.gallery?.length ?? 0;
+            const itemTitle = getItemTitle(item);
 
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={(e) => openModal(item, e.currentTarget)}
-                className="group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-[16px]"
+                className="group text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-[16px] min-w-0"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-brand-navy border border-brand-cyan/15 group-hover:border-brand-cyan/55 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_24px_rgba(63,214,255,0.2)]">
                   {item.isSample || !safeCover ? (
@@ -469,7 +520,7 @@ const PortfolioSection: React.FC = () => {
                   ) : (
                     <img
                       src={safeCover}
-                      alt={item.title}
+                      alt={itemTitle}
                       width={1080}
                       height={1350}
                       loading="lazy"
@@ -479,15 +530,15 @@ const PortfolioSection: React.FC = () => {
 
                   {hasVideo ? (
                     <span
-                      aria-label="Contains video"
-                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-brand-abyss/80 border border-brand-cyan/40 text-brand-cyan flex items-center justify-center backdrop-blur-sm"
+                      aria-label={t('portfolio.containsVideo')}
+                      className="absolute top-2.5 end-2.5 w-8 h-8 rounded-full bg-brand-abyss/80 border border-brand-cyan/40 text-brand-cyan flex items-center justify-center backdrop-blur-sm"
                     >
-                      <Play size={14} className="fill-brand-cyan ml-0.5" aria-hidden="true" />
+                      <Play size={14} className="fill-brand-cyan ms-0.5" aria-hidden="true" />
                     </span>
                   ) : galleryCount > 1 ? (
-                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-abyss/80 border border-brand-cyan/35 text-xs font-medium text-white backdrop-blur-sm tabular-nums">
+                    <span className="absolute top-2.5 end-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-abyss/80 border border-brand-cyan/35 text-xs font-medium text-white backdrop-blur-sm tabular-nums">
                       <Layers size={12} className="text-brand-cyan" aria-hidden="true" />
-                      <span>{galleryCount} files</span>
+                      <span>{t('portfolio.filesCount', { count: String(galleryCount) })}</span>
                     </span>
                   ) : null}
                 </div>
@@ -495,11 +546,11 @@ const PortfolioSection: React.FC = () => {
                 {/* Caption under the cover */}
                 <div className="pt-2.5 px-0.5 space-y-1.5">
                   <h3 className="text-sm sm:text-base font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
-                    {item.title}
+                    {itemTitle}
                   </h3>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-navy border border-brand-cyan/25 text-[11px] font-medium text-brand-cyan">
-                      {item.category}
+                      {getCategoryLabel(item.category)}
                     </span>
                   </div>
                 </div>
@@ -516,7 +567,7 @@ const PortfolioSection: React.FC = () => {
               onClick={() => setShowAll(true)}
               className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-brand-navy border border-brand-cyan/35 hover:border-brand-cyan text-white text-sm font-semibold transition-colors"
             >
-              Show more ({filteredItems.length - 8} more)
+              {t('portfolio.showMore', { count: String(filteredItems.length - 8) })}
             </button>
           </div>
         )}
@@ -530,8 +581,8 @@ const PortfolioSection: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white font-semibold text-sm transition-colors shadow-[0_0_20px_rgba(7,90,161,0.35)]"
             >
-              <span>More work on Behance</span>
-              <ExternalLink size={15} aria-hidden="true" />
+              <span>{t('portfolio.moreOnBehance')}</span>
+              <ExternalLink size={15} className="rtl:-scale-x-100" aria-hidden="true" />
             </a>
           </div>
         )}
@@ -555,15 +606,15 @@ const PortfolioSection: React.FC = () => {
             <button
               type="button"
               onClick={closeModal}
-              aria-label="Close project viewer"
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-9 h-9 rounded-full bg-brand-abyss/90 border border-brand-cyan/30 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
+              aria-label={t('portfolio.modal.closeAria')}
+              className="absolute top-3 end-3 sm:top-4 sm:end-4 z-20 w-9 h-9 rounded-full bg-brand-abyss/90 border border-brand-cyan/30 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
             >
               <X size={18} aria-hidden="true" />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
               {/* Media Stage */}
-              <div className="md:col-span-7 space-y-3">
+              <div className="md:col-span-7 space-y-3 min-w-0">
                 <div
                   className="relative aspect-[4/5] max-h-[65vh] w-full overflow-hidden rounded-2xl bg-brand-abyss border border-brand-cyan/20 flex items-center justify-center"
                   onTouchStart={handleTouchStart}
@@ -579,7 +630,7 @@ const PortfolioSection: React.FC = () => {
                         {categoryIcons[currentSlide.category]}
                       </div>
                       <span className="text-xs font-medium text-brand-mist">
-                        Project details will appear here.
+                        {t('portfolio.modal.sampleNote')}
                       </span>
                     </div>
                   ) : currentSlide.type === 'video' ? (
@@ -621,18 +672,18 @@ const PortfolioSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={goPrevSlide}
-                        aria-label="Previous slide"
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
+                        aria-label={t('portfolio.modal.prevSlide')}
+                        className="absolute start-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
                       >
-                        <ChevronLeft size={20} aria-hidden="true" />
+                        <ChevronLeft size={20} className="rtl:rotate-180" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={goNextSlide}
-                        aria-label="Next slide"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
+                        aria-label={t('portfolio.modal.nextSlide')}
+                        className="absolute end-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors"
                       >
-                        <ChevronRight size={20} aria-hidden="true" />
+                        <ChevronRight size={20} className="rtl:rotate-180" aria-hidden="true" />
                       </button>
                     </>
                   )}
@@ -643,7 +694,7 @@ const PortfolioSection: React.FC = () => {
                   <div
                     className="flex items-center gap-2 overflow-x-auto pb-1"
                     role="tablist"
-                    aria-label="Project media thumbnails"
+                    aria-label={t('portfolio.modal.thumbnailsAria')}
                   >
                     {slides.map((slide, idx) => {
                       const isActive = idx === activeSlideIndex;
@@ -653,7 +704,7 @@ const PortfolioSection: React.FC = () => {
                           type="button"
                           role="tab"
                           aria-selected={isActive}
-                          aria-label={`View slide ${idx + 1}`}
+                          aria-label={t('portfolio.modal.viewSlide', { index: String(idx + 1) })}
                           onClick={() => setActiveSlideIndex(idx)}
                           className={`relative w-14 h-16 rounded-lg overflow-hidden border shrink-0 transition-all ${
                             isActive
@@ -683,10 +734,10 @@ const PortfolioSection: React.FC = () => {
               </div>
 
               {/* Project Details */}
-              <div className="md:col-span-5 space-y-4 pt-1 pr-6 md:pr-0">
+              <div className="md:col-span-5 space-y-4 pt-1 pe-6 md:pe-0 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-abyss border border-brand-cyan/30 text-xs font-medium text-brand-cyan">
-                    {selectedItem.category}
+                    {getCategoryLabel(selectedItem.category)}
                   </span>
                   {selectedItem.year && (
                     <span className="text-xs text-brand-mist tabular-nums">
@@ -699,16 +750,18 @@ const PortfolioSection: React.FC = () => {
                   id="portfolio-modal-title"
                   className="text-xl sm:text-2xl font-bold text-white leading-snug"
                 >
-                  {selectedItem.title}
+                  {selectedTitle}
                 </h3>
 
                 {selectedItem.client && (
-                  <p className="text-xs text-brand-mist">Client: {selectedItem.client}</p>
+                  <p className="text-xs text-brand-mist">
+                    {t('portfolio.modal.clientPrefix', { client: selectedItem.client })}
+                  </p>
                 )}
 
-                {selectedItem.description && (
+                {selectedDescription && (
                   <p className="text-sm text-brand-mist leading-relaxed">
-                    {selectedItem.description}
+                    {selectedDescription}
                   </p>
                 )}
 
@@ -730,10 +783,10 @@ const PortfolioSection: React.FC = () => {
                     href={selectedWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors text-center"
                   >
-                    <MessageCircle size={16} aria-hidden="true" />
-                    <span>Get something like this</span>
+                    <MessageCircle size={16} className="shrink-0" aria-hidden="true" />
+                    <span>{t('portfolio.modal.getSimilar')}</span>
                   </a>
 
                   {safeSelectedLink && (
@@ -743,8 +796,8 @@ const PortfolioSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/35 bg-brand-abyss/70 hover:border-brand-cyan text-white font-semibold text-sm px-5 py-2.5 transition-colors"
                     >
-                      <span>View on Behance</span>
-                      <ExternalLink size={15} aria-hidden="true" />
+                      <span>{t('portfolio.modal.viewOnBehance')}</span>
+                      <ExternalLink size={15} className="rtl:-scale-x-100 shrink-0" aria-hidden="true" />
                     </a>
                   )}
                 </div>

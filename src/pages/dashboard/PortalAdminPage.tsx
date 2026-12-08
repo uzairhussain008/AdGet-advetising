@@ -4,6 +4,7 @@ import PortalShell from '@/components/dashboard/PortalShell';
 import NotFound from '@/pages/NotFound';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
+import { useI18n } from '@/i18n/useI18n';
 import {
   sanitizeHref,
   supabase,
@@ -28,11 +29,10 @@ const itemStatuses: ItemStatus[] = [
 ];
 const webStages: WebsiteStage[] = ['brief', 'design', 'build', 'review', 'live'];
 
-const formatStatusLabel = (status: ItemStatus) => status.replace(/_/g, ' ');
-
 const PortalAdminPage: React.FC = () => {
   const { isDemoMode, loading: authLoading, session, profile } = usePortalAuth();
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const [clientsLoading, setClientsLoading] = useState(false);
   const [clients, setClients] = useState<Profile[]>([]);
@@ -92,14 +92,15 @@ const PortalAdminPage: React.FC = () => {
       setSelectedClientId((prev) => prev || list[0]?.id || '');
     } catch (err) {
       toast({
-        title: 'Could not load clients',
-        description: err instanceof Error ? err.message : 'Unable to fetch client profiles.',
+        title: t('portal.admin.toastClientsErr'),
+        description:
+          err instanceof Error ? err.message : t('portal.admin.toastClientsErrDesc'),
         variant: 'destructive',
       });
     } finally {
       setClientsLoading(false);
     }
-  }, [isAdmin, toast]);
+  }, [isAdmin, toast, t]);
 
   const loadClientDetails = useCallback(
     async (clientId: string) => {
@@ -156,15 +157,16 @@ const PortalAdminPage: React.FC = () => {
         }
       } catch (err) {
         toast({
-          title: 'Could not load client workspace',
-          description: err instanceof Error ? err.message : 'Unable to load selected client data.',
+          title: t('portal.admin.toastWorkspaceErr'),
+          description:
+            err instanceof Error ? err.message : t('portal.admin.toastWorkspaceErrDesc'),
           variant: 'destructive',
         });
       } finally {
         setDetailLoading(false);
       }
     },
-    [isAdmin, toast]
+    [isAdmin, toast, t]
   );
 
   useEffect(() => {
@@ -192,8 +194,8 @@ const PortalAdminPage: React.FC = () => {
     const previewTrimmed = newItemPreviewUrl.trim();
     if (previewTrimmed && !sanitizeHref(previewTrimmed)) {
       toast({
-        title: 'Invalid preview URL',
-        description: 'Use a valid https:// or http:// URL for the preview link.',
+        title: t('portal.admin.toastInvalidPreview'),
+        description: t('portal.admin.toastInvalidPreviewDesc'),
         variant: 'destructive',
       });
       return;
@@ -212,15 +214,18 @@ const PortalAdminPage: React.FC = () => {
       });
 
       if (error) throw error;
-      toast({ title: 'Item added', description: `"${title}" has been added.` });
+      toast({
+        title: t('portal.admin.toastItemAdded'),
+        description: t('portal.admin.toastItemAddedDesc', { title }),
+      });
       setNewItemTitle('');
       setNewItemPreviewUrl('');
       setNewItemScheduledFor('');
       await loadClientDetails(selectedClientId);
     } catch (err) {
       toast({
-        title: 'Could not add item',
-        description: err instanceof Error ? err.message : 'Insert failed.',
+        title: t('portal.admin.toastItemAddErr'),
+        description: err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -235,11 +240,16 @@ const PortalAdminPage: React.FC = () => {
       const { error } = await supabase.from('items').update({ status }).eq('id', itemId);
       if (error) throw error;
       setItems((prev) => prev.map((it) => (it.id === itemId ? { ...it, status } : it)));
-      toast({ title: 'Status updated', description: `Changed to ${formatStatusLabel(status)}.` });
+      toast({
+        title: t('portal.admin.toastStatusUpdated'),
+        description: t('portal.admin.toastStatusUpdatedDesc', {
+          status: t(`portal.statuses.${status}`),
+        }),
+      });
     } catch (err) {
       toast({
-        title: 'Could not update status',
-        description: err instanceof Error ? err.message : 'Update failed.',
+        title: t('portal.admin.toastStatusErr'),
+        description: err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -254,8 +264,8 @@ const PortalAdminPage: React.FC = () => {
     const url = newLinkUrl.trim();
     if (!label || !sanitizeHref(url)) {
       toast({
-        title: 'Check link details',
-        description: 'Provide a label and a valid https:// or http:// URL.',
+        title: t('portal.admin.toastCheckLink'),
+        description: t('portal.admin.toastCheckLinkDesc'),
         variant: 'destructive',
       });
       return;
@@ -271,14 +281,17 @@ const PortalAdminPage: React.FC = () => {
       });
 
       if (error) throw error;
-      toast({ title: 'Link added', description: `"${label}" is now visible to the client.` });
+      toast({
+        title: t('portal.admin.toastLinkAdded'),
+        description: t('portal.admin.toastLinkAddedDesc', { label }),
+      });
       setNewLinkLabel('');
       setNewLinkUrl('');
       await loadClientDetails(selectedClientId);
     } catch (err) {
       toast({
-        title: 'Could not add link',
-        description: err instanceof Error ? err.message : 'Insert failed.',
+        title: t('portal.admin.toastLinkAddErr'),
+        description: err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -301,11 +314,16 @@ const PortalAdminPage: React.FC = () => {
       );
 
       if (error) throw error;
-      toast({ title: 'Website progress saved', description: `Stage set to ${webStage}.` });
+      toast({
+        title: t('portal.admin.toastWebSaved'),
+        description: t('portal.admin.toastWebSavedDesc', {
+          stage: t(`portal.stages.${webStage}`),
+        }),
+      });
     } catch (err) {
       toast({
-        title: 'Could not save website progress',
-        description: err instanceof Error ? err.message : 'Upsert failed.',
+        title: t('portal.admin.toastWebErr'),
+        description: err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -329,12 +347,12 @@ const PortalAdminPage: React.FC = () => {
 
       if (error) throw error;
       setCommentDrafts((prev) => ({ ...prev, [itemId]: '' }));
-      toast({ title: 'Comment posted' });
+      toast({ title: t('portal.admin.toastCommentPosted') });
       await loadClientDetails(selectedClientId);
     } catch (err) {
       toast({
-        title: 'Could not post comment',
-        description: err instanceof Error ? err.message : 'Insert failed.',
+        title: t('portal.admin.toastCommentErr'),
+        description: err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -348,24 +366,29 @@ const PortalAdminPage: React.FC = () => {
     <PortalShell>
       <div className="space-y-8">
         <div className="pb-6 border-b border-brand-cyan/15">
-          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">Admin</p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Client management</h1>
-          <p className="text-sm text-brand-mist mt-1">
-            Add items, update deliverable statuses, manage shared links, set website stage, and respond to comments.
+          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
+            {t('portal.admin.eyebrow')}
           </p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+            {t('portal.admin.title')}
+          </h1>
+          <p className="text-sm text-brand-mist mt-1">{t('portal.admin.subtitle')}</p>
         </div>
 
         {/* Client selector */}
-        <section aria-label="Client list" className="glass-card rounded-2xl border border-brand-cyan/20 p-5">
+        <section
+          aria-label={t('portal.admin.clientsTitle')}
+          className="glass-card rounded-2xl border border-brand-cyan/20 p-5"
+        >
           <div className="flex items-center gap-2 text-sm font-bold text-white mb-4">
             <Users size={16} className="text-brand-cyan" aria-hidden="true" />
-            <span>Clients</span>
+            <span>{t('portal.admin.clientsTitle')}</span>
           </div>
 
           {clientsLoading ? (
             <div className="h-14 rounded-xl bg-brand-abyss/60 animate-pulse" />
           ) : clients.length === 0 ? (
-            <p className="text-sm text-brand-mist">No client profiles found yet.</p>
+            <p className="text-sm text-brand-mist">{t('portal.admin.noClients')}</p>
           ) : (
             <div className="flex flex-wrap gap-2.5">
               {clients.map((client) => {
@@ -382,9 +405,11 @@ const PortalAdminPage: React.FC = () => {
                         : 'bg-brand-abyss/70 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
                     }`}
                   >
-                    <span>{client.full_name || 'Unnamed client'}</span>
+                    <span>{client.full_name || t('portal.admin.unnamedClient')}</span>
                     {client.plan && (
-                      <span className={`ml-2 text-xs ${active ? 'text-brand-abyss/80' : 'text-brand-mist'}`}>
+                      <span
+                        className={`ms-2 text-xs ${active ? 'text-brand-abyss/80' : 'text-brand-mist'}`}
+                      >
                         ({client.plan})
                       </span>
                     )}
@@ -411,21 +436,23 @@ const PortalAdminPage: React.FC = () => {
                     onSubmit={(e) => void handleSaveWebsiteProgress(e)}
                     className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
                   >
-                    <h2 className="text-lg font-bold text-white">Website progress</h2>
+                    <h2 className="text-lg font-bold text-white">
+                      {t('portal.admin.websiteProgress')}
+                    </h2>
 
                     <div>
                       <label htmlFor="admin-web-stage" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Stage
+                        {t('portal.admin.stageLabel')}
                       </label>
                       <select
                         id="admin-web-stage"
                         value={webStage}
                         onChange={(e) => setWebStage(e.target.value as WebsiteStage)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none capitalize"
+                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
                       >
                         {webStages.map((s) => (
                           <option key={s} value={s}>
-                            {s}
+                            {t(`portal.stages.${s}`)}
                           </option>
                         ))}
                       </select>
@@ -433,13 +460,13 @@ const PortalAdminPage: React.FC = () => {
 
                     <div>
                       <label htmlFor="admin-web-note" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Note
+                        {t('portal.admin.noteLabel')}
                       </label>
                       <textarea
                         id="admin-web-note"
                         value={webNote}
                         onChange={(e) => setWebNote(e.target.value)}
-                        placeholder="Optional website milestone note..."
+                        placeholder={t('portal.admin.notePlaceholder')}
                         className="w-full min-h-[76px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                       />
                     </div>
@@ -450,7 +477,9 @@ const PortalAdminPage: React.FC = () => {
                       className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                     >
                       <Save size={15} aria-hidden="true" />
-                      <span>{savingWeb ? 'Saving...' : 'Save website stage'}</span>
+                      <span>
+                        {savingWeb ? t('portal.admin.savingWeb') : t('portal.admin.saveWeb')}
+                      </span>
                     </button>
                   </form>
 
@@ -459,11 +488,13 @@ const PortalAdminPage: React.FC = () => {
                     onSubmit={(e) => void handleAddLink(e)}
                     className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
                   >
-                    <h2 className="text-lg font-bold text-white">Add shared link</h2>
+                    <h2 className="text-lg font-bold text-white">
+                      {t('portal.admin.addLinkTitle')}
+                    </h2>
 
                     <div>
                       <label htmlFor="admin-link-label" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Label
+                        {t('portal.admin.linkLabel')}
                       </label>
                       <input
                         id="admin-link-label"
@@ -471,18 +502,19 @@ const PortalAdminPage: React.FC = () => {
                         required
                         value={newLinkLabel}
                         onChange={(e) => setNewLinkLabel(e.target.value)}
-                        placeholder="Monthly report / Brand Drive folder"
+                        placeholder={t('portal.admin.linkLabelPlaceholder')}
                         className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="admin-link-url" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        URL
+                        {t('portal.admin.urlLabel')}
                       </label>
                       <input
                         id="admin-link-url"
                         type="url"
+                        dir="ltr"
                         required
                         value={newLinkUrl}
                         onChange={(e) => setNewLinkUrl(e.target.value)}
@@ -493,7 +525,7 @@ const PortalAdminPage: React.FC = () => {
 
                     <div>
                       <label htmlFor="admin-link-month" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Month
+                        {t('portal.admin.monthLabel')}
                       </label>
                       <input
                         id="admin-link-month"
@@ -510,7 +542,9 @@ const PortalAdminPage: React.FC = () => {
                       className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                     >
                       <Plus size={15} aria-hidden="true" />
-                      <span>{addingLink ? 'Adding...' : 'Add link'}</span>
+                      <span>
+                        {addingLink ? t('portal.admin.addingLink') : t('portal.admin.addLinkBtn')}
+                      </span>
                     </button>
                   </form>
                 </div>
@@ -521,13 +555,15 @@ const PortalAdminPage: React.FC = () => {
                   className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
                 >
                   <h2 className="text-lg font-bold text-white">
-                    Add item for {selectedClient.full_name || 'client'}
+                    {t('portal.admin.addItemTitle', {
+                      name: selectedClient.full_name || t('portal.admin.clientFallback'),
+                    })}
                   </h2>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
                       <label htmlFor="admin-item-kind" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Kind
+                        {t('portal.admin.kindLabel')}
                       </label>
                       <select
                         id="admin-item-kind"
@@ -537,7 +573,7 @@ const PortalAdminPage: React.FC = () => {
                       >
                         {itemKinds.map((k) => (
                           <option key={k} value={k}>
-                            {k}
+                            {t(`portal.kinds.${k}`)}
                           </option>
                         ))}
                       </select>
@@ -545,7 +581,7 @@ const PortalAdminPage: React.FC = () => {
 
                     <div className="sm:col-span-2">
                       <label htmlFor="admin-item-title" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Title
+                        {t('portal.admin.titleLabel')}
                       </label>
                       <input
                         id="admin-item-title"
@@ -553,14 +589,14 @@ const PortalAdminPage: React.FC = () => {
                         required
                         value={newItemTitle}
                         onChange={(e) => setNewItemTitle(e.target.value)}
-                        placeholder="e.g., Offer carousel post"
+                        placeholder={t('portal.admin.titlePlaceholder')}
                         className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="admin-item-month" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Month
+                        {t('portal.admin.monthLabel')}
                       </label>
                       <input
                         id="admin-item-month"
@@ -573,7 +609,7 @@ const PortalAdminPage: React.FC = () => {
 
                     <div>
                       <label htmlFor="admin-item-scheduled" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Scheduled for
+                        {t('portal.admin.scheduledForLabel')}
                       </label>
                       <input
                         id="admin-item-scheduled"
@@ -586,7 +622,7 @@ const PortalAdminPage: React.FC = () => {
 
                     <div>
                       <label htmlFor="admin-item-status" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Status
+                        {t('portal.admin.statusLabel')}
                       </label>
                       <select
                         id="admin-item-status"
@@ -596,7 +632,7 @@ const PortalAdminPage: React.FC = () => {
                       >
                         {itemStatuses.map((s) => (
                           <option key={s} value={s}>
-                            {formatStatusLabel(s)}
+                            {t(`portal.statuses.${s}`)}
                           </option>
                         ))}
                       </select>
@@ -604,11 +640,12 @@ const PortalAdminPage: React.FC = () => {
 
                     <div className="sm:col-span-2 lg:col-span-3">
                       <label htmlFor="admin-item-preview" className="block text-xs font-medium text-brand-mist mb-1.5">
-                        Preview URL
+                        {t('portal.admin.previewUrlLabel')}
                       </label>
                       <input
                         id="admin-item-preview"
                         type="url"
+                        dir="ltr"
                         value={newItemPreviewUrl}
                         onChange={(e) => setNewItemPreviewUrl(e.target.value)}
                         placeholder="https://drive.google.com/..."
@@ -623,16 +660,20 @@ const PortalAdminPage: React.FC = () => {
                     className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                   >
                     <Plus size={15} aria-hidden="true" />
-                    <span>{addingItem ? 'Adding...' : 'Add item'}</span>
+                    <span>
+                      {addingItem ? t('portal.admin.addingItem') : t('portal.admin.addItemBtn')}
+                    </span>
                   </button>
                 </form>
 
                 {/* Client Items & Comments */}
-                <section aria-label="Client deliverables" className="space-y-4">
-                  <h2 className="text-xl font-bold text-white">Deliverables &amp; comments</h2>
+                <section aria-label={t('portal.admin.deliverablesHeading')} className="space-y-4">
+                  <h2 className="text-xl font-bold text-white">
+                    {t('portal.admin.deliverablesHeading')}
+                  </h2>
                   {items.length === 0 ? (
                     <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
-                      No items created for this client yet.
+                      {t('portal.admin.noItems')}
                     </div>
                   ) : (
                     items.map((item) => {
@@ -645,17 +686,25 @@ const PortalAdminPage: React.FC = () => {
                           className="glass-card rounded-2xl border border-brand-cyan/20 p-5 space-y-4"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
+                            <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2 text-xs text-brand-mist mb-1">
-                                <span className="font-semibold text-brand-cyan">{item.kind}</span>
+                                <span className="font-semibold text-brand-cyan">
+                                  {t(`portal.kinds.${item.kind}`)}
+                                </span>
                                 {item.scheduled_for && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span>Scheduled: {item.scheduled_for}</span>
+                                    <span>
+                                      {t('portal.dashboard.scheduledDate', {
+                                        date: item.scheduled_for,
+                                      })}
+                                    </span>
                                   </>
                                 )}
                               </div>
-                              <h3 className="text-base font-bold text-white">{item.title}</h3>
+                              <h3 className="text-base font-bold text-white break-words">
+                                {item.title}
+                              </h3>
                               {safePreview && (
                                 <a
                                   href={safePreview}
@@ -663,15 +712,15 @@ const PortalAdminPage: React.FC = () => {
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-1 text-xs font-medium text-brand-cyan hover:underline mt-1"
                                 >
-                                  <span>Preview URL</span>
-                                  <ExternalLink size={12} aria-hidden="true" />
+                                  <span>{t('portal.admin.previewUrlLink')}</span>
+                                  <ExternalLink size={12} className="rtl:-scale-x-100" aria-hidden="true" />
                                 </a>
                               )}
                             </div>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 shrink-0">
                               <label htmlFor={`status-${item.id}`} className="sr-only">
-                                Status for {item.title}
+                                {t('portal.admin.statusForAria', { title: item.title })}
                               </label>
                               <select
                                 id={`status-${item.id}`}
@@ -684,7 +733,7 @@ const PortalAdminPage: React.FC = () => {
                               >
                                 {itemStatuses.map((s) => (
                                   <option key={s} value={s}>
-                                    {formatStatusLabel(s)}
+                                    {t(`portal.statuses.${s}`)}
                                   </option>
                                 ))}
                               </select>
@@ -694,15 +743,20 @@ const PortalAdminPage: React.FC = () => {
                           <div className="pt-3 border-t border-brand-cyan/15 space-y-3">
                             <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-cyan">
                               <MessageSquare size={13} aria-hidden="true" />
-                              <span>Comments ({thread.length})</span>
+                              <span>
+                                {t('portal.admin.commentsCount', { count: thread.length })}
+                              </span>
                             </div>
 
                             {thread.length > 0 && (
                               <ul className="space-y-2 bg-brand-abyss/60 rounded-xl p-3 border border-brand-cyan/10">
                                 {thread.map((c) => (
-                                  <li key={c.id} className="text-xs sm:text-sm">
+                                  <li key={c.id} className="text-xs sm:text-sm break-words">
                                     <span className="font-semibold text-white">
-                                      {c.author_id === session?.user?.id ? 'You (Admin)' : 'Client'}:{' '}
+                                      {c.author_id === session?.user?.id
+                                        ? t('portal.admin.youAdmin')
+                                        : t('portal.admin.clientAuthor')}
+                                      :{' '}
                                     </span>
                                     <span className="text-brand-mist">{c.body}</span>
                                   </li>
@@ -723,15 +777,17 @@ const PortalAdminPage: React.FC = () => {
                                     [item.id]: e.target.value,
                                   }))
                                 }
-                                placeholder="Write a comment..."
-                                className="flex-1 min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                                placeholder={t('portal.admin.commentPlaceholder')}
+                                className="flex-1 min-w-0 min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                               />
                               <button
                                 type="submit"
                                 disabled={postingCommentItemId === item.id}
                                 className="min-h-[40px] px-4 py-2 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white text-xs font-semibold transition-colors shrink-0"
                               >
-                                {postingCommentItemId === item.id ? 'Posting...' : 'Post comment'}
+                                {postingCommentItemId === item.id
+                                  ? t('portal.admin.postingComment')
+                                  : t('portal.admin.postCommentBtn')}
                               </button>
                             </form>
                           </div>
@@ -742,11 +798,13 @@ const PortalAdminPage: React.FC = () => {
                 </section>
 
                 {/* Existing Links */}
-                <section aria-label="Client shared links" className="space-y-3">
-                  <h2 className="text-xl font-bold text-white">Shared links</h2>
+                <section aria-label={t('portal.admin.sharedLinksHeading')} className="space-y-3">
+                  <h2 className="text-xl font-bold text-white">
+                    {t('portal.admin.sharedLinksHeading')}
+                  </h2>
                   {links.length === 0 ? (
                     <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
-                      No links added for this client yet.
+                      {t('portal.admin.noLinks')}
                     </div>
                   ) : (
                     <div className="glass-card rounded-2xl border border-brand-cyan/20 divide-y divide-brand-cyan/10 overflow-hidden">
@@ -757,10 +815,14 @@ const PortalAdminPage: React.FC = () => {
                             key={linkRow.id}
                             className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                           >
-                            <div>
-                              <p className="text-sm font-semibold text-white">{linkRow.label}</p>
+                            <div className="min-w-0">
+                              <p className="text-sm font-semibold text-white break-words">
+                                {linkRow.label}
+                              </p>
                               {linkRow.month && (
-                                <p className="text-xs text-brand-mist">Month: {linkRow.month}</p>
+                                <p className="text-xs text-brand-mist">
+                                  {t('portal.admin.monthPrefix', { month: linkRow.month })}
+                                </p>
                               )}
                             </div>
                             {safeUrl && (
@@ -768,10 +830,10 @@ const PortalAdminPage: React.FC = () => {
                                 href={safeUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-cyan hover:underline"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-cyan hover:underline shrink-0"
                               >
-                                <span>Open</span>
-                                <ExternalLink size={12} aria-hidden="true" />
+                                <span>{t('portal.admin.openBtn')}</span>
+                                <ExternalLink size={12} className="rtl:-scale-x-100" aria-hidden="true" />
                               </a>
                             )}
                           </div>

@@ -14,6 +14,8 @@ export interface SocialLinkEntry {
   ariaLabel: string;
 }
 
+export type SocialLink = SocialLinkEntry;
+
 export const allSocialLinks: SocialLinkEntry[] = [
   {
     name: 'Instagram',

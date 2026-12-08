@@ -21,6 +21,16 @@ export const LANGUAGES: LanguageOption[] = [
   { code: 'nl', shortLabel: 'NL', nativeName: 'Nederlands' },
 ];
 
+const INTL_LOCALES: Record<Lang, string> = {
+  en: 'en-US',
+  ar: 'ar-AE',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  nl: 'nl-NL',
+};
+
+export const getIntlLocale = (lang: Lang): string => INTL_LOCALES[lang] ?? 'en-US';
+
 const STORAGE_KEY = 'adget-lang';
 
 const dictionaries: Record<Lang, Record<string, string>> = {

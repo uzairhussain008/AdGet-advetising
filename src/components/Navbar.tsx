@@ -78,7 +78,7 @@ const Navbar = () => {
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-cyan focus:text-brand-abyss focus:rounded-md focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-cyan focus:text-brand-abyss focus:rounded-md focus:font-semibold"
       >
         {t('nav.skipToContent')}
       </a>
@@ -129,7 +129,7 @@ const Navbar = () => {
                       className="hidden md:inline-block text-brand-mist group-hover:text-brand-cyan"
                       aria-hidden="true"
                     />
-                    <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-brand-cyan transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-0.5 start-0 w-0 h-[1.5px] bg-brand-cyan transition-all duration-300 group-hover:w-full" />
                   </a>
 
                   <ul
@@ -163,7 +163,7 @@ const Navbar = () => {
                     className="text-white hover:text-brand-cyan transition-colors duration-200 text-xl md:text-sm font-medium whitespace-nowrap shrink-0 relative group py-1"
                   >
                     {t(item.key)}
-                    <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-brand-cyan transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-0.5 start-0 w-0 h-[1.5px] bg-brand-cyan transition-all duration-300 group-hover:w-full" />
                   </a>
                 </li>
               )

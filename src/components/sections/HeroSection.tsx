@@ -18,7 +18,7 @@ interface HeroCardSpec {
 const heroCards: HeroCardSpec[] = [
   {
     slug: 'social-media',
-    positionStyle: { top: '6%', left: '3%' },
+    positionStyle: { top: '6%', insetInlineStart: '3%' },
     rotate: '-4deg',
     amplitude: '8px',
     duration: '6.2s',
@@ -27,7 +27,7 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'video',
-    positionStyle: { top: '36%', left: '11%' },
+    positionStyle: { top: '36%', insetInlineStart: '11%' },
     rotate: '3deg',
     amplitude: '11px',
     duration: '8.4s',
@@ -36,7 +36,7 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'branding',
-    positionStyle: { top: '64%', left: '2%' },
+    positionStyle: { top: '64%', insetInlineStart: '2%' },
     rotate: '-2deg',
     amplitude: '7px',
     duration: '7.1s',
@@ -45,7 +45,7 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'web-design',
-    positionStyle: { top: '10%', right: '9%' },
+    positionStyle: { top: '10%', insetInlineEnd: '9%' },
     rotate: '4deg',
     amplitude: '10px',
     duration: '7.8s',
@@ -54,7 +54,7 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'seo',
-    positionStyle: { top: '42%', right: '2%' },
+    positionStyle: { top: '42%', insetInlineEnd: '2%' },
     rotate: '-3deg',
     amplitude: '12px',
     duration: '9.1s',
@@ -63,7 +63,7 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'meta-ads',
-    positionStyle: { top: '68%', right: '12%' },
+    positionStyle: { top: '68%', insetInlineEnd: '12%' },
     rotate: '2deg',
     amplitude: '6px',
     duration: '5.8s',
@@ -72,8 +72,12 @@ const heroCards: HeroCardSpec[] = [
   },
 ];
 
+const negateRotation = (deg: string): string =>
+  deg.startsWith('-') ? deg.slice(1) : `-${deg}`;
+
 const HeroSection = () => {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
+  const isRtl = lang === 'ar';
   const sectionRef = useRef<HTMLElement>(null);
   const [stripPaused, setStripPaused] = useState(false);
 
@@ -137,37 +141,41 @@ const HeroSection = () => {
     };
   }, []);
 
-  const renderFloatingCard = (card: HeroCardSpec) => (
-    <div
-      key={card.slug}
-      className="hidden lg:block absolute z-10 pointer-events-none"
-      style={{
-        ...card.positionStyle,
-        transform: `translate3d(calc(var(--parallax-x, 0px) * ${card.parallaxFactor}), calc(var(--parallax-y, 0px) * ${Math.abs(
-          card.parallaxFactor
-        )}), 0)`,
-        transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-      aria-hidden="true"
-    >
+  const renderFloatingCard = (card: HeroCardSpec) => {
+    const parallaxX = isRtl ? -card.parallaxFactor : card.parallaxFactor;
+    const rotated = isRtl ? negateRotation(card.rotate) : card.rotate;
+    return (
       <div
-        className="hero-float-card rounded-2xl p-2.5 w-36 xl:w-[152px] animate-hero-float-var"
-        style={
-          {
-            '--hero-rotate': card.rotate,
-            '--hero-amp': card.amplitude,
-            animationDuration: card.duration,
-            animationDelay: card.delay,
-          } as React.CSSProperties
-        }
+        key={card.slug}
+        className="hidden lg:block absolute z-10 pointer-events-none"
+        style={{
+          ...card.positionStyle,
+          transform: `translate3d(calc(var(--parallax-x, 0px) * ${parallaxX}), calc(var(--parallax-y, 0px) * ${Math.abs(
+            card.parallaxFactor
+          )}), 0)`,
+          transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+        aria-hidden="true"
       >
-        <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
-          {t(`hero.cards.${card.slug}`)}
-        </p>
-        <ServiceMiniGraphic slug={card.slug} compact />
+        <div
+          className="hero-float-card rounded-2xl p-2.5 w-36 xl:w-[152px] animate-hero-float-var"
+          style={
+            {
+              '--hero-rotate': rotated,
+              '--hero-amp': card.amplitude,
+              animationDuration: card.duration,
+              animationDelay: card.delay,
+            } as React.CSSProperties
+          }
+        >
+          <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
+            {t(`hero.cards.${card.slug}`)}
+          </p>
+          <ServiceMiniGraphic slug={card.slug} compact />
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderStripCard = (card: HeroCardSpec, keyPrefix: string) => (
     <div
@@ -284,7 +292,6 @@ const HeroSection = () => {
 
         {/* Below 1024px: Slow auto-scrolling horizontal strip under the buttons */}
         <div
-          dir="ltr"
           className="lg:hidden mt-8 w-full hero-strip-wrapper overflow-hidden"
           onTouchStart={() => setStripPaused(true)}
           onTouchEnd={() => setStripPaused(false)}
@@ -317,13 +324,13 @@ const HeroSection = () => {
       </div>
 
       {/* Neon Corner Accents */}
-      <div className="absolute top-0 left-0 w-24 h-24 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-brand-cyan/30" />
-        <div className="absolute top-0 left-0 h-full w-[1px] bg-brand-cyan/30" />
+      <div className="absolute top-0 start-0 w-24 h-24 pointer-events-none" aria-hidden="true">
+        <div className="absolute top-0 start-0 w-full h-[1px] bg-brand-cyan/30" />
+        <div className="absolute top-0 start-0 h-full w-[1px] bg-brand-cyan/30" />
       </div>
-      <div className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none" aria-hidden="true">
-        <div className="absolute bottom-0 right-0 w-full h-[1px] bg-brand-cyan/30" />
-        <div className="absolute bottom-0 right-0 h-full w-[1px] bg-brand-cyan/30" />
+      <div className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none" aria-hidden="true">
+        <div className="absolute bottom-0 end-0 w-full h-[1px] bg-brand-cyan/30" />
+        <div className="absolute bottom-0 end-0 h-full w-[1px] bg-brand-cyan/30" />
       </div>
     </section>
   );

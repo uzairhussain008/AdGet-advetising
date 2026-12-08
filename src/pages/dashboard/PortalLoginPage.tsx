@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { Navigate, Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Lock, MessageCircle } from 'lucide-react';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { BRAND_NAME, WHATSAPP_URL } from '@/data/site';
 import { supabase } from '@/lib/supabase';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
+import { useI18n } from '@/i18n/useI18n';
 
 const PortalLoginPage: React.FC = () => {
   const { isDemoMode, loading, session } = usePortalAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,7 +33,7 @@ const PortalLoginPage: React.FC = () => {
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
-      setErrorMsg('Please enter both your email address and password.');
+      setErrorMsg(t('portalSection.errMissingFields'));
       return;
     }
 
@@ -45,11 +48,11 @@ const PortalLoginPage: React.FC = () => {
         const lower = error.message.toLowerCase();
         const friendly =
           lower.includes('invalid') || lower.includes('credentials')
-            ? 'Incorrect email or password. Please check your details and try again.'
+            ? t('portalSection.errInvalidCreds')
             : error.message;
         setErrorMsg(friendly);
         toast({
-          title: 'Sign-in failed',
+          title: t('portalSection.errFailedTitle'),
           description: friendly,
           variant: 'destructive',
         });
@@ -58,10 +61,10 @@ const PortalLoginPage: React.FC = () => {
 
       navigate('/dashboard/', { replace: true });
     } catch {
-      const fallback = 'Unable to sign in right now. Please try again shortly.';
+      const fallback = t('portalSection.errGeneric');
       setErrorMsg(fallback);
       toast({
-        title: 'Sign-in error',
+        title: t('portalSection.errErrorTitle'),
         description: fallback,
         variant: 'destructive',
       });
@@ -73,8 +76,8 @@ const PortalLoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-brand-abyss text-white flex flex-col justify-center px-4 py-10">
       <div className="w-full max-w-md mx-auto space-y-5">
-        <div className="flex items-center justify-between">
-          <Link to="/" aria-label={`${BRAND_NAME} home`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link to="/" aria-label={`${BRAND_NAME} ${t('nav.home')}`}>
             <picture>
               <source srcSet="/images/logo-full.webp" type="image/webp" />
               <img
@@ -87,47 +90,50 @@ const PortalLoginPage: React.FC = () => {
             </picture>
           </Link>
 
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors"
-          >
-            <ArrowLeft size={15} aria-hidden="true" />
-            <span>Back to site</span>
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <LanguageSwitcher />
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors whitespace-nowrap"
+            >
+              <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" />
+              <span>{t('portal.shell.backToSite')}</span>
+            </Link>
+          </div>
         </div>
 
         <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 sm:p-6 space-y-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-cyan">
               <Lock size={13} aria-hidden="true" />
-              <span>Client login</span>
+              <span>{t('portalSection.loginBadge')}</span>
             </div>
-            <h1 className="text-2xl font-extrabold text-white">Sign in to your portal</h1>
+            <h1 className="text-2xl font-extrabold text-white">{t('portal.login.heading')}</h1>
             <p className="text-xs sm:text-sm text-brand-mist">
-              Enter the email and password provided for your AdGet Advertising account.
+              {t('portal.login.subtitle')}
             </p>
           </div>
 
           {isDemoMode ? (
             <div className="rounded-xl bg-brand-navy/80 border border-brand-cyan/30 p-4 space-y-3">
               <p className="text-sm text-white font-medium">
-                Portal authentication is not connected yet.
+                {t('portal.login.notConnected')}
               </p>
               <p className="text-xs text-brand-mist">
-                You can browse the static Demo preview while environment keys are unconfigured.
+                {t('portal.login.demoHint')}
               </p>
               <Link
                 to="/dashboard/"
                 className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors"
               >
-                View Demo preview
+                {t('portal.login.viewDemo')}
               </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
               <div>
                 <label htmlFor="portal-email" className="block text-xs font-medium text-white mb-1">
-                  Email
+                  {t('portalSection.emailLabel')}
                 </label>
                 <input
                   id="portal-email"
@@ -137,7 +143,7 @@ const PortalLoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
+                  placeholder={t('portalSection.emailPlaceholder')}
                   className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
@@ -147,7 +153,7 @@ const PortalLoginPage: React.FC = () => {
                   htmlFor="portal-password"
                   className="block text-xs font-medium text-white mb-1"
                 >
-                  Password
+                  {t('portalSection.passwordLabel')}
                 </label>
                 <input
                   id="portal-password"
@@ -157,7 +163,7 @@ const PortalLoginPage: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  placeholder={t('portalSection.passwordPlaceholder')}
                   className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
@@ -177,14 +183,14 @@ const PortalLoginPage: React.FC = () => {
                 disabled={submitting}
                 className="w-full min-h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm px-6 py-2.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
               >
-                {submitting ? 'Signing in...' : 'Sign in'}
+                {submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}
               </button>
             </form>
           )}
 
           <div className="pt-3 border-t border-brand-cyan/15 text-center">
             <p className="text-xs sm:text-sm text-brand-mist">
-              Forgot your password?{' '}
+              {t('portal.login.forgotPassword')}{' '}
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -192,7 +198,7 @@ const PortalLoginPage: React.FC = () => {
                 className="inline-flex items-center gap-1 font-semibold text-brand-cyan hover:text-white transition-colors"
               >
                 <MessageCircle size={13} aria-hidden="true" />
-                <span>Message us on WhatsApp</span>
+                <span>{t('portalSection.whatsappCta')}</span>
               </a>
             </p>
           </div>

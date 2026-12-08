@@ -21,6 +21,7 @@ import {
 } from '@/data/site';
 import SocialIcon from '@/components/SocialIcon';
 import { Tooltip } from '@/components/ui/tooltip';
+import { useI18n } from '@/i18n/useI18n';
 
 type SubmissionStatus =
   | { type: 'idle' }
@@ -32,6 +33,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 const ContactSection = () => {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -84,9 +86,11 @@ const ContactSection = () => {
     const subject = encodeURIComponent(
       formData.subject.trim() || 'New message from adgetadvertising.pages.dev'
     );
-    const phoneLine = formData.phone.trim() ? `\nPhone / WhatsApp: ${formData.phone.trim()}` : '';
+    const phoneLine = formData.phone.trim()
+      ? `\n${t('contact.mailtoPhoneLine')}: ${formData.phone.trim()}`
+      : '';
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}${phoneLine}\n\n${formData.message.trim()}`
+      `${t('contact.nameLabel')}: ${formData.name.trim()}\n${t('contact.emailLabel')}: ${formData.email.trim()}${phoneLine}\n\n${formData.message.trim()}`
     );
     return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   };
@@ -106,10 +110,10 @@ const ContactSection = () => {
     const message = formData.message.trim();
 
     if (!name || !EMAIL_PATTERN.test(email) || !message) {
-      const validationMsg = 'Please fill in your name, a valid email address, and your message.';
+      const validationMsg = t('contact.validationMsg');
       setStatus({ type: 'error', message: validationMsg });
       toast({
-        title: 'Check form fields',
+        title: t('contact.validationTitle'),
         description: validationMsg,
         variant: 'destructive',
       });
@@ -120,11 +124,11 @@ const ContactSection = () => {
 
     if (!accessKey) {
       const mailtoHref = buildMailtoHref();
-      const notice = `Your email app has been opened with your message prefilled for ${CONTACT_EMAIL}.`;
+      const notice = t('contact.mailtoNotice', { email: CONTACT_EMAIL });
       setStatus({ type: 'mailto', message: notice, mailtoHref });
       toast({
-        title: 'Opening email app',
-        description: `Prefilled an email to ${CONTACT_EMAIL}.`,
+        title: t('contact.mailtoTitle'),
+        description: t('contact.mailtoDesc', { email: CONTACT_EMAIL }),
       });
       window.location.href = mailtoHref;
       return;
@@ -160,10 +164,10 @@ const ContactSection = () => {
         throw new Error(data?.message || `Submission failed (${response.status})`);
       }
 
-      const successMsg = "Thanks, we'll reply soon";
+      const successMsg = t('contact.successMsg');
       setStatus({ type: 'success', message: successMsg });
       toast({
-        title: 'Message sent',
+        title: t('contact.successTitle'),
         description: successMsg,
       });
       setFormData({
@@ -175,10 +179,13 @@ const ContactSection = () => {
         botcheck: false,
       });
     } catch {
-      const errorMsg = `We could not send your message right now. Please message us on WhatsApp at ${WHATSAPP_DISPLAY} or copy ${CONTACT_EMAIL}.`;
+      const errorMsg = t('contact.errorMsg', {
+        whatsapp: WHATSAPP_DISPLAY,
+        email: CONTACT_EMAIL,
+      });
       setStatus({ type: 'error', message: errorMsg });
       toast({
-        title: 'Submission failed',
+        title: t('contact.errorTitle'),
         description: errorMsg,
         variant: 'destructive',
       });
@@ -192,24 +199,25 @@ const ContactSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
-            Contact us
+            {t('contact.eyebrow')}
           </p>
           <h2 className="font-bold mb-3 text-white">
-            Get in <span className="text-gradient">touch</span>
+            {t('contact.titleStart')}{' '}
+            <span className="text-gradient">{t('contact.titleAccent')}</span>
           </h2>
           <p className="text-brand-mist max-w-2xl mx-auto text-base">
-            Have a project in mind? Reach out and let&apos;s discuss how we can help your brand stand out.
+            {t('contact.subtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left column: Info (WhatsApp, plain-text email + Copy button, Social icons) */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-5 min-w-0">
             <div className="glass-card p-5 rounded-2xl space-y-4">
               <div>
-                <h3 className="text-xl font-bold mb-1.5 text-white">Connect with us</h3>
+                <h3 className="text-xl font-bold mb-1.5 text-white">{t('contact.connectTitle')}</h3>
                 <p className="text-sm text-brand-mist leading-relaxed">
-                  Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
+                  {t('contact.connectDesc')}
                 </p>
               </div>
 
@@ -218,29 +226,31 @@ const ContactSection = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
                 >
                   <MessageCircle size={16} aria-hidden="true" />
-                  <span>WhatsApp {WHATSAPP_DISPLAY}</span>
+                  <span dir="ltr">{t('contact.whatsappBtn', { number: WHATSAPP_DISPLAY })}</span>
                 </a>
 
-                <div className="inline-flex items-center gap-2 h-[44px] pl-3.5 pr-1.5 rounded-full bg-brand-abyss/80 border border-brand-cyan/25 min-w-0 max-w-full">
-                  <span className="text-sm text-white select-all truncate">{CONTACT_EMAIL}</span>
+                <div className="inline-flex items-center gap-2 h-[44px] ps-3.5 pe-1.5 rounded-full bg-brand-abyss/80 border border-brand-cyan/25 min-w-0 max-w-full">
+                  <span className="text-sm text-white select-all truncate" dir="ltr">
+                    {CONTACT_EMAIL}
+                  </span>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    aria-label={copiedEmail ? 'Email address copied' : 'Copy email address'}
+                    aria-label={copiedEmail ? t('contact.copiedAria') : t('contact.copyAria')}
                     className="inline-flex items-center gap-1 h-[32px] px-3 rounded-full bg-brand-navy border border-brand-cyan/35 hover:border-brand-cyan text-xs font-semibold text-white hover:text-brand-cyan transition-colors shrink-0"
                   >
                     {copiedEmail ? (
                       <>
                         <Check size={13} className="text-[#2BE38B]" aria-hidden="true" />
-                        <span className="text-[#2BE38B]">Copied</span>
+                        <span className="text-[#2BE38B]">{t('contact.copied')}</span>
                       </>
                     ) : (
                       <>
                         <Copy size={13} aria-hidden="true" />
-                        <span>Copy</span>
+                        <span>{t('contact.copy')}</span>
                       </>
                     )}
                   </button>
@@ -250,7 +260,7 @@ const ContactSection = () => {
 
             <div>
               <h4 className="text-xs font-medium tracking-wider text-brand-cyan mb-2.5">
-                Social channels
+                {t('contact.socialChannels')}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {allSocialLinks.map((social) =>
@@ -263,18 +273,18 @@ const ContactSection = () => {
                       aria-label={social.ariaLabel}
                       className="glass-card px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 text-white hover:border-brand-cyan/50 transition-colors"
                     >
-                      <SocialIcon name={social.name} size={15} className="text-brand-cyan" />
+                      <SocialIcon name={social.name} size={15} className="text-brand-cyan shrink-0" />
                       <span className="text-xs font-medium">{social.name}</span>
                     </a>
                   ) : (
-                    <Tooltip key={social.name} text="Link coming soon">
+                    <Tooltip key={social.name} text={t('contact.linkComingSoon')}>
                       <span
                         tabIndex={0}
                         role="img"
-                        aria-label={`${social.name}: Link coming soon`}
+                        aria-label={t('contact.socialComingSoonAria', { name: social.name })}
                         className="glass-card px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 text-brand-mist/60 border border-white/10 cursor-not-allowed"
                       >
-                        <SocialIcon name={social.name} size={15} className="text-brand-mist/50" />
+                        <SocialIcon name={social.name} size={15} className="text-brand-mist/50 shrink-0" />
                         <span className="text-xs font-medium">{social.name}</span>
                       </span>
                     </Tooltip>
@@ -284,9 +294,9 @@ const ContactSection = () => {
             </div>
 
             <div className="glass-card p-5 rounded-2xl border border-brand-cyan/25">
-              <h3 className="text-base font-bold text-white mb-1.5">Ready to grow your brand?</h3>
+              <h3 className="text-base font-bold text-white mb-1.5">{t('contact.readyTitle')}</h3>
               <p className="text-brand-mist mb-3.5 text-sm">
-                Start a conversation with our team about your next campaign, website, or social media plan.
+                {t('contact.readyDesc')}
               </p>
               <a
                 href={WHATSAPP_URL}
@@ -295,19 +305,19 @@ const ContactSection = () => {
                 className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2 transition-colors"
               >
                 <MessageCircle size={15} aria-hidden="true" />
-                <span>Let&apos;s talk</span>
+                <span>{t('contact.letsTalk')}</span>
               </a>
             </div>
           </div>
 
           {/* Right column: Web3Forms contact form */}
-          <div className="lg:col-span-7 glass-card p-5 md:p-6 rounded-2xl">
-            <h3 className="text-xl font-bold mb-4 text-white">Send us a message</h3>
+          <div className="lg:col-span-7 glass-card p-5 md:p-6 rounded-2xl min-w-0">
+            <h3 className="text-xl font-bold mb-4 text-white">{t('contact.formTitle')}</h3>
 
             <form onSubmit={handleSubmit} noValidate>
               <div className="space-y-3">
                 <div className="sr-only" aria-hidden="true">
-                  <Label htmlFor="contact-botcheck">Leave this unchecked</Label>
+                  <Label htmlFor="contact-botcheck">{t('contact.honeypotLabel')}</Label>
                   <input
                     id="contact-botcheck"
                     name="botcheck"
@@ -325,14 +335,14 @@ const ContactSection = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <Label htmlFor="name" className="text-xs font-medium text-white">
-                      Name <span className="text-brand-cyan">*</span>
+                      {t('contact.nameLabel')} <span className="text-brand-cyan">*</span>
                     </Label>
                     <Input
                       id="name"
                       name="name"
-                      placeholder="Your name"
+                      placeholder={t('contact.namePlaceholder')}
                       className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                       value={formData.name}
                       onChange={handleChange}
@@ -340,15 +350,15 @@ const ContactSection = () => {
                     />
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <Label htmlFor="email" className="text-xs font-medium text-white">
-                      Email <span className="text-brand-cyan">*</span>
+                      {t('contact.emailLabel')} <span className="text-brand-cyan">*</span>
                     </Label>
                     <Input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="Your email"
+                      placeholder={t('contact.emailPlaceholder')}
                       className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                       value={formData.email}
                       onChange={handleChange}
@@ -358,29 +368,31 @@ const ContactSection = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <Label htmlFor="phone" className="text-xs font-medium text-white">
-                      Phone or WhatsApp <span className="text-brand-mist font-normal">(optional)</span>
+                      {t('contact.phoneLabel')}{' '}
+                      <span className="text-brand-mist font-normal">{t('contact.optional')}</span>
                     </Label>
                     <Input
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="+971 ..."
+                      placeholder={t('contact.phonePlaceholder')}
                       className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                       value={formData.phone}
                       onChange={handleChange}
                     />
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <Label htmlFor="subject" className="text-xs font-medium text-white">
-                      Subject <span className="text-brand-mist font-normal">(optional)</span>
+                      {t('contact.subjectLabel')}{' '}
+                      <span className="text-brand-mist font-normal">{t('contact.optional')}</span>
                     </Label>
                     <Input
                       id="subject"
                       name="subject"
-                      placeholder="What's this about?"
+                      placeholder={t('contact.subjectPlaceholder')}
                       className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
                       value={formData.subject}
                       onChange={handleChange}
@@ -390,12 +402,12 @@ const ContactSection = () => {
 
                 <div>
                   <Label htmlFor="message" className="text-xs font-medium text-white">
-                    Message <span className="text-brand-cyan">*</span>
+                    {t('contact.messageLabel')} <span className="text-brand-cyan">*</span>
                   </Label>
                   <Textarea
                     id="message"
                     name="message"
-                    placeholder="Tell us about your project..."
+                    placeholder={t('contact.messagePlaceholder')}
                     className="mt-1 bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan min-h-[100px]"
                     value={formData.message}
                     onChange={handleChange}
@@ -405,8 +417,8 @@ const ContactSection = () => {
 
                 {!WEB3FORMS_ACCESS_KEY.trim() && (
                   <p className="text-xs text-brand-mist">
-                    Email form not connected yet — sending opens your email app prefilled for{' '}
-                    <span className="text-white">{CONTACT_EMAIL}</span>.
+                    {t('contact.formNotConnectedPrefix')}{' '}
+                    <span className="text-white" dir="ltr">{CONTACT_EMAIL}</span>.
                   </p>
                 )}
 
@@ -426,10 +438,10 @@ const ContactSection = () => {
                     className="flex items-start gap-2.5 p-3 rounded-lg bg-brand-cyan/15 border border-brand-cyan/35 text-sm text-white"
                   >
                     <Info size={18} className="mt-0.5 shrink-0 text-brand-cyan" aria-hidden="true" />
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <p>{status.message}</p>
                       <a href={status.mailtoHref} className="inline-block text-brand-cyan underline font-medium">
-                        Click here if your email app did not open
+                        {t('contact.mailtoFallback')}
                       </a>
                     </div>
                   </div>
@@ -450,7 +462,7 @@ const ContactSection = () => {
                   disabled={isSubmitting}
                   className="w-full h-[44px] rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm disabled:opacity-60"
                 >
-                  {isSubmitting ? 'Sending...' : 'Send message'}
+                  {isSubmitting ? t('contact.submittingBtn') : t('contact.submitBtn')}
                 </Button>
               </div>
             </form>

@@ -1,19 +1,13 @@
 import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/data/site';
+import { useI18n } from '@/i18n/useI18n';
 
-interface PollOption {
-  id: 'not-yet' | 'sometimes' | 'always';
-  label: string;
-}
+type PollOptionId = 'not-yet' | 'sometimes' | 'always';
 
-const pollOptions: PollOption[] = [
-  { id: 'not-yet', label: 'Not yet' },
-  { id: 'sometimes', label: 'Sometimes' },
-  { id: 'always', label: 'Always' },
-];
+const pollOptionIds: PollOptionId[] = ['not-yet', 'sometimes', 'always'];
 
-const PollFaceIcon: React.FC<{ id: PollOption['id']; selected: boolean }> = ({ id, selected }) => {
+const PollFaceIcon: React.FC<{ id: PollOptionId; selected: boolean }> = ({ id, selected }) => {
   const outerFill = selected ? '#2BE38B' : 'none';
   const outerStroke = '#2BE38B';
   const featureStroke = selected ? '#04152A' : '#2BE38B';
@@ -68,14 +62,17 @@ const PollFaceIcon: React.FC<{ id: PollOption['id']; selected: boolean }> = ({ i
   );
 };
 
-const buildPollWhatsAppUrl = (answer: string): string => {
-  const digits = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
-  const text = `Hi AdGet Advertising, I answered "${answer}" to "Is your brand getting noticed?" and I'd like to talk about next steps.`;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-};
-
 const BrandPollSection = () => {
-  const [selected, setSelected] = useState<string | null>(null);
+  const { t } = useI18n();
+  const [selectedId, setSelectedId] = useState<PollOptionId | null>(null);
+
+  const selectedLabel = selectedId ? t(`poll.options.${selectedId}`) : null;
+
+  const buildPollWhatsAppUrl = (answer: string): string => {
+    const digits = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
+    const text = t('poll.whatsappMessage', { answer });
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  };
 
   return (
     <section
@@ -85,27 +82,28 @@ const BrandPollSection = () => {
       <div className="container mx-auto">
         <div className="max-w-[760px] mx-auto glass-card rounded-2xl p-6 text-center border border-brand-cyan/20">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
-            Quick check
+            {t('poll.eyebrow')}
           </p>
           <h2 className="font-bold text-white mb-2">
-            Is your brand getting noticed?
+            {t('poll.title')}
           </h2>
           <p className="text-sm text-brand-mist mb-5">
-            Pick the option that sounds closest to where your marketing is right now.
+            {t('poll.subtitle')}
           </p>
 
           <div
             className="flex flex-wrap items-center justify-center gap-3"
             role="group"
-            aria-label="Is your brand getting noticed?"
+            aria-label={t('poll.title')}
           >
-            {pollOptions.map((option) => {
-              const isSelected = selected === option.label;
+            {pollOptionIds.map((id) => {
+              const label = t(`poll.options.${id}`);
+              const isSelected = selectedId === id;
               return (
                 <button
-                  key={option.id}
+                  key={id}
                   type="button"
-                  onClick={() => setSelected(option.label)}
+                  onClick={() => setSelectedId(id)}
                   aria-pressed={isSelected}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 border ${
                     isSelected
@@ -113,26 +111,27 @@ const BrandPollSection = () => {
                       : 'bg-brand-navy/80 text-white border-[#2BE38B]/25 hover:border-[#2BE38B]/60 hover:bg-brand-navy'
                   }`}
                 >
-                  <PollFaceIcon id={option.id} selected={isSelected} />
-                  <span>{option.label}</span>
+                  <PollFaceIcon id={id} selected={isSelected} />
+                  <span>{label}</span>
                 </button>
               );
             })}
           </div>
 
-          {selected && (
+          {selectedLabel && (
             <div className="mt-5 pt-4 border-t border-brand-cyan/15 flex flex-col sm:flex-row items-center justify-center gap-3">
               <p className="text-sm text-brand-mist">
-                Selected: <span className="text-white font-semibold">{selected}</span>
+                {t('poll.selectedLabel')}{' '}
+                <span className="text-white font-semibold">{selectedLabel}</span>
               </p>
               <a
-                href={buildPollWhatsAppUrl(selected)}
+                href={buildPollWhatsAppUrl(selectedLabel)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
               >
                 <MessageCircle size={15} aria-hidden="true" />
-                <span>Let&apos;s fix that</span>
+                <span>{t('poll.cta')}</span>
               </a>
             </div>
           )}

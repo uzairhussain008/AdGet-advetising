@@ -1,18 +1,20 @@
 import React from 'react';
 import { clients } from '@/data/clients';
 import { SHOW_CLIENT_PLACEHOLDERS } from '@/data/site';
-
-const placeholderSlots = Array.from({ length: 6 }, (_, index) => ({
-  id: `placeholder-slot-${index + 1}`,
-  name: 'Your logo here',
-}));
+import { useI18n } from '@/i18n/useI18n';
 
 const CompanyLogoSlider = () => {
+  const { t } = useI18n();
   const hasRealClients = clients.length > 0;
 
   if (!hasRealClients && !SHOW_CLIENT_PLACEHOLDERS) {
     return null;
   }
+
+  const placeholderSlots = Array.from({ length: 6 }, (_, index) => ({
+    id: `placeholder-slot-${index + 1}`,
+    name: t('brandsSlider.placeholderLogo'),
+  }));
 
   const items = hasRealClients ? clients : placeholderSlots;
 
@@ -40,12 +42,12 @@ const CompanyLogoSlider = () => {
 
   return (
     <section
-      aria-label="Brands we work with"
+      aria-label={t('brandsSlider.sectionAria')}
       className="py-6 bg-brand-navy/60 border-y border-brand-cyan/15 overflow-hidden"
     >
       <div className="container mx-auto px-4">
         <p className="text-center text-xs font-medium tracking-wider text-brand-cyan mb-4">
-          Brands we collaborate with
+          {t('brandsSlider.eyebrow')}
         </p>
 
         <div className="marquee-wrapper">

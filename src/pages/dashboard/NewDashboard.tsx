@@ -15,11 +15,13 @@ import {
   demoApprovalItems,
   demoMonthlyProgress,
   demoPortalProfile,
+  formatDemoShortDate,
 } from '@/data/demoPortal';
 import { needsOkSamples, thisMonthSamples } from '@/data/portalSamples';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
-import { portalStatusBadgeMeta } from '@/lib/portalHelp';
+import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
+import { getStatusTranslationKey, portalStatusBadgeMeta } from '@/lib/portalHelp';
 import {
   sanitizeHref,
   supabase,
@@ -34,29 +36,23 @@ interface LocalDecision {
   note?: string;
 }
 
-const websiteStages: readonly { key: WebsiteStage; label: string }[] = [
-  { key: 'brief', label: 'Brief' },
-  { key: 'design', label: 'Design' },
-  { key: 'build', label: 'Build' },
-  { key: 'review', label: 'Review' },
-  { key: 'live', label: 'Live' },
-];
+const websiteStageKeys: readonly WebsiteStage[] = ['brief', 'design', 'build', 'review', 'live'];
 
-const formatItemDate = (value: string | null): string | null => {
+const formatItemDate = (value: string | null, lang: Lang): string | null => {
   if (!value) return null;
   const parsed = new Date(value.includes('T') ? value : `${value}T12:00:00`);
   if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toLocaleDateString('en-US', {
+  return parsed.toLocaleDateString(getIntlLocale(lang), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
   });
 };
 
-const formatCommentTimestamp = (value: string): string => {
+const formatCommentTimestamp = (value: string, lang: Lang): string => {
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return '';
-  return parsed.toLocaleDateString('en-US', {
+  return parsed.toLocaleDateString(getIntlLocale(lang), {
     month: 'short',
     day: 'numeric',
   });
@@ -65,6 +61,7 @@ const formatCommentTimestamp = (value: string): string => {
 const NewDashboard: React.FC = () => {
   const { isDemoMode, session, profile } = usePortalAuth();
   const { toast } = useToast();
+  const { t, lang } = useI18n();
 
   // Demo mode state
   const [demoDecisions, setDemoDecisions] = useState<Record<string, LocalDecision>>({});
@@ -125,16 +122,16 @@ const NewDashboard: React.FC = () => {
       }
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : 'Unable to load your monthly portal items.';
+        err instanceof Error ? err.message : t('portal.dashboard.loadErrDesc');
       toast({
-        title: 'Could not load portal data',
+        title: t('portal.dashboard.loadErrTitle'),
         description: message,
         variant: 'destructive',
       });
     } finally {
       setDataLoading(false);
     }
-  }, [isDemoMode, session, toast]);
+  }, [isDemoMode, session, toast, t]);
 
   useEffect(() => {
     if (!isDemoMode && session) {
@@ -215,8 +212,8 @@ const NewDashboard: React.FC = () => {
     const cleanedNote = (noteText || '').trim();
     if (decision === 'changes_requested' && !cleanedNote) {
       toast({
-        title: 'Add a short note',
-        description: 'Please tell us what you would like adjusted before sending.',
+        title: t('portal.dashboard.addNoteTitle'),
+        description: t('portal.dashboard.addNoteDesc'),
         variant: 'destructive',
       });
       return;
@@ -233,20 +230,24 @@ const NewDashboard: React.FC = () => {
       if (error) throw error;
 
       toast({
-        title: decision === 'approved' ? 'Item approved' : 'Changes requested',
+        title:
+          decision === 'approved'
+            ? t('portal.dashboard.itemApprovedTitle')
+            : t('portal.dashboard.changesReqTitle'),
         description:
           decision === 'approved'
-            ? 'Marked as approved for your schedule.'
-            : 'Your feedback note has been sent to our team.',
+            ? t('portal.dashboard.itemApprovedDesc')
+            : t('portal.dashboard.changesReqDesc'),
       });
 
       setOpenCommentId(null);
       setDraftNotes((prev) => ({ ...prev, [itemId]: '' }));
       await loadLivePortalData();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unable to save your response.';
+      const message =
+        err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc');
       toast({
-        title: 'Action failed',
+        title: t('portal.dashboard.actionFailed'),
         description: message,
         variant: 'destructive',
       });
@@ -256,8 +257,8 @@ const NewDashboard: React.FC = () => {
   };
 
   if (isDemoMode) {
-    const currentStageIdx = demoMonthlyProgress.website.stages.indexOf(
-      demoMonthlyProgress.website.currentStage
+    const currentStageIdx = websiteStageKeys.indexOf(
+      demoMonthlyProgress.website.currentStageKey
     );
 
     return (
@@ -265,28 +266,35 @@ const NewDashboard: React.FC = () => {
         <div className="space-y-6">
           {/* Compact greeting card */}
           <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-medium tracking-wider text-brand-cyan">This month</p>
+            <div className="min-w-0">
+              <p className="text-xs font-medium tracking-wider text-brand-cyan">
+                {t('portal.dashboard.thisMonth')}
+              </p>
               <h1 className="text-xl sm:text-2xl font-extrabold text-white">
-                Hi, {demoPortalProfile.greetingName}
+                {t('portal.dashboard.hi', { name: demoPortalProfile.greetingName })}
               </h1>
-              <p className="text-xs text-brand-mist mt-0.5">{demoPortalProfile.disclaimer}</p>
+              <p className="text-xs text-brand-mist mt-0.5">
+                {t('portal.dashboard.demoDisclaimer')}
+              </p>
             </div>
 
             <span className="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-abyss border border-brand-cyan/35 text-xs sm:text-sm font-medium text-brand-cyan whitespace-nowrap">
-              {demoPortalProfile.planLabel}
+              {t('portal.dashboard.demoPlan')}
             </span>
           </div>
 
-          <section aria-label="Monthly progress">
+          <section aria-label={t('portal.dashboard.progressAria')}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                <div className="flex items-baseline justify-between gap-2">
+              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
-                    {demoMonthlyProgress.posts.title}
+                    {t('portal.dashboard.postsTitle')}
                   </h2>
                   <span className="text-base font-bold text-brand-cyan tabular-nums">
-                    {demoMonthlyProgress.posts.caption}
+                    {t('portal.dashboard.countOf', {
+                      done: demoMonthlyProgress.posts.completed,
+                      total: demoMonthlyProgress.posts.total,
+                    })}
                   </span>
                 </div>
                 <div
@@ -295,7 +303,7 @@ const NewDashboard: React.FC = () => {
                   aria-valuenow={demoMonthlyProgress.posts.completed}
                   aria-valuemin={0}
                   aria-valuemax={demoMonthlyProgress.posts.total}
-                  aria-label="Posts completed this month"
+                  aria-label={t('portal.dashboard.postsAria')}
                 >
                   <div
                     className="h-full rounded-full bg-brand-gradient"
@@ -303,17 +311,20 @@ const NewDashboard: React.FC = () => {
                   />
                 </div>
                 <p className="text-xs text-brand-mist">
-                  Scheduled &amp; in review this cycle
+                  {t('portal.dashboard.postsDemoCaption')}
                 </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                <div className="flex items-baseline justify-between gap-2">
+              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
-                    {demoMonthlyProgress.reels.title}
+                    {t('portal.dashboard.reelsTitle')}
                   </h2>
                   <span className="text-base font-bold text-brand-cyan tabular-nums">
-                    {demoMonthlyProgress.reels.caption}
+                    {t('portal.dashboard.countOf', {
+                      done: demoMonthlyProgress.reels.completed,
+                      total: demoMonthlyProgress.reels.total,
+                    })}
                   </span>
                 </div>
                 <div
@@ -322,33 +333,40 @@ const NewDashboard: React.FC = () => {
                   aria-valuenow={demoMonthlyProgress.reels.completed}
                   aria-valuemin={0}
                   aria-valuemax={demoMonthlyProgress.reels.total}
-                  aria-label="Reels completed this month"
+                  aria-label={t('portal.dashboard.reelsAria')}
                 >
                   <div
                     className="h-full rounded-full bg-brand-gradient"
                     style={{ width: `${demoMonthlyProgress.reels.percentage}%` }}
                   />
                 </div>
-                <p className="text-xs text-brand-mist">Edited from provided clips</p>
+                <p className="text-xs text-brand-mist">
+                  {t('portal.dashboard.reelsDemoCaption')}
+                </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                <div className="flex items-baseline justify-between gap-2">
+              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
-                    {demoMonthlyProgress.website.title}
+                    {t('portal.dashboard.websiteTitle')}
                   </h2>
                   <span className="text-xs font-semibold text-brand-cyan">
-                    Stage: {demoMonthlyProgress.website.currentStage}
+                    {t('portal.dashboard.stageLabel', {
+                      stage: t(`portal.stages.${demoMonthlyProgress.website.currentStageKey}`),
+                    })}
                   </span>
                 </div>
-                <ol className="flex items-center justify-between gap-1" aria-label="Website stages">
-                  {demoMonthlyProgress.website.stages.map((stage, index) => {
-                    const isCurrent = stage === demoMonthlyProgress.website.currentStage;
+                <ol
+                  className="flex items-center justify-between gap-1"
+                  aria-label={t('portal.dashboard.stagesAria')}
+                >
+                  {websiteStageKeys.map((stageKey, index) => {
+                    const isCurrent = stageKey === demoMonthlyProgress.website.currentStageKey;
                     const isCompleted = index < currentStageIdx;
                     return (
-                      <li key={stage} className="flex-1 text-center">
+                      <li key={stageKey} className="flex-1 min-w-0 text-center">
                         <div
-                          className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors ${
+                          className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
                             isCurrent
                               ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
                               : isCompleted
@@ -357,13 +375,15 @@ const NewDashboard: React.FC = () => {
                           }`}
                           aria-current={isCurrent ? 'step' : undefined}
                         >
-                          {stage}
+                          {t(`portal.stages.${stageKey}`)}
                         </div>
                       </li>
                     );
                   })}
                 </ol>
-                <p className="text-xs text-brand-mist">Current milestone highlighted</p>
+                <p className="text-xs text-brand-mist">
+                  {t('portal.dashboard.websiteDemoCaption')}
+                </p>
               </div>
             </div>
           </section>
@@ -373,16 +393,16 @@ const NewDashboard: React.FC = () => {
             className="gradient-border-card rounded-2xl p-5 sm:p-6 shadow-[0_0_28px_rgba(63,214,255,0.12)]"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-brand-cyan/15">
-              <div>
+              <div className="min-w-0">
                 <h2 id="needs-approval-heading" className="text-lg sm:text-xl font-bold text-white">
-                  2 things need your OK
+                  {t('portal.dashboard.demoOkHeading')}
                 </h2>
                 <p className="text-xs sm:text-sm text-brand-mist mt-0.5">
-                  Review drafts below and test Approve or Request changes.
+                  {t('portal.dashboard.demoOkSubtitle')}
                 </p>
               </div>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-400/45 self-start sm:self-center">
-                waiting for you
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-400/45 self-start sm:self-center shrink-0">
+                {t('portal.statuses.awaiting_approval')}
               </span>
             </div>
 
@@ -399,14 +419,24 @@ const NewDashboard: React.FC = () => {
                     className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/20 p-4 space-y-3"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-                      <div className="space-y-1">
+                      <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-brand-mist">
-                          <span className="font-semibold text-brand-cyan">{item.category}</span>
+                          <span className="font-semibold text-brand-cyan">
+                            {t(`portal.kinds.${item.kindKey}`)}
+                          </span>
                           <span aria-hidden="true">·</span>
-                          <span>{item.dueDateLabel}</span>
+                          <span>
+                            {t('portal.dashboard.targetDate', {
+                              date: formatDemoShortDate(item.offsetDays, lang),
+                            })}
+                          </span>
                         </div>
-                        <h3 className="text-base font-bold text-white">{item.title}</h3>
-                        <p className="text-xs sm:text-sm text-brand-mist">{item.summary}</p>
+                        <h3 className="text-base font-bold text-white break-words">
+                          {t(`portal.dashboard.demoItems.${item.id}.title`)}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-brand-mist break-words">
+                          {t(`portal.dashboard.demoItems.${item.id}.summary`)}
+                        </p>
                       </div>
 
                       {safePreview && (
@@ -416,29 +446,29 @@ const NewDashboard: React.FC = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan hover:text-white transition-colors shrink-0 py-1"
                         >
-                          <span>{item.previewLabel}</span>
-                          <ExternalLink size={14} aria-hidden="true" />
+                          <span>{t(`portal.dashboard.demoItems.${item.id}.previewLabel`)}</span>
+                          <ExternalLink size={14} className="rtl:-scale-x-100" aria-hidden="true" />
                         </a>
                       )}
                     </div>
 
                     {decision && decision.status !== 'pending' ? (
                       <div className="rounded-xl bg-brand-navy/80 border border-brand-cyan/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="flex items-start gap-2.5 text-sm">
+                        <div className="flex items-start gap-2.5 text-sm min-w-0">
                           <CheckCircle2
                             size={18}
                             className="text-emerald-400 mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
-                          <div>
+                          <div className="min-w-0">
                             <p className="font-semibold text-white">
                               {decision.status === 'approved'
-                                ? 'Approved (local demo state)'
-                                : 'Changes requested (local demo state)'}
+                                ? t('portal.dashboard.approvedDemo')
+                                : t('portal.dashboard.changesDemo')}
                             </p>
                             {decision.note && (
-                              <p className="text-brand-mist text-xs mt-1">
-                                Note: &ldquo;{decision.note}&rdquo;
+                              <p className="text-brand-mist text-xs mt-1 break-words">
+                                {t('portal.dashboard.notePrefix', { note: decision.note })}
                               </p>
                             )}
                           </div>
@@ -449,8 +479,8 @@ const NewDashboard: React.FC = () => {
                           onClick={() => handleDemoReset(item.id)}
                           className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/35 text-xs font-semibold text-white hover:border-brand-cyan transition-colors shrink-0"
                         >
-                          <RotateCcw size={13} aria-hidden="true" />
-                          <span>Reset</span>
+                          <RotateCcw size={13} className="rtl:-scale-x-100" aria-hidden="true" />
+                          <span>{t('portal.dashboard.reset')}</span>
                         </button>
                       </div>
                     ) : (
@@ -462,7 +492,7 @@ const NewDashboard: React.FC = () => {
                             className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm transition-colors"
                           >
                             <Check size={16} aria-hidden="true" />
-                            <span>Approve</span>
+                            <span>{t('portal.dashboard.approve')}</span>
                           </button>
 
                           <button
@@ -474,7 +504,7 @@ const NewDashboard: React.FC = () => {
                             className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy text-white font-semibold text-sm transition-colors"
                           >
                             <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
-                            <span>Request changes</span>
+                            <span>{t('portal.dashboard.requestChanges')}</span>
                           </button>
                         </div>
 
@@ -487,7 +517,7 @@ const NewDashboard: React.FC = () => {
                               htmlFor={`comment-${item.id}`}
                               className="block text-xs sm:text-sm font-medium text-white"
                             >
-                              What would you like adjusted?
+                              {t('portal.dashboard.adjustPrompt')}
                             </label>
                             <textarea
                               id={`comment-${item.id}`}
@@ -495,7 +525,7 @@ const NewDashboard: React.FC = () => {
                               onChange={(e) =>
                                 setDraftNotes((prev) => ({ ...prev, [item.id]: e.target.value }))
                               }
-                              placeholder="Write your revision note (demo only, not saved)..."
+                              placeholder={t('portal.dashboard.noteDemoPlaceholder')}
                               required
                               className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                             />
@@ -504,14 +534,14 @@ const NewDashboard: React.FC = () => {
                                 type="submit"
                                 className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors"
                               >
-                                Send note
+                                {t('portal.dashboard.sendNote')}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setOpenCommentId(null)}
                                 className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-white/15 text-brand-mist hover:text-white text-sm font-medium transition-colors"
                               >
-                                Cancel
+                                {t('portal.dashboard.cancel')}
                               </button>
                             </div>
                           </form>
@@ -526,7 +556,7 @@ const NewDashboard: React.FC = () => {
 
           <PortalNeedHelpCard
             clientName={demoPortalProfile.greetingName}
-            plan={demoPortalProfile.planLabel}
+            plan={t('portal.dashboard.demoPlan')}
           />
         </div>
       </PortalShell>
@@ -535,17 +565,21 @@ const NewDashboard: React.FC = () => {
 
   // Live Supabase Mode
   const activeStageKey = websiteProgress?.stage ?? 'brief';
-  const activeStageIdx = websiteStages.findIndex((s) => s.key === activeStageKey);
-  const greetingName = profile?.full_name?.trim() || 'there';
+  const activeStageIdx = websiteStageKeys.indexOf(activeStageKey);
+  const greetingName = profile?.full_name?.trim() || t('portal.dashboard.fallbackName');
 
   return (
     <PortalShell>
       <div className="space-y-6">
         {/* Compact greeting card with plan chip */}
         <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium tracking-wider text-brand-cyan">This month</p>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white">Hi, {greetingName}</h1>
+          <div className="min-w-0">
+            <p className="text-xs font-medium tracking-wider text-brand-cyan">
+              {t('portal.dashboard.thisMonth')}
+            </p>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white">
+              {t('portal.dashboard.hi', { name: greetingName })}
+            </h1>
           </div>
 
           {profile?.plan && (
@@ -556,7 +590,7 @@ const NewDashboard: React.FC = () => {
         </div>
 
         {dataLoading ? (
-          <div className="space-y-5 animate-pulse" aria-busy="true" aria-label="Loading monthly items">
+          <div className="space-y-5 animate-pulse" aria-busy="true" aria-label={t('portal.shell.loadingAria')}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="h-[120px] rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
               <div className="h-[120px] rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
@@ -566,14 +600,19 @@ const NewDashboard: React.FC = () => {
           </div>
         ) : (
           <>
-            <section aria-label="Monthly progress" className="space-y-3">
+            <section aria-label={t('portal.dashboard.progressAria')} className="space-y-3">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Posts card (120px height) */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="text-sm font-bold text-white">Posts</h2>
+                {/* Posts card */}
+                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="flex items-baseline justify-between gap-2 min-w-0">
+                    <h2 className="text-sm font-bold text-white">
+                      {t('portal.dashboard.postsTitle')}
+                    </h2>
                     <span className="text-base font-bold text-brand-cyan tabular-nums">
-                      {liveMetrics.posts.done} of {liveMetrics.posts.total}
+                      {t('portal.dashboard.countOf', {
+                        done: liveMetrics.posts.done,
+                        total: liveMetrics.posts.total,
+                      })}
                     </span>
                   </div>
                   <div
@@ -582,22 +621,29 @@ const NewDashboard: React.FC = () => {
                     aria-valuenow={liveMetrics.posts.done}
                     aria-valuemin={0}
                     aria-valuemax={Math.max(liveMetrics.posts.total, 1)}
-                    aria-label="Posts approved or published this month"
+                    aria-label={t('portal.dashboard.postsLiveCaption')}
                   >
                     <div
                       className="h-full rounded-full bg-brand-gradient"
                       style={{ width: `${liveMetrics.posts.percentage}%` }}
                     />
                   </div>
-                  <p className="text-xs text-brand-mist">Approved or published this month</p>
+                  <p className="text-xs text-brand-mist">
+                    {t('portal.dashboard.postsLiveCaption')}
+                  </p>
                 </div>
 
-                {/* Reels card (120px height) */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="text-sm font-bold text-white">Reels</h2>
+                {/* Reels card */}
+                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="flex items-baseline justify-between gap-2 min-w-0">
+                    <h2 className="text-sm font-bold text-white">
+                      {t('portal.dashboard.reelsTitle')}
+                    </h2>
                     <span className="text-base font-bold text-brand-cyan tabular-nums">
-                      {liveMetrics.reels.done} of {liveMetrics.reels.total}
+                      {t('portal.dashboard.countOf', {
+                        done: liveMetrics.reels.done,
+                        total: liveMetrics.reels.total,
+                      })}
                     </span>
                   </div>
                   <div
@@ -606,26 +652,34 @@ const NewDashboard: React.FC = () => {
                     aria-valuenow={liveMetrics.reels.done}
                     aria-valuemin={0}
                     aria-valuemax={Math.max(liveMetrics.reels.total, 1)}
-                    aria-label="Reels approved or published this month"
+                    aria-label={t('portal.dashboard.reelsLiveCaption')}
                   >
                     <div
                       className="h-full rounded-full bg-brand-gradient"
                       style={{ width: `${liveMetrics.reels.percentage}%` }}
                     />
                   </div>
-                  <p className="text-xs text-brand-mist">Approved or published this month</p>
+                  <p className="text-xs text-brand-mist">
+                    {t('portal.dashboard.reelsLiveCaption')}
+                  </p>
                 </div>
 
-                {/* Website stage card (120px height) */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 h-[120px] flex flex-col justify-between">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="text-sm font-bold text-white">Website</h2>
+                {/* Website stage card */}
+                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="flex items-baseline justify-between gap-2 min-w-0">
+                    <h2 className="text-sm font-bold text-white">
+                      {t('portal.dashboard.websiteTitle')}
+                    </h2>
                     {websiteProgress ? (
-                      <span className="text-xs font-semibold text-brand-cyan capitalize">
-                        Stage: {websiteProgress.stage}
+                      <span className="text-xs font-semibold text-brand-cyan">
+                        {t('portal.dashboard.stageLabel', {
+                          stage: t(`portal.stages.${websiteProgress.stage}`),
+                        })}
                       </span>
                     ) : (
-                      <span className="text-xs text-brand-mist">No active build</span>
+                      <span className="text-xs text-brand-mist">
+                        {t('portal.dashboard.noActiveBuild')}
+                      </span>
                     )}
                   </div>
 
@@ -633,15 +687,15 @@ const NewDashboard: React.FC = () => {
                     <>
                       <ol
                         className="flex items-center justify-between gap-1"
-                        aria-label="Website stages"
+                        aria-label={t('portal.dashboard.stagesAria')}
                       >
-                        {websiteStages.map((stage, index) => {
-                          const isCurrent = stage.key === websiteProgress.stage;
+                        {websiteStageKeys.map((stageKey, index) => {
+                          const isCurrent = stageKey === websiteProgress.stage;
                           const isCompleted = activeStageIdx > -1 && index < activeStageIdx;
                           return (
-                            <li key={stage.key} className="flex-1 text-center">
+                            <li key={stageKey} className="flex-1 min-w-0 text-center">
                               <div
-                                className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors ${
+                                className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
                                   isCurrent
                                     ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
                                     : isCompleted
@@ -650,19 +704,19 @@ const NewDashboard: React.FC = () => {
                                 }`}
                                 aria-current={isCurrent ? 'step' : undefined}
                               >
-                                {stage.label}
+                                {t(`portal.stages.${stageKey}`)}
                               </div>
                             </li>
                           );
                         })}
                       </ol>
                       <p className="text-xs text-brand-mist truncate">
-                        {websiteProgress.note || 'Milestone progress'}
+                        {websiteProgress.note || t('portal.dashboard.milestoneProgress')}
                       </p>
                     </>
                   ) : (
                     <p className="text-xs text-brand-mist">
-                      Milestones appear here when a web project is underway.
+                      {t('portal.dashboard.noBuildHint')}
                     </p>
                   )}
                 </div>
@@ -684,20 +738,20 @@ const NewDashboard: React.FC = () => {
               className="gradient-border-card rounded-2xl p-5 sm:p-6 shadow-[0_0_28px_rgba(63,214,255,0.12)]"
             >
               <div className="mb-4 pb-3 border-b border-brand-cyan/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <h2
                     id="needs-approval-heading"
                     className="text-lg sm:text-xl font-bold text-white"
                   >
-                    Needs your OK
+                    {t('portal.dashboard.liveOkHeading')}
                   </h2>
                   <p className="text-xs sm:text-sm text-brand-mist mt-0.5">
-                    Review deliverables waiting for your approval or send revision notes.
+                    {t('portal.dashboard.liveOkSubtitle')}
                   </p>
                 </div>
                 {liveMetrics.awaiting.length > 0 && (
-                  <span className="self-start sm:self-center inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-400/45 tabular-nums">
-                    {liveMetrics.awaiting.length} waiting
+                  <span className="self-start sm:self-center inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-400/45 tabular-nums shrink-0">
+                    {t('portal.dashboard.waitingCount', { count: liveMetrics.awaiting.length })}
                   </span>
                 )}
               </div>
@@ -706,7 +760,7 @@ const NewDashboard: React.FC = () => {
                 <div className="space-y-3">
                   <div className="rounded-xl bg-brand-abyss/60 border border-brand-cyan/15 p-5 text-center">
                     <p className="text-sm sm:text-base font-medium text-white">
-                      Nothing waiting for you right now.
+                      {t('portal.dashboard.nothingWaiting')}
                     </p>
                   </div>
                   {needsOkSamples.map((sample) => (
@@ -717,7 +771,7 @@ const NewDashboard: React.FC = () => {
                 <div className="space-y-4">
                   {liveMetrics.awaiting.map((item) => {
                     const safePreview = sanitizeHref(item.preview_url);
-                    const scheduledLabel = formatItemDate(item.scheduled_for);
+                    const scheduledLabel = formatItemDate(item.scheduled_for, lang);
                     const itemComments = commentsByItem[item.id] ?? [];
                     const isCommenting = openCommentId === item.id;
                     const draftText = draftNotes[item.id] || '';
@@ -730,24 +784,26 @@ const NewDashboard: React.FC = () => {
                         className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/20 p-4 space-y-3"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-                          <div className="space-y-1">
+                          <div className="space-y-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 text-xs text-brand-mist">
-                              <span className="font-semibold text-brand-cyan capitalize">
-                                {item.kind}
+                              <span className="font-semibold text-brand-cyan">
+                                {t(`portal.kinds.${item.kind}`)}
                               </span>
                               <span
                                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${statusBadge.style}`}
                               >
-                                {statusBadge.label}
+                                {t(getStatusTranslationKey(item.status))}
                               </span>
                               {scheduledLabel && (
                                 <>
                                   <span aria-hidden="true">·</span>
-                                  <span>Scheduled: {scheduledLabel}</span>
+                                  <span>
+                                    {t('portal.dashboard.scheduledDate', { date: scheduledLabel })}
+                                  </span>
                                 </>
                               )}
                             </div>
-                            <h3 className="text-base font-bold text-white">{item.title}</h3>
+                            <h3 className="text-base font-bold text-white break-words">{item.title}</h3>
                           </div>
 
                           {safePreview && (
@@ -757,15 +813,17 @@ const NewDashboard: React.FC = () => {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan hover:text-white transition-colors shrink-0 py-1"
                             >
-                              <span>Open preview</span>
-                              <ExternalLink size={14} aria-hidden="true" />
+                              <span>{t('portal.dashboard.openPreview')}</span>
+                              <ExternalLink size={14} className="rtl:-scale-x-100" aria-hidden="true" />
                             </a>
                           )}
                         </div>
 
                         {itemComments.length > 0 && (
                           <div className="rounded-xl bg-brand-navy/70 border border-brand-cyan/15 p-3 space-y-2">
-                            <p className="text-xs font-semibold text-brand-cyan">Comments</p>
+                            <p className="text-xs font-semibold text-brand-cyan">
+                              {t('portal.dashboard.comments')}
+                            </p>
                             <ul className="space-y-2">
                               {itemComments.map((comment) => {
                                 const isSelf = comment.author_id === session?.user?.id;
@@ -773,12 +831,12 @@ const NewDashboard: React.FC = () => {
                                   <li key={comment.id} className="text-xs sm:text-sm">
                                     <div className="flex items-center gap-2 text-xs text-brand-mist mb-0.5">
                                       <span className="font-semibold text-white">
-                                        {isSelf ? 'You' : 'AdGet team'}
+                                        {isSelf ? t('portal.dashboard.you') : t('portal.dashboard.team')}
                                       </span>
                                       <span aria-hidden="true">·</span>
-                                      <span>{formatCommentTimestamp(comment.created_at)}</span>
+                                      <span>{formatCommentTimestamp(comment.created_at, lang)}</span>
                                     </div>
-                                    <p className="text-brand-mist">{comment.body}</p>
+                                    <p className="text-brand-mist break-words">{comment.body}</p>
                                   </li>
                                 );
                               })}
@@ -795,7 +853,9 @@ const NewDashboard: React.FC = () => {
                               className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                             >
                               <Check size={16} aria-hidden="true" />
-                              <span>{isBusy ? 'Saving...' : 'Approve'}</span>
+                              <span>
+                                {isBusy ? t('portal.dashboard.saving') : t('portal.dashboard.approve')}
+                              </span>
                             </button>
 
                             <button
@@ -808,7 +868,7 @@ const NewDashboard: React.FC = () => {
                               className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy disabled:opacity-60 text-white font-semibold text-sm transition-colors"
                             >
                               <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
-                              <span>Request changes</span>
+                              <span>{t('portal.dashboard.requestChanges')}</span>
                             </button>
                           </div>
 
@@ -824,7 +884,7 @@ const NewDashboard: React.FC = () => {
                                 htmlFor={`live-comment-${item.id}`}
                                 className="block text-xs sm:text-sm font-medium text-white"
                               >
-                                What would you like adjusted?
+                                {t('portal.dashboard.adjustPrompt')}
                               </label>
                               <textarea
                                 id={`live-comment-${item.id}`}
@@ -832,7 +892,7 @@ const NewDashboard: React.FC = () => {
                                 onChange={(e) =>
                                   setDraftNotes((prev) => ({ ...prev, [item.id]: e.target.value }))
                                 }
-                                placeholder="Write your revision note..."
+                                placeholder={t('portal.dashboard.noteLivePlaceholder')}
                                 required
                                 className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                               />
@@ -842,7 +902,7 @@ const NewDashboard: React.FC = () => {
                                   disabled={isBusy}
                                   className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                                 >
-                                  {isBusy ? 'Sending...' : 'Send note'}
+                                  {isBusy ? t('portal.dashboard.sending') : t('portal.dashboard.sendNote')}
                                 </button>
                                 <button
                                   type="button"
@@ -850,7 +910,7 @@ const NewDashboard: React.FC = () => {
                                   onClick={() => setOpenCommentId(null)}
                                   className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-white/15 text-brand-mist hover:text-white text-sm font-medium transition-colors"
                                 >
-                                  Cancel
+                                  {t('portal.dashboard.cancel')}
                                 </button>
                               </div>
                             </form>
