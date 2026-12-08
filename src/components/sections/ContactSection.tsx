@@ -1,16 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, CheckCircle2, AlertCircle, Info, MessageCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Info,
+  MessageCircle,
+} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { allSocialLinks } from '@/data/socialLinks';
 import {
-  WHATSAPP_URL,
-  WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
-  FORM_ENDPOINT,
+  WEB3FORMS_ACCESS_KEY,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
 } from '@/data/site';
 import SocialIcon from '@/components/SocialIcon';
 import { Tooltip } from '@/components/ui/tooltip';
@@ -22,18 +29,27 @@ type SubmissionStatus =
   | { type: 'error'; message: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     subject: '',
     message: '',
-    website: '', // honeypot field
+    botcheck: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus>({ type: 'idle' });
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const timer = window.setTimeout(() => setCopiedEmail(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copiedEmail]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -43,10 +59,34 @@ const ContactSection = () => {
     }));
   };
 
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedEmail(true);
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = CONTACT_EMAIL;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        setCopiedEmail(true);
+      } finally {
+        document.body.removeChild(helper);
+      }
+    }
+  };
+
   const buildMailtoHref = () => {
-    const subject = encodeURIComponent(formData.subject.trim() || 'Project Inquiry — AdGet Advertising');
+    const subject = encodeURIComponent(
+      formData.subject.trim() || 'New message from adgetadvertising.pages.dev'
+    );
+    const phoneLine = formData.phone.trim() ? `\nPhone / WhatsApp: ${formData.phone.trim()}` : '';
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}${phoneLine}\n\n${formData.message.trim()}`
     );
     return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   };
@@ -55,17 +95,18 @@ const ContactSection = () => {
     e.preventDefault();
     setStatus({ type: 'idle' });
 
-    if (formData.website.trim() !== '') {
+    if (formData.botcheck) {
       return;
     }
 
     const name = formData.name.trim();
     const email = formData.email.trim();
-    const subject = formData.subject.trim();
+    const phone = formData.phone.trim();
+    const inquirySubject = formData.subject.trim();
     const message = formData.message.trim();
 
-    if (!name || !EMAIL_PATTERN.test(email) || !subject || !message) {
-      const validationMsg = 'Please fill in your name, a valid email address, subject, and message.';
+    if (!name || !EMAIL_PATTERN.test(email) || !message) {
+      const validationMsg = 'Please fill in your name, a valid email address, and your message.';
       setStatus({ type: 'error', message: validationMsg });
       toast({
         title: 'Check form fields',
@@ -75,14 +116,14 @@ const ContactSection = () => {
       return;
     }
 
-    const endpoint = FORM_ENDPOINT.trim();
+    const accessKey = WEB3FORMS_ACCESS_KEY.trim();
 
-    if (!endpoint) {
+    if (!accessKey) {
       const mailtoHref = buildMailtoHref();
-      const notice = `No online form endpoint is configured yet, so your message was not submitted to a server. Your email client has been prepared to send directly to ${CONTACT_EMAIL}.`;
+      const notice = `Your email app has been opened with your message prefilled for ${CONTACT_EMAIL}.`;
       setStatus({ type: 'mailto', message: notice, mailtoHref });
       toast({
-        title: 'Opening email client',
+        title: 'Opening email app',
         description: `Prefilled an email to ${CONTACT_EMAIL}.`,
       });
       window.location.href = mailtoHref;
@@ -91,20 +132,35 @@ const ContactSection = () => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: 'New message from adgetadvertising.pages.dev',
+          from_name: 'AdGet website',
+          name,
+          email,
+          phone,
+          message,
+          ...(inquirySubject ? { inquiry_subject: inquirySubject } : {}),
+          botcheck: formData.botcheck,
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Form submission failed (${response.status})`);
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || `Submission failed (${response.status})`);
       }
 
-      const successMsg = 'Your inquiry has been submitted. Thank you for reaching out to AdGet Advertising.';
+      const successMsg = "Thanks, we'll reply soon";
       setStatus({ type: 'success', message: successMsg });
       toast({
         title: 'Message sent',
@@ -113,12 +169,13 @@ const ContactSection = () => {
       setFormData({
         name: '',
         email: '',
+        phone: '',
         subject: '',
         message: '',
-        website: '',
+        botcheck: false,
       });
     } catch {
-      const errorMsg = `We could not deliver your inquiry online. Please email ${CONTACT_EMAIL} or message us on WhatsApp at ${WHATSAPP_DISPLAY}.`;
+      const errorMsg = `We could not send your message right now. Please message us on WhatsApp at ${WHATSAPP_DISPLAY} or copy ${CONTACT_EMAIL}.`;
       setStatus({ type: 'error', message: errorMsg });
       toast({
         title: 'Submission failed',
@@ -146,42 +203,48 @@ const ContactSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left column: Info (WhatsApp, Email, Social icons) */}
+          {/* Left column: Info (WhatsApp, plain-text email + Copy button, Social icons) */}
           <div className="lg:col-span-5 space-y-5">
-            <div>
-              <h3 className="text-xl font-bold mb-2 text-white">Connect with us</h3>
-              <p className="text-sm text-brand-mist mb-4 leading-relaxed">
-                Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
-              </p>
+            <div className="glass-card p-5 rounded-2xl space-y-4">
+              <div>
+                <h3 className="text-xl font-bold mb-1.5 text-white">Connect with us</h3>
+                <p className="text-sm text-brand-mist leading-relaxed">
+                  Reach out through WhatsApp or email to discuss new campaigns, branding, websites, SEO, or ongoing social media management.
+                </p>
+              </div>
 
-              <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 glass-card p-3.5 rounded-2xl group"
+                  className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#2BE38B]/15 border border-[#2BE38B]/30 flex items-center justify-center text-[#2BE38B] group-hover:bg-[#2BE38B] group-hover:text-[#04152A] transition-colors shrink-0">
-                    <Phone size={18} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-white">WhatsApp</h4>
-                    <p className="text-sm text-brand-mist truncate">{WHATSAPP_DISPLAY}</p>
-                  </div>
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>WhatsApp {WHATSAPP_DISPLAY}</span>
                 </a>
 
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-3.5 glass-card p-3.5 rounded-2xl group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-brand-abyss transition-colors shrink-0">
-                    <Mail size={18} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-white">Email</h4>
-                    <p className="text-sm text-brand-mist truncate">{CONTACT_EMAIL}</p>
-                  </div>
-                </a>
+                <div className="inline-flex items-center gap-2 h-[44px] pl-3.5 pr-1.5 rounded-full bg-brand-abyss/80 border border-brand-cyan/25 min-w-0 max-w-full">
+                  <span className="text-sm text-white select-all truncate">{CONTACT_EMAIL}</span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={copiedEmail ? 'Email address copied' : 'Copy email address'}
+                    className="inline-flex items-center gap-1 h-[32px] px-3 rounded-full bg-brand-navy border border-brand-cyan/35 hover:border-brand-cyan text-xs font-semibold text-white hover:text-brand-cyan transition-colors shrink-0"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check size={13} className="text-[#2BE38B]" aria-hidden="true" />
+                        <span className="text-[#2BE38B]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -237,29 +300,34 @@ const ContactSection = () => {
             </div>
           </div>
 
-          {/* Right column: Compact form with 44px inputs */}
+          {/* Right column: Web3Forms contact form */}
           <div className="lg:col-span-7 glass-card p-5 md:p-6 rounded-2xl">
             <h3 className="text-xl font-bold mb-4 text-white">Send us a message</h3>
 
             <form onSubmit={handleSubmit} noValidate>
               <div className="space-y-3">
                 <div className="sr-only" aria-hidden="true">
-                  <Label htmlFor="contact-website">Company Website</Label>
-                  <Input
-                    id="contact-website"
-                    name="website"
-                    type="text"
+                  <Label htmlFor="contact-botcheck">Leave this unchecked</Label>
+                  <input
+                    id="contact-botcheck"
+                    name="botcheck"
+                    type="checkbox"
                     tabIndex={-1}
                     autoComplete="off"
-                    value={formData.website}
-                    onChange={handleChange}
+                    checked={formData.botcheck}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        botcheck: e.target.checked,
+                      }))
+                    }
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="name" className="text-xs font-medium text-white">
-                      Name
+                      Name <span className="text-brand-cyan">*</span>
                     </Label>
                     <Input
                       id="name"
@@ -274,7 +342,7 @@ const ContactSection = () => {
 
                   <div>
                     <Label htmlFor="email" className="text-xs font-medium text-white">
-                      Email
+                      Email <span className="text-brand-cyan">*</span>
                     </Label>
                     <Input
                       id="email"
@@ -289,24 +357,40 @@ const ContactSection = () => {
                   </div>
                 </div>
 
-                <div>
-                  <Label htmlFor="subject" className="text-xs font-medium text-white">
-                    Subject
-                  </Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="What's this about?"
-                    className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <Label htmlFor="phone" className="text-xs font-medium text-white">
+                      Phone or WhatsApp <span className="text-brand-mist font-normal">(optional)</span>
+                    </Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="+971 ..."
+                      className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
+                      value={formData.phone}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="subject" className="text-xs font-medium text-white">
+                      Subject <span className="text-brand-mist font-normal">(optional)</span>
+                    </Label>
+                    <Input
+                      id="subject"
+                      name="subject"
+                      placeholder="What's this about?"
+                      className="mt-1 h-[44px] bg-brand-abyss/80 border-brand-cyan/25 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan"
+                      value={formData.subject}
+                      onChange={handleChange}
+                    />
+                  </div>
                 </div>
 
                 <div>
                   <Label htmlFor="message" className="text-xs font-medium text-white">
-                    Message
+                    Message <span className="text-brand-cyan">*</span>
                   </Label>
                   <Textarea
                     id="message"
@@ -319,20 +403,17 @@ const ContactSection = () => {
                   />
                 </div>
 
-                {!FORM_ENDPOINT.trim() && status.type === 'idle' && (
+                {!WEB3FORMS_ACCESS_KEY.trim() && (
                   <p className="text-xs text-brand-mist">
-                    Submitting opens your email app with your message prefilled for{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-cyan hover:underline">
-                      {CONTACT_EMAIL}
-                    </a>
-                    .
+                    Email form not connected yet — sending opens your email app prefilled for{' '}
+                    <span className="text-white">{CONTACT_EMAIL}</span>.
                   </p>
                 )}
 
                 {status.type === 'success' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-sm text-emerald-200"
+                    className="flex items-start gap-2.5 p-3 rounded-lg bg-[#2BE38B]/15 border border-[#2BE38B]/35 text-sm text-[#2BE38B]"
                   >
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{status.message}</span>
@@ -367,9 +448,9 @@ const ContactSection = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm"
+                  className="w-full h-[44px] rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm disabled:opacity-60"
                 >
-                  {isSubmitting ? 'Sending...' : FORM_ENDPOINT.trim() ? 'Send message' : 'Open prefilled email'}
+                  {isSubmitting ? 'Sending...' : 'Send message'}
                 </Button>
               </div>
             </form>

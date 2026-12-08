@@ -13,7 +13,7 @@ export const buildWhatsAppQuoteUrl = (subject: string): string =>
   )}`;
 export const CONTACT_EMAIL = 'adget.advertising@gmail.com';
 
-export const FORM_ENDPOINT = '';
+export const WEB3FORMS_ACCESS_KEY = '';
 export const SHOW_CLIENT_PLACEHOLDERS = true;
 export const SHOW_PORTFOLIO_SAMPLES = true;
 export const GOOGLE_SITE_VERIFICATION = '';
@@ -21,8 +21,8 @@ export const GOOGLE_SITE_VERIFICATION = '';
 export const socials = {
   behance: 'https://www.behance.net/adgetadvertising',
   instagram: '',
-  facebook: '',
-  linkedin: '',
+  facebook: 'https://www.facebook.com/ad_get_advertising_agency',
+  linkedin: 'https://www.linkedin.com/company/adgetadvertising',
 } as const;
 
 export interface PaymentMethod {
