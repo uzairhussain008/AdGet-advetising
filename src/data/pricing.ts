@@ -156,7 +156,7 @@ export const pricingNote =
 
 export const draftPricingTerms: string[] = [
   'Work starts after the 40% advance.',
-  'Plans are billed monthly in advance.',
+  'First month: 40% advance to start, the balance on your first delivery. From month 2: the full monthly fee at the start of each month.',
   'Social media management covers Facebook and Instagram.',
   'Reels are based on client-provided footage and professional shooting is not included.',
   'Paid advertising budget is separate.',

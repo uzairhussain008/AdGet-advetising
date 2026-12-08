@@ -2,16 +2,10 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
-  Film,
-  Globe,
-  LayoutGrid,
   Mail,
   MessageCircle,
   Minus,
-  Palette,
-  PenTool,
   Plus,
-  Search,
 } from 'lucide-react';
 import {
   Dialog,
@@ -29,7 +23,6 @@ import {
   monthlyPlans,
   oneTimeProjects,
   pricingNote,
-  type OneTimeProject,
 } from '@/data/pricing';
 import {
   ADVANCE_PERCENT,
@@ -40,15 +33,6 @@ import {
 import { sanitizeHref } from '@/lib/supabase';
 
 type FlowMode = 'monthly' | 'one-time';
-
-const projectIcons: Record<OneTimeProject['icon'], React.ReactNode> = {
-  logo: <PenTool size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-  brand: <Palette size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-  templates: <LayoutGrid size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-  reel: <Film size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-  seo: <Search size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-  website: <Globe size={16} className="text-brand-cyan shrink-0" aria-hidden="true" />,
-};
 
 const remainingPercent = 100 - ADVANCE_PERCENT;
 const whatsappDigits = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
@@ -93,7 +77,7 @@ const PackagesSection: React.FC = () => {
       total,
       advance,
       remaining,
-      summaryLine: `${parts.join(' + ')} = ${formatAed(total)} /month`,
+      summaryLine: `${parts.join(' + ')} = ${formatAed(total)}/month`,
     };
   }, [selectedPlan, includeMetaAds, extraReels]);
 
@@ -155,10 +139,12 @@ const PackagesSection: React.FC = () => {
     setModalOpen(true);
   };
 
-  const buildMonthlyMessage = (includeContactDetails: boolean) => {
+  const buildMonthlyMessage = () => {
     const addOnLines: string[] = [];
     if (includeMetaAds) {
-      addOnLines.push(`- Meta Ads management: ${formatAed(metaAdsAddOn.priceAed)} /month (ad budget separate)`);
+      addOnLines.push(
+        `- Meta Ads management: ${formatAed(metaAdsAddOn.priceAed)}/month (ad budget separate)`
+      );
     }
     if (extraReels > 0) {
       addOnLines.push(
@@ -169,21 +155,23 @@ const PackagesSection: React.FC = () => {
     }
 
     const lines = [
-      `Hi AdGet Advertising, I'd like to get started with a monthly plan.`,
+      `Hi AdGet Advertising, I'd like to start now with a monthly plan.`,
       '',
       `Plan: ${selectedPlan.title} (${selectedPlan.price}${selectedPlan.period})`,
       ...(addOnLines.length > 0 ? ['Add-ons:', ...addOnLines] : ['Add-ons: None']),
-      `Monthly total: ${formatAed(monthlyComputation.total)} /month`,
-      `${ADVANCE_PERCENT}% advance: ${formatAed(monthlyComputation.advance)}`,
-      `Remaining ${remainingPercent}% after delivery: ${formatAed(monthlyComputation.remaining)}`,
+      `Monthly total: ${formatAed(monthlyComputation.total)}/month`,
+      '',
+      'What happens next:',
+      `(a) Pay the ${ADVANCE_PERCENT}% advance to start (${formatAed(monthlyComputation.advance)}).`,
+      `(b) We continue on WhatsApp or email.`,
+      `(c) You receive your client portal login.`,
+      `(d) The balance (${formatAed(monthlyComputation.remaining)}) is due on your first delivery, and from month 2 the full monthly fee is paid at the start of each month.`,
     ];
 
-    if (includeContactDetails) {
-      const trimmedName = clientName.trim();
-      const trimmedBrand = clientBrand.trim();
-      if (trimmedName) lines.push(`Name: ${trimmedName}`);
-      if (trimmedBrand) lines.push(`Brand: ${trimmedBrand}`);
-    }
+    const trimmedName = clientName.trim();
+    const trimmedBrand = clientBrand.trim();
+    if (trimmedName) lines.push(`Name: ${trimmedName}`);
+    if (trimmedBrand) lines.push(`Brand: ${trimmedBrand}`);
 
     return lines.join('\n');
   };
@@ -200,7 +188,7 @@ const PackagesSection: React.FC = () => {
       'Selected projects:',
       ...projectLines,
       `Estimated total: ${oneTimeComputation.priceSummary}`,
-      `Payment terms: ${ADVANCE_PERCENT}% advance to start, remaining ${remainingPercent}% on completion.`,
+      `Payment terms: ${ADVANCE_PERCENT}% advance to start, the remaining ${remainingPercent}% after the project is completed.`,
     ];
 
     const trimmedName = clientName.trim();
@@ -216,7 +204,7 @@ const PackagesSection: React.FC = () => {
   )}`;
 
   const modalMessage =
-    modalMode === 'monthly' ? buildMonthlyMessage(true) : buildOneTimeMessage();
+    modalMode === 'monthly' ? buildMonthlyMessage() : buildOneTimeMessage();
 
   const modalWhatsAppHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
     modalMessage
@@ -382,18 +370,18 @@ const PackagesSection: React.FC = () => {
             })}
           </div>
 
-          {/* Add to your plan + Summary bar */}
-          <div className="mt-4 max-w-[1000px] mx-auto rounded-2xl border border-brand-cyan/20 bg-brand-navy p-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-brand-cyan/15">
-              <span className="text-sm font-semibold text-white shrink-0">Add to your plan</span>
+          {/* Minimal Add-ons + Slim Summary Bar (<120px on desktop) */}
+          <div className="mt-5 max-w-[1000px] mx-auto border-t border-brand-cyan/15">
+            {/* Slim Add-ons Row */}
+            <div className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-[14px] border-b border-brand-cyan/15">
+              <span className="font-medium text-brand-mist shrink-0">Add to your plan</span>
 
-              <div className="flex flex-wrap items-center gap-3">
-                {/* Meta Ads Toggle Chip */}
+              <div className="flex flex-wrap items-center gap-4">
                 <label
-                  className={`inline-flex items-center gap-2.5 min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border cursor-pointer transition-colors ${
                     includeMetaAds
-                      ? 'bg-brand-cyan/15 border-brand-cyan text-white'
-                      : 'bg-brand-abyss/70 border-brand-cyan/20 text-brand-mist hover:border-brand-cyan/45 hover:text-white'
+                      ? 'border-[#2BE38B] text-white'
+                      : 'border-brand-cyan/25 text-brand-mist hover:border-brand-cyan/50 hover:text-white'
                   }`}
                 >
                   <input
@@ -404,202 +392,165 @@ const PackagesSection: React.FC = () => {
                   />
                   <span
                     aria-hidden="true"
-                    className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                    className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
                       includeMetaAds
                         ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
                         : 'border-brand-mist/60 bg-transparent'
                     }`}
                   >
-                    {includeMetaAds && <Check size={12} strokeWidth={3} />}
+                    {includeMetaAds && <Check size={10} strokeWidth={3} />}
                   </span>
-                  <span className="tabular-nums">
-                    {metaAdsAddOn.title} {metaAdsAddOn.price}{' '}
-                    <span className="text-brand-mist">({metaAdsAddOn.note})</span>
+                  <span className="tabular-nums whitespace-nowrap">
+                    {metaAdsAddOn.title} · +AED 2,000/mo
                   </span>
                 </label>
 
-                {/* Extra Reels Stepper Chip */}
-                <div
-                  className={`inline-flex items-center gap-2.5 min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm transition-colors ${
-                    extraReels > 0
-                      ? 'bg-brand-cyan/15 border-brand-cyan text-white'
-                      : 'bg-brand-abyss/70 border-brand-cyan/20 text-brand-mist'
-                  }`}
-                >
-                  <label className="inline-flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={extraReels > 0}
-                      onChange={(e) => setExtraReels(e.target.checked ? 1 : 0)}
-                      className="sr-only"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                        extraReels > 0
-                          ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
-                          : 'border-brand-mist/60 bg-transparent'
-                      }`}
-                    >
-                      {extraReels > 0 && <Check size={12} strokeWidth={3} />}
-                    </span>
-                    <span>
-                      {extraReelAddOn.title}{' '}
-                      <span className="text-brand-mist">({extraReelAddOn.unitLabel})</span>
-                    </span>
-                  </label>
-
-                  <div className="inline-flex items-center gap-1.5 ml-1">
-                    <button
-                      type="button"
-                      onClick={() => setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))}
-                      disabled={extraReels <= extraReelAddOn.min}
-                      aria-label="Decrease extra reels"
-                      className="w-7 h-7 rounded-lg bg-brand-navy border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
-                    >
-                      <Minus size={13} aria-hidden="true" />
-                    </button>
-                    <span
-                      className="w-6 text-center text-sm font-semibold text-white tabular-nums"
-                      aria-live="polite"
-                    >
-                      {extraReels}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setExtraReels((prev) => Math.min(extraReelAddOn.max, prev + 1))}
-                      disabled={extraReels >= extraReelAddOn.max}
-                      aria-label="Increase extra reels"
-                      className="w-7 h-7 rounded-lg bg-brand-navy border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
-                    >
-                      <Plus size={13} aria-hidden="true" />
-                    </button>
-                  </div>
+                <div className="inline-flex items-center gap-2 text-white whitespace-nowrap">
+                  <span className="text-brand-mist">{extraReelAddOn.title}</span>
+                  <button
+                    type="button"
+                    onClick={() => setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))}
+                    disabled={extraReels <= extraReelAddOn.min}
+                    aria-label="Decrease extra reels"
+                    className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
+                  >
+                    <Minus size={12} aria-hidden="true" />
+                  </button>
+                  <span
+                    className="w-4 text-center font-semibold text-white tabular-nums"
+                    aria-live="polite"
+                  >
+                    {extraReels}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setExtraReels((prev) => Math.min(extraReelAddOn.max, prev + 1))}
+                    disabled={extraReels >= extraReelAddOn.max}
+                    aria-label="Increase extra reels"
+                    className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
+                  >
+                    <Plus size={12} aria-hidden="true" />
+                  </button>
+                  <span className="text-brand-mist tabular-nums">· {extraReelAddOn.unitLabel}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="space-y-0.5">
-                <p className="text-sm sm:text-base font-bold text-white tabular-nums">
-                  {monthlyComputation.summaryLine}
-                </p>
-                <p className="text-xs sm:text-sm text-brand-mist tabular-nums">
-                  Start with a {ADVANCE_PERCENT}% advance: {formatAed(monthlyComputation.advance)}.
-                  The remaining {remainingPercent}% is due after delivery.
-                </p>
-              </div>
+            {/* Slim Summary Row */}
+            <div className="pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <p className="text-[14px] sm:text-base font-bold text-white tabular-nums">
+                {monthlyComputation.summaryLine}
+              </p>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => openModal('monthly')}
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
                 >
-                  Get started
+                  Start now
                 </button>
                 <a
                   href={askQuestionHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-sm font-medium text-white hover:text-brand-cyan transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 h-[38px] px-2 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle size={15} aria-hidden="true" />
+                  <MessageCircle size={14} aria-hidden="true" />
                   <span>Ask a question</span>
                 </a>
               </div>
             </div>
+
+            <p className="mt-1.5 text-xs text-white/80 tabular-nums">
+              {ADVANCE_PERCENT}% advance to start ({formatAed(monthlyComputation.advance)}) · the
+              balance is due on your first delivery · from month 2 the full fee is paid at the start
+              of each month.
+            </p>
           </div>
         </div>
 
-        {/* One-time Projects Block */}
-        <div id="one-time-projects" className="scroll-mt-24 mt-6">
-          <div className="max-w-[920px] mx-auto rounded-2xl border border-brand-cyan/15 bg-brand-navy p-5">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3.5">
-              <h3 className="text-lg font-bold text-white">One-time projects</h3>
-              <p className="text-xs text-brand-mist">
-                Select one or more deliverables for a fixed-scope project.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              {oneTimeProjects.map((project) => {
-                const isChecked = selectedProjectIds.includes(project.id);
-                return (
-                  <label
-                    key={project.id}
-                    className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border cursor-pointer transition-colors min-h-[52px] ${
-                      isChecked
-                        ? 'bg-brand-cyan/10 border-brand-cyan text-white'
-                        : 'bg-brand-abyss/55 border-brand-cyan/15 hover:border-brand-cyan/40'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => toggleProject(project.id)}
-                      className="sr-only"
-                    />
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <span className="mt-0.5">{projectIcons[project.icon]}</span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-white leading-tight truncate">
-                          {project.title}
-                        </p>
-                        <p className="text-xs text-brand-mist leading-tight mt-0.5 truncate">
-                          {project.details}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="text-xs sm:text-sm font-semibold text-brand-cyan tabular-nums whitespace-nowrap">
-                        {project.price}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                          isChecked
-                            ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
-                            : 'border-brand-mist/60 bg-transparent'
-                        }`}
-                      >
-                        {isChecked && <Check size={12} strokeWidth={3} />}
-                      </span>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-
-            {/* Slim One-time Summary */}
-            <div className="mt-3.5 pt-3.5 border-t border-brand-cyan/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-0.5">
-                <p className="text-sm font-semibold text-white tabular-nums">
-                  {oneTimeComputation.selected.length} selected{' '}
-                  <span className="text-brand-cyan font-bold">
-                    · {oneTimeComputation.priceSummary}
-                  </span>
-                </p>
-                <p className="text-xs text-brand-mist">
-                  Projects start with a {ADVANCE_PERCENT}% advance; the remaining {remainingPercent}
-                  % is due after the project is completed.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openModal('one-time')}
-                className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
-              >
-                Get a quote
-              </button>
-            </div>
+        {/* One-time Projects Clean Single-Column List */}
+        <div id="one-time-projects" className="scroll-mt-24 mt-10 max-w-[720px] mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+            <h3 className="text-lg font-bold text-white">One-time projects</h3>
+            <p className="text-xs text-brand-mist">
+              Select one or more deliverables for a fixed-scope project.
+            </p>
           </div>
+
+          <div className="divide-y divide-brand-cyan/15 border-y border-brand-cyan/15">
+            {oneTimeProjects.map((project) => {
+              const isChecked = selectedProjectIds.includes(project.id);
+              const displayTitle =
+                project.id === 'onetime-reel-editing' ? 'Reel editing (per reel)' : project.title;
+              return (
+                <label
+                  key={project.id}
+                  className="flex items-center justify-between gap-4 min-h-[48px] py-2 cursor-pointer group hover:bg-white/[0.02] transition-colors"
+                >
+                  <input
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleProject(project.id)}
+                    className="sr-only"
+                  />
+
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        isChecked
+                          ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
+                          : 'border-brand-mist/60 group-hover:border-brand-cyan bg-transparent'
+                      }`}
+                    >
+                      {isChecked && <Check size={11} strokeWidth={3} />}
+                    </span>
+
+                    <div className="min-w-0">
+                      <p className="text-[16px] leading-tight font-medium text-white truncate">
+                        {displayTitle}
+                      </p>
+                      <p className="text-[13px] leading-tight text-brand-mist mt-0.5 truncate">
+                        {project.details}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap shrink-0">
+                    {project.price}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p className="text-sm font-semibold text-white tabular-nums">
+              {oneTimeComputation.selected.length} selected{' '}
+              <span className="text-brand-cyan font-bold">
+                · {oneTimeComputation.priceSummary}
+              </span>
+            </p>
+
+            <button
+              type="button"
+              onClick={() => openModal('one-time')}
+              className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+            >
+              Get a quote
+            </button>
+          </div>
+
+          <p className="mt-1.5 text-xs text-brand-mist">
+            {ADVANCE_PERCENT}% advance to start, the remaining {remainingPercent}% after the project
+            is completed.
+          </p>
         </div>
 
         {/* Pricing note & Collapsible Draft Terms */}
-        <div className="max-w-[920px] mx-auto mt-4 space-y-2.5">
+        <div className="max-w-[720px] mx-auto mt-6 space-y-2.5">
           <p className="text-xs text-brand-mist text-center">{pricingNote}</p>
 
           <div className="rounded-xl border border-brand-cyan/20 bg-brand-navy overflow-hidden">
@@ -638,7 +589,7 @@ const PackagesSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Get Started / Get a Quote Modal */}
+      {/* Start Now / Get a Quote Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
         <DialogContent className="bg-brand-navy border border-brand-cyan/30 text-white max-w-lg rounded-2xl">
           <DialogHeader>
@@ -749,16 +700,18 @@ const PackagesSection: React.FC = () => {
                     )}
                   </li>
                   <li>
-                    <span className="font-semibold text-white">(b)</span> We continue the
-                    conversation on WhatsApp or email.
+                    <span className="font-semibold text-white">(b)</span> We continue on WhatsApp or
+                    email.
                   </li>
                   <li>
                     <span className="font-semibold text-white">(c)</span> You receive your client
                     portal login.
                   </li>
                   <li>
-                    <span className="font-semibold text-white">(d)</span> The remaining{' '}
-                    {remainingPercent}% is due after delivery.
+                    <span className="font-semibold text-white">(d)</span>{' '}
+                    {modalMode === 'monthly'
+                      ? 'The balance is due on your first delivery, and from month 2 the full monthly fee is paid at the start of each month.'
+                      : `The remaining ${remainingPercent}% is due after the project is completed.`}
                   </li>
                 </ol>
               </div>

@@ -50,73 +50,73 @@ const categoryIcons: Record<PortfolioCategory, React.ReactNode> = {
 const samplePortfolioItems: DisplayPortfolioItem[] = [
   {
     id: 'sample-social-design',
-    title: 'Sample: Social media design',
+    title: 'Social media design',
     category: 'Social media',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#061F35] via-[#0B3760] to-[#075AA1]',
   },
   {
     id: 'sample-reels-video',
-    title: 'Sample: Reels & video production',
+    title: 'Reels & video production',
     category: 'Reels & video',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#041729] via-[#093257] to-[#1EA4E0]/45',
   },
   {
     id: 'sample-branding',
-    title: 'Sample: Brand identity system',
+    title: 'Brand identity system',
     category: 'Branding',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#072642] via-[#075AA1]/70 to-[#3FD6FF]/30',
   },
   {
     id: 'sample-websites',
-    title: 'Sample: Website design & build',
+    title: 'Website design & build',
     category: 'Websites',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#020911] via-[#061F35] to-[#1EA4E0]/40',
   },
   {
     id: 'sample-ad-creatives',
-    title: 'Sample: Ad creative campaign',
+    title: 'Ad creative campaign',
     category: 'Ad creatives',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#061F35] via-[#075AA1]/60 to-[#020911]',
   },
   {
     id: 'sample-seo',
-    title: 'Sample: Website SEO setup',
+    title: 'Website SEO setup',
     category: 'SEO',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#041B2E] via-[#0A3B63] to-[#3FD6FF]/25',
   },
   {
     id: 'sample-social-carousel',
-    title: 'Sample: Monthly content pack',
+    title: 'Monthly content pack',
     category: 'Social media',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#020911] via-[#0B3357] to-[#075AA1]',
   },
   {
     id: 'sample-reels-launch',
-    title: 'Sample: Product launch reel',
+    title: 'Product launch reel',
     category: 'Reels & video',
     cover: '',
-    description: 'Sample project. Your real work will appear here.',
+    description: 'Project details will appear here.',
     isSample: true,
     sampleGradient: 'from-[#061F35] via-[#1EA4E0]/35 to-[#041322]',
   },
@@ -411,29 +411,32 @@ const PortfolioSection: React.FC = () => {
           </p>
 
           {filterTabs.length > 1 && (
-            <div
-              className="flex flex-wrap justify-center gap-2.5 mt-7"
-              role="group"
-              aria-label="Filter portfolio by category"
-            >
-              {filterTabs.map((category) => (
-                <button
-                  type="button"
-                  key={category}
-                  onClick={() => {
-                    setActiveCategory(category);
-                    setShowAll(false);
-                  }}
-                  aria-pressed={activeCategory === category}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
-                    activeCategory === category
-                      ? 'bg-brand-cyan text-brand-abyss font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
-                      : 'bg-brand-navy text-white border border-brand-cyan/20 hover:border-brand-cyan/50'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
+            <div className="mt-7 space-y-2.5">
+              <div
+                className="flex flex-wrap justify-center gap-2.5"
+                role="group"
+                aria-label="Filter portfolio by category"
+              >
+                {filterTabs.map((category) => (
+                  <button
+                    type="button"
+                    key={category}
+                    onClick={() => {
+                      setActiveCategory(category);
+                      setShowAll(false);
+                    }}
+                    aria-pressed={activeCategory === category}
+                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                      activeCategory === category
+                        ? 'bg-brand-cyan text-brand-abyss font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
+                        : 'bg-brand-navy text-white border border-brand-cyan/20 hover:border-brand-cyan/50'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-brand-mist">More projects are being added.</p>
             </div>
           )}
         </div>
@@ -498,11 +501,6 @@ const PortfolioSection: React.FC = () => {
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-navy border border-brand-cyan/25 text-[11px] font-medium text-brand-cyan">
                       {item.category}
                     </span>
-                    {item.isSample && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-abyss border border-brand-mist/30 text-[11px] font-medium text-brand-mist">
-                        Sample
-                      </span>
-                    )}
                   </div>
                 </div>
               </button>
@@ -581,7 +579,7 @@ const PortfolioSection: React.FC = () => {
                         {categoryIcons[currentSlide.category]}
                       </div>
                       <span className="text-xs font-medium text-brand-mist">
-                        Sample {currentSlide.category.toLowerCase()} preview
+                        Project details will appear here.
                       </span>
                     </div>
                   ) : currentSlide.type === 'video' ? (
@@ -690,11 +688,6 @@ const PortfolioSection: React.FC = () => {
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-abyss border border-brand-cyan/30 text-xs font-medium text-brand-cyan">
                     {selectedItem.category}
                   </span>
-                  {selectedItem.isSample && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-abyss border border-brand-mist/30 text-xs font-medium text-brand-mist">
-                      Sample
-                    </span>
-                  )}
                   {selectedItem.year && (
                     <span className="text-xs text-brand-mist tabular-nums">
                       {selectedItem.year}

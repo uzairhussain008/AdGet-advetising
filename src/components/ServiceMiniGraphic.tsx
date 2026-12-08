@@ -7,7 +7,7 @@ interface ServiceMiniGraphicProps {
 }
 
 const ServiceMiniGraphic: React.FC<ServiceMiniGraphicProps> = ({ slug, compact = false }) => {
-  const heightClass = compact ? 'h-20' : 'h-24';
+  const heightClass = compact ? 'h-20' : 'h-[84px]';
 
   switch (slug) {
     case 'social-media':
