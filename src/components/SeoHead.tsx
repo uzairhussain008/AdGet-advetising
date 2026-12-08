@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { getSeoForRoute } from '@/data/seoConfig';
 import { BRAND_NAME, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/data/site';
+import { useI18n } from '@/i18n/useI18n';
 
 interface SeoHeadProps {
   pathname: string;
@@ -32,15 +33,33 @@ const setCanonicalLink = (href: string) => {
   el.setAttribute('href', href);
 };
 
+const getLocalizedMetaKeyPrefix = (pathname: string): string | null => {
+  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (clean === '/') return 'seo.home';
+  if (clean.startsWith('/services/')) {
+    const slug = clean.replace('/services/', '');
+    return `seo.services.${slug}`;
+  }
+  if (clean === '/privacy') return 'seo.privacy';
+  if (clean === '/terms') return 'seo.terms';
+  return null;
+};
+
 const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
+  const { lang, t } = useI18n();
+
   useEffect(() => {
     const baseUrl = SITE_URL.replace(/\/$/, '');
     const seo = getSeoForRoute(pathname, baseUrl);
     const canonicalUrl = `${baseUrl}${seo.canonicalPath}`;
     const ogImageUrl = `${baseUrl}/og-image.png`;
 
-    document.title = seo.title;
-    setMetaTag('name', 'description', seo.description);
+    const prefix = getLocalizedMetaKeyPrefix(pathname);
+    const title = prefix && lang !== 'en' ? t(`${prefix}.title`) : seo.title;
+    const description = prefix && lang !== 'en' ? t(`${prefix}.description`) : seo.description;
+
+    document.title = title;
+    setMetaTag('name', 'description', description);
     setCanonicalLink(canonicalUrl);
 
     if (seo.noindex) {
@@ -57,15 +76,15 @@ const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
     }
 
     setMetaTag('property', 'og:type', seo.ogType || 'website');
-    setMetaTag('property', 'og:title', seo.title);
-    setMetaTag('property', 'og:description', seo.description);
+    setMetaTag('property', 'og:title', title);
+    setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:image', ogImageUrl);
     setMetaTag('property', 'og:site_name', BRAND_NAME);
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', seo.title);
-    setMetaTag('name', 'twitter:description', seo.description);
+    setMetaTag('name', 'twitter:title', title);
+    setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', ogImageUrl);
 
     document.head
@@ -76,6 +95,7 @@ const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
       .querySelectorAll('script[data-seo-jsonld="true"]')
       .forEach((node) => node.remove());
 
+    // Keep JSON-LD strictly English per SSR/SEO contract
     seo.jsonLd.forEach((schema) => {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
@@ -83,7 +103,7 @@ const SeoHead: React.FC<SeoHeadProps> = ({ pathname }) => {
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [pathname]);
+  }, [pathname, lang, t]);
 
   return null;
 };

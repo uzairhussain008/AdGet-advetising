@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from '@/hooks/use-theme';
 import { PortalAuthProvider } from '@/hooks/usePortalAuth';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { I18nProvider } from '@/i18n/useI18n';
 import SeoHead from '@/components/SeoHead';
 import Index from './pages/Index';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -58,9 +59,11 @@ export const AppShell: React.FC = () => {
 export const AppProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <ThemeProvider defaultTheme="dark" storageKey="adget-ui-theme">
     <QueryClientProvider client={queryClient}>
-      <PortalAuthProvider>
-        <TooltipProvider>{children}</TooltipProvider>
-      </PortalAuthProvider>
+      <I18nProvider>
+        <PortalAuthProvider>
+          <TooltipProvider>{children}</TooltipProvider>
+        </PortalAuthProvider>
+      </I18nProvider>
     </QueryClientProvider>
   </ThemeProvider>
 );

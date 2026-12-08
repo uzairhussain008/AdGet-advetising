@@ -1,56 +1,52 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ClipboardList, FileCheck2, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '@/i18n/useI18n';
 
 const steps = [
   {
     step: '01',
-    title: 'Brief',
-    description:
-      'Share your brand goals, target audience, and visual references via WhatsApp, email, or our inquiry form.',
     icon: ClipboardList,
+    portalLink: false,
   },
   {
     step: '02',
-    title: 'First draft',
-    description:
-      'Our creative team prepares your initial posts, reel cuts, brand concepts, or website layouts for review.',
     icon: FileCheck2,
+    portalLink: false,
   },
   {
     step: '03',
-    title: 'Revisions',
-    description:
-      'Send focused feedback on copy, layout, and creative direction so every detail fits your brand.',
     icon: RefreshCw,
+    portalLink: false,
   },
   {
     step: '04',
-    title: 'Approve',
-    description: 'Approve in your client portal.',
     icon: CheckCircle2,
     portalLink: true,
   },
 ];
 
 const HowItWorksSection = () => {
+  const { t } = useI18n();
+
   return (
     <section id="how-it-works" className="section-padding bg-brand-navy/60 border-y border-brand-cyan/10">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
-            How it works
+            {t('howItWorks.eyebrow')}
           </p>
           <h2 className="font-bold mb-3 text-white">
-            Simple process, <span className="text-gradient">clear workflow</span>
+            {t('howItWorks.titleStart')}{' '}
+            <span className="text-gradient">{t('howItWorks.titleAccent')}</span>
           </h2>
           <p className="text-brand-mist max-w-2xl mx-auto text-base">
-            From your initial brief to final sign-off, a structured four-step workflow keeps every deliverable clear.
+            {t('howItWorks.subtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((item) => {
+          {steps.map((item, index) => {
             const IconComponent = item.icon;
             return (
               <div
@@ -67,11 +63,11 @@ const HowItWorksSection = () => {
                 </div>
 
                 <h3 className="text-lg font-bold mb-1.5 text-white">
-                  {item.title}
+                  {t(`howItWorks.steps.${index}.title`)}
                 </h3>
 
                 <p className="text-brand-mist text-sm leading-relaxed flex-grow">
-                  {item.description}
+                  {t(`howItWorks.steps.${index}.description`)}
                 </p>
 
                 {item.portalLink && (
@@ -80,8 +76,8 @@ const HowItWorksSection = () => {
                       to="/dashboard/login/"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-cyan hover:text-white transition-colors"
                     >
-                      <span>Open client portal</span>
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <span>{t('howItWorks.openPortal')}</span>
+                      <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </div>
                 )}

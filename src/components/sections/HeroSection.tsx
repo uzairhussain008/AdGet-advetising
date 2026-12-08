@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
-import { WHATSAPP_URL } from '@/data/site';
+import { buildWhatsAppMessageUrl } from '@/data/site';
 import type { ServiceSlug } from '@/data/services';
 import ServiceMiniGraphic from '@/components/ServiceMiniGraphic';
+import { useI18n } from '@/i18n/useI18n';
 
 interface HeroCardSpec {
   slug: ServiceSlug;
-  label: string;
   positionStyle: React.CSSProperties;
   rotate: string;
   amplitude: string;
@@ -18,7 +18,6 @@ interface HeroCardSpec {
 const heroCards: HeroCardSpec[] = [
   {
     slug: 'social-media',
-    label: 'Social media',
     positionStyle: { top: '6%', left: '3%' },
     rotate: '-4deg',
     amplitude: '8px',
@@ -28,7 +27,6 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'video',
-    label: 'Reels & video',
     positionStyle: { top: '36%', left: '11%' },
     rotate: '3deg',
     amplitude: '11px',
@@ -38,7 +36,6 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'branding',
-    label: 'Logo & branding',
     positionStyle: { top: '64%', left: '2%' },
     rotate: '-2deg',
     amplitude: '7px',
@@ -48,7 +45,6 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'web-design',
-    label: 'Website',
     positionStyle: { top: '10%', right: '9%' },
     rotate: '4deg',
     amplitude: '10px',
@@ -58,7 +54,6 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'seo',
-    label: 'Website SEO',
     positionStyle: { top: '42%', right: '2%' },
     rotate: '-3deg',
     amplitude: '12px',
@@ -68,7 +63,6 @@ const heroCards: HeroCardSpec[] = [
   },
   {
     slug: 'meta-ads',
-    label: 'Meta ads',
     positionStyle: { top: '68%', right: '12%' },
     rotate: '2deg',
     amplitude: '6px',
@@ -79,6 +73,7 @@ const heroCards: HeroCardSpec[] = [
 ];
 
 const HeroSection = () => {
+  const { t } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
   const [stripPaused, setStripPaused] = useState(false);
 
@@ -166,7 +161,9 @@ const HeroSection = () => {
           } as React.CSSProperties
         }
       >
-        <p className="text-[11px] font-semibold text-white mb-1.5 truncate">{card.label}</p>
+        <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
+          {t(`hero.cards.${card.slug}`)}
+        </p>
         <ServiceMiniGraphic slug={card.slug} compact />
       </div>
     </div>
@@ -177,7 +174,9 @@ const HeroSection = () => {
       key={`${keyPrefix}-${card.slug}`}
       className="hero-float-card rounded-2xl p-2.5 w-36 shrink-0 mx-2"
     >
-      <p className="text-[11px] font-semibold text-white mb-1.5 truncate">{card.label}</p>
+      <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
+        {t(`hero.cards.${card.slug}`)}
+      </p>
       <ServiceMiniGraphic slug={card.slug} compact />
     </div>
   );
@@ -256,35 +255,36 @@ const HeroSection = () => {
         {/* Centered Copy & CTAs (constrained so it never overlaps perimeter floating cards) */}
         <div className="relative z-20 text-center max-w-[470px] xl:max-w-[560px] mx-auto space-y-5 py-4">
           <h1 className="text-[clamp(2.2rem,4.3vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
-            Make your brand impossible to ignore.
+            {t('hero.h1')}
           </h1>
 
           <p className="text-base sm:text-lg text-brand-mist max-w-xl mx-auto leading-relaxed">
-            Social media marketing, performance marketing, branding, websites and full account management, for brands that want to be remembered.
+            {t('hero.subline')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <a
-              href={WHATSAPP_URL}
+              href={buildWhatsAppMessageUrl(t('messages.whatsappDefault'))}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-base px-7 py-3 transition-all duration-200 shadow-[0_0_24px_rgba(63,214,255,0.32)] hover:shadow-[0_0_32px_rgba(63,214,255,0.5)]"
             >
               <MessageCircle size={18} aria-hidden="true" />
-              <span>Let&apos;s talk</span>
+              <span>{t('hero.ctaTalk')}</span>
             </a>
             <a
               href="#portfolio"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold text-base px-7 py-3 transition-all duration-200"
             >
               <ImageIcon size={18} className="text-brand-cyan" aria-hidden="true" />
-              <span>See our work</span>
+              <span>{t('hero.ctaWork')}</span>
             </a>
           </div>
         </div>
 
         {/* Below 1024px: Slow auto-scrolling horizontal strip under the buttons */}
         <div
+          dir="ltr"
           className="lg:hidden mt-8 w-full hero-strip-wrapper overflow-hidden"
           onTouchStart={() => setStripPaused(true)}
           onTouchEnd={() => setStripPaused(false)}
@@ -308,7 +308,7 @@ const HeroSection = () => {
         <div className="hidden lg:flex justify-center mt-6 relative z-20">
           <a
             href="#services"
-            aria-label="Scroll to services"
+            aria-label={t('hero.scrollLabel')}
             className="p-2 rounded-full text-brand-cyan/80 hover:text-brand-cyan transition-colors"
           >
             <ChevronDown size={26} aria-hidden="true" />

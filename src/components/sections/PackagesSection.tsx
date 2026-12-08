@@ -16,13 +16,11 @@ import {
 } from '@/components/ui/dialog';
 import {
   draftPricingTerms,
-  draftTermsPlaceholder,
   extraReelAddOn,
   formatAed,
   metaAdsAddOn,
   monthlyPlans,
   oneTimeProjects,
-  pricingNote,
 } from '@/data/pricing';
 import {
   ADVANCE_PERCENT,
@@ -31,6 +29,7 @@ import {
   WHATSAPP_NUMBER,
 } from '@/data/site';
 import { sanitizeHref } from '@/lib/supabase';
+import { useI18n } from '@/i18n/useI18n';
 
 type FlowMode = 'monthly' | 'one-time';
 
@@ -38,6 +37,7 @@ const remainingPercent = 100 - ADVANCE_PERCENT;
 const whatsappDigits = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
 
 const PackagesSection: React.FC = () => {
+  const { t } = useI18n();
   const [activeSwitch, setActiveSwitch] = useState<FlowMode>('monthly');
   const [selectedPlanId, setSelectedPlanId] = useState<string>('monthly-standard');
   const [includeMetaAds, setIncludeMetaAds] = useState<boolean>(false);
@@ -59,6 +59,8 @@ const PackagesSection: React.FC = () => {
     [selectedPlanId]
   );
 
+  const selectedPlanTitle = t(`pricing.plans.${selectedPlan.id}.title`);
+
   const monthlyComputation = useMemo(() => {
     const base = selectedPlan.priceAed;
     const ads = includeMetaAds ? metaAdsAddOn.priceAed : 0;
@@ -67,19 +69,25 @@ const PackagesSection: React.FC = () => {
     const advance = Math.round((total * ADVANCE_PERCENT) / 100);
     const remaining = total - advance;
 
-    const parts = [selectedPlan.title];
-    if (includeMetaAds) parts.push('Meta Ads management');
+    const parts = [selectedPlanTitle];
+    if (includeMetaAds) parts.push(t('pricing.addons.metaAdsName'));
     if (extraReels > 0) {
-      parts.push(`${extraReels} ${extraReels === 1 ? 'extra reel' : 'extra reels'}`);
+      parts.push(
+        `${extraReels} ${
+          extraReels === 1
+            ? t('pricing.addons.extraReelSingular')
+            : t('pricing.addons.extraReelPlural')
+        }`
+      );
     }
 
     return {
       total,
       advance,
       remaining,
-      summaryLine: `${parts.join(' + ')} = ${formatAed(total)}/month`,
+      summaryLine: `${parts.join(' + ')} = ${formatAed(total)}${t('pricing.period')}`,
     };
-  }, [selectedPlan, includeMetaAds, extraReels]);
+  }, [selectedPlan, selectedPlanTitle, includeMetaAds, extraReels, t]);
 
   const oneTimeComputation = useMemo(() => {
     const selected = oneTimeProjects.filter((p) => selectedProjectIds.includes(p.id));
@@ -89,14 +97,18 @@ const PackagesSection: React.FC = () => {
     );
     const hasCustom = selected.some((item) => item.startingPriceAed === null);
 
-    let priceSummary = 'Select projects above';
+    let priceSummary = t('pricing.oneTime.selectPrompt');
     if (selected.length > 0) {
       if (numericTotal > 0 && hasCustom) {
-        priceSummary = `from ${formatAed(numericTotal)} + custom quote`;
+        priceSummary = t('pricing.oneTime.fromPlusCustom', {
+          amount: formatAed(numericTotal),
+        });
       } else if (numericTotal > 0) {
-        priceSummary = `from ${formatAed(numericTotal)}`;
+        priceSummary = t('pricing.oneTime.fromAmount', {
+          amount: formatAed(numericTotal),
+        });
       } else {
-        priceSummary = 'Custom quote';
+        priceSummary = t('pricing.oneTime.customQuote');
       }
     }
 
@@ -106,7 +118,7 @@ const PackagesSection: React.FC = () => {
       hasCustom,
       priceSummary,
     };
-  }, [selectedProjectIds]);
+  }, [selectedProjectIds, t]);
 
   const handlePlanKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -140,38 +152,46 @@ const PackagesSection: React.FC = () => {
   };
 
   const buildMonthlyMessage = () => {
+    const period = t('pricing.period');
     const addOnLines: string[] = [];
     if (includeMetaAds) {
       addOnLines.push(
-        `- Meta Ads management: ${formatAed(metaAdsAddOn.priceAed)}/month (ad budget separate)`
+        `- ${t('pricing.addons.metaAdsName')}: ${formatAed(metaAdsAddOn.priceAed)}${period} (${t('pricing.addons.metaAdsNote')})`
       );
     }
     if (extraReels > 0) {
       addOnLines.push(
-        `- Extra reels: ${extraReels} x ${formatAed(extraReelAddOn.unitPriceAed)} = ${formatAed(
+        `- ${t('pricing.addons.extraReels')}: ${extraReels} x ${formatAed(extraReelAddOn.unitPriceAed)} = ${formatAed(
           extraReels * extraReelAddOn.unitPriceAed
         )}`
       );
     }
 
     const lines = [
-      `Hi AdGet Advertising, I'd like to start now with a monthly plan.`,
+      t('messages.monthlyGreeting'),
       '',
-      `Plan: ${selectedPlan.title} (${selectedPlan.price}${selectedPlan.period})`,
-      ...(addOnLines.length > 0 ? ['Add-ons:', ...addOnLines] : ['Add-ons: None']),
-      `Monthly total: ${formatAed(monthlyComputation.total)}/month`,
+      `${t('messages.monthlyPlanLabel')}: ${selectedPlanTitle} (${selectedPlan.price}${period})`,
+      ...(addOnLines.length > 0
+        ? [`${t('messages.monthlyAddOnsLabel')}:`, ...addOnLines]
+        : [`${t('messages.monthlyAddOnsLabel')}: ${t('messages.monthlyAddOnsNone')}`]),
+      `${t('messages.monthlyTotalLabel')}: ${formatAed(monthlyComputation.total)}${period}`,
       '',
-      'What happens next:',
-      `(a) Pay the ${ADVANCE_PERCENT}% advance to start (${formatAed(monthlyComputation.advance)}).`,
-      `(b) We continue on WhatsApp or email.`,
-      `(c) You receive your client portal login.`,
-      `(d) The balance (${formatAed(monthlyComputation.remaining)}) is due on your first delivery, and from month 2 the full monthly fee is paid at the start of each month.`,
+      `${t('pricing.modal.nextTitle')}:`,
+      t('messages.nextStepA', {
+        percent: ADVANCE_PERCENT,
+        amount: formatAed(monthlyComputation.advance),
+      }),
+      t('messages.nextStepB'),
+      t('messages.nextStepC'),
+      t('messages.nextStepDMonthly', {
+        amount: formatAed(monthlyComputation.remaining),
+      }),
     ];
 
     const trimmedName = clientName.trim();
     const trimmedBrand = clientBrand.trim();
-    if (trimmedName) lines.push(`Name: ${trimmedName}`);
-    if (trimmedBrand) lines.push(`Brand: ${trimmedBrand}`);
+    if (trimmedName) lines.push(`${t('messages.clientNameLabel')}: ${trimmedName}`);
+    if (trimmedBrand) lines.push(`${t('messages.clientBrandLabel')}: ${trimmedBrand}`);
 
     return lines.join('\n');
   };
@@ -179,28 +199,34 @@ const PackagesSection: React.FC = () => {
   const buildOneTimeMessage = () => {
     const projectLines =
       oneTimeComputation.selected.length > 0
-        ? oneTimeComputation.selected.map((p) => `- ${p.title} (${p.price})`)
-        : ['- General one-time project quote'];
+        ? oneTimeComputation.selected.map(
+            (p) =>
+              `- ${t(`pricing.oneTime.items.${p.id}.title`)} (${t(`pricing.oneTime.items.${p.id}.price`)})`
+          )
+        : [`- ${t('messages.oneTimeGeneral')}`];
 
     const lines = [
-      `Hi AdGet Advertising, I'd like a quote for one-time projects.`,
+      t('messages.oneTimeGreeting'),
       '',
-      'Selected projects:',
+      `${t('messages.oneTimeSelectedLabel')}:`,
       ...projectLines,
-      `Estimated total: ${oneTimeComputation.priceSummary}`,
-      `Payment terms: ${ADVANCE_PERCENT}% advance to start, the remaining ${remainingPercent}% after the project is completed.`,
+      `${t('messages.oneTimeEstimatedLabel')}: ${oneTimeComputation.priceSummary}`,
+      `${t('messages.oneTimeTermsLabel')}: ${t('pricing.oneTime.paymentLine', {
+        percent: ADVANCE_PERCENT,
+        remaining: remainingPercent,
+      })}`,
     ];
 
     const trimmedName = clientName.trim();
     const trimmedBrand = clientBrand.trim();
-    if (trimmedName) lines.push(`Name: ${trimmedName}`);
-    if (trimmedBrand) lines.push(`Brand: ${trimmedBrand}`);
+    if (trimmedName) lines.push(`${t('messages.clientNameLabel')}: ${trimmedName}`);
+    if (trimmedBrand) lines.push(`${t('messages.clientBrandLabel')}: ${trimmedBrand}`);
 
     return lines.join('\n');
   };
 
   const askQuestionHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    `Hi AdGet Advertising, I have a question about this selection:\n${monthlyComputation.summaryLine}`
+    t('messages.askQuestion', { summary: monthlyComputation.summaryLine })
   )}`;
 
   const modalMessage =
@@ -212,8 +238,8 @@ const PackagesSection: React.FC = () => {
 
   const modalSubject =
     modalMode === 'monthly'
-      ? `Plan request: ${selectedPlan.title}`
-      : 'Project quote request';
+      ? t('messages.monthlySubject', { plan: selectedPlanTitle })
+      : t('messages.oneTimeSubject');
 
   const modalMailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     modalSubject
@@ -235,16 +261,17 @@ const PackagesSection: React.FC = () => {
         {/* Compact Header + Segmented Switch */}
         <div className="text-center mb-6">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
-            Pricing &amp; plans
+            {t('pricing.eyebrow')}
           </p>
           <h2 className="font-bold text-white mb-4">
-            Pick how you want to <span className="text-gradient">work</span>
+            {t('pricing.titleStart')}{' '}
+            <span className="text-gradient">{t('pricing.titleAccent')}</span>
           </h2>
 
           <div
             className="inline-flex items-center p-1 rounded-full bg-brand-navy border border-brand-cyan/25"
             role="navigation"
-            aria-label="Pricing sections"
+            aria-label={t('pricing.navAria')}
           >
             <a
               href="#monthly-plans"
@@ -258,7 +285,7 @@ const PackagesSection: React.FC = () => {
                   : 'text-brand-mist hover:text-white'
               }`}
             >
-              Monthly plans
+              {t('pricing.switch.monthly')}
             </a>
             <a
               href="#one-time-projects"
@@ -272,7 +299,7 @@ const PackagesSection: React.FC = () => {
                   : 'text-brand-mist hover:text-white'
               }`}
             >
-              One-time projects
+              {t('pricing.switch.oneTime')}
             </a>
           </div>
         </div>
@@ -281,7 +308,7 @@ const PackagesSection: React.FC = () => {
         <div id="monthly-plans" className="scroll-mt-24">
           <div
             role="radiogroup"
-            aria-label="Monthly plans"
+            aria-label={t('pricing.switch.monthly')}
             className="grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1000px] mx-auto justify-items-center"
           >
             {monthlyPlans.map((plan, index) => {
@@ -326,34 +353,38 @@ const PackagesSection: React.FC = () => {
                         {isSelected && <span className="w-2 h-2 rounded-full bg-brand-cyan" />}
                       </span>
                       <h3 className="text-[18px] leading-snug font-semibold text-white truncate">
-                        {plan.title}
+                        {t(`pricing.plans.${plan.id}.title`)}
                       </h3>
                     </div>
 
                     {plan.badge && (
                       <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cyan text-brand-abyss font-semibold whitespace-nowrap shrink-0">
-                        {plan.badge}
+                        {t('pricing.recommended')}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-[14px] text-brand-mist mb-3 truncate">{plan.description}</p>
+                  <p className="text-[14px] text-brand-mist mb-3 truncate">
+                    {t(`pricing.plans.${plan.id}.description`)}
+                  </p>
 
                   <div className="flex items-baseline gap-1.5 tabular-nums">
                     <span className="text-[36px] leading-none font-bold text-white">
                       {plan.price}
                     </span>
-                    <span className="text-[14px] text-brand-mist">{plan.period}</span>
+                    <span className="text-[14px] text-brand-mist">{t('pricing.period')}</span>
                   </div>
 
                   <div className="my-3.5 border-t border-brand-cyan/15" />
 
-                  <p className="text-[14px] font-bold text-white mb-2.5">{plan.headline}</p>
+                  <p className="text-[14px] font-bold text-white mb-2.5">
+                    {t(`pricing.plans.${plan.id}.headline`)}
+                  </p>
 
                   <ul className="space-y-1.5">
-                    {plan.features.map((feature) => (
+                    {plan.features.map((_, featureIndex) => (
                       <li
-                        key={feature}
+                        key={featureIndex}
                         className="flex items-start gap-2 text-[14px] leading-snug text-white/90"
                       >
                         <Check
@@ -361,7 +392,7 @@ const PackagesSection: React.FC = () => {
                           className="text-[#2BE38B] mt-1 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{feature}</span>
+                        <span>{t(`pricing.plans.${plan.id}.features.${featureIndex}`)}</span>
                       </li>
                     ))}
                   </ul>
@@ -374,7 +405,9 @@ const PackagesSection: React.FC = () => {
           <div className="mt-5 max-w-[1000px] mx-auto border-t border-brand-cyan/15">
             {/* Slim Add-ons Row */}
             <div className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-[14px] border-b border-brand-cyan/15">
-              <span className="font-medium text-brand-mist shrink-0">Add to your plan</span>
+              <span className="font-medium text-brand-mist shrink-0">
+                {t('pricing.addons.label')}
+              </span>
 
               <div className="flex flex-wrap items-center gap-4">
                 <label
@@ -401,17 +434,17 @@ const PackagesSection: React.FC = () => {
                     {includeMetaAds && <Check size={10} strokeWidth={3} />}
                   </span>
                   <span className="tabular-nums whitespace-nowrap">
-                    {metaAdsAddOn.title} · +AED 2,000/mo
+                    {t('pricing.addons.metaAdsPill')}
                   </span>
                 </label>
 
                 <div className="inline-flex items-center gap-2 text-white whitespace-nowrap">
-                  <span className="text-brand-mist">{extraReelAddOn.title}</span>
+                  <span className="text-brand-mist">{t('pricing.addons.extraReels')}</span>
                   <button
                     type="button"
                     onClick={() => setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))}
                     disabled={extraReels <= extraReelAddOn.min}
-                    aria-label="Decrease extra reels"
+                    aria-label={t('pricing.addons.decreaseReels')}
                     className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
                   >
                     <Minus size={12} aria-hidden="true" />
@@ -426,12 +459,14 @@ const PackagesSection: React.FC = () => {
                     type="button"
                     onClick={() => setExtraReels((prev) => Math.min(extraReelAddOn.max, prev + 1))}
                     disabled={extraReels >= extraReelAddOn.max}
-                    aria-label="Increase extra reels"
+                    aria-label={t('pricing.addons.increaseReels')}
                     className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
                   >
                     <Plus size={12} aria-hidden="true" />
                   </button>
-                  <span className="text-brand-mist tabular-nums">· {extraReelAddOn.unitLabel}</span>
+                  <span className="text-brand-mist tabular-nums">
+                    · {t('pricing.addons.extraReelsUnit')}
+                  </span>
                 </div>
               </div>
             </div>
@@ -448,7 +483,7 @@ const PackagesSection: React.FC = () => {
                   onClick={() => openModal('monthly')}
                   className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
                 >
-                  Start now
+                  {t('pricing.summary.startNow')}
                 </button>
                 <a
                   href={askQuestionHref}
@@ -457,15 +492,16 @@ const PackagesSection: React.FC = () => {
                   className="inline-flex items-center gap-1.5 h-[38px] px-2 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors whitespace-nowrap"
                 >
                   <MessageCircle size={14} aria-hidden="true" />
-                  <span>Ask a question</span>
+                  <span>{t('pricing.summary.askQuestion')}</span>
                 </a>
               </div>
             </div>
 
             <p className="mt-1.5 text-xs text-white/80 tabular-nums">
-              {ADVANCE_PERCENT}% advance to start ({formatAed(monthlyComputation.advance)}) · the
-              balance is due on your first delivery · from month 2 the full fee is paid at the start
-              of each month.
+              {t('pricing.summary.advanceLine', {
+                percent: ADVANCE_PERCENT,
+                advance: formatAed(monthlyComputation.advance),
+              })}
             </p>
           </div>
         </div>
@@ -473,17 +509,13 @@ const PackagesSection: React.FC = () => {
         {/* One-time Projects Clean Single-Column List */}
         <div id="one-time-projects" className="scroll-mt-24 mt-10 max-w-[720px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
-            <h3 className="text-lg font-bold text-white">One-time projects</h3>
-            <p className="text-xs text-brand-mist">
-              Select one or more deliverables for a fixed-scope project.
-            </p>
+            <h3 className="text-lg font-bold text-white">{t('pricing.oneTime.title')}</h3>
+            <p className="text-xs text-brand-mist">{t('pricing.oneTime.subtitle')}</p>
           </div>
 
           <div className="divide-y divide-brand-cyan/15 border-y border-brand-cyan/15">
             {oneTimeProjects.map((project) => {
               const isChecked = selectedProjectIds.includes(project.id);
-              const displayTitle =
-                project.id === 'onetime-reel-editing' ? 'Reel editing (per reel)' : project.title;
               return (
                 <label
                   key={project.id}
@@ -510,16 +542,16 @@ const PackagesSection: React.FC = () => {
 
                     <div className="min-w-0">
                       <p className="text-[16px] leading-tight font-medium text-white truncate">
-                        {displayTitle}
+                        {t(`pricing.oneTime.items.${project.id}.title`)}
                       </p>
                       <p className="text-[13px] leading-tight text-brand-mist mt-0.5 truncate">
-                        {project.details}
+                        {t(`pricing.oneTime.items.${project.id}.details`)}
                       </p>
                     </div>
                   </div>
 
                   <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap shrink-0">
-                    {project.price}
+                    {t(`pricing.oneTime.items.${project.id}.price`)}
                   </span>
                 </label>
               );
@@ -528,7 +560,9 @@ const PackagesSection: React.FC = () => {
 
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <p className="text-sm font-semibold text-white tabular-nums">
-              {oneTimeComputation.selected.length} selected{' '}
+              {t('pricing.oneTime.selectedCount', {
+                count: oneTimeComputation.selected.length,
+              })}{' '}
               <span className="text-brand-cyan font-bold">
                 · {oneTimeComputation.priceSummary}
               </span>
@@ -539,19 +573,21 @@ const PackagesSection: React.FC = () => {
               onClick={() => openModal('one-time')}
               className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
             >
-              Get a quote
+              {t('pricing.oneTime.getQuote')}
             </button>
           </div>
 
           <p className="mt-1.5 text-xs text-brand-mist">
-            {ADVANCE_PERCENT}% advance to start, the remaining {remainingPercent}% after the project
-            is completed.
+            {t('pricing.oneTime.paymentLine', {
+              percent: ADVANCE_PERCENT,
+              remaining: remainingPercent,
+            })}
           </p>
         </div>
 
         {/* Pricing note & Collapsible Draft Terms */}
         <div className="max-w-[720px] mx-auto mt-6 space-y-2.5">
-          <p className="text-xs text-brand-mist text-center">{pricingNote}</p>
+          <p className="text-xs text-brand-mist text-center">{t('pricing.note')}</p>
 
           <div className="rounded-xl border border-brand-cyan/20 bg-brand-navy overflow-hidden">
             <button
@@ -559,9 +595,11 @@ const PackagesSection: React.FC = () => {
               onClick={() => setTermsOpen((prev) => !prev)}
               aria-expanded={termsOpen}
               aria-controls="pricing-terms-panel"
-              className="w-full px-4 py-2.5 flex items-center justify-between text-left hover:bg-brand-cyan/[0.04] transition-colors"
+              className="w-full px-4 py-2.5 flex items-center justify-between text-start hover:bg-brand-cyan/[0.04] transition-colors"
             >
-              <span className="text-xs sm:text-sm font-semibold text-white">Terms (Draft)</span>
+              <span className="text-xs sm:text-sm font-semibold text-white">
+                {t('pricing.terms.title')}
+              </span>
               <ChevronDown
                 size={16}
                 className={`text-brand-cyan transition-transform duration-200 ${
@@ -576,13 +614,13 @@ const PackagesSection: React.FC = () => {
               hidden={!termsOpen}
               className="px-4 pb-4 pt-2.5 border-t border-brand-cyan/15 space-y-2.5"
             >
-              <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-brand-mist">
-                {draftPricingTerms.map((term) => (
-                  <li key={term}>{term}</li>
+              <ul className="list-disc ps-5 space-y-1 text-xs sm:text-sm text-brand-mist">
+                {draftPricingTerms.map((_, idx) => (
+                  <li key={idx}>{t(`pricing.terms.items.${idx}`)}</li>
                 ))}
               </ul>
               <p className="text-xs text-brand-mist/85 pt-2 border-t border-brand-cyan/10">
-                {draftTermsPlaceholder}
+                {t('pricing.terms.placeholder')}
               </p>
             </div>
           </div>
@@ -594,20 +632,26 @@ const PackagesSection: React.FC = () => {
         <DialogContent className="bg-brand-navy border border-brand-cyan/30 text-white max-w-lg rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-white">
-              How would you like to continue?
+              {t('pricing.modal.title')}
             </DialogTitle>
             <DialogDescription className="text-sm text-brand-mist">
               {modalMode === 'monthly'
                 ? monthlyComputation.summaryLine
-                : `One-time projects (${oneTimeComputation.selected.length} selected · ${oneTimeComputation.priceSummary})`}
+                : t('pricing.modal.oneTimeDesc', {
+                    count: oneTimeComputation.selected.length,
+                    summary: oneTimeComputation.priceSummary,
+                  })}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 pt-1">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="quote-client-name" className="block text-xs font-medium text-brand-mist mb-1">
-                  Your name (optional)
+                <label
+                  htmlFor="quote-client-name"
+                  className="block text-xs font-medium text-brand-mist mb-1"
+                >
+                  {t('pricing.modal.nameLabel')}
                 </label>
                 <input
                   id="quote-client-name"
@@ -615,13 +659,16 @@ const PackagesSection: React.FC = () => {
                   maxLength={80}
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t('pricing.modal.namePlaceholder')}
                   className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="quote-client-brand" className="block text-xs font-medium text-brand-mist mb-1">
-                  Your brand (optional)
+                <label
+                  htmlFor="quote-client-brand"
+                  className="block text-xs font-medium text-brand-mist mb-1"
+                >
+                  {t('pricing.modal.brandLabel')}
                 </label>
                 <input
                   id="quote-client-brand"
@@ -629,7 +676,7 @@ const PackagesSection: React.FC = () => {
                   maxLength={80}
                   value={clientBrand}
                   onChange={(e) => setClientBrand(e.target.value)}
-                  placeholder="Your brand"
+                  placeholder={t('pricing.modal.brandPlaceholder')}
                   className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
                 />
               </div>
@@ -644,7 +691,7 @@ const PackagesSection: React.FC = () => {
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-4 py-3 transition-colors"
               >
                 <MessageCircle size={18} aria-hidden="true" />
-                <span>WhatsApp</span>
+                <span>{t('pricing.modal.whatsapp')}</span>
               </a>
 
               <a
@@ -653,27 +700,27 @@ const PackagesSection: React.FC = () => {
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-abyss hover:border-brand-cyan text-white font-semibold text-sm px-4 py-3 transition-colors"
               >
                 <Mail size={18} aria-hidden="true" />
-                <span>Email</span>
+                <span>{t('pricing.modal.email')}</span>
               </a>
             </div>
 
             {hasContinued && (
               <div className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 p-4 space-y-2.5">
-                <h4 className="text-sm font-bold text-brand-cyan">What happens next</h4>
+                <h4 className="text-sm font-bold text-brand-cyan">{t('pricing.modal.nextTitle')}</h4>
                 <ol className="space-y-2 text-xs sm:text-sm text-white/90">
                   <li>
-                    <span className="font-semibold text-white">(a)</span> Pay the {ADVANCE_PERCENT}%
-                    advance
+                    <span className="font-semibold text-white">(a)</span>{' '}
+                    {t('pricing.modal.stepA', { percent: ADVANCE_PERCENT })}
                     {modalMode === 'monthly'
                       ? ` (${formatAed(monthlyComputation.advance)})`
                       : ''}
                     .{' '}
                     {PAYMENT_METHODS.length === 0 ? (
                       <span className="text-brand-mist">
-                        We will send the payment details on WhatsApp or email.
+                        {t('pricing.modal.stepADetailsFallback')}
                       </span>
                     ) : (
-                      <ul className="mt-1.5 space-y-1 pl-4">
+                      <ul className="mt-1.5 space-y-1 ps-4">
                         {PAYMENT_METHODS.map((method) => {
                           const safeMethodUrl = sanitizeHref(method.url);
                           return (
@@ -689,7 +736,7 @@ const PackagesSection: React.FC = () => {
                                     rel="noopener noreferrer"
                                     className="text-brand-cyan underline hover:text-white"
                                   >
-                                    Pay link
+                                    {t('pricing.modal.payLink')}
                                   </a>
                                 </>
                               )}
@@ -700,18 +747,18 @@ const PackagesSection: React.FC = () => {
                     )}
                   </li>
                   <li>
-                    <span className="font-semibold text-white">(b)</span> We continue on WhatsApp or
-                    email.
+                    <span className="font-semibold text-white">(b)</span>{' '}
+                    {t('pricing.modal.stepB')}
                   </li>
                   <li>
-                    <span className="font-semibold text-white">(c)</span> You receive your client
-                    portal login.
+                    <span className="font-semibold text-white">(c)</span>{' '}
+                    {t('pricing.modal.stepC')}
                   </li>
                   <li>
                     <span className="font-semibold text-white">(d)</span>{' '}
                     {modalMode === 'monthly'
-                      ? 'The balance is due on your first delivery, and from month 2 the full monthly fee is paid at the start of each month.'
-                      : `The remaining ${remainingPercent}% is due after the project is completed.`}
+                      ? t('pricing.modal.stepDMonthly')
+                      : t('pricing.modal.stepDOneTime', { remaining: remainingPercent })}
                   </li>
                 </ol>
               </div>
