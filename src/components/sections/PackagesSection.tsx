@@ -42,6 +42,7 @@ const PackagesSection: React.FC = () => {
   const [selectedPlanId, setSelectedPlanId] = useState<string>('monthly-standard');
   const [includeMetaAds, setIncludeMetaAds] = useState<boolean>(false);
   const [extraReels, setExtraReels] = useState<number>(0);
+  const [includeWebsite, setIncludeWebsite] = useState<boolean>(false);
   const [selectedProjectIds, setSelectedProjectIds] = useState<string[]>([]);
   const [termsOpen, setTermsOpen] = useState<boolean>(false);
 
@@ -61,33 +62,45 @@ const PackagesSection: React.FC = () => {
 
   const selectedPlanTitle = t(`pricing.plans.${selectedPlan.id}.title`);
 
-  const monthlyComputation = useMemo(() => {
-    const base = selectedPlan.priceAed;
-    const ads = includeMetaAds ? metaAdsAddOn.priceAed : 0;
-    const reelsTotal = extraReels * extraReelAddOn.unitPriceAed;
-    const total = base + ads + reelsTotal;
-    const advance = Math.round((total * ADVANCE_PERCENT) / 100);
-    const remaining = total - advance;
+  const buildPlanSummary = useMemo(() => {
+    return (planId: string, basePriceAed: number) => {
+      const planTitle = t(`pricing.plans.${planId}.title`);
+      const ads = includeMetaAds ? metaAdsAddOn.priceAed : 0;
+      const reelsTotal = extraReels * extraReelAddOn.unitPriceAed;
+      const total = basePriceAed + ads + reelsTotal;
+      const advance = Math.round((total * ADVANCE_PERCENT) / 100);
+      const remaining = total - advance;
 
-    const parts = [selectedPlanTitle];
-    if (includeMetaAds) parts.push(t('pricing.addons.metaAdsName'));
-    if (extraReels > 0) {
-      parts.push(
-        `${extraReels} ${
-          extraReels === 1
-            ? t('pricing.addons.extraReelSingular')
-            : t('pricing.addons.extraReelPlural')
-        }`
-      );
-    }
+      const parts = [planTitle];
+      if (includeMetaAds) parts.push(t('pricing.addons.metaAdsName'));
+      if (extraReels > 0) {
+        parts.push(
+          `${extraReels} ${
+            extraReels === 1
+              ? t('pricing.addons.extraReelSingular')
+              : t('pricing.addons.extraReelPlural')
+          }`
+        );
+      }
+      if (includeWebsite) {
+        parts.push(t('pricing.addons.websiteSummaryPart'));
+      }
 
-    return {
-      total,
-      advance,
-      remaining,
-      summaryLine: `${parts.join(' + ')} = ${formatAed(total)}${t('pricing.period')}`,
+      const websiteSuffix = includeWebsite ? t('pricing.addons.websiteQuoteSuffix') : '';
+
+      return {
+        total,
+        advance,
+        remaining,
+        summaryLine: `${parts.join(' + ')} = ${formatAed(total)}${t('pricing.period')}${websiteSuffix}`,
+      };
     };
-  }, [selectedPlan, selectedPlanTitle, includeMetaAds, extraReels, t]);
+  }, [includeMetaAds, extraReels, includeWebsite, t]);
+
+  const monthlyComputation = useMemo(
+    () => buildPlanSummary(selectedPlan.id, selectedPlan.priceAed),
+    [buildPlanSummary, selectedPlan.id, selectedPlan.priceAed]
+  );
 
   const oneTimeComputation = useMemo(() => {
     const selected = oneTimeProjects.filter((p) => selectedProjectIds.includes(p.id));
@@ -166,6 +179,13 @@ const PackagesSection: React.FC = () => {
         )}`
       );
     }
+    if (includeWebsite) {
+      addOnLines.push(t('messages.monthlyWebsiteLine'));
+    }
+
+    const totalLine = `${formatAed(monthlyComputation.total)}${period}${
+      includeWebsite ? t('pricing.addons.websiteQuoteSuffix') : ''
+    }`;
 
     const lines = [
       t('messages.monthlyGreeting'),
@@ -174,7 +194,7 @@ const PackagesSection: React.FC = () => {
       ...(addOnLines.length > 0
         ? [`${t('messages.monthlyAddOnsLabel')}:`, ...addOnLines]
         : [`${t('messages.monthlyAddOnsLabel')}: ${t('messages.monthlyAddOnsNone')}`]),
-      `${t('messages.monthlyTotalLabel')}: ${formatAed(monthlyComputation.total)}${period}`,
+      `${t('messages.monthlyTotalLabel')}: ${totalLine}`,
       '',
       `${t('pricing.modal.nextTitle')}:`,
       t('messages.nextStepA', {
@@ -381,7 +401,7 @@ const PackagesSection: React.FC = () => {
                     {t(`pricing.plans.${plan.id}.headline`)}
                   </p>
 
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-1.5 flex-1">
                     {plan.features.map((_, featureIndex) => (
                       <li
                         key={featureIndex}
@@ -396,113 +416,216 @@ const PackagesSection: React.FC = () => {
                       </li>
                     ))}
                   </ul>
+
+                  <div className="mt-5 pt-4 border-t border-brand-cyan/15">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedPlanId(plan.id);
+                          openModal('monthly');
+                        }}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className="flex-1 min-w-[112px] min-h-[38px] inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-[13px] text-center leading-tight transition-colors"
+                      >
+                        {t('pricing.summary.startNow')}
+                      </button>
+                      <a
+                        href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+                          t('messages.askQuestion', {
+                            summary: buildPlanSummary(plan.id, plan.priceAed).summaryLine,
+                          })
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className="flex-1 min-w-[112px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-[13px] text-center leading-tight transition-colors"
+                      >
+                        <MessageCircle size={13} className="shrink-0" aria-hidden="true" />
+                        <span>{t('pricing.summary.askQuestion')}</span>
+                      </a>
+                    </div>
+                    <p className="mt-2 text-center text-[11px] text-brand-mist tabular-nums">
+                      {t('pricing.cardAdvanceNote', { percent: ADVANCE_PERCENT })}
+                    </p>
+                  </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Minimal Add-ons + Slim Summary Bar (<120px on desktop) */}
-          <div className="mt-5 max-w-[1000px] mx-auto border-t border-brand-cyan/15">
-            {/* Slim Add-ons Row */}
-            <div className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-[14px] border-b border-brand-cyan/15">
-              <span className="font-medium text-brand-mist shrink-0">
-                {t('pricing.addons.label')}
-              </span>
+          {/* Vertical Hairline-Divided Add-ons List + Summary Bar */}
+          <div className="mt-8 max-w-[1000px] mx-auto">
+            <p className="text-sm font-medium text-brand-mist mb-2.5">
+              {t('pricing.addons.label')}
+            </p>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <label
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border cursor-pointer transition-colors ${
-                    includeMetaAds
-                      ? 'border-[#2BE38B] text-white'
-                      : 'border-brand-cyan/25 text-brand-mist hover:border-brand-cyan/50 hover:text-white'
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={includeMetaAds}
-                    onChange={(e) => setIncludeMetaAds(e.target.checked)}
-                    className="sr-only"
-                  />
+            <div className="divide-y divide-brand-cyan/15 border-y border-brand-cyan/15">
+              {/* 1. Meta Ads management */}
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={includeMetaAds}
+                onClick={() => setIncludeMetaAds((prev) => !prev)}
+                className="w-full py-3 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
+              >
+                <span className="flex items-center gap-3 min-w-0">
                   <span
                     aria-hidden="true"
-                    className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                    className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                       includeMetaAds
                         ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
                         : 'border-brand-mist/60 bg-transparent'
                     }`}
                   >
-                    {includeMetaAds && <Check size={10} strokeWidth={3} />}
+                    {includeMetaAds && <Check size={11} strokeWidth={3} />}
                   </span>
-                  <span className="tabular-nums whitespace-nowrap">
-                    {t('pricing.addons.metaAdsPill')}
+                  <span className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-[15px] font-medium text-white">
+                      {t('pricing.addons.metaAdsName')}
+                    </span>
+                    <span className="text-[13px] text-brand-mist">
+                      · {t('pricing.addons.metaAdsNote')}
+                    </span>
                   </span>
-                </label>
+                </span>
+                <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap shrink-0">
+                  {t('pricing.addons.metaAdsPrice')}
+                </span>
+              </button>
 
-                <div className="inline-flex items-center gap-2 text-white whitespace-nowrap">
-                  <span className="text-brand-mist">{t('pricing.addons.extraReels')}</span>
-                  <button
-                    type="button"
-                    onClick={() => setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))}
-                    disabled={extraReels <= extraReelAddOn.min}
-                    aria-label={t('pricing.addons.decreaseReels')}
-                    className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
-                  >
-                    <Minus size={12} aria-hidden="true" />
-                  </button>
+              {/* 2. Extra reels */}
+              <div className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors">
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={extraReels > 0}
+                  onClick={() => setExtraReels((prev) => (prev > 0 ? 0 : 1))}
+                  className="flex items-center gap-3 min-w-0 flex-1 text-start"
+                >
                   <span
-                    className="w-4 text-center font-semibold text-white tabular-nums"
-                    aria-live="polite"
+                    aria-hidden="true"
+                    className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                      extraReels > 0
+                        ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
+                        : 'border-brand-mist/60 bg-transparent'
+                    }`}
                   >
-                    {extraReels}
+                    {extraReels > 0 && <Check size={11} strokeWidth={3} />}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setExtraReels((prev) => Math.min(extraReelAddOn.max, prev + 1))}
-                    disabled={extraReels >= extraReelAddOn.max}
-                    aria-label={t('pricing.addons.increaseReels')}
-                    className="w-6 h-6 rounded-full border border-brand-cyan/30 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
-                  >
-                    <Plus size={12} aria-hidden="true" />
-                  </button>
-                  <span className="text-brand-mist tabular-nums">
-                    · {t('pricing.addons.extraReelsUnit')}
+                  <span className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-[15px] font-medium text-white">
+                      {t('pricing.addons.extraReels')}
+                    </span>
+                    <span className="text-[13px] text-brand-mist">
+                      · {t('pricing.addons.extraReelsNote')}
+                    </span>
+                  </span>
+                </button>
+
+                <div className="flex items-center gap-3 shrink-0 ms-auto">
+                  {extraReels > 0 && (
+                    <div className="inline-flex items-center gap-1.5 text-white">
+                      <button
+                        type="button"
+                        onClick={() => setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))}
+                        aria-label={t('pricing.addons.decreaseReels')}
+                        className="w-6 h-6 rounded-full border border-brand-cyan/35 hover:border-brand-cyan inline-flex items-center justify-center text-white transition-colors"
+                      >
+                        <Minus size={12} aria-hidden="true" />
+                      </button>
+                      <span
+                        className="w-5 text-center text-sm font-semibold text-white tabular-nums"
+                        aria-live="polite"
+                      >
+                        {extraReels}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setExtraReels((prev) => Math.min(extraReelAddOn.max, prev + 1))}
+                        disabled={extraReels >= extraReelAddOn.max}
+                        aria-label={t('pricing.addons.increaseReels')}
+                        className="w-6 h-6 rounded-full border border-brand-cyan/35 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
+                      >
+                        <Plus size={12} aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                  <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap">
+                    {t('pricing.addons.extraReelsUnit')}
                   </span>
                 </div>
               </div>
+
+              {/* 3. Website design and development */}
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={includeWebsite}
+                onClick={() => setIncludeWebsite((prev) => !prev)}
+                className="w-full py-3 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                      includeWebsite
+                        ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
+                        : 'border-brand-mist/60 bg-transparent'
+                    }`}
+                  >
+                    {includeWebsite && <Check size={11} strokeWidth={3} />}
+                  </span>
+                  <span className="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-[15px] font-medium text-white">
+                      {t('pricing.addons.websiteName')}
+                    </span>
+                    <span className="text-[13px] text-brand-mist">
+                      · {t('pricing.addons.websiteNote')}
+                    </span>
+                  </span>
+                </span>
+                <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap shrink-0">
+                  {t('pricing.addons.websitePrice')}
+                </span>
+              </button>
             </div>
 
-            {/* Slim Summary Row */}
-            <div className="pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            {/* Two actions under add-ons list */}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <a
+                href={askQuestionHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <MessageCircle size={14} className="shrink-0" aria-hidden="true" />
+                <span>{t('pricing.summary.askQuestion')}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => openModal('monthly')}
+                className="inline-flex items-center justify-center min-h-[38px] px-5 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+              >
+                {t('pricing.addons.getQuote')}
+              </button>
+            </div>
+
+            {/* Slim Summary Line + Full Payment Line */}
+            <div className="mt-4 pt-3 border-t border-brand-cyan/15">
               <p className="text-[14px] sm:text-base font-bold text-white tabular-nums">
                 {monthlyComputation.summaryLine}
               </p>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => openModal('monthly')}
-                  className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
-                >
-                  {t('pricing.summary.startNow')}
-                </button>
-                <a
-                  href={askQuestionHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-[38px] px-2 text-sm font-medium text-brand-mist hover:text-brand-cyan transition-colors whitespace-nowrap"
-                >
-                  <MessageCircle size={14} aria-hidden="true" />
-                  <span>{t('pricing.summary.askQuestion')}</span>
-                </a>
-              </div>
+              <p className="mt-1.5 text-xs text-white/80 tabular-nums">
+                {t('pricing.summary.advanceLine', {
+                  percent: ADVANCE_PERCENT,
+                  advance: formatAed(monthlyComputation.advance),
+                })}
+              </p>
             </div>
-
-            <p className="mt-1.5 text-xs text-white/80 tabular-nums">
-              {t('pricing.summary.advanceLine', {
-                percent: ADVANCE_PERCENT,
-                advance: formatAed(monthlyComputation.advance),
-              })}
-            </p>
           </div>
         </div>
 
@@ -517,43 +640,33 @@ const PackagesSection: React.FC = () => {
             {oneTimeProjects.map((project) => {
               const isChecked = selectedProjectIds.includes(project.id);
               return (
-                <label
+                <div
                   key={project.id}
-                  className="flex items-center justify-between gap-4 min-h-[48px] py-2 cursor-pointer group hover:bg-white/[0.02] transition-colors"
+                  className="flex items-center justify-between gap-4 min-h-[52px] py-2.5"
                 >
-                  <input
-                    type="checkbox"
-                    checked={isChecked}
-                    onChange={() => toggleProject(project.id)}
-                    className="sr-only"
-                  />
-
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      aria-hidden="true"
-                      className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-                        isChecked
-                          ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A]'
-                          : 'border-brand-mist/60 group-hover:border-brand-cyan bg-transparent'
-                      }`}
-                    >
-                      {isChecked && <Check size={11} strokeWidth={3} />}
-                    </span>
-
-                    <div className="min-w-0">
-                      <p className="text-[16px] leading-tight font-medium text-white truncate">
-                        {t(`pricing.oneTime.items.${project.id}.title`)}
-                      </p>
-                      <p className="text-[13px] leading-tight text-brand-mist mt-0.5 truncate">
-                        {t(`pricing.oneTime.items.${project.id}.details`)}
-                      </p>
-                    </div>
+                  <div className="min-w-0">
+                    <p className="text-[15px] sm:text-[16px] leading-snug font-medium text-white break-words">
+                      {t(`pricing.oneTime.items.${project.id}.title`)}
+                    </p>
+                    <p className="text-[13px] leading-snug text-brand-mist mt-0.5 break-words">
+                      {t(`pricing.oneTime.items.${project.id}.details`)}
+                    </p>
                   </div>
 
-                  <span className="text-[14px] font-medium text-brand-cyan tabular-nums whitespace-nowrap shrink-0">
-                    {t(`pricing.oneTime.items.${project.id}.price`)}
-                  </span>
-                </label>
+                  <button
+                    type="button"
+                    aria-pressed={isChecked}
+                    onClick={() => toggleProject(project.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[13px] sm:text-[14px] tabular-nums whitespace-nowrap shrink-0 transition-colors ${
+                      isChecked
+                        ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A] font-semibold hover:bg-[#12B76A] hover:border-[#12B76A]'
+                        : 'border-brand-cyan/35 text-brand-cyan font-medium hover:border-brand-cyan hover:text-white'
+                    }`}
+                  >
+                    {isChecked && <Check size={13} strokeWidth={3} aria-hidden="true" />}
+                    <span>{t(`pricing.oneTime.items.${project.id}.price`)}</span>
+                  </button>
+                </div>
               );
             })}
           </div>

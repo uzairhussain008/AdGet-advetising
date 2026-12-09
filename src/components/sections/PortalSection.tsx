@@ -7,12 +7,9 @@ import {
   CheckCircle2,
   FolderOpen,
   Globe,
-  Lock,
-  MessageCircle,
   MessageSquare,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { WHATSAPP_URL } from '@/data/site';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
@@ -159,10 +156,6 @@ const PortalSection: React.FC = () => {
           <div className="lg:col-span-5 min-w-0">
             <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 sm:p-6 space-y-5">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-cyan">
-                  <Lock size={13} aria-hidden="true" />
-                  <span>{t('portalSection.loginBadge')}</span>
-                </div>
                 <h3 className="text-xl font-bold text-white">{t('portalSection.loginHeading')}</h3>
                 <p className="text-xs sm:text-sm text-brand-mist">
                   {t('portalSection.loginSub')}
@@ -253,15 +246,12 @@ const PortalSection: React.FC = () => {
               )}
 
               <p className="pt-3 border-t border-brand-cyan/15 text-xs sm:text-sm text-brand-mist">
-                {t('portalSection.noAccess')}{' '}
+                {t('portalSection.notCustomerYet')}{' '}
                 <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-brand-cyan hover:text-white transition-colors"
+                  href="#pricing"
+                  className="underline underline-offset-2 hover:text-brand-cyan transition-colors"
                 >
-                  <MessageCircle size={13} aria-hidden="true" />
-                  <span>{t('portalSection.whatsappCta')}</span>
+                  {t('portalSection.pickPlanLink')}
                 </a>
               </p>
             </div>
