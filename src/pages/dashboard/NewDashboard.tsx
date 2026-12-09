@@ -7,17 +7,15 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
-import {
-  PortalGhostSampleCard,
-  PortalNeedHelpCard,
-} from '@/components/dashboard/PortalNeedHelpCard';
+import { PortalNeedHelpCard } from '@/components/dashboard/PortalNeedHelpCard';
+import { NeedsOkGuide } from '@/components/portal/guides/NeedsOkGuide';
+import { ThisMonthGuide } from '@/components/portal/guides/ThisMonthGuide';
 import {
   demoApprovalItems,
   demoMonthlyProgress,
   demoPortalProfile,
   formatDemoShortDate,
 } from '@/data/demoPortal';
-import { needsOkSamples, thisMonthSamples } from '@/data/portalSamples';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
@@ -601,133 +599,128 @@ const NewDashboard: React.FC = () => {
         ) : (
           <>
             <section aria-label={t('portal.dashboard.progressAria')} className="space-y-3">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Posts card */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
-                  <div className="flex items-baseline justify-between gap-2 min-w-0">
-                    <h2 className="text-sm font-bold text-white">
-                      {t('portal.dashboard.postsTitle')}
-                    </h2>
-                    <span className="text-base font-bold text-brand-cyan tabular-nums">
-                      {t('portal.dashboard.countOf', {
-                        done: liveMetrics.posts.done,
-                        total: liveMetrics.posts.total,
-                      })}
-                    </span>
-                  </div>
-                  <div
-                    className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
-                    role="progressbar"
-                    aria-valuenow={liveMetrics.posts.done}
-                    aria-valuemin={0}
-                    aria-valuemax={Math.max(liveMetrics.posts.total, 1)}
-                    aria-label={t('portal.dashboard.postsLiveCaption')}
-                  >
-                    <div
-                      className="h-full rounded-full bg-brand-gradient"
-                      style={{ width: `${liveMetrics.posts.percentage}%` }}
-                    />
-                  </div>
-                  <p className="text-xs text-brand-mist">
-                    {t('portal.dashboard.postsLiveCaption')}
-                  </p>
-                </div>
-
-                {/* Reels card */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
-                  <div className="flex items-baseline justify-between gap-2 min-w-0">
-                    <h2 className="text-sm font-bold text-white">
-                      {t('portal.dashboard.reelsTitle')}
-                    </h2>
-                    <span className="text-base font-bold text-brand-cyan tabular-nums">
-                      {t('portal.dashboard.countOf', {
-                        done: liveMetrics.reels.done,
-                        total: liveMetrics.reels.total,
-                      })}
-                    </span>
-                  </div>
-                  <div
-                    className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
-                    role="progressbar"
-                    aria-valuenow={liveMetrics.reels.done}
-                    aria-valuemin={0}
-                    aria-valuemax={Math.max(liveMetrics.reels.total, 1)}
-                    aria-label={t('portal.dashboard.reelsLiveCaption')}
-                  >
-                    <div
-                      className="h-full rounded-full bg-brand-gradient"
-                      style={{ width: `${liveMetrics.reels.percentage}%` }}
-                    />
-                  </div>
-                  <p className="text-xs text-brand-mist">
-                    {t('portal.dashboard.reelsLiveCaption')}
-                  </p>
-                </div>
-
-                {/* Website stage card */}
-                <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
-                  <div className="flex items-baseline justify-between gap-2 min-w-0">
-                    <h2 className="text-sm font-bold text-white">
-                      {t('portal.dashboard.websiteTitle')}
-                    </h2>
-                    {websiteProgress ? (
-                      <span className="text-xs font-semibold text-brand-cyan">
-                        {t('portal.dashboard.stageLabel', {
-                          stage: t(`portal.stages.${websiteProgress.stage}`),
+              {liveMetrics.thisMonthCount === 0 && !websiteProgress ? (
+                <ThisMonthGuide />
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* Posts card */}
+                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                    <div className="flex items-baseline justify-between gap-2 min-w-0">
+                      <h2 className="text-sm font-bold text-white">
+                        {t('portal.dashboard.postsTitle')}
+                      </h2>
+                      <span className="text-base font-bold text-brand-cyan tabular-nums">
+                        {t('portal.dashboard.countOf', {
+                          done: liveMetrics.posts.done,
+                          total: liveMetrics.posts.total,
                         })}
                       </span>
-                    ) : (
-                      <span className="text-xs text-brand-mist">
-                        {t('portal.dashboard.noActiveBuild')}
+                    </div>
+                    <div
+                      className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={liveMetrics.posts.done}
+                      aria-valuemin={0}
+                      aria-valuemax={Math.max(liveMetrics.posts.total, 1)}
+                      aria-label={t('portal.dashboard.postsLiveCaption')}
+                    >
+                      <div
+                        className="h-full rounded-full bg-brand-gradient"
+                        style={{ width: `${liveMetrics.posts.percentage}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-brand-mist">
+                      {t('portal.dashboard.postsLiveCaption')}
+                    </p>
+                  </div>
+
+                  {/* Reels card */}
+                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                    <div className="flex items-baseline justify-between gap-2 min-w-0">
+                      <h2 className="text-sm font-bold text-white">
+                        {t('portal.dashboard.reelsTitle')}
+                      </h2>
+                      <span className="text-base font-bold text-brand-cyan tabular-nums">
+                        {t('portal.dashboard.countOf', {
+                          done: liveMetrics.reels.done,
+                          total: liveMetrics.reels.total,
+                        })}
                       </span>
+                    </div>
+                    <div
+                      className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={liveMetrics.reels.done}
+                      aria-valuemin={0}
+                      aria-valuemax={Math.max(liveMetrics.reels.total, 1)}
+                      aria-label={t('portal.dashboard.reelsLiveCaption')}
+                    >
+                      <div
+                        className="h-full rounded-full bg-brand-gradient"
+                        style={{ width: `${liveMetrics.reels.percentage}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-brand-mist">
+                      {t('portal.dashboard.reelsLiveCaption')}
+                    </p>
+                  </div>
+
+                  {/* Website stage card */}
+                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                    <div className="flex items-baseline justify-between gap-2 min-w-0">
+                      <h2 className="text-sm font-bold text-white">
+                        {t('portal.dashboard.websiteTitle')}
+                      </h2>
+                      {websiteProgress ? (
+                        <span className="text-xs font-semibold text-brand-cyan">
+                          {t('portal.dashboard.stageLabel', {
+                            stage: t(`portal.stages.${websiteProgress.stage}`),
+                          })}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-brand-mist">
+                          {t('portal.dashboard.noActiveBuild')}
+                        </span>
+                      )}
+                    </div>
+
+                    {websiteProgress ? (
+                      <>
+                        <ol
+                          className="flex items-center justify-between gap-1"
+                          aria-label={t('portal.dashboard.stagesAria')}
+                        >
+                          {websiteStageKeys.map((stageKey, index) => {
+                            const isCurrent = stageKey === websiteProgress.stage;
+                            const isCompleted = activeStageIdx > -1 && index < activeStageIdx;
+                            return (
+                              <li key={stageKey} className="flex-1 min-w-0 text-center">
+                                <div
+                                  className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
+                                    isCurrent
+                                      ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
+                                      : isCompleted
+                                      ? 'bg-brand-cobalt/50 text-white border-brand-cyan/30'
+                                      : 'bg-brand-abyss/70 text-brand-mist border-white/10'
+                                  }`}
+                                  aria-current={isCurrent ? 'step' : undefined}
+                                >
+                                  {t(`portal.stages.${stageKey}`)}
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                        <p className="text-xs text-brand-mist truncate">
+                          {websiteProgress.note || t('portal.dashboard.milestoneProgress')}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-xs text-brand-mist">
+                        {t('portal.dashboard.noBuildHint')}
+                      </p>
                     )}
                   </div>
-
-                  {websiteProgress ? (
-                    <>
-                      <ol
-                        className="flex items-center justify-between gap-1"
-                        aria-label={t('portal.dashboard.stagesAria')}
-                      >
-                        {websiteStageKeys.map((stageKey, index) => {
-                          const isCurrent = stageKey === websiteProgress.stage;
-                          const isCompleted = activeStageIdx > -1 && index < activeStageIdx;
-                          return (
-                            <li key={stageKey} className="flex-1 min-w-0 text-center">
-                              <div
-                                className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
-                                  isCurrent
-                                    ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
-                                    : isCompleted
-                                    ? 'bg-brand-cobalt/50 text-white border-brand-cyan/30'
-                                    : 'bg-brand-abyss/70 text-brand-mist border-white/10'
-                                }`}
-                                aria-current={isCurrent ? 'step' : undefined}
-                              >
-                                {t(`portal.stages.${stageKey}`)}
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                      <p className="text-xs text-brand-mist truncate">
-                        {websiteProgress.note || t('portal.dashboard.milestoneProgress')}
-                      </p>
-                    </>
-                  ) : (
-                    <p className="text-xs text-brand-mist">
-                      {t('portal.dashboard.noBuildHint')}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Ghost sample state for This month when no real rows exist */}
-              {liveMetrics.thisMonthCount === 0 && !websiteProgress && (
-                <div className="space-y-2">
-                  {thisMonthSamples.map((sample) => (
-                    <PortalGhostSampleCard key={sample.id} sample={sample} />
-                  ))}
                 </div>
               )}
             </section>
@@ -757,16 +750,15 @@ const NewDashboard: React.FC = () => {
               </div>
 
               {liveMetrics.awaiting.length === 0 ? (
-                <div className="space-y-3">
+                items.length === 0 ? (
+                  <NeedsOkGuide />
+                ) : (
                   <div className="rounded-xl bg-brand-abyss/60 border border-brand-cyan/15 p-5 text-center">
                     <p className="text-sm sm:text-base font-medium text-white">
                       {t('portal.dashboard.nothingWaiting')}
                     </p>
                   </div>
-                  {needsOkSamples.map((sample) => (
-                    <PortalGhostSampleCard key={sample.id} sample={sample} />
-                  ))}
-                </div>
+                )
               ) : (
                 <div className="space-y-4">
                   {liveMetrics.awaiting.map((item) => {

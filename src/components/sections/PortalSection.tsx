@@ -14,6 +14,7 @@ import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
 import { supabase } from '@/lib/supabase';
+import { PortalWorkflowStepsStrip } from '@/components/portal/guides/PortalWorkflowSteps';
 
 const floatingChips = [
   {
@@ -393,6 +394,11 @@ const PortalSection: React.FC = () => {
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Compact 3-step guide strip under dashboard preview */}
+              <div className="mt-5">
+                <PortalWorkflowStepsStrip compact />
               </div>
             </div>
           </div>

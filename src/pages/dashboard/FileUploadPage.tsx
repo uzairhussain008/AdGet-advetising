@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, FileSpreadsheet, FolderOpen } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
-import {
-  PortalGhostSampleCard,
-  PortalNeedHelpCard,
-} from '@/components/dashboard/PortalNeedHelpCard';
+import { PortalNeedHelpCard } from '@/components/dashboard/PortalNeedHelpCard';
+import { FilesGuide } from '@/components/portal/guides/FilesGuide';
 import {
   demoFileMonths,
   demoMonthlyReportRow,
@@ -12,7 +10,6 @@ import {
   formatDemoMonthLabel,
   formatDemoShortDate,
 } from '@/data/demoPortal';
-import { filesSamples } from '@/data/portalSamples';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
@@ -233,14 +230,7 @@ const FileUploadPage: React.FC = () => {
             <div className="h-32 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
           </div>
         ) : groupedLinks.length === 0 ? (
-          <div className="space-y-3">
-            <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-center">
-              <p className="text-base font-semibold text-white">{t('portal.files.empty')}</p>
-            </div>
-            {filesSamples.map((sample) => (
-              <PortalGhostSampleCard key={sample.id} sample={sample} />
-            ))}
-          </div>
+          <FilesGuide clientName={profile?.full_name} />
         ) : (
           <div className="space-y-5">
             {groupedLinks.map((group) => (

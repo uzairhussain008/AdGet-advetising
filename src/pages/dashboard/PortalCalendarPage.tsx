@@ -1,15 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import PortalShell from '@/components/dashboard/PortalShell';
-import {
-  PortalGhostSampleCard,
-  PortalNeedHelpCard,
-} from '@/components/dashboard/PortalNeedHelpCard';
+import { PortalNeedHelpCard } from '@/components/dashboard/PortalNeedHelpCard';
+import { CalendarGuide } from '@/components/portal/guides/CalendarGuide';
 import {
   demoCalendarWeeks,
   demoPortalProfile,
   formatDemoShortDate,
 } from '@/data/demoPortal';
-import { calendarSamples } from '@/data/portalSamples';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
@@ -203,14 +200,7 @@ const PortalCalendarPage: React.FC = () => {
             <div className="h-40 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
           </div>
         ) : liveWeeks.length === 0 ? (
-          <div className="space-y-3">
-            <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-center">
-              <p className="text-base font-semibold text-white">{t('portal.calendar.empty')}</p>
-            </div>
-            {calendarSamples.map((sample) => (
-              <PortalGhostSampleCard key={sample.id} sample={sample} />
-            ))}
-          </div>
+          <CalendarGuide />
         ) : (
           <div className="space-y-5">
             {liveWeeks.map((week) => (
