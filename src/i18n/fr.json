@@ -528,9 +528,11 @@
   "contact.mailtoNotice": "Votre application de messagerie a été ouverte avec votre message prérempli pour {email}.",
   "contact.mailtoFallback": "Cliquez ici si votre messagerie ne s'est pas ouverte",
   "contact.successTitle": "Message envoyé",
-  "contact.successMsg": "Merci, nous vous répondrons bientôt",
+  "contact.successMsg": "Merci, nous vous répondrons bientôt.",
   "contact.errorTitle": "Échec de l'envoi",
-  "contact.errorMsg": "Impossible d'envoyer votre message pour le moment. Contactez-nous sur WhatsApp au {whatsapp} ou copiez {email}.",
+  "contact.errorMsg": "Nous n'avons pas pu envoyer votre message pour le moment.",
+  "contact.sendWhatsappBtn": "Envoyer sur WhatsApp",
+  "contact.sendEmailBtn": "Envoyer par e-mail",
   "contact.mailtoPhoneLine": "Téléphone / WhatsApp",
 
   "footer.tagline": "Aider les marques à grandir grâce à un impact créatif.",

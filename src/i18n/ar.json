@@ -528,9 +528,11 @@
   "contact.mailtoNotice": "تم فتح تطبيق البريد الإلكتروني برسالتك مجهزة إلى {email}.",
   "contact.mailtoFallback": "اضغط هنا إذا لم يفتح تطبيق البريد",
   "contact.successTitle": "تم إرسال الرسالة",
-  "contact.successMsg": "شكراً لك، سنرد عليك قريباً",
+  "contact.successMsg": "شكراً لك، سنرد عليك قريباً.",
   "contact.errorTitle": "فشل الإرسال",
-  "contact.errorMsg": "تعذّر إرسال رسالتك حالياً. يرجى مراسلتنا على WhatsApp عبر {whatsapp} أو نسخ {email}.",
+  "contact.errorMsg": "تعذّر إرسال رسالتك الآن.",
+  "contact.sendWhatsappBtn": "إرسال عبر WhatsApp",
+  "contact.sendEmailBtn": "الإرسال عبر تطبيق البريد",
   "contact.mailtoPhoneLine": "الهاتف / WhatsApp",
 
   "footer.tagline": "نساعد العلامات التجارية على النمو بتأثير إبداعي.",

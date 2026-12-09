@@ -9,12 +9,15 @@ import {
   CheckCircle2,
   Copy,
   Info,
+  Mail,
   MessageCircle,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { allSocialLinks } from '@/data/socialLinks';
 import {
+  buildWhatsAppMessageUrl,
   CONTACT_EMAIL,
+  DEBUG_FORM_ERRORS,
   WEB3FORMS_ACCESS_KEY,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
@@ -27,7 +30,7 @@ type SubmissionStatus =
   | { type: 'idle' }
   | { type: 'success'; message: string }
   | { type: 'mailto'; message: string; mailtoHref: string }
-  | { type: 'error'; message: string };
+  | { type: 'error'; message: string; isSendFailure?: boolean; debugMessage?: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -82,6 +85,23 @@ const ContactSection = () => {
     }
   };
 
+  const buildPrefilledWhatsAppHref = () => {
+    const lines = [
+      t('messages.whatsappDefault'),
+      '',
+      `${t('contact.nameLabel')}: ${formData.name.trim()}`,
+      `${t('contact.emailLabel')}: ${formData.email.trim()}`,
+    ];
+    if (formData.phone.trim()) {
+      lines.push(`${t('contact.mailtoPhoneLine')}: ${formData.phone.trim()}`);
+    }
+    if (formData.subject.trim()) {
+      lines.push(`${t('contact.subjectLabel')}: ${formData.subject.trim()}`);
+    }
+    lines.push('', formData.message.trim());
+    return buildWhatsAppMessageUrl(lines.join('\n'));
+  };
+
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
       formData.subject.trim() || 'New message from adgetadvertising.pages.dev'
@@ -93,6 +113,22 @@ const ContactSection = () => {
       `${t('contact.nameLabel')}: ${formData.name.trim()}\n${t('contact.emailLabel')}: ${formData.email.trim()}${phoneLine}\n\n${formData.message.trim()}`
     );
     return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const showSendFailure = (statusCode: number, responseText: string, debugDetail: string) => {
+    console.error('contact form', statusCode, responseText);
+    const errorMsg = t('contact.errorMsg');
+    setStatus({
+      type: 'error',
+      message: errorMsg,
+      isSendFailure: true,
+      debugMessage: debugDetail,
+    });
+    toast({
+      title: t('contact.errorTitle'),
+      description: errorMsg,
+      variant: 'destructive',
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -111,7 +147,7 @@ const ContactSection = () => {
 
     if (!name || !EMAIL_PATTERN.test(email) || !message) {
       const validationMsg = t('contact.validationMsg');
-      setStatus({ type: 'error', message: validationMsg });
+      setStatus({ type: 'error', message: validationMsg, isSendFailure: false });
       toast({
         title: t('contact.validationTitle'),
         description: validationMsg,
@@ -155,13 +191,21 @@ const ContactSection = () => {
         }),
       });
 
-      const data = (await response.json().catch(() => null)) as {
-        success?: boolean;
-        message?: string;
-      } | null;
+      const responseText = await response.text();
+      let data: { success?: boolean; message?: string } | null = null;
+      try {
+        data = responseText
+          ? (JSON.parse(responseText) as { success?: boolean; message?: string })
+          : null;
+      } catch {
+        data = null;
+      }
 
       if (!response.ok || data?.success !== true) {
-        throw new Error(data?.message || `Submission failed (${response.status})`);
+        const serverMessage =
+          data?.message?.trim() || responseText.trim() || `HTTP ${response.status}`;
+        showSendFailure(response.status, responseText, serverMessage);
+        return;
       }
 
       const successMsg = t('contact.successMsg');
@@ -178,17 +222,9 @@ const ContactSection = () => {
         message: '',
         botcheck: false,
       });
-    } catch {
-      const errorMsg = t('contact.errorMsg', {
-        whatsapp: WHATSAPP_DISPLAY,
-        email: CONTACT_EMAIL,
-      });
-      setStatus({ type: 'error', message: errorMsg });
-      toast({
-        title: t('contact.errorTitle'),
-        description: errorMsg,
-        variant: 'destructive',
-      });
+    } catch (err) {
+      const errText = err instanceof Error ? err.message : String(err);
+      showSendFailure(0, errText, errText);
     } finally {
       setIsSubmitting(false);
     }
@@ -450,10 +486,40 @@ const ContactSection = () => {
                 {status.type === 'error' && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200"
+                    className="p-3.5 rounded-lg bg-red-500/15 border border-red-500/30 text-sm text-red-200 space-y-2.5"
                   >
-                    <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    <span>{status.message}</span>
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                      <div className="min-w-0 space-y-1">
+                        <p>{status.message}</p>
+                        {DEBUG_FORM_ERRORS && status.debugMessage && (
+                          <p className="text-xs text-brand-mist break-words">
+                            {status.debugMessage}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {status.isSendFailure && (
+                      <div className="flex flex-wrap items-center gap-2.5 pt-0.5 ps-7">
+                        <a
+                          href={buildPrefilledWhatsAppHref()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                        >
+                          <MessageCircle size={14} className="shrink-0" aria-hidden="true" />
+                          <span>{t('contact.sendWhatsappBtn')}</span>
+                        </a>
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full border border-brand-cyan/40 bg-brand-abyss/80 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-sm transition-colors whitespace-nowrap"
+                        >
+                          <Mail size={14} className="shrink-0" aria-hidden="true" />
+                          <span>{t('contact.sendEmailBtn')}</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 

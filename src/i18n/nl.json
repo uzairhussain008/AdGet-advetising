@@ -527,9 +527,11 @@
   "contact.mailtoNotice": "Uw e-mailapp is geopend met een vooringevuld bericht aan {email}.",
   "contact.mailtoFallback": "Klik hier als uw e-mailapp niet is geopend",
   "contact.successTitle": "Bericht verzonden",
-  "contact.successMsg": "Bedankt, we reageren snel",
+  "contact.successMsg": "Bedankt, we reageren snel.",
   "contact.errorTitle": "Verzenden mislukt",
-  "contact.errorMsg": "Uw bericht kon nu niet worden verzonden. Stuur ons een WhatsApp op {whatsapp} of kopieer {email}.",
+  "contact.errorMsg": "We konden uw bericht nu niet verzenden.",
+  "contact.sendWhatsappBtn": "Versturen via WhatsApp",
+  "contact.sendEmailBtn": "Versturen via e-mailapp",
   "contact.mailtoPhoneLine": "Telefoon / WhatsApp",
 
   "footer.tagline": "Wij helpen merken groeien door creatieve impact.",

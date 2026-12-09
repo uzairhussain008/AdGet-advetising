@@ -527,9 +527,11 @@
   "contact.mailtoNotice": "Ihre E-Mail-App wurde mit Ihrer vorbefüllten Nachricht an {email} geöffnet.",
   "contact.mailtoFallback": "Hier klicken, falls sich Ihre E-Mail-App nicht geöffnet hat",
   "contact.successTitle": "Nachricht gesendet",
-  "contact.successMsg": "Danke, wir melden uns bald",
+  "contact.successMsg": "Danke, wir melden uns bald.",
   "contact.errorTitle": "Senden fehlgeschlagen",
-  "contact.errorMsg": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte schreiben Sie uns auf WhatsApp unter {whatsapp} oder kopieren Sie {email}.",
+  "contact.errorMsg": "Wir konnten Ihre Nachricht gerade nicht senden.",
+  "contact.sendWhatsappBtn": "Über WhatsApp senden",
+  "contact.sendEmailBtn": "Per E-Mail-App senden",
   "contact.mailtoPhoneLine": "Telefon / WhatsApp",
 
   "footer.tagline": "Wir helfen Marken, durch kreative Wirkung zu wachsen.",

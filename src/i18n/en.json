@@ -526,9 +526,11 @@
   "contact.mailtoNotice": "Your email app has been opened with your message prefilled for {email}.",
   "contact.mailtoFallback": "Click here if your email app did not open",
   "contact.successTitle": "Message sent",
-  "contact.successMsg": "Thanks, we'll reply soon",
+  "contact.successMsg": "Thanks, we'll reply soon.",
   "contact.errorTitle": "Submission failed",
-  "contact.errorMsg": "We could not send your message right now. Please message us on WhatsApp at {whatsapp} or copy {email}.",
+  "contact.errorMsg": "We could not send your message right now.",
+  "contact.sendWhatsappBtn": "Send on WhatsApp",
+  "contact.sendEmailBtn": "Send by email app",
   "contact.mailtoPhoneLine": "Phone / WhatsApp",
 
   "footer.tagline": "Helping brands grow through creative impact.",
