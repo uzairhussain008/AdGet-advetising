@@ -45,7 +45,7 @@ async function prerender() {
   const { render, SITE_URL } = await import(pathToFileURL(entryPath).href);
   const siteOrigin = SITE_URL.replace(/\/$/, '');
 
-  // Strip the default SEO tags from template so each prerendered route gets its own exact head tags
+  // Strip the default SEO and icon tags from template so each prerendered route gets its own exact head tags
   const cleanTemplate = template
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, '')
@@ -54,13 +54,21 @@ async function prerender() {
     .replace(/<meta\s+name="google-site-verification"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="alternate"[^>]*>\s*/gi, '')
+    .replace(/<link\s+rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^>]*>\s*/gi, '');
+
+  const faviconTags = [
+    '<link rel="icon" href="/favicon-32.png?v=3" sizes="32x32" type="image/png">',
+    '<link rel="icon" href="/favicon-192.png?v=3" sizes="192x192" type="image/png">',
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">',
+    '<link rel="shortcut icon" href="/favicon.ico?v=3">',
+  ].join('\n    ');
 
   for (const route of routes) {
     const { html, head } = await render(route, siteOrigin);
     const outHtml = cleanTemplate
-      .replace('</head>', `    ${head}\n  </head>`)
+      .replace('</head>', `    ${faviconTags}\n    ${head}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
     const cleanSegment = route.replace(/^\/|\/$/g, '');
