@@ -2,10 +2,16 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
+  Film,
+  Globe,
+  LayoutGrid,
   Mail,
   MessageCircle,
   Minus,
+  Palette,
+  PenTool,
   Plus,
+  Search,
 } from 'lucide-react';
 import {
   Dialog,
@@ -21,6 +27,7 @@ import {
   metaAdsAddOn,
   monthlyPlans,
   oneTimeProjects,
+  type OneTimeProject,
 } from '@/data/pricing';
 import {
   ADVANCE_PERCENT,
@@ -35,6 +42,15 @@ type FlowMode = 'monthly' | 'one-time';
 
 const remainingPercent = 100 - ADVANCE_PERCENT;
 const whatsappDigits = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
+
+const projectIcons: Record<OneTimeProject['icon'], React.ElementType> = {
+  logo: PenTool,
+  brand: Palette,
+  templates: LayoutGrid,
+  reel: Film,
+  seo: Search,
+  website: Globe,
+};
 
 const PackagesSection: React.FC = () => {
   const { t } = useI18n();
@@ -274,12 +290,12 @@ const PackagesSection: React.FC = () => {
   };
 
   return (
-    <section id="pricing" className="py-[56px] md:py-[88px] px-4 bg-brand-abyss relative overflow-hidden">
+    <section id="pricing" className="py-[56px] md:py-[88px] bg-brand-abyss relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-brand-cobalt/10 via-transparent to-brand-cyan/5 pointer-events-none" />
 
-      <div className="container mx-auto max-w-[1120px] relative z-10">
+      <div className="container mx-auto max-w-[1120px] px-4 relative z-10">
         {/* Compact Header + Segmented Switch */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-8">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
             {t('pricing.eyebrow')}
           </p>
@@ -308,10 +324,10 @@ const PackagesSection: React.FC = () => {
               {t('pricing.switch.monthly')}
             </a>
             <a
-              href="#one-time-projects"
+              href="#projects"
               onClick={(e) => {
                 e.preventDefault();
-                handleSegmentClick('one-time', 'one-time-projects');
+                handleSegmentClick('one-time', 'projects');
               }}
               className={`px-4 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
                 activeSwitch === 'one-time'
@@ -326,6 +342,15 @@ const PackagesSection: React.FC = () => {
 
         {/* Monthly Plans Block */}
         <div id="monthly-plans" className="scroll-mt-24">
+          <div className="text-center mb-6">
+            <h3 className="text-[28px] leading-tight font-bold text-white">
+              {t('pricing.monthlyBlock.title')}
+            </h3>
+            <p className="mt-1.5 text-sm text-brand-mist">
+              {t('pricing.monthlyBlock.subtitle')}
+            </p>
+          </div>
+
           <div
             role="radiogroup"
             aria-label={t('pricing.switch.monthly')}
@@ -628,78 +653,137 @@ const PackagesSection: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* One-time Projects Clean Single-Column List */}
-        <div id="one-time-projects" className="scroll-mt-24 mt-10 max-w-[720px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
-            <h3 className="text-lg font-bold text-white">{t('pricing.oneTime.title')}</h3>
-            <p className="text-xs text-brand-mist">{t('pricing.oneTime.subtitle')}</p>
+      {/* One-time Projects Full-Bleed Band */}
+      <div
+        id="projects"
+        className="mt-[72px] w-full border-y border-brand-cyan/15 bg-brand-navy/55 py-14 md:py-16 px-4 relative z-10 scroll-mt-24"
+      >
+        <div className="container mx-auto max-w-[1000px]">
+          <div className="text-center mb-8">
+            <h3 className="text-[28px] leading-tight font-bold text-white">
+              {t('pricing.oneTime.title')}
+            </h3>
+            <p className="mt-2 text-sm text-brand-mist max-w-[540px] mx-auto">
+              {t('pricing.oneTime.subtitle')}
+            </p>
           </div>
 
-          <div className="divide-y divide-brand-cyan/15 border-y border-brand-cyan/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[940px] mx-auto justify-items-center">
             {oneTimeProjects.map((project) => {
               const isChecked = selectedProjectIds.includes(project.id);
+              const IconComponent = projectIcons[project.icon];
+              const titleText = t(`pricing.oneTime.items.${project.id}.title`);
+              const detailsText = t(`pricing.oneTime.items.${project.id}.details`);
+              const priceText = t(`pricing.oneTime.items.${project.id}.price`);
+
               return (
                 <div
                   key={project.id}
-                  className="flex items-center justify-between gap-4 min-h-[52px] py-2.5"
+                  onClick={() => toggleProject(project.id)}
+                  className={`w-full max-w-[300px] min-h-[150px] p-[18px] rounded-[16px] bg-brand-abyss/90 cursor-pointer flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] ${
+                    isChecked
+                      ? 'border border-brand-cyan shadow-[0_0_24px_rgba(63,214,255,0.22)]'
+                      : 'border border-brand-cyan/20 hover:border-brand-cyan/50'
+                  }`}
                 >
-                  <div className="min-w-0">
-                    <p className="text-[15px] sm:text-[16px] leading-snug font-medium text-white break-words">
-                      {t(`pricing.oneTime.items.${project.id}.title`)}
-                    </p>
-                    <p className="text-[13px] leading-snug text-brand-mist mt-0.5 break-words">
-                      {t(`pricing.oneTime.items.${project.id}.details`)}
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <span
+                        aria-hidden="true"
+                        className={`w-9 h-9 rounded-[10px] border flex items-center justify-center shrink-0 transition-colors ${
+                          isChecked
+                            ? 'bg-brand-cyan/20 border-brand-cyan/45 text-brand-cyan'
+                            : 'bg-brand-navy border-brand-cyan/20 text-brand-cyan'
+                        }`}
+                      >
+                        <IconComponent size={18} />
+                      </span>
+
+                      {isChecked && (
+                        <span
+                          aria-hidden="true"
+                          className="w-6 h-6 rounded-full bg-[#2BE38B] text-[#04152A] flex items-center justify-center shrink-0 shadow-sm"
+                        >
+                          <Check size={14} strokeWidth={3} />
+                        </span>
+                      )}
+                    </div>
+
+                    <h4 className="text-[17px] leading-snug font-semibold text-white break-words">
+                      {titleText}
+                    </h4>
+                    <p
+                      title={detailsText}
+                      className="mt-1 text-[13px] leading-snug text-brand-mist truncate"
+                    >
+                      {detailsText}
                     </p>
                   </div>
 
                   <button
                     type="button"
                     aria-pressed={isChecked}
-                    onClick={() => toggleProject(project.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[13px] sm:text-[14px] tabular-nums whitespace-nowrap shrink-0 transition-colors ${
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleProject(project.id);
+                    }}
+                    className={`mt-4 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[13px] tabular-nums whitespace-nowrap transition-colors ${
                       isChecked
                         ? 'bg-[#2BE38B] border-[#2BE38B] text-[#04152A] font-semibold hover:bg-[#12B76A] hover:border-[#12B76A]'
-                        : 'border-brand-cyan/35 text-brand-cyan font-medium hover:border-brand-cyan hover:text-white'
+                        : 'bg-brand-navy/80 border-brand-cyan/35 text-brand-cyan font-medium hover:border-brand-cyan hover:text-white'
                     }`}
                   >
                     {isChecked && <Check size={13} strokeWidth={3} aria-hidden="true" />}
-                    <span>{t(`pricing.oneTime.items.${project.id}.price`)}</span>
+                    <span>{priceText}</span>
                   </button>
                 </div>
               );
             })}
           </div>
 
-          <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <p className="text-sm font-semibold text-white tabular-nums">
-              {t('pricing.oneTime.selectedCount', {
-                count: oneTimeComputation.selected.length,
-              })}{' '}
-              <span className="text-brand-cyan font-bold">
-                · {oneTimeComputation.priceSummary}
-              </span>
+          <div className="mt-7 max-w-[940px] mx-auto pt-4 border-t border-brand-cyan/15">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-white tabular-nums">
+                {oneTimeComputation.selected.length > 0 ? (
+                  <>
+                    {t('pricing.oneTime.selectedCount', {
+                      count: oneTimeComputation.selected.length,
+                    })}{' '}
+                    <span className="text-brand-cyan font-bold">
+                      · {oneTimeComputation.priceSummary}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-brand-mist font-medium">
+                    {t('pricing.oneTime.selectPrompt')}
+                  </span>
+                )}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => openModal('one-time')}
+                className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                {t('pricing.oneTime.getQuote')}
+              </button>
+            </div>
+
+            <p className="mt-2 text-xs text-brand-mist">
+              {t('pricing.oneTime.paymentLine', {
+                percent: ADVANCE_PERCENT,
+                remaining: remainingPercent,
+              })}
             </p>
-
-            <button
-              type="button"
-              onClick={() => openModal('one-time')}
-              className="inline-flex items-center justify-center h-[38px] px-5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
-            >
-              {t('pricing.oneTime.getQuote')}
-            </button>
           </div>
-
-          <p className="mt-1.5 text-xs text-brand-mist">
-            {t('pricing.oneTime.paymentLine', {
-              percent: ADVANCE_PERCENT,
-              remaining: remainingPercent,
-            })}
-          </p>
         </div>
+      </div>
 
-        {/* Pricing note & Collapsible Draft Terms */}
-        <div className="max-w-[720px] mx-auto mt-6 space-y-2.5">
+      {/* Pricing note & Collapsible Draft Terms */}
+      <div className="container mx-auto max-w-[1120px] px-4 relative z-10">
+        <div className="max-w-[720px] mx-auto mt-8 space-y-2.5">
           <p className="text-xs text-brand-mist text-center">{t('pricing.note')}</p>
 
           <div className="rounded-xl border border-brand-cyan/20 bg-brand-navy overflow-hidden">
@@ -739,6 +823,37 @@ const PackagesSection: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Mobile sticky summary bar while at least one project is selected */}
+      {selectedProjectIds.length > 0 && (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-[45] bg-brand-navy/95 backdrop-blur-md border-t border-brand-cyan/30 px-4 py-3 shadow-[0_-8px_28px_rgba(4,21,42,0.75)]">
+          <div className="max-w-[640px] mx-auto space-y-1.5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm font-semibold text-white tabular-nums min-w-0">
+                {t('pricing.oneTime.selectedCount', {
+                  count: oneTimeComputation.selected.length,
+                })}{' '}
+                <span className="text-brand-cyan font-bold">
+                  · {oneTimeComputation.priceSummary}
+                </span>
+              </p>
+              <button
+                type="button"
+                onClick={() => openModal('one-time')}
+                className="inline-flex items-center justify-center h-[36px] px-4 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                {t('pricing.oneTime.getQuote')}
+              </button>
+            </div>
+            <p className="text-[11px] leading-snug text-brand-mist">
+              {t('pricing.oneTime.paymentLine', {
+                percent: ADVANCE_PERCENT,
+                remaining: remainingPercent,
+              })}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Start Now / Get a Quote Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
