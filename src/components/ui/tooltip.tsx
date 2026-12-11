@@ -1,21 +1,13 @@
 
-"use client"
-
 import * as React from "react"
-import {
-  TooltipProvider as RadixTooltipProvider,
-  Tooltip as RadixTooltip,
-  TooltipContent as RadixTooltipContent,
-  TooltipTrigger as RadixTooltipTrigger,
-} from "@radix-ui/react-tooltip"
 
 interface TooltipProviderProps {
   children: React.ReactNode
-  [key: string]: any
+  delayDuration?: number
 }
 
-export function TooltipProvider({ children, ...props }: TooltipProviderProps) {
-  return <RadixTooltipProvider {...props}>{children}</RadixTooltipProvider>
+export function TooltipProvider({ children }: TooltipProviderProps) {
+  return <>{children}</>
 }
 
 interface TooltipProps {
@@ -25,38 +17,56 @@ interface TooltipProps {
   align?: "start" | "center" | "end"
   delayDuration?: number
   hidden?: boolean
-  [key: string]: any
+  className?: string
+}
+
+const sidePositionClasses: Record<"top" | "right" | "bottom" | "left", string> = {
+  top: "bottom-full left-1/2 -translate-x-1/2 mb-1.5",
+  bottom: "top-full left-1/2 -translate-x-1/2 mt-1.5",
+  left: "right-full top-1/2 -translate-y-1/2 mr-1.5",
+  right: "left-full top-1/2 -translate-y-1/2 ml-1.5",
 }
 
 export function Tooltip({
   text,
   children,
   side = "top",
-  align = "center",
-  delayDuration = 300,
   hidden,
-  ...props
+  className = "",
 }: TooltipProps) {
-  // If hidden is true, just render the children without the tooltip
-  if (hidden) {
+  if (hidden || !text) {
     return <>{children}</>
   }
 
   return (
-    <RadixTooltip delayDuration={delayDuration}>
-      <RadixTooltipTrigger asChild>{children}</RadixTooltipTrigger>
-      <RadixTooltipContent
-        side={side}
-        align={align}
-        className="bg-dark-lighter border border-electric/20 text-white px-3 py-1.5 text-xs rounded shadow-lg"
-        {...props}
+    <span className="relative inline-flex group/tooltip">
+      {children}
+      <span
+        role="tooltip"
+        className={`pointer-events-none opacity-0 group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100 transition-opacity duration-150 absolute z-50 whitespace-nowrap bg-brand-navy border border-brand-cyan/30 text-white px-2.5 py-1 text-xs rounded shadow-lg ${sidePositionClasses[side]} ${className}`}
       >
-        {text || props.children}
-      </RadixTooltipContent>
-    </RadixTooltip>
+        {text}
+      </span>
+    </span>
   )
 }
 
-// Export the individual components so they can be imported elsewhere
-export const TooltipContent = RadixTooltipContent
-export const TooltipTrigger = RadixTooltipTrigger
+export interface TooltipContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  side?: "top" | "right" | "bottom" | "left"
+  align?: "start" | "center" | "end"
+  hidden?: boolean
+}
+
+export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
+  ({ children, className = "", ...props }, ref) => (
+    <div ref={ref} className={className} {...props}>
+      {children}
+    </div>
+  )
+)
+TooltipContent.displayName = "TooltipContent"
+
+export const TooltipTrigger: React.FC<{ children: React.ReactNode; asChild?: boolean }> = ({
+  children,
+}) => <>{children}</>
+

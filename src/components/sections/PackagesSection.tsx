@@ -1,11 +1,10 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
   Film,
   Globe,
   LayoutGrid,
-  Mail,
   MessageCircle,
   Minus,
   Palette,
@@ -13,13 +12,6 @@ import {
   Plus,
   Search,
 } from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import {
   draftPricingTerms,
   extraReelAddOn,
@@ -32,11 +24,11 @@ import {
 import {
   ADVANCE_PERCENT,
   CONTACT_EMAIL,
-  PAYMENT_METHODS,
   WHATSAPP_NUMBER,
 } from '@/data/site';
-import { sanitizeHref } from '@/lib/supabase';
 import { useI18n } from '@/i18n/useI18n';
+
+const PricingQuoteModal = lazy(() => import('./PricingQuoteModal'));
 
 type FlowMode = 'monthly' | 'one-time';
 
@@ -63,6 +55,7 @@ const PackagesSection: React.FC = () => {
   const [termsOpen, setTermsOpen] = useState<boolean>(false);
 
   // Modal state
+  const [modalMounted, setModalMounted] = useState<boolean>(false);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [modalMode, setModalMode] = useState<FlowMode>('monthly');
   const [clientName, setClientName] = useState<string>('');
@@ -177,6 +170,7 @@ const PackagesSection: React.FC = () => {
   const openModal = (mode: FlowMode) => {
     setModalMode(mode);
     setHasContinued(false);
+    setModalMounted(true);
     setModalOpen(true);
   };
 
@@ -290,16 +284,16 @@ const PackagesSection: React.FC = () => {
   };
 
   return (
-    <section id="pricing" className="py-[56px] md:py-[88px] bg-brand-abyss relative overflow-hidden">
+    <section id="pricing" className="pt-[48px] pb-[56px] md:pt-[52px] md:pb-[72px] bg-brand-abyss relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-brand-cobalt/10 via-transparent to-brand-cyan/5 pointer-events-none" />
 
       <div className="container mx-auto max-w-[1120px] px-4 relative z-10">
         {/* Compact Header + Segmented Switch */}
-        <div className="text-center mb-8">
-          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
+        <div className="text-center mb-5">
+          <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
             {t('pricing.eyebrow')}
           </p>
-          <h2 className="font-bold text-white mb-4">
+          <h2 className="font-bold text-white mb-3">
             {t('pricing.titleStart')}{' '}
             <span className="text-gradient">{t('pricing.titleAccent')}</span>
           </h2>
@@ -342,11 +336,11 @@ const PackagesSection: React.FC = () => {
 
         {/* Monthly Plans Block */}
         <div id="monthly-plans" className="scroll-mt-24">
-          <div className="text-center mb-6">
-            <h3 className="text-[28px] leading-tight font-bold text-white">
+          <div className="text-center mb-4">
+            <h3 className="text-[26px] md:text-[28px] leading-tight font-bold text-white">
               {t('pricing.monthlyBlock.title')}
             </h3>
-            <p className="mt-1.5 text-sm text-brand-mist">
+            <p className="mt-1 text-sm text-brand-mist">
               {t('pricing.monthlyBlock.subtitle')}
             </p>
           </div>
@@ -354,7 +348,7 @@ const PackagesSection: React.FC = () => {
           <div
             role="radiogroup"
             aria-label={t('pricing.switch.monthly')}
-            className="grid grid-cols-1 md:grid-cols-3 gap-[20px] max-w-[1000px] mx-auto justify-items-center"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[1000px] mx-auto justify-items-center"
           >
             {monthlyPlans.map((plan, index) => {
               const isSelected = selectedPlanId === plan.id;
@@ -371,7 +365,7 @@ const PackagesSection: React.FC = () => {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedPlanId(plan.id)}
                   onKeyDown={(e) => handlePlanKeyDown(e, index)}
-                  className={`w-full max-w-[320px] p-[24px] rounded-[16px] cursor-pointer select-none transition-all duration-200 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
+                  className={`w-full max-w-[320px] p-[18px] rounded-[16px] cursor-pointer select-none transition-all duration-200 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
                     isStandard
                       ? `bg-brand-navy border ${
                           isSelected
@@ -385,7 +379,7 @@ const PackagesSection: React.FC = () => {
                         }`
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         aria-hidden="true"
@@ -409,32 +403,32 @@ const PackagesSection: React.FC = () => {
                     )}
                   </div>
 
-                  <p className="text-[14px] text-brand-mist mb-3 truncate">
+                  <p className="text-[13px] text-brand-mist mb-2 truncate">
                     {t(`pricing.plans.${plan.id}.description`)}
                   </p>
 
                   <div className="flex items-baseline gap-1.5 tabular-nums">
-                    <span className="text-[36px] leading-none font-bold text-white">
+                    <span className="text-[32px] sm:text-[34px] leading-none font-bold text-white">
                       {plan.price}
                     </span>
-                    <span className="text-[14px] text-brand-mist">{t('pricing.period')}</span>
+                    <span className="text-[13px] text-brand-mist">{t('pricing.period')}</span>
                   </div>
 
-                  <div className="my-3.5 border-t border-brand-cyan/15" />
+                  <div className="my-2.5 border-t border-brand-cyan/15" />
 
-                  <p className="text-[14px] font-bold text-white mb-2.5">
+                  <p className="text-[13px] font-bold text-white mb-1.5">
                     {t(`pricing.plans.${plan.id}.headline`)}
                   </p>
 
-                  <ul className="space-y-1.5 flex-1">
+                  <ul className="space-y-1 flex-1">
                     {plan.features.map((_, featureIndex) => (
                       <li
                         key={featureIndex}
-                        className="flex items-start gap-2 text-[14px] leading-snug text-white/90"
+                        className="flex items-start gap-2 text-[13px] leading-snug text-white/90"
                       >
                         <Check
-                          size={14}
-                          className="text-[#2BE38B] mt-1 shrink-0"
+                          size={13}
+                          className="text-[#2BE38B] mt-0.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{t(`pricing.plans.${plan.id}.features.${featureIndex}`)}</span>
@@ -442,7 +436,7 @@ const PackagesSection: React.FC = () => {
                     ))}
                   </ul>
 
-                  <div className="mt-5 pt-4 border-t border-brand-cyan/15">
+                  <div className="mt-3.5 pt-3 border-t border-brand-cyan/15">
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
@@ -452,7 +446,7 @@ const PackagesSection: React.FC = () => {
                           openModal('monthly');
                         }}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="flex-1 min-w-[112px] min-h-[38px] inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-[13px] text-center leading-tight transition-colors"
+                        className="flex-1 min-w-[112px] min-h-[36px] inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-[13px] text-center leading-tight transition-colors"
                       >
                         {t('pricing.summary.startNow')}
                       </button>
@@ -466,13 +460,13 @@ const PackagesSection: React.FC = () => {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="flex-1 min-w-[112px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-[13px] text-center leading-tight transition-colors"
+                        className="flex-1 min-w-[112px] min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-[13px] text-center leading-tight transition-colors"
                       >
                         <MessageCircle size={13} className="shrink-0" aria-hidden="true" />
                         <span>{t('pricing.summary.askQuestion')}</span>
                       </a>
                     </div>
-                    <p className="mt-2 text-center text-[11px] text-brand-mist tabular-nums">
+                    <p className="mt-1.5 text-center text-[11px] text-brand-mist tabular-nums">
                       {t('pricing.cardAdvanceNote', { percent: ADVANCE_PERCENT })}
                     </p>
                   </div>
@@ -482,8 +476,8 @@ const PackagesSection: React.FC = () => {
           </div>
 
           {/* Vertical Hairline-Divided Add-ons List + Summary Bar */}
-          <div className="mt-8 max-w-[1000px] mx-auto">
-            <p className="text-sm font-medium text-brand-mist mb-2.5">
+          <div className="mt-5 max-w-[1000px] mx-auto">
+            <p className="text-xs sm:text-sm font-medium text-brand-mist mb-1.5">
               {t('pricing.addons.label')}
             </p>
 
@@ -494,7 +488,7 @@ const PackagesSection: React.FC = () => {
                 role="checkbox"
                 aria-checked={includeMetaAds}
                 onClick={() => setIncludeMetaAds((prev) => !prev)}
-                className="w-full py-3 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
+                className="w-full min-h-[42px] py-1.5 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
               >
                 <span className="flex items-center gap-3 min-w-0">
                   <span
@@ -522,7 +516,7 @@ const PackagesSection: React.FC = () => {
               </button>
 
               {/* 2. Extra reels */}
-              <div className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors">
+              <div className="min-h-[42px] py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors">
                 <button
                   type="button"
                   role="checkbox"
@@ -590,7 +584,7 @@ const PackagesSection: React.FC = () => {
                 role="checkbox"
                 aria-checked={includeWebsite}
                 onClick={() => setIncludeWebsite((prev) => !prev)}
-                className="w-full py-3 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
+                className="w-full min-h-[42px] py-1.5 flex items-center justify-between gap-4 text-start hover:bg-white/[0.02] transition-colors"
               >
                 <span className="flex items-center gap-3 min-w-0">
                   <span
@@ -619,12 +613,12 @@ const PackagesSection: React.FC = () => {
             </div>
 
             {/* Two actions under add-ons list */}
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="mt-2.5 flex flex-wrap items-center gap-3">
               <a
                 href={askQuestionHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan text-sm font-medium transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-4 py-1 rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan text-sm font-medium transition-colors whitespace-nowrap"
               >
                 <MessageCircle size={14} className="shrink-0" aria-hidden="true" />
                 <span>{t('pricing.summary.askQuestion')}</span>
@@ -632,19 +626,19 @@ const PackagesSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openModal('monthly')}
-                className="inline-flex items-center justify-center min-h-[38px] px-5 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-[36px] px-5 py-1 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
               >
                 {t('pricing.addons.getQuote')}
               </button>
             </div>
 
             {/* Slim Summary Line + Full Payment Line */}
-            <div className="mt-4 pt-3 border-t border-brand-cyan/15">
+            <div className="mt-3 pt-2.5 border-t border-brand-cyan/15">
               <p className="text-[14px] sm:text-base font-bold text-white tabular-nums">
                 {monthlyComputation.summaryLine}
               </p>
 
-              <p className="mt-1.5 text-xs text-white/80 tabular-nums">
+              <p className="mt-1 text-xs text-white/80 tabular-nums">
                 {t('pricing.summary.advanceLine', {
                   percent: ADVANCE_PERCENT,
                   advance: formatAed(monthlyComputation.advance),
@@ -855,145 +849,29 @@ const PackagesSection: React.FC = () => {
         </div>
       )}
 
-      {/* Start Now / Get a Quote Modal */}
-      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="bg-brand-navy border border-brand-cyan/30 text-white max-w-lg rounded-2xl">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-white">
-              {t('pricing.modal.title')}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-brand-mist">
-              {modalMode === 'monthly'
-                ? monthlyComputation.summaryLine
-                : t('pricing.modal.oneTimeDesc', {
-                    count: oneTimeComputation.selected.length,
-                    summary: oneTimeComputation.priceSummary,
-                  })}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4 pt-1">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="quote-client-name"
-                  className="block text-xs font-medium text-brand-mist mb-1"
-                >
-                  {t('pricing.modal.nameLabel')}
-                </label>
-                <input
-                  id="quote-client-name"
-                  type="text"
-                  maxLength={80}
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  placeholder={t('pricing.modal.namePlaceholder')}
-                  className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="quote-client-brand"
-                  className="block text-xs font-medium text-brand-mist mb-1"
-                >
-                  {t('pricing.modal.brandLabel')}
-                </label>
-                <input
-                  id="quote-client-brand"
-                  type="text"
-                  maxLength={80}
-                  value={clientBrand}
-                  onChange={(e) => setClientBrand(e.target.value)}
-                  placeholder={t('pricing.modal.brandPlaceholder')}
-                  className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <a
-                href={modalWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setHasContinued(true)}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-4 py-3 transition-colors"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>{t('pricing.modal.whatsapp')}</span>
-              </a>
-
-              <a
-                href={modalMailtoHref}
-                onClick={() => setHasContinued(true)}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-abyss hover:border-brand-cyan text-white font-semibold text-sm px-4 py-3 transition-colors"
-              >
-                <Mail size={18} aria-hidden="true" />
-                <span>{t('pricing.modal.email')}</span>
-              </a>
-            </div>
-
-            {hasContinued && (
-              <div className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 p-4 space-y-2.5">
-                <h4 className="text-sm font-bold text-brand-cyan">{t('pricing.modal.nextTitle')}</h4>
-                <ol className="space-y-2 text-xs sm:text-sm text-white/90">
-                  <li>
-                    <span className="font-semibold text-white">(a)</span>{' '}
-                    {t('pricing.modal.stepA', { percent: ADVANCE_PERCENT })}
-                    {modalMode === 'monthly'
-                      ? ` (${formatAed(monthlyComputation.advance)})`
-                      : ''}
-                    .{' '}
-                    {PAYMENT_METHODS.length === 0 ? (
-                      <span className="text-brand-mist">
-                        {t('pricing.modal.stepADetailsFallback')}
-                      </span>
-                    ) : (
-                      <ul className="mt-1.5 space-y-1 ps-4">
-                        {PAYMENT_METHODS.map((method) => {
-                          const safeMethodUrl = sanitizeHref(method.url);
-                          return (
-                            <li key={method.label} className="text-xs text-brand-mist">
-                              <span className="font-medium text-white">{method.label}:</span>{' '}
-                              {method.details}
-                              {safeMethodUrl && (
-                                <>
-                                  {' '}
-                                  <a
-                                    href={safeMethodUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-brand-cyan underline hover:text-white"
-                                  >
-                                    {t('pricing.modal.payLink')}
-                                  </a>
-                                </>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-white">(b)</span>{' '}
-                    {t('pricing.modal.stepB')}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-white">(c)</span>{' '}
-                    {t('pricing.modal.stepC')}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-white">(d)</span>{' '}
-                    {modalMode === 'monthly'
-                      ? t('pricing.modal.stepDMonthly')
-                      : t('pricing.modal.stepDOneTime', { remaining: remainingPercent })}
-                  </li>
-                </ol>
-              </div>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+      {/* Lazily loaded Start Now / Get a Quote Modal */}
+      {modalMounted && (
+        <Suspense fallback={null}>
+          <PricingQuoteModal
+            open={modalOpen}
+            onOpenChange={setModalOpen}
+            modalMode={modalMode}
+            monthlySummaryLine={monthlyComputation.summaryLine}
+            monthlyAdvanceAed={monthlyComputation.advance}
+            oneTimeCount={oneTimeComputation.selected.length}
+            oneTimePriceSummary={oneTimeComputation.priceSummary}
+            clientName={clientName}
+            onClientNameChange={setClientName}
+            clientBrand={clientBrand}
+            onClientBrandChange={setClientBrand}
+            hasContinued={hasContinued}
+            onContinue={() => setHasContinued(true)}
+            whatsAppHref={modalWhatsAppHref}
+            mailtoHref={modalMailtoHref}
+            remainingPercent={remainingPercent}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

@@ -6,14 +6,14 @@ import { NeedsOkGuide } from '@/components/portal/guides/NeedsOkGuide';
 import { ThisMonthGuide } from '@/components/portal/guides/ThisMonthGuide';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
 import { getStatusTranslationKey, portalStatusBadgeMeta } from '@/lib/portalHelp';
-import {
-  sanitizeHref,
-  type ItemComment,
-  type PortalItem,
-  type PortalLink,
-  type Profile,
-  type WebsiteProgress,
-  type WebsiteStage,
+import { sanitizeHref } from '@/lib/sanitizeHref';
+import type {
+  ItemComment,
+  PortalItem,
+  PortalLink,
+  Profile,
+  WebsiteProgress,
+  WebsiteStage,
 } from '@/lib/supabase';
 
 const websiteStageKeys: readonly WebsiteStage[] = ['brief', 'design', 'build', 'review', 'live'];

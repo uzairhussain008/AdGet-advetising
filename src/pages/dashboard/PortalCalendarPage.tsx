@@ -11,7 +11,7 @@ import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
 import { getStatusTranslationKey, portalStatusBadgeMeta } from '@/lib/portalHelp';
-import { supabase, type PortalItem } from '@/lib/supabase';
+import { getSupabaseClient, type PortalItem } from '@/lib/supabase';
 
 const getWeekStartKey = (
   dateStr: string,
@@ -59,12 +59,14 @@ const PortalCalendarPage: React.FC = () => {
 
   useEffect(() => {
     const userId = session?.user?.id;
-    if (isDemoMode || !supabase || !userId) return;
+    if (isDemoMode || !userId) return;
     let active = true;
 
     const load = async () => {
       setLoading(true);
       try {
+        const supabase = await getSupabaseClient();
+        if (!supabase) return;
         const { data, error } = await supabase
           .from('items')
           .select('id, client_id, kind, title, month, status, preview_url, scheduled_for')

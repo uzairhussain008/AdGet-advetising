@@ -1,32 +1,58 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { isSupabaseConfigured, supabase, type Profile } from '@/lib/supabase';
+import { getSupabaseClient, isSupabaseConfigured, type Profile } from '@/lib/supabase';
 
 interface PortalAuthContextValue {
   isDemoMode: boolean;
+  initialized: boolean;
   loading: boolean;
   session: Session | null;
   profile: Profile | null;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
+  ensureInitialized: () => Promise<void>;
 }
 
 const PortalAuthContext = createContext<PortalAuthContextValue>({
   isDemoMode: !isSupabaseConfigured,
+  initialized: !isSupabaseConfigured,
   loading: false,
   session: null,
   profile: null,
   signOut: async () => {},
   refreshProfile: async () => {},
+  ensureInitialized: async () => {},
 });
+
+const shouldEagerlyInitAuth = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  if (window.location.pathname.startsWith('/dashboard')) return true;
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith('sb-') && key.includes('-auth-token')) {
+        return true;
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return false;
+};
 
 export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const isDemoMode = !isSupabaseConfigured;
-  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
+  const [initialized, setInitialized] = useState<boolean>(isDemoMode);
+  const [loading, setLoading] = useState<boolean>(false);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const mountedRef = useRef(true);
+  const initializedRef = useRef(false);
+  const initPromiseRef = useRef<Promise<void> | null>(null);
+  const unsubscribeRef = useRef<(() => void) | null>(null);
 
   const loadProfile = useCallback(async (userId: string) => {
+    const supabase = await getSupabaseClient();
     if (!supabase) return;
     const { data, error } = await supabase
       .from('profiles')
@@ -34,6 +60,7 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       .eq('id', userId)
       .maybeSingle();
 
+    if (!mountedRef.current) return;
     if (error) {
       setProfile(null);
       return;
@@ -41,18 +68,24 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setProfile((data as Profile | null) ?? null);
   }, []);
 
-  useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) {
-      setLoading(false);
+  const ensureInitialized = useCallback(async () => {
+    if (!isSupabaseConfigured || initializedRef.current) {
+      if (initPromiseRef.current) {
+        await initPromiseRef.current;
+      }
       return;
     }
 
-    let mounted = true;
+    initializedRef.current = true;
+    setLoading(true);
 
-    const initSession = async () => {
+    initPromiseRef.current = (async () => {
       try {
+        const supabase = await getSupabaseClient();
+        if (!supabase || !mountedRef.current) return;
+
         const { data } = await supabase.auth.getSession();
-        if (!mounted) return;
+        if (!mountedRef.current) return;
         const currentSession = data.session ?? null;
         setSession(currentSession);
         if (currentSession?.user?.id) {
@@ -60,38 +93,48 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         } else {
           setProfile(null);
         }
+
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+          if (!mountedRef.current) return;
+          setSession(nextSession);
+          if (nextSession?.user?.id) {
+            setLoading(true);
+            void loadProfile(nextSession.user.id).finally(() => {
+              if (mountedRef.current) setLoading(false);
+            });
+          } else {
+            setProfile(null);
+            setLoading(false);
+          }
+        });
+        unsubscribeRef.current = () => subscription.unsubscribe();
       } finally {
-        if (mounted) {
+        if (mountedRef.current) {
+          setInitialized(true);
           setLoading(false);
         }
       }
-    };
+    })();
 
-    void initSession();
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!mounted) return;
-      setSession(nextSession);
-      if (nextSession?.user?.id) {
-        setLoading(true);
-        void loadProfile(nextSession.user.id).finally(() => {
-          if (mounted) setLoading(false);
-        });
-      } else {
-        setProfile(null);
-        setLoading(false);
-      }
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
+    await initPromiseRef.current;
   }, [loadProfile]);
 
+  useEffect(() => {
+    mountedRef.current = true;
+    if (isSupabaseConfigured && shouldEagerlyInitAuth()) {
+      void ensureInitialized();
+    }
+    return () => {
+      mountedRef.current = false;
+      unsubscribeRef.current?.();
+      unsubscribeRef.current = null;
+    };
+  }, [ensureInitialized]);
+
   const signOut = useCallback(async () => {
+    const supabase = await getSupabaseClient();
     if (!supabase) return;
     await supabase.auth.signOut();
     setSession(null);
@@ -108,11 +151,13 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     <PortalAuthContext.Provider
       value={{
         isDemoMode,
+        initialized,
         loading,
         session,
         profile,
         signOut,
         refreshProfile,
+        ensureInitialized,
       }}
     >
       {children}

@@ -11,7 +11,7 @@ export const faqData: FaqItem[] = [
     id: 'plans-vs-one-time',
     question: 'What is the difference between monthly plans and one-time projects?',
     answer:
-      'Monthly plans cover ongoing social media posts, reels, captions, scheduling, and Facebook and Instagram account management billed monthly in advance. One-time projects are standalone deliverables such as logo design, brand identity, social media templates, reel editing, Website SEO, or website design and development.',
+      'Monthly plans cover ongoing social media posts, reels, captions, scheduling, and Facebook and Instagram account management. Monthly plans: 40% advance to start, the balance on your first delivery, and from month 2 the full monthly fee at the start of each month. One-time projects are standalone deliverables such as logo design, brand identity, social media templates, reel editing, Website SEO, or website design and development.',
   },
   {
     id: 'websites',

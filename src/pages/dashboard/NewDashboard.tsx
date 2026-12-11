@@ -20,9 +20,9 @@ import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
 import { getStatusTranslationKey, mapRespondError, portalStatusBadgeMeta } from '@/lib/portalHelp';
+import { sanitizeHref } from '@/lib/sanitizeHref';
 import {
-  sanitizeHref,
-  supabase,
+  getSupabaseClient,
   type ItemComment,
   type PortalItem,
   type WebsiteProgress,
@@ -76,9 +76,11 @@ const NewDashboard: React.FC = () => {
 
   const loadLivePortalData = useCallback(async () => {
     const userId = session?.user?.id;
-    if (isDemoMode || !supabase || !userId) return;
+    if (isDemoMode || !userId) return;
     setDataLoading(true);
     try {
+      const supabase = await getSupabaseClient();
+      if (!supabase) return;
       const [itemsRes, websiteRes] = await Promise.all([
         supabase
           .from('items')
@@ -103,7 +105,9 @@ const NewDashboard: React.FC = () => {
       const itemIds = fetchedItems.map((it) => it.id);
 
       if (itemIds.length > 0) {
-        const commentsRes = await supabase
+        const supabaseComments = await getSupabaseClient();
+        if (!supabaseComments) return;
+        const commentsRes = await supabaseComments
           .from('comments')
           .select('id, item_id, author_id, body, created_at')
           .in('item_id', itemIds)
@@ -219,7 +223,6 @@ const NewDashboard: React.FC = () => {
     decision: 'approved' | 'changes_requested',
     noteText?: string
   ) => {
-    if (!supabase) return;
     const cleanedNote = (noteText || '').trim();
     if (decision === 'changes_requested' && !cleanedNote) {
       toast({
@@ -229,6 +232,9 @@ const NewDashboard: React.FC = () => {
       });
       return;
     }
+
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
 
     setBusyItemId(itemId);
     try {

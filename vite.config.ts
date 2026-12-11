@@ -3,7 +3,14 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(() => ({
+export default defineConfig(({ command, mode }) => {
+  if (command === "build" && mode === "production") {
+    process.env.NODE_ENV = "production";
+  }
+  return {
+    ...(command === "build" && mode === "production"
+      ? { define: { "process.env.NODE_ENV": JSON.stringify("production") } }
+      : {}),
   server: {
     host: "0.0.0.0",
     port: 3000,
@@ -11,9 +18,10 @@ export default defineConfig(() => ({
     hmr: false,
   },
   plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
     },
-  },
-}));
+  };
+});

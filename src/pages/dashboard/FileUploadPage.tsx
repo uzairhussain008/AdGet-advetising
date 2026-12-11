@@ -13,7 +13,8 @@ import {
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
-import { sanitizeHref, supabase, type PortalLink } from '@/lib/supabase';
+import { sanitizeHref } from '@/lib/sanitizeHref';
+import { getSupabaseClient, type PortalLink } from '@/lib/supabase';
 
 const formatMonthHeading = (
   monthValue: string | null,
@@ -44,12 +45,14 @@ const FileUploadPage: React.FC = () => {
 
   useEffect(() => {
     const userId = session?.user?.id;
-    if (isDemoMode || !supabase || !userId) return;
+    if (isDemoMode || !userId) return;
     let active = true;
 
     const load = async () => {
       setLoading(true);
       try {
+        const supabase = await getSupabaseClient();
+        if (!supabase) return;
         const { data, error } = await supabase
           .from('links')
           .select('id, client_id, label, url, month')

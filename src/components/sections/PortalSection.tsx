@@ -13,7 +13,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 import { PortalWorkflowStepsStrip } from '@/components/portal/guides/PortalWorkflowSteps';
 
 const floatingChips = [
@@ -70,7 +70,7 @@ const floatingChips = [
 const websiteStageKeys = ['brief', 'design', 'build', 'review', 'live'] as const;
 
 const PortalSection: React.FC = () => {
-  const { isDemoMode, session } = usePortalAuth();
+  const { isDemoMode, session, ensureInitialized } = usePortalAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { t } = useI18n();
@@ -84,7 +84,7 @@ const PortalSection: React.FC = () => {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (isDemoMode || !supabase) {
+    if (isDemoMode) {
       navigate('/dashboard/login/');
       return;
     }
@@ -97,6 +97,12 @@ const PortalSection: React.FC = () => {
 
     setSubmitting(true);
     try {
+      await ensureInitialized();
+      const supabase = await getSupabaseClient();
+      if (!supabase) {
+        navigate('/dashboard/login/');
+        return;
+      }
       const { error } = await supabase.auth.signInWithPassword({
         email: trimmedEmail,
         password,
@@ -285,6 +291,13 @@ const PortalSection: React.FC = () => {
                 aria-hidden="true"
                 className="rounded-2xl bg-brand-abyss border border-brand-cyan/30 p-4 sm:p-5 shadow-[0_0_45px_rgba(63,214,255,0.18)] lg:scale-[0.95] origin-center space-y-3.5"
               >
+                {/* Small Preview chip in top-left corner inside the frame */}
+                <div className="flex items-center justify-start">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-navy border border-brand-cyan/35 text-[11px] font-semibold tracking-wide text-brand-cyan">
+                    {t('portalSection.preview.badge')}
+                  </span>
+                </div>
+
                 {/* Greeting + plan chip */}
                 <div className="rounded-xl bg-brand-navy/90 border border-brand-cyan/20 px-4 py-3 flex items-center justify-between gap-2">
                   <div className="min-w-0">

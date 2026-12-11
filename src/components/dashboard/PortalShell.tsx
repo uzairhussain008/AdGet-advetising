@@ -45,13 +45,20 @@ const PortalShellSkeleton: React.FC<{ loadingAria: string }> = ({ loadingAria })
 );
 
 const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
-  const { isDemoMode, loading, session, profile, signOut } = usePortalAuth();
+  const { isDemoMode, initialized, loading, session, profile, signOut, ensureInitialized } =
+    usePortalAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { t } = useI18n();
 
   const [helpOpen, setHelpOpen] = useState(false);
   const helpMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isDemoMode) {
+      void ensureInitialized();
+    }
+  }, [isDemoMode, ensureInitialized]);
 
   useEffect(() => {
     if (!helpOpen) return;
@@ -74,7 +81,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
     };
   }, [helpOpen]);
 
-  if (!isDemoMode && !loading && !session) {
+  if (!isDemoMode && initialized && !loading && !session) {
     return <Navigate to="/dashboard/login/" replace />;
   }
 
@@ -224,7 +231,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
       </header>
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-6 md:py-8 max-w-5xl">
-        {!isDemoMode && loading ? (
+        {!isDemoMode && (!initialized || loading) ? (
           <PortalShellSkeleton loadingAria={t('portal.shell.loadingAria')} />
         ) : (
           children

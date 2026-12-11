@@ -1,19 +1,19 @@
 import React, { Suspense, lazy } from 'react';
-import { Toaster } from '@/components/ui/toaster';
-import { Toaster as Sonner } from '@/components/ui/sonner';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from '@/hooks/use-theme';
 import { PortalAuthProvider } from '@/hooks/usePortalAuth';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { useToast } from '@/hooks/use-toast';
 import { I18nProvider } from '@/i18n/useI18n';
 import SeoHead from '@/components/SeoHead';
 import Index from './pages/Index';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TermsPage from './pages/TermsPage';
-import NotFound from './pages/NotFound';
 
+const Toaster = lazy(() =>
+  import('@/components/ui/toaster').then((mod) => ({ default: mod.Toaster }))
+);
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const NewDashboard = lazy(() => import('./pages/dashboard/NewDashboard'));
 const PortalLoginPage = lazy(() => import('./pages/dashboard/PortalLoginPage'));
 const PortalCalendarPage = lazy(() => import('./pages/dashboard/PortalCalendarPage'));
@@ -21,7 +21,15 @@ const FileUploadPage = lazy(() => import('./pages/dashboard/FileUploadPage'));
 const PortalAccountPage = lazy(() => import('./pages/dashboard/PortalAccountPage'));
 const PortalAdminPage = lazy(() => import('./pages/dashboard/PortalAdminPage'));
 
-const queryClient = new QueryClient();
+const LazyToaster: React.FC = () => {
+  const { toasts } = useToast();
+  if (toasts.length === 0) return null;
+  return (
+    <Suspense fallback={null}>
+      <Toaster />
+    </Suspense>
+  );
+};
 
 const RouteFallback = () => (
   <div className="min-h-screen bg-brand-abyss flex items-center justify-center text-brand-mist">
@@ -35,8 +43,7 @@ export const AppShell: React.FC = () => {
   return (
     <>
       <SeoHead pathname={location.pathname} />
-      <Toaster />
-      <Sonner />
+      <LazyToaster />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -58,13 +65,9 @@ export const AppShell: React.FC = () => {
 
 export const AppProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <ThemeProvider defaultTheme="dark" storageKey="adget-ui-theme">
-    <QueryClientProvider client={queryClient}>
-      <I18nProvider>
-        <PortalAuthProvider>
-          <TooltipProvider>{children}</TooltipProvider>
-        </PortalAuthProvider>
-      </I18nProvider>
-    </QueryClientProvider>
+    <I18nProvider>
+      <PortalAuthProvider>{children}</PortalAuthProvider>
+    </I18nProvider>
   </ThemeProvider>
 );
 

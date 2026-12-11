@@ -6,9 +6,9 @@ import NotFound from '@/pages/NotFound';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
+import { sanitizeHref } from '@/lib/sanitizeHref';
 import {
-  sanitizeHref,
-  supabase,
+  getSupabaseClient,
   type ItemComment,
   type ItemKind,
   type ItemStatus,
@@ -80,9 +80,11 @@ const PortalAdminPage: React.FC = () => {
   const isAdmin = !isDemoMode && Boolean(session) && profile?.role === 'admin';
 
   const loadClients = useCallback(async () => {
-    if (!isAdmin || !supabase) return;
+    if (!isAdmin) return;
     setClientsLoading(true);
     try {
+      const supabase = await getSupabaseClient();
+      if (!supabase) return;
       const { data, error } = await supabase
         .from('profiles')
         .select('id, full_name, role, plan')
@@ -107,9 +109,11 @@ const PortalAdminPage: React.FC = () => {
 
   const loadClientDetails = useCallback(
     async (clientId: string) => {
-      if (!isAdmin || !supabase || !clientId) return;
+      if (!isAdmin || !clientId) return;
       setDetailLoading(true);
       try {
+        const supabase = await getSupabaseClient();
+        if (!supabase) return;
         const [itemsRes, linksRes, webRes] = await Promise.all([
           supabase
             .from('items')
@@ -143,7 +147,9 @@ const PortalAdminPage: React.FC = () => {
 
         if (fetchedItems.length > 0) {
           const itemIds = fetchedItems.map((it) => it.id);
-          const commentsRes = await supabase
+          const supabaseComments = await getSupabaseClient();
+          if (!supabaseComments) return;
+          const commentsRes = await supabaseComments
             .from('comments')
             .select('id, item_id, author_id, body, created_at')
             .in('item_id', itemIds)
@@ -191,7 +197,7 @@ const PortalAdminPage: React.FC = () => {
 
   const handleAddItem = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase || !selectedClientId) return;
+    if (!selectedClientId) return;
     const title = newItemTitle.trim();
     if (!title) return;
 
@@ -204,6 +210,9 @@ const PortalAdminPage: React.FC = () => {
       });
       return;
     }
+
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
 
     setAddingItem(true);
     try {
@@ -238,7 +247,9 @@ const PortalAdminPage: React.FC = () => {
   };
 
   const handleStatusChange = async (itemId: string, status: ItemStatus) => {
-    if (!supabase || !selectedClientId) return;
+    if (!selectedClientId) return;
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
     setUpdatingStatusItemId(itemId);
     try {
       const { error } = await supabase.from('items').update({ status }).eq('id', itemId);
@@ -263,7 +274,7 @@ const PortalAdminPage: React.FC = () => {
 
   const handleAddLink = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase || !selectedClientId) return;
+    if (!selectedClientId) return;
     const label = newLinkLabel.trim();
     const url = newLinkUrl.trim();
     if (!label || !sanitizeHref(url)) {
@@ -274,6 +285,9 @@ const PortalAdminPage: React.FC = () => {
       });
       return;
     }
+
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
 
     setAddingLink(true);
     try {
@@ -305,7 +319,9 @@ const PortalAdminPage: React.FC = () => {
 
   const handleSaveWebsiteProgress = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase || !selectedClientId) return;
+    if (!selectedClientId) return;
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
     setSavingWeb(true);
     try {
       const { error } = await supabase.from('website_progress').upsert(
@@ -342,9 +358,12 @@ const PortalAdminPage: React.FC = () => {
 
   const handlePostComment = async (e: React.FormEvent, itemId: string) => {
     e.preventDefault();
-    if (!supabase || !session?.user?.id) return;
+    if (!session?.user?.id) return;
     const body = (commentDrafts[itemId] || '').trim();
     if (!body) return;
+
+    const supabase = await getSupabaseClient();
+    if (!supabase) return;
 
     setPostingCommentItemId(itemId);
     try {

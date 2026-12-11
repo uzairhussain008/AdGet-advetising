@@ -3,16 +3,22 @@ import { Navigate, Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Lock, MessageCircle } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { BRAND_NAME, WHATSAPP_URL } from '@/data/site';
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
 
 const PortalLoginPage: React.FC = () => {
-  const { isDemoMode, loading, session } = usePortalAuth();
+  const { isDemoMode, loading, session, ensureInitialized } = usePortalAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { t } = useI18n();
+
+  React.useEffect(() => {
+    if (!isDemoMode) {
+      void ensureInitialized();
+    }
+  }, [isDemoMode, ensureInitialized]);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +33,7 @@ const PortalLoginPage: React.FC = () => {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (isDemoMode || !supabase) {
+    if (isDemoMode) {
       return;
     }
 
@@ -39,6 +45,9 @@ const PortalLoginPage: React.FC = () => {
 
     setSubmitting(true);
     try {
+      await ensureInitialized();
+      const supabase = await getSupabaseClient();
+      if (!supabase) return;
       const { error } = await supabase.auth.signInWithPassword({
         email: trimmedEmail,
         password,

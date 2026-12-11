@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+export { sanitizeHref } from './sanitizeHref';
 
 export type UserRole = 'client' | 'admin';
 export type ItemKind = 'post' | 'reel' | 'page' | 'report' | 'other';
@@ -59,36 +60,20 @@ const supabaseAnonKey = typeof rawAnonKey === 'string' ? rawAnonKey.trim() : '';
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: false,
-      },
-    })
-  : null;
+let cachedClientPromise: Promise<SupabaseClient | null> | null = null;
 
-/**
- * Validates external/internal href values to allow only safe http(s) URLs or single-leading-slash relative paths.
- */
-export const sanitizeHref = (value: string | null | undefined): string | null => {
-  if (!value) return null;
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
-    return trimmed;
+export const getSupabaseClient = async (): Promise<SupabaseClient | null> => {
+  if (!isSupabaseConfigured) return null;
+  if (!cachedClientPromise) {
+    cachedClientPromise = import('@supabase/supabase-js').then(({ createClient }) =>
+      createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+        },
+      })
+    );
   }
-
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.toString();
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
+  return cachedClientPromise;
 };
