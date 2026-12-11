@@ -58,7 +58,8 @@ const PortalCalendarPage: React.FC = () => {
   const [items, setItems] = useState<PortalItem[]>([]);
 
   useEffect(() => {
-    if (isDemoMode || !supabase || !session) return;
+    const userId = session?.user?.id;
+    if (isDemoMode || !supabase || !userId) return;
     let active = true;
 
     const load = async () => {
@@ -67,6 +68,7 @@ const PortalCalendarPage: React.FC = () => {
         const { data, error } = await supabase
           .from('items')
           .select('id, client_id, kind, title, month, status, preview_url, scheduled_for')
+          .eq('client_id', userId)
           .order('scheduled_for', { ascending: true, nullsFirst: false });
 
         if (error) throw error;
@@ -91,7 +93,7 @@ const PortalCalendarPage: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [isDemoMode, session, toast, t]);
+  }, [isDemoMode, session?.user?.id, toast, t]);
 
   const liveWeeks = useMemo(() => {
     const groups = new Map<string, { id: string; weekLabel: string; items: PortalItem[] }>();

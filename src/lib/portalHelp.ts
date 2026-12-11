@@ -119,3 +119,34 @@ export const portalStatusBadgeMeta: Record<
     style: 'bg-brand-cyan/15 text-brand-cyan border-brand-cyan/45',
   },
 };
+
+export const extractPortalErrorMessage = (err: unknown): string => {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === 'object') {
+    const rec = err as {
+      message?: unknown;
+      details?: unknown;
+      hint?: unknown;
+      error_description?: unknown;
+    };
+    const parts = [rec.message, rec.details, rec.hint, rec.error_description].filter(
+      (value): value is string => typeof value === 'string' && value.trim().length > 0
+    );
+    if (parts.length > 0) return parts.join(' ');
+  }
+  return typeof err === 'string' ? err : '';
+};
+
+export const mapRespondError = (err: unknown, t: TranslatorFn): string => {
+  const realMessage = extractPortalErrorMessage(err);
+  console.error('respond_to_item error:', realMessage || err, err);
+  const lower = realMessage.toLowerCase();
+  if (lower.includes('not allowed')) {
+    return t('portal.dashboard.errNotAllowed');
+  }
+  if (lower.includes('item is not awaiting approval')) {
+    return t('portal.dashboard.errAlreadyAnswered');
+  }
+  return t('portal.dashboard.errSaveFailed');
+};
+

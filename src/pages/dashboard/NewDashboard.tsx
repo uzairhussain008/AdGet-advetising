@@ -19,7 +19,7 @@ import {
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
-import { getStatusTranslationKey, portalStatusBadgeMeta } from '@/lib/portalHelp';
+import { getStatusTranslationKey, mapRespondError, portalStatusBadgeMeta } from '@/lib/portalHelp';
 import {
   sanitizeHref,
   supabase,
@@ -72,20 +72,24 @@ const NewDashboard: React.FC = () => {
   const [commentsByItem, setCommentsByItem] = useState<Record<string, ItemComment[]>>({});
   const [websiteProgress, setWebsiteProgress] = useState<WebsiteProgress | null>(null);
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
+  const [respondedItemIds, setRespondedItemIds] = useState<string[]>([]);
 
   const loadLivePortalData = useCallback(async () => {
-    if (isDemoMode || !supabase || !session) return;
+    const userId = session?.user?.id;
+    if (isDemoMode || !supabase || !userId) return;
     setDataLoading(true);
     try {
       const [itemsRes, websiteRes] = await Promise.all([
         supabase
           .from('items')
           .select('id, client_id, kind, title, month, status, preview_url, scheduled_for')
+          .eq('client_id', userId)
           .order('scheduled_for', { ascending: true, nullsFirst: false }),
         supabase
           .from('website_progress')
           .select('client_id, stage, note')
-          .limit(1),
+          .eq('client_id', userId)
+          .maybeSingle(),
       ]);
 
       if (itemsRes.error) throw itemsRes.error;
@@ -94,18 +98,15 @@ const NewDashboard: React.FC = () => {
       const fetchedItems = (itemsRes.data as PortalItem[] | null) ?? [];
       setItems(fetchedItems);
 
-      const webRow = ((websiteRes.data as WebsiteProgress[] | null) ?? [])[0] ?? null;
-      setWebsiteProgress(webRow);
+      setWebsiteProgress((websiteRes.data as WebsiteProgress | null) ?? null);
 
-      const awaitingIds = fetchedItems
-        .filter((it) => it.status === 'awaiting_approval')
-        .map((it) => it.id);
+      const itemIds = fetchedItems.map((it) => it.id);
 
-      if (awaitingIds.length > 0) {
+      if (itemIds.length > 0) {
         const commentsRes = await supabase
           .from('comments')
           .select('id, item_id, author_id, body, created_at')
-          .in('item_id', awaitingIds)
+          .in('item_id', itemIds)
           .order('created_at', { ascending: true });
 
         if (commentsRes.error) throw commentsRes.error;
@@ -129,13 +130,17 @@ const NewDashboard: React.FC = () => {
     } finally {
       setDataLoading(false);
     }
-  }, [isDemoMode, session, toast, t]);
+  }, [isDemoMode, session?.user?.id, toast, t]);
 
   useEffect(() => {
-    if (!isDemoMode && session) {
+    setRespondedItemIds([]);
+  }, [session?.user?.id]);
+
+  useEffect(() => {
+    if (!isDemoMode && session?.user?.id) {
       void loadLivePortalData();
     }
-  }, [isDemoMode, session, loadLivePortalData]);
+  }, [isDemoMode, session?.user?.id, loadLivePortalData]);
 
   // Live computed metrics for current month (YYYY-MM)
   const currentMonthPrefix = useMemo(() => {
@@ -170,6 +175,14 @@ const NewDashboard: React.FC = () => {
       awaiting,
     };
   }, [items, currentMonthPrefix]);
+
+  const visibleReviewItems = useMemo(
+    () =>
+      items.filter(
+        (item) => item.status === 'awaiting_approval' || respondedItemIds.includes(item.id)
+      ),
+    [items, respondedItemIds]
+  );
 
   // Demo actions
   const handleDemoApprove = (id: string) => {
@@ -227,6 +240,11 @@ const NewDashboard: React.FC = () => {
 
       if (error) throw error;
 
+      setRespondedItemIds((prev) => (prev.includes(itemId) ? prev : [...prev, itemId]));
+      setItems((prev) =>
+        prev.map((it) => (it.id === itemId ? { ...it, status: decision } : it))
+      );
+
       toast({
         title:
           decision === 'approved'
@@ -241,12 +259,32 @@ const NewDashboard: React.FC = () => {
       setOpenCommentId(null);
       setDraftNotes((prev) => ({ ...prev, [itemId]: '' }));
       await loadLivePortalData();
+
+      if (decision === 'changes_requested' && cleanedNote) {
+        setCommentsByItem((prev) => {
+          const existing = prev[itemId] ?? [];
+          const alreadyPresent = existing.some((c) => c.body.trim() === cleanedNote);
+          if (alreadyPresent) return prev;
+          return {
+            ...prev,
+            [itemId]: [
+              ...existing,
+              {
+                id: `local-${Date.now()}`,
+                item_id: itemId,
+                author_id: session?.user?.id ?? '',
+                body: cleanedNote,
+                created_at: new Date().toISOString(),
+              },
+            ],
+          };
+        });
+      }
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : t('portal.dashboard.actionFailedDesc');
+      const friendlyMessage = mapRespondError(err, t);
       toast({
         title: t('portal.dashboard.actionFailed'),
-        description: message,
+        description: friendlyMessage,
         variant: 'destructive',
       });
     } finally {
@@ -749,7 +787,7 @@ const NewDashboard: React.FC = () => {
                 )}
               </div>
 
-              {liveMetrics.awaiting.length === 0 ? (
+              {visibleReviewItems.length === 0 ? (
                 items.length === 0 ? (
                   <NeedsOkGuide />
                 ) : (
@@ -761,7 +799,7 @@ const NewDashboard: React.FC = () => {
                 )
               ) : (
                 <div className="space-y-4">
-                  {liveMetrics.awaiting.map((item) => {
+                  {visibleReviewItems.map((item) => {
                     const safePreview = sanitizeHref(item.preview_url);
                     const scheduledLabel = formatItemDate(item.scheduled_for, lang);
                     const itemComments = commentsByItem[item.id] ?? [];
@@ -769,6 +807,7 @@ const NewDashboard: React.FC = () => {
                     const draftText = draftNotes[item.id] || '';
                     const isBusy = busyItemId === item.id;
                     const statusBadge = portalStatusBadgeMeta[item.status];
+                    const isAwaiting = item.status === 'awaiting_approval';
 
                     return (
                       <article
@@ -836,78 +875,80 @@ const NewDashboard: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="space-y-3">
-                          <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => void handleLiveRespond(item.id, 'approved')}
-                              className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
-                            >
-                              <Check size={16} aria-hidden="true" />
-                              <span>
-                                {isBusy ? t('portal.dashboard.saving') : t('portal.dashboard.approve')}
-                              </span>
-                            </button>
-
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() =>
-                                setOpenCommentId((prev) => (prev === item.id ? null : item.id))
-                              }
-                              aria-expanded={isCommenting}
-                              className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy disabled:opacity-60 text-white font-semibold text-sm transition-colors"
-                            >
-                              <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
-                              <span>{t('portal.dashboard.requestChanges')}</span>
-                            </button>
-                          </div>
-
-                          {isCommenting && (
-                            <form
-                              onSubmit={(e) => {
-                                e.preventDefault();
-                                void handleLiveRespond(item.id, 'changes_requested', draftText);
-                              }}
-                              className="space-y-3 pt-2 border-t border-brand-cyan/15"
-                            >
-                              <label
-                                htmlFor={`live-comment-${item.id}`}
-                                className="block text-xs sm:text-sm font-medium text-white"
+                        {isAwaiting && (
+                          <div className="space-y-3">
+                            <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => void handleLiveRespond(item.id, 'approved')}
+                                className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
                               >
-                                {t('portal.dashboard.adjustPrompt')}
-                              </label>
-                              <textarea
-                                id={`live-comment-${item.id}`}
-                                value={draftText}
-                                onChange={(e) =>
-                                  setDraftNotes((prev) => ({ ...prev, [item.id]: e.target.value }))
+                                <Check size={16} aria-hidden="true" />
+                                <span>
+                                  {isBusy ? t('portal.dashboard.saving') : t('portal.dashboard.approve')}
+                                </span>
+                              </button>
+
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() =>
+                                  setOpenCommentId((prev) => (prev === item.id ? null : item.id))
                                 }
-                                placeholder={t('portal.dashboard.noteLivePlaceholder')}
-                                required
-                                className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
-                              />
-                              <div className="flex flex-wrap items-center gap-2.5">
-                                <button
-                                  type="submit"
-                                  disabled={isBusy}
-                                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                                aria-expanded={isCommenting}
+                                className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy disabled:opacity-60 text-white font-semibold text-sm transition-colors"
+                              >
+                                <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
+                                <span>{t('portal.dashboard.requestChanges')}</span>
+                              </button>
+                            </div>
+
+                            {isCommenting && (
+                              <form
+                                onSubmit={(e) => {
+                                  e.preventDefault();
+                                  void handleLiveRespond(item.id, 'changes_requested', draftText);
+                                }}
+                                className="space-y-3 pt-2 border-t border-brand-cyan/15"
+                              >
+                                <label
+                                  htmlFor={`live-comment-${item.id}`}
+                                  className="block text-xs sm:text-sm font-medium text-white"
                                 >
-                                  {isBusy ? t('portal.dashboard.sending') : t('portal.dashboard.sendNote')}
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={isBusy}
-                                  onClick={() => setOpenCommentId(null)}
-                                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-white/15 text-brand-mist hover:text-white text-sm font-medium transition-colors"
-                                >
-                                  {t('portal.dashboard.cancel')}
-                                </button>
-                              </div>
-                            </form>
-                          )}
-                        </div>
+                                  {t('portal.dashboard.adjustPrompt')}
+                                </label>
+                                <textarea
+                                  id={`live-comment-${item.id}`}
+                                  value={draftText}
+                                  onChange={(e) =>
+                                    setDraftNotes((prev) => ({ ...prev, [item.id]: e.target.value }))
+                                  }
+                                  placeholder={t('portal.dashboard.noteLivePlaceholder')}
+                                  required
+                                  className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                                />
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  <button
+                                    type="submit"
+                                    disabled={isBusy}
+                                    className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                                  >
+                                    {isBusy ? t('portal.dashboard.sending') : t('portal.dashboard.sendNote')}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={isBusy}
+                                    onClick={() => setOpenCommentId(null)}
+                                    className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-white/15 text-brand-mist hover:text-white text-sm font-medium transition-colors"
+                                  >
+                                    {t('portal.dashboard.cancel')}
+                                  </button>
+                                </div>
+                              </form>
+                            )}
+                          </div>
+                        )}
                       </article>
                     );
                   })}

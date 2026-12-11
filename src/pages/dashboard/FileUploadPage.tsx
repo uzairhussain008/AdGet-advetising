@@ -43,7 +43,8 @@ const FileUploadPage: React.FC = () => {
   const [links, setLinks] = useState<PortalLink[]>([]);
 
   useEffect(() => {
-    if (isDemoMode || !supabase || !session) return;
+    const userId = session?.user?.id;
+    if (isDemoMode || !supabase || !userId) return;
     let active = true;
 
     const load = async () => {
@@ -52,6 +53,7 @@ const FileUploadPage: React.FC = () => {
         const { data, error } = await supabase
           .from('links')
           .select('id, client_id, label, url, month')
+          .eq('client_id', userId)
           .order('month', { ascending: false, nullsFirst: false });
 
         if (error) throw error;
@@ -76,7 +78,7 @@ const FileUploadPage: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [isDemoMode, session, toast, t]);
+  }, [isDemoMode, session?.user?.id, toast, t]);
 
   const groupedLinks = useMemo(() => {
     const groups = new Map<string, { id: string; monthLabel: string; rows: PortalLink[] }>();

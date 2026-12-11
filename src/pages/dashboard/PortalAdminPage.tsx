@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ExternalLink, MessageSquare, Plus, Save, Users } from 'lucide-react';
+import { ExternalLink, Eye, MessageSquare, Plus, Save, SlidersHorizontal, Users } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
+import { AdminClientPreview } from '@/components/portal/AdminClientPreview';
 import NotFound from '@/pages/NotFound';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -42,6 +43,8 @@ const PortalAdminPage: React.FC = () => {
   const [items, setItems] = useState<PortalItem[]>([]);
   const [links, setLinks] = useState<PortalLink[]>([]);
   const [commentsByItem, setCommentsByItem] = useState<Record<string, ItemComment[]>>({});
+  const [websiteProgress, setWebsiteProgress] = useState<WebsiteProgress | null>(null);
+  const [activeTab, setActiveTab] = useState<'manage' | 'clientView'>('manage');
 
   // Add item form
   const [newItemKind, setNewItemKind] = useState<ItemKind>('post');
@@ -133,7 +136,8 @@ const PortalAdminPage: React.FC = () => {
         setItems(fetchedItems);
         setLinks((linksRes.data as PortalLink[] | null) ?? []);
 
-        const wp = webRes.data as WebsiteProgress | null;
+        const wp = (webRes.data as WebsiteProgress | null) ?? null;
+        setWebsiteProgress(wp);
         setWebStage(wp?.stage ?? 'brief');
         setWebNote(wp?.note ?? '');
 
@@ -314,6 +318,11 @@ const PortalAdminPage: React.FC = () => {
       );
 
       if (error) throw error;
+      setWebsiteProgress({
+        client_id: selectedClientId,
+        stage: webStage,
+        note: webNote.trim() || null,
+      });
       toast({
         title: t('portal.admin.toastWebSaved'),
         description: t('portal.admin.toastWebSavedDesc', {
@@ -422,11 +431,50 @@ const PortalAdminPage: React.FC = () => {
 
         {selectedClient && (
           <>
+            {/* Mode switcher: Manage vs read-only Client view */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('manage')}
+                aria-pressed={activeTab === 'manage'}
+                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                  activeTab === 'manage'
+                    ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
+                    : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                }`}
+              >
+                <SlidersHorizontal size={15} aria-hidden="true" />
+                <span>{t('portal.admin.manageTab')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('clientView')}
+                aria-pressed={activeTab === 'clientView'}
+                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                  activeTab === 'clientView'
+                    ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
+                    : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                }`}
+              >
+                <Eye size={15} aria-hidden="true" />
+                <span>{t('portal.admin.clientViewTab')}</span>
+              </button>
+            </div>
+
             {detailLoading ? (
               <div className="space-y-4 animate-pulse">
                 <div className="h-44 rounded-2xl bg-brand-navy/60" />
                 <div className="h-44 rounded-2xl bg-brand-navy/60" />
               </div>
+            ) : activeTab === 'clientView' ? (
+              <AdminClientPreview
+                client={selectedClient}
+                items={items}
+                links={links}
+                commentsByItem={commentsByItem}
+                websiteProgress={websiteProgress}
+              />
             ) : (
               <div className="space-y-8">
                 {/* Website Progress + Add Link + Add Item */}
