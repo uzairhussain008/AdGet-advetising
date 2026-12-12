@@ -24,8 +24,15 @@ export const GuideCardFrame: React.FC<GuideCardFrameProps> = ({ children, classN
   );
 };
 
-export const CalloutBadge: React.FC<{ number: number }> = ({ number }) => (
-  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-cyan/15 border border-brand-cyan/45 text-[11px] font-bold text-brand-cyan tabular-nums shrink-0">
+export const CalloutBadge: React.FC<{ number: number; compact?: boolean }> = ({
+  number,
+  compact = false,
+}) => (
+  <span
+    className={`inline-flex items-center justify-center rounded-full bg-brand-cyan/15 border border-brand-cyan/45 font-bold text-brand-cyan tabular-nums shrink-0 ${
+      compact ? 'w-[18px] h-[18px] text-[10px]' : 'w-5 h-5 text-[11px]'
+    }`}
+  >
     {number}
   </span>
 );

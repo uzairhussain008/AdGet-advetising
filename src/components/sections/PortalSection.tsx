@@ -21,7 +21,7 @@ const floatingChips = [
     id: 'chip-calendar',
     labelKey: 'portalSection.chips.calendar',
     icon: Calendar,
-    position: 'top-2 -start-4',
+    position: 'top-2 -start-6',
     duration: '6.4s',
     delay: '0s',
   },
@@ -29,7 +29,7 @@ const floatingChips = [
     id: 'chip-approvals',
     labelKey: 'portalSection.chips.approvals',
     icon: CheckCircle2,
-    position: '-top-3 end-6',
+    position: '-top-3.5 end-6',
     duration: '7.6s',
     delay: '0.9s',
   },
@@ -37,7 +37,7 @@ const floatingChips = [
     id: 'chip-files',
     labelKey: 'portalSection.chips.files',
     icon: FolderOpen,
-    position: 'top-1/2 -start-6 -translate-y-1/2',
+    position: 'top-1/2 -start-7 -translate-y-1/2',
     duration: '8.4s',
     delay: '1.6s',
   },
@@ -45,7 +45,7 @@ const floatingChips = [
     id: 'chip-reports',
     labelKey: 'portalSection.chips.reports',
     icon: BarChart3,
-    position: 'top-1/3 -end-5',
+    position: 'top-1/3 -end-7',
     duration: '6.9s',
     delay: '0.5s',
   },
@@ -53,7 +53,7 @@ const floatingChips = [
     id: 'chip-notes',
     labelKey: 'portalSection.chips.revisions',
     icon: MessageSquare,
-    position: '-bottom-3 start-8',
+    position: '-bottom-3.5 start-6',
     duration: '8.8s',
     delay: '1.2s',
   },
@@ -61,7 +61,7 @@ const floatingChips = [
     id: 'chip-website',
     labelKey: 'portalSection.chips.website',
     icon: Globe,
-    position: 'bottom-3 -end-4',
+    position: 'bottom-2 -end-6',
     duration: '7.2s',
     delay: '2.1s',
   },
@@ -140,28 +140,28 @@ const PortalSection: React.FC = () => {
   return (
     <section
       id="portal"
-      className="py-[56px] md:py-[88px] px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden"
+      className="py-[36px] md:py-[42px] px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-tr from-brand-cobalt/15 via-transparent to-brand-cyan/10 pointer-events-none" />
 
-      <div className="container mx-auto max-w-[1120px] relative z-10">
-        <div className="text-center mb-10">
-          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
+      <div className="container mx-auto max-w-[1140px] relative z-10">
+        <div className="text-center mb-6">
+          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-1.5">
             {t('portalSection.eyebrow')}
           </p>
-          <h2 className="font-bold text-white mb-3">
+          <h2 className="font-bold text-white mb-2">
             {t('portalSection.titleStart')}{' '}
             <span className="text-gradient">{t('portalSection.titleAccent')}</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto text-base">
+          <p className="text-brand-mist max-w-3xl mx-auto text-base">
             {t('portalSection.subtitle')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] gap-6 lg:gap-[30px] items-center">
           {/* Left column: Real Sign in card */}
-          <div className="lg:col-span-5 min-w-0">
-            <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 sm:p-6 space-y-5">
+          <div className="min-w-0">
+            <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 space-y-4">
               <div className="space-y-1">
                 <h3 className="text-xl font-bold text-white">{t('portalSection.loginHeading')}</h3>
                 <p className="text-xs sm:text-sm text-brand-mist">
@@ -265,9 +265,10 @@ const PortalSection: React.FC = () => {
           </div>
 
           {/* Right column: HTML & CSS Dashboard UI with floating icon chips */}
-          <div className="lg:col-span-7 min-w-0">
-            <div className="relative px-0 lg:px-5 py-2">
-              {/* Desktop floating icon chips around preview */}
+          <div className="min-w-0">
+            {/* Floating-chip wrapper wraps only the dashboard preview frame */}
+            <div className="relative lg:mx-9">
+              {/* Desktop floating icon chips around preview inside 36px margin */}
               {floatingChips.map((chip) => {
                 const ChipIcon = chip.icon;
                 return (
@@ -286,10 +287,10 @@ const PortalSection: React.FC = () => {
                 );
               })}
 
-              {/* Scaled HTML/CSS Dashboard Frame */}
+              {/* Dashboard Preview Frame */}
               <div
                 aria-hidden="true"
-                className="rounded-2xl bg-brand-abyss border border-brand-cyan/30 p-4 sm:p-5 shadow-[0_0_45px_rgba(63,214,255,0.18)] lg:scale-[0.95] origin-center space-y-3.5"
+                className="rounded-2xl bg-brand-abyss border border-brand-cyan/30 p-3.5 sm:p-4 shadow-[0_0_45px_rgba(63,214,255,0.18)] space-y-2.5"
               >
                 {/* Small Preview chip in top-left corner inside the frame */}
                 <div className="flex items-center justify-start">
@@ -389,30 +390,30 @@ const PortalSection: React.FC = () => {
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Mobile row of 6 icon chips below preview */}
-              <div
-                aria-hidden="true"
-                className="flex flex-wrap justify-center gap-2 mt-4 lg:hidden"
-              >
-                {floatingChips.map((chip) => {
-                  const ChipIcon = chip.icon;
-                  return (
-                    <div
-                      key={`${chip.id}-mobile`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-navy border border-brand-cyan/25 text-xs font-medium text-white"
-                    >
-                      <ChipIcon size={12} className="text-brand-cyan shrink-0" />
-                      <span>{t(chip.labelKey)}</span>
-                    </div>
-                  );
-                })}
-              </div>
+            {/* Mobile row of 6 icon chips below preview */}
+            <div
+              aria-hidden="true"
+              className="flex flex-wrap justify-center gap-2 mt-4 lg:hidden"
+            >
+              {floatingChips.map((chip) => {
+                const ChipIcon = chip.icon;
+                return (
+                  <div
+                    key={`${chip.id}-mobile`}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-navy border border-brand-cyan/25 text-xs font-medium text-white"
+                  >
+                    <ChipIcon size={12} className="text-brand-cyan shrink-0" />
+                    <span>{t(chip.labelKey)}</span>
+                  </div>
+                );
+              })}
+            </div>
 
-              {/* Compact 3-step guide strip under dashboard preview */}
-              <div className="mt-5">
-                <PortalWorkflowStepsStrip compact />
-              </div>
+            {/* Compact 3-step guide strip outside the floating-chip wrapper */}
+            <div className="mt-6 lg:mt-8 px-6 sm:px-0">
+              <PortalWorkflowStepsStrip compact />
             </div>
           </div>
         </div>
