@@ -31,33 +31,37 @@ const ServicesSection = () => {
             return (
               <article
                 key={service.slug}
-                className="glass-card p-[18px] rounded-2xl card-highlight group flex flex-col max-h-[260px] transition-all duration-300 hover:-translate-y-1 hover:border-brand-cyan/50 hover:shadow-[0_0_28px_rgba(63,214,255,0.2)]"
+                className="glass-card p-[18px] rounded-2xl card-highlight group flex flex-col max-h-[280px] transition-all duration-300 hover:-translate-y-1 hover:border-brand-cyan/50 hover:shadow-[0_0_28px_rgba(63,214,255,0.2)]"
               >
                 <div className="mb-2.5 shrink-0">
                   <ServiceMiniGraphic slug={service.slug} />
                 </div>
 
-                <h3 className="text-[17px] leading-snug font-bold mb-1.5 text-white shrink-0">
-                  <Link
-                    to={service.path}
-                    className="hover:text-brand-cyan transition-colors duration-200 inline-flex items-center gap-1.5 max-w-full"
-                  >
+                <Link
+                  to={service.path}
+                  className="group/link flex flex-col flex-grow mb-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg"
+                >
+                  <h3 className="text-[17px] leading-snug font-bold mb-1 text-white group-hover/link:text-brand-cyan transition-colors duration-200 inline-flex items-center gap-1.5 max-w-full">
                     <span className="truncate">{title}</span>
                     <ArrowRight
                       size={14}
                       className="text-brand-cyan opacity-80 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 shrink-0"
                       aria-hidden="true"
                     />
-                  </Link>
-                </h3>
+                  </h3>
 
-                <p className="text-brand-mist text-[13px] leading-[1.4] line-clamp-2 flex-grow mb-3">
-                  {t(`services.${service.slug}.summary`)}
-                </p>
+                  <p className="text-brand-mist text-[13px] leading-[1.4] line-clamp-2 flex-grow mb-1.5">
+                    {t(`services.${service.slug}.summary`)}
+                  </p>
+
+                  <span className="text-xs font-semibold text-brand-cyan group-hover/link:text-white group-hover/link:underline transition-colors inline-flex items-center gap-1 self-start">
+                    {t('servicesSection.learnMore')}
+                  </span>
+                </Link>
 
                 <div className="pt-2.5 border-t border-brand-cyan/15 flex items-center justify-between gap-2 shrink-0">
                   <a
-                    href="#pricing"
+                    href="/#pricing"
                     className="inline-flex items-center justify-center rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan font-semibold text-xs px-3 py-1.5 transition-colors whitespace-nowrap"
                   >
                     {t('servicesSection.seePlans')}

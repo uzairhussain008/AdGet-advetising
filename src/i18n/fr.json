@@ -57,6 +57,7 @@
   "servicesSection.subtitle": "Gestion des réseaux sociaux, reels et vidéo, branding, sites web, SEO de site web et gestion Meta Ads.",
   "servicesSection.seePlans": "Voir les formules",
   "servicesSection.getQuote": "Demander un devis",
+  "servicesSection.learnMore": "En savoir plus",
 
   "servicePage.breadcrumbHome": "Accueil",
   "servicePage.breadcrumbServices": "Services",
@@ -75,6 +76,10 @@
   "servicePage.otherTitleStart": "Découvrir nos autres",
   "servicePage.otherTitleAccent": "services",
   "servicePage.exploreService": "Voir le service",
+  "servicePage.relatedTitleStart": "Services",
+  "servicePage.relatedTitleAccent": "associés",
+  "servicePage.previousService": "Service précédent",
+  "servicePage.nextService": "Service suivant",
 
   "services.social-media.title": "Marketing et gestion des réseaux sociaux",
   "services.social-media.serviceType": "Marketing social media et gestion de comptes",

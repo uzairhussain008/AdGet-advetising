@@ -57,6 +57,7 @@
   "servicesSection.subtitle": "إدارة وسائل التواصل الاجتماعي، الريلز والفيديو، الهوية التجارية، المواقع الإلكترونية، تحسين محركات البحث للمواقع وإدارة إعلانات Meta Ads.",
   "servicesSection.seePlans": "عرض الباقات",
   "servicesSection.getQuote": "اطلب عرض سعر",
+  "servicesSection.learnMore": "اعرف المزيد",
 
   "servicePage.breadcrumbHome": "الرئيسية",
   "servicePage.breadcrumbServices": "الخدمات",
@@ -75,6 +76,10 @@
   "servicePage.otherTitleStart": "اكتشف خدماتنا",
   "servicePage.otherTitleAccent": "الأخرى",
   "servicePage.exploreService": "استكشف الخدمة",
+  "servicePage.relatedTitleStart": "خدمات",
+  "servicePage.relatedTitleAccent": "ذات صلة",
+  "servicePage.previousService": "الخدمة السابقة",
+  "servicePage.nextService": "الخدمة التالية",
 
   "services.social-media.title": "التسويق وإدارة وسائل التواصل الاجتماعي",
   "services.social-media.serviceType": "التسويق عبر وسائل التواصل وإدارة الحسابات",

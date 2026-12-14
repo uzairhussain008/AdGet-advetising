@@ -56,6 +56,7 @@
   "servicesSection.subtitle": "Social-Media-Management, Reels und Video, Branding, Websites, Website-SEO und Meta Ads Management.",
   "servicesSection.seePlans": "Pakete ansehen",
   "servicesSection.getQuote": "Angebot anfordern",
+  "servicesSection.learnMore": "Mehr erfahren",
 
   "servicePage.breadcrumbHome": "Startseite",
   "servicePage.breadcrumbServices": "Leistungen",
@@ -74,6 +75,10 @@
   "servicePage.otherTitleStart": "Weitere Leistungen",
   "servicePage.otherTitleAccent": "entdecken",
   "servicePage.exploreService": "Leistung ansehen",
+  "servicePage.relatedTitleStart": "Verwandte",
+  "servicePage.relatedTitleAccent": "Leistungen",
+  "servicePage.previousService": "Vorherige Leistung",
+  "servicePage.nextService": "Nächste Leistung",
 
   "services.social-media.title": "Social-Media-Marketing & Management",
   "services.social-media.serviceType": "Social-Media-Marketing und Account-Management",

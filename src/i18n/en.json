@@ -55,6 +55,7 @@
   "servicesSection.subtitle": "Social media management, reels and video, branding, websites, Website SEO, and Meta Ads management.",
   "servicesSection.seePlans": "See plans",
   "servicesSection.getQuote": "Get a quote",
+  "servicesSection.learnMore": "Learn more",
 
   "servicePage.breadcrumbHome": "Home",
   "servicePage.breadcrumbServices": "Services",
@@ -73,6 +74,10 @@
   "servicePage.otherTitleStart": "Explore other",
   "servicePage.otherTitleAccent": "services",
   "servicePage.exploreService": "Explore service",
+  "servicePage.relatedTitleStart": "Related",
+  "servicePage.relatedTitleAccent": "services",
+  "servicePage.previousService": "Previous service",
+  "servicePage.nextService": "Next service",
 
   "services.social-media.title": "Social Media Marketing & Management",
   "services.social-media.serviceType": "Social Media Marketing and Account Management",

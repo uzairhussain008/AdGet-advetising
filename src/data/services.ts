@@ -25,6 +25,7 @@ export interface ServiceItem {
   notIncluded?: string[];
   whoItsFor: string[];
   howItWorks: [ServiceStep, ServiceStep, ServiceStep];
+  relatedSlugs: [ServiceSlug, ServiceSlug, ServiceSlug];
   note?: string;
 }
 
@@ -72,6 +73,7 @@ export const services: ServiceItem[] = [
           'Approved content is scheduled across Facebook and Instagram alongside regular plan reporting.',
       },
     ],
+    relatedSlugs: ['video', 'meta-ads', 'branding'],
   },
   {
     slug: 'video',
@@ -117,6 +119,7 @@ export const services: ServiceItem[] = [
           'After your feedback, we deliver clean, upload-ready video files.',
       },
     ],
+    relatedSlugs: ['social-media', 'meta-ads', 'branding'],
     note: 'Reels are based on client-provided footage; professional shooting is not included.',
   },
   {
@@ -161,6 +164,7 @@ export const services: ServiceItem[] = [
           'Once approved, we assemble your guidelines, stationery layouts, and complete file package.',
       },
     ],
+    relatedSlugs: ['web-design', 'social-media', 'seo'],
   },
   {
     slug: 'web-design',
@@ -207,6 +211,7 @@ export const services: ServiceItem[] = [
           'After final feedback and checks, the website is prepared for deployment on your domain and hosting.',
       },
     ],
+    relatedSlugs: ['seo', 'branding', 'meta-ads'],
     note: 'Websites are quoted as custom one-time projects. Domain, hosting, and ongoing maintenance are quoted separately.',
   },
   {
@@ -255,6 +260,7 @@ export const services: ServiceItem[] = [
           'We verify your XML sitemap and configure Google Search Console so your site can be monitored.',
       },
     ],
+    relatedSlugs: ['web-design', 'social-media', 'meta-ads'],
     note: 'Results depend on competition and market; we do not promise rankings. Ongoing SEO: custom quote.',
   },
   {
@@ -307,6 +313,7 @@ export const services: ServiceItem[] = [
           'We run A/B creative tests, optimize budgets weekly, and share a monthly report covering spend, clicks, and cost per lead.',
       },
     ],
+    relatedSlugs: ['social-media', 'video', 'web-design'],
     note: "The ad account stays in the client's name. Results depend on budget, offer and market.",
   },
 ];
