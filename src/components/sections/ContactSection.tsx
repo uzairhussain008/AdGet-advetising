@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import React, { useEffect, useRef, useState } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   AlertCircle,
+  ArrowRight,
   Check,
   CheckCircle2,
   Copy,
@@ -48,7 +48,22 @@ const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus>({ type: 'idle' });
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [contactVisible, setContactVisible] = useState(true);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setContactVisible(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!copiedEmail) return;
@@ -231,7 +246,11 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-brand-navy/40 border-t border-brand-cyan/10">
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="section-padding bg-brand-navy/40 border-t border-brand-cyan/10"
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
@@ -241,7 +260,7 @@ const ContactSection = () => {
             {t('contact.titleStart')}{' '}
             <span className="text-gradient">{t('contact.titleAccent')}</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto text-base">
+          <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-base">
             {t('contact.subtitle')}
           </p>
         </div>
@@ -252,7 +271,7 @@ const ContactSection = () => {
             <div className="glass-card p-5 rounded-2xl space-y-4">
               <div>
                 <h3 className="text-xl font-bold mb-1.5 text-white">{t('contact.connectTitle')}</h3>
-                <p className="text-sm text-brand-mist leading-relaxed">
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   {t('contact.connectDesc')}
                 </p>
               </div>
@@ -262,9 +281,9 @@ const ContactSection = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+                  className="btn-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 font-semibold text-sm whitespace-nowrap"
                 >
-                  <MessageCircle size={16} aria-hidden="true" />
+                  <MessageCircle size={16} className="text-[#2BE38B]" aria-hidden="true" />
                   <span dir="ltr">{t('contact.whatsappBtn', { number: WHATSAPP_DISPLAY })}</span>
                 </a>
 
@@ -276,7 +295,7 @@ const ContactSection = () => {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label={copiedEmail ? t('contact.copiedAria') : t('contact.copyAria')}
-                    className="inline-flex items-center gap-1 h-[32px] px-3 rounded-full bg-brand-navy border border-brand-cyan/35 hover:border-brand-cyan text-xs font-semibold text-white hover:text-brand-cyan transition-colors shrink-0"
+                    className="btn-glow btn-glow--cyan inline-flex items-center gap-1 h-[32px] px-3 text-xs font-semibold hover:text-brand-cyan shrink-0"
                   >
                     {copiedEmail ? (
                       <>
@@ -331,17 +350,24 @@ const ContactSection = () => {
 
             <div className="glass-card p-5 rounded-2xl border border-brand-cyan/25">
               <h3 className="text-base font-bold text-white mb-1.5">{t('contact.readyTitle')}</h3>
-              <p className="text-brand-mist mb-3.5 text-sm">
+              <p className="text-[var(--text-muted)] mb-3.5 text-sm">
                 {t('contact.readyDesc')}
               </p>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-5 py-2 transition-colors"
+                className={`btn-shiny ${
+                  contactVisible ? '' : 'is-paused'
+                } inline-flex items-center gap-2 font-semibold text-sm px-5 py-2.5`}
               >
-                <MessageCircle size={15} aria-hidden="true" />
+                <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                 <span>{t('contact.letsTalk')}</span>
+                <ArrowRight
+                  size={15}
+                  className="btn-shiny-arrow rtl:rotate-180 shrink-0"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
@@ -506,16 +532,16 @@ const ContactSection = () => {
                           href={buildPrefilledWhatsAppHref()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                          className="btn-glow inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 font-semibold text-xs sm:text-sm whitespace-nowrap"
                         >
-                          <MessageCircle size={14} className="shrink-0" aria-hidden="true" />
+                          <MessageCircle size={14} className="shrink-0 text-[#2BE38B]" aria-hidden="true" />
                           <span>{t('contact.sendWhatsappBtn')}</span>
                         </a>
                         <a
                           href={buildMailtoHref()}
-                          className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full border border-brand-cyan/40 bg-brand-abyss/80 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-sm transition-colors whitespace-nowrap"
+                          className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 hover:text-brand-cyan font-medium text-xs sm:text-sm whitespace-nowrap"
                         >
-                          <Mail size={14} className="shrink-0" aria-hidden="true" />
+                          <Mail size={14} className="shrink-0 text-brand-cyan" aria-hidden="true" />
                           <span>{t('contact.sendEmailBtn')}</span>
                         </a>
                       </div>
@@ -523,13 +549,13 @@ const ContactSection = () => {
                   </div>
                 )}
 
-                <Button
+                <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-[44px] rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm disabled:opacity-60"
+                  className="btn-glow w-full h-[44px] inline-flex items-center justify-center font-semibold text-sm px-6"
                 >
                   {isSubmitting ? t('contact.submittingBtn') : t('contact.submitBtn')}
-                </Button>
+                </button>
               </div>
             </form>
           </div>

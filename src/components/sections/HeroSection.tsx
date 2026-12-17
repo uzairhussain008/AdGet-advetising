@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
+import { ArrowRight, ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { buildWhatsAppMessageUrl } from '@/data/site';
 import type { ServiceSlug } from '@/data/services';
 import ServiceMiniGraphic from '@/components/ServiceMiniGraphic';
@@ -75,11 +75,38 @@ const heroCards: HeroCardSpec[] = [
 const negateRotation = (deg: string): string =>
   deg.startsWith('-') ? deg.slice(1) : `-${deg}`;
 
+const HERO_SHINY_PHRASES = [
+  'impossible to ignore',
+  'impossible à ignorer',
+  'unübersehbar',
+  'onmogelijk te negeren',
+  'مستحيلة التجاهل',
+] as const;
+
+const renderHeroHeadline = (text: string, isVisible: boolean): React.ReactNode => {
+  for (const phrase of HERO_SHINY_PHRASES) {
+    const idx = text.indexOf(phrase);
+    if (idx !== -1) {
+      return (
+        <>
+          {text.slice(0, idx)}
+          <span className={`hero-shiny-text${isVisible ? '' : ' is-paused'}`}>
+            {phrase}
+          </span>
+          {text.slice(idx + phrase.length)}
+        </>
+      );
+    }
+  }
+  return text;
+};
+
 const HeroSection = () => {
   const { lang, t } = useI18n();
   const isRtl = lang === 'ar';
   const sectionRef = useRef<HTMLElement>(null);
   const [stripPaused, setStripPaused] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
 
   // Subtle circuit lines + pointer parallax (respecting prefers-reduced-motion)
   useEffect(() => {
@@ -134,10 +161,22 @@ const HeroSection = () => {
     section?.addEventListener('mousemove', handlePointerMove, { passive: true });
     section?.addEventListener('mouseleave', handlePointerLeave);
 
+    let heroObserver: IntersectionObserver | null = null;
+    if (section && typeof IntersectionObserver !== 'undefined') {
+      heroObserver = new IntersectionObserver(
+        ([entry]) => {
+          setHeroVisible(Boolean(entry?.isIntersecting));
+        },
+        { threshold: 0.05 }
+      );
+      heroObserver.observe(section);
+    }
+
     return () => {
       window.removeEventListener('resize', createCircuitLines);
       section?.removeEventListener('mousemove', handlePointerMove);
       section?.removeEventListener('mouseleave', handlePointerLeave);
+      heroObserver?.disconnect();
     };
   }, []);
 
@@ -263,10 +302,10 @@ const HeroSection = () => {
         {/* Centered Copy & CTAs (constrained so it never overlaps perimeter floating cards) */}
         <div className="relative z-20 text-center max-w-[470px] xl:max-w-[560px] mx-auto space-y-5 py-4">
           <h1 className="text-[clamp(2.2rem,4.3vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
-            {t('hero.h1')}
+            {renderHeroHeadline(t('hero.h1'), heroVisible)}
           </h1>
 
-          <p className="text-base sm:text-lg text-brand-mist max-w-xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
             {t('hero.subline')}
           </p>
 
@@ -275,14 +314,21 @@ const HeroSection = () => {
               href={buildWhatsAppMessageUrl(t('messages.whatsappDefault'))}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-base px-7 py-3 transition-all duration-200 shadow-[0_0_24px_rgba(63,214,255,0.32)] hover:shadow-[0_0_32px_rgba(63,214,255,0.5)]"
+              className={`btn-shiny ${
+                heroVisible ? '' : 'is-paused'
+              } w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold text-base px-7 py-3`}
             >
-              <MessageCircle size={18} aria-hidden="true" />
+              <MessageCircle size={18} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
               <span>{t('hero.ctaTalk')}</span>
+              <ArrowRight
+                size={16}
+                className="btn-shiny-arrow rtl:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
             </a>
             <a
               href="#portfolio"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold text-base px-7 py-3 transition-all duration-200"
+              className="btn-glow btn-glow--cyan w-full sm:w-auto inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold text-base px-7 py-3"
             >
               <ImageIcon size={18} className="text-brand-cyan" aria-hidden="true" />
               <span>{t('hero.ctaWork')}</span>

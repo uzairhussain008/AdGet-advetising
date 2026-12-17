@@ -69,7 +69,7 @@ const ServiceDetailPage: React.FC = () => {
                 <p className="text-lg md:text-xl text-white/90 mb-4 leading-relaxed">
                   {t(`services.${service.slug}.summary`)}
                 </p>
-                <p className="text-brand-mist mb-8 leading-relaxed">
+                <p className="text-[var(--text-muted)] mb-8 leading-relaxed">
                   {t(`services.${service.slug}.intro`)}
                 </p>
 
@@ -85,17 +85,17 @@ const ServiceDetailPage: React.FC = () => {
                     href={quoteHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold px-7 py-3 transition-colors"
+                    className="btn-glow inline-flex items-center justify-center gap-2 font-semibold px-7 py-3"
                   >
-                    <MessageCircle size={18} aria-hidden="true" />
+                    <MessageCircle size={18} className="text-[#2BE38B]" aria-hidden="true" />
                     <span>{t('servicesSection.getQuote')}</span>
                   </a>
                   <a
                     href="/#pricing"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-cyan/45 bg-brand-navy/60 hover:bg-brand-navy hover:border-brand-cyan text-white font-semibold px-7 py-3 transition-colors"
+                    className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold px-7 py-3"
                   >
                     <span>{t('servicesSection.seePlans')}</span>
-                    <ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
+                    <ArrowRight size={18} className="rtl:rotate-180 text-brand-cyan" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -111,7 +111,7 @@ const ServiceDetailPage: React.FC = () => {
                   <h2 className="text-lg font-bold text-white mb-2">
                     {t(`services.${service.slug}.serviceType`)}
                   </h2>
-                  <p className="text-sm text-brand-mist leading-relaxed mb-4">
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
                     {t('servicePage.scopeNote')}
                   </p>
                   <Link
@@ -194,7 +194,7 @@ const ServiceDetailPage: React.FC = () => {
                   <h3 className="text-lg font-bold text-white mb-2">
                     {t('servicePage.exploreTitle')}
                   </h3>
-                  <p className="text-sm text-brand-mist mb-4">
+                  <p className="text-sm text-[var(--text-muted)] mb-4">
                     {t('servicePage.exploreSubtitle')}
                   </p>
                   <div className="flex flex-wrap gap-3">
@@ -202,13 +202,13 @@ const ServiceDetailPage: React.FC = () => {
                       href={quoteHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
+                      className="btn-glow inline-flex items-center justify-center font-semibold text-sm px-5 py-2.5"
                     >
                       {t('servicesSection.getQuote')}
                     </a>
                     <a
                       href="/#pricing"
-                      className="inline-flex items-center justify-center rounded-full border border-brand-cyan/40 text-white hover:bg-brand-navy hover:border-brand-cyan font-semibold text-sm px-5 py-2.5 transition-colors"
+                      className="btn-glow btn-glow--cyan inline-flex items-center justify-center hover:text-brand-cyan font-semibold text-sm px-5 py-2.5"
                     >
                       {t('servicesSection.seePlans')}
                     </a>
@@ -238,7 +238,7 @@ const ServiceDetailPage: React.FC = () => {
                       <h3 className="text-lg font-bold text-white mb-2">
                         {relTitle}
                       </h3>
-                      <p className="text-sm text-brand-mist line-clamp-1">
+                      <p className="text-sm text-[var(--text-muted)] line-clamp-1">
                         {t(`services.${rel.slug}.summary`)}
                       </p>
                     </div>
@@ -278,7 +278,7 @@ const ServiceDetailPage: React.FC = () => {
                   <h3 className="text-lg font-bold text-white mb-2">
                     {t(`services.${service.slug}.howItWorks.${index}.title`)}
                   </h3>
-                  <p className="text-sm text-brand-mist leading-relaxed">
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                     {t(`services.${service.slug}.howItWorks.${index}.description`)}
                   </p>
                 </div>
@@ -304,7 +304,7 @@ const ServiceDetailPage: React.FC = () => {
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-cyan mb-2 transition-colors">
                     {t(`services.${other.slug}.title`)}
                   </h3>
-                  <p className="text-sm text-brand-mist mb-4 line-clamp-2">
+                  <p className="text-sm text-[var(--text-muted)] mb-4 line-clamp-2">
                     {t(`services.${other.slug}.summary`)}
                   </p>
                   <span className="inline-flex items-center text-sm font-medium text-brand-cyan group-hover:text-white transition-colors">

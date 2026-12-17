@@ -58,7 +58,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
           <DialogTitle className="text-xl font-bold text-white">
             {t('pricing.modal.title')}
           </DialogTitle>
-          <DialogDescription className="text-sm text-brand-mist">
+          <DialogDescription className="text-sm text-[var(--text-muted)]">
             {modalMode === 'monthly'
               ? monthlySummaryLine
               : t('pricing.modal.oneTimeDesc', {
@@ -73,7 +73,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
             <div>
               <label
                 htmlFor="quote-client-name"
-                className="block text-xs font-medium text-brand-mist mb-1"
+                className="block text-xs font-medium text-[var(--text-muted)] mb-1"
               >
                 {t('pricing.modal.nameLabel')}
               </label>
@@ -90,7 +90,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
             <div>
               <label
                 htmlFor="quote-client-brand"
-                className="block text-xs font-medium text-brand-mist mb-1"
+                className="block text-xs font-medium text-[var(--text-muted)] mb-1"
               >
                 {t('pricing.modal.brandLabel')}
               </label>
@@ -112,18 +112,18 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onContinue}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-4 py-3 transition-colors"
+              className="btn-glow min-h-[48px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-4 py-3"
             >
-              <MessageCircle size={18} aria-hidden="true" />
+              <MessageCircle size={18} className="text-[#2BE38B]" aria-hidden="true" />
               <span>{t('pricing.modal.whatsapp')}</span>
             </a>
 
             <a
               href={mailtoHref}
               onClick={onContinue}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-abyss hover:border-brand-cyan text-white font-semibold text-sm px-4 py-3 transition-colors"
+              className="btn-glow btn-glow--cyan min-h-[48px] inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold text-sm px-4 py-3"
             >
-              <Mail size={18} aria-hidden="true" />
+              <Mail size={18} className="text-brand-cyan" aria-hidden="true" />
               <span>{t('pricing.modal.email')}</span>
             </a>
           </div>

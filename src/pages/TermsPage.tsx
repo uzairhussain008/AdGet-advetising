@@ -33,49 +33,46 @@ const TermsPage: React.FC = () => {
             )}
 
             <div dir="ltr" className="text-left">
-              <div className="inline-block px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-brand-cyan text-xs font-medium mb-4">
-                Editable draft
-              </div>
               <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
                 Terms of Service
               </h1>
               <p className="text-sm text-brand-mist mb-8">
-                Last updated: [Date to be confirmed by AdGet Advertising]
+                AdGet Advertising — Service Terms
               </p>
 
               <div className="space-y-8 text-gray-200 leading-relaxed">
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">1. Scope of Services</h2>
                   <p>
-                    This draft outlines the general terms under which AdGet Advertising provides creative design, social media management, branding, video editing, and web design services. Specific deliverables, timelines, and pricing are confirmed in writing for each project or monthly plan.
+                    These terms outline how AdGet Advertising provides creative design, social media management (Facebook and Instagram), branding, video editing, Website SEO, Meta Ads management, and web design services. Specific deliverables, timelines, and pricing are confirmed in writing for each project or monthly plan. Reels are edited from client-provided footage and professional shooting is not included. Paid advertising budgets are paid directly by the client to Meta. Websites, domain registration, hosting, ongoing SEO, and website maintenance or major updates are quoted separately.
                   </p>
                 </section>
 
                 <section>
-                  <h2 className="text-xl font-bold text-white mb-2">2. Estimates, Payments &amp; Cancellations</h2>
+                  <h2 className="text-xl font-bold text-white mb-2">2. Payments &amp; Cancellations</h2>
                   <p>
-                    [Policy to be confirmed by AdGet — insert accepted payment methods, deposit requirements for one-time projects, monthly billing cycle rules, and cancellation/refund terms.]
+                    Work starts after the 40% advance. For monthly plans, the 40% advance starts the work, the remaining balance is due on your first delivery, and from month 2 the full monthly fee is due at the start of each month. For one-time projects, 40% is payable in advance and the remaining 60% after the project is completed. All prices are in AED and exclude VAT where applicable. Monthly plans can be cancelled with 30 days&apos; written notice; the advance is non-refundable once work has started.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">3. Revisions &amp; Turnaround</h2>
                   <p>
-                    [Policy to be confirmed by AdGet — insert included revision rounds, client feedback response windows, and delivery schedule terms.]
+                    Each deliverable includes up to 2 rounds of revisions; extra rounds are quoted separately. First drafts for posts and reels are shared within 48 working hours after we receive your brief and materials. Websites and brand identities follow the timeline confirmed in your quote.
                   </p>
                 </section>
 
                 <section>
-                  <h2 className="text-xl font-bold text-white mb-2">4. Intellectual Property &amp; Source Files</h2>
+                  <h2 className="text-xl font-bold text-white mb-2">4. Intellectual Property &amp; Final Files</h2>
                   <p>
-                    [Confirm ownership transfer upon full payment, licensing of stock fonts/assets, and portfolio display rights.]
+                    Final files are released after full payment. Upon full settlement, rights to the approved deliverables transfer to the client, excluding any third-party licensed stock assets or fonts that remain subject to their respective licences.
                   </p>
                 </section>
 
                 <section>
-                  <h2 className="text-xl font-bold text-white mb-2">5. Governing Law &amp; Contact</h2>
+                  <h2 className="text-xl font-bold text-white mb-2">5. Contact</h2>
                   <p>
-                    [Specify applicable governing law and jurisdiction.] For questions regarding these draft terms, contact{' '}
+                    For questions regarding these terms, contact{' '}
                     <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
                       {CONTACT_EMAIL}
                     </a>{' '}

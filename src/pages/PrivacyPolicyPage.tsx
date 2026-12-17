@@ -33,47 +33,44 @@ const PrivacyPolicyPage: React.FC = () => {
             )}
 
             <div dir="ltr" className="text-left">
-              <div className="inline-block px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-brand-cyan text-xs font-medium mb-4">
-                Editable draft
-              </div>
               <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
                 Privacy Policy
               </h1>
               <p className="text-sm text-brand-mist mb-8">
-                Last updated: [Date to be confirmed by AdGet Advertising]
+                AdGet Advertising — Privacy Notice
               </p>
 
               <div className="space-y-8 text-gray-200 leading-relaxed">
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">1. Who We Are</h2>
                   <p>
-                    This draft Privacy Policy describes how AdGet Advertising (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) collects and uses information submitted through this website. [Add legal entity registration details, trade license jurisdiction, and office address if applicable.]
+                    This Privacy Policy describes how AdGet Advertising (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) collects and uses information submitted through this website.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">2. Information You Provide</h2>
                   <p>
-                    When you submit a contact inquiry or message us directly, we may receive the name, email address, project subject, and message details you choose to share. [Specify whether analytics cookies, third-party embeds, or payment processors are active before publishing.]
+                    When you submit a contact inquiry, request a quote, or message us directly, we receive the name, brand details, email address, project subject, and message details you choose to share.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">3. How We Use Information</h2>
                   <p>
-                    [Confirm specific purposes, retention periods, and lawful bases — for example: responding to project inquiries, preparing service proposals, and delivering contracted creative work.]
+                    We use the information you provide solely to respond to project inquiries, prepare service quotes, communicate about your project, and deliver contracted creative and marketing work. We keep inquiry details only as long as needed to support your request or ongoing client relationship.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">4. Sharing &amp; Third-Party Services</h2>
                   <p>
-                    If you click external links such as WhatsApp or Behance, those platforms process data under their own privacy policies. [List any third-party tools, hosting providers, or scheduling/CRM services used by AdGet Advertising.]
+                    We do not sell your personal information. If you click external links such as WhatsApp or Behance, those platforms process data under their own privacy policies.
                   </p>
                 </section>
 
                 <section>
-                  <h2 className="text-xl font-bold text-white mb-2">5. Notice for US Visitors (Editable Draft)</h2>
+                  <h2 className="text-xl font-bold text-white mb-2">5. Notice for US Visitors</h2>
                   <p className="mb-3">
                     For visitors accessing our website from the United States:
                   </p>
@@ -89,7 +86,7 @@ const PrivacyPolicyPage: React.FC = () => {
                       with the subject line &ldquo;Data Deletion Request&rdquo;.
                     </li>
                     <li>
-                      <strong>State Privacy Disclosures:</strong> [Confirm applicable US state privacy disclosures, verification steps, and response timelines before publishing.]
+                      <strong>No Sale of Personal Data:</strong> We do not sell or share personal inquiry details for cross-context behavioural advertising.
                     </li>
                   </ul>
                 </section>

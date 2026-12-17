@@ -20,7 +20,16 @@ export interface PlanAddOn {
 
 export interface OneTimeProject {
   id: string;
-  icon: 'logo' | 'brand' | 'templates' | 'reel' | 'seo' | 'website';
+  icon:
+    | 'logo'
+    | 'brand'
+    | 'templates'
+    | 'reel'
+    | 'seo'
+    | 'website'
+    | 'tshirt'
+    | 'illustration'
+    | 'print';
   title: string;
   details: string;
   startingPriceAed: number | null;
@@ -87,7 +96,7 @@ export const metaAdsAddOn: PlanAddOn = {
   id: 'addon-meta-ads',
   title: 'Meta Ads management',
   priceAed: 2000,
-  price: '+AED 2,000 /month',
+  price: '+AED 2,000/mo',
   note: 'ad budget separate',
 };
 
@@ -149,12 +158,36 @@ export const oneTimeProjects: OneTimeProject[] = [
     startingPriceAed: null,
     price: 'Custom quote',
   },
+  {
+    id: 'onetime-tshirt-design',
+    icon: 'tshirt',
+    title: 'Custom T-shirt design',
+    details: 'Print-ready artwork for apparel',
+    startingPriceAed: null,
+    price: 'Custom quote',
+  },
+  {
+    id: 'onetime-digital-illustration',
+    icon: 'illustration',
+    title: 'Digital illustration',
+    details: 'Custom illustrated artwork',
+    startingPriceAed: null,
+    price: 'Custom quote',
+  },
+  {
+    id: 'onetime-print-media',
+    icon: 'print',
+    title: 'Print media design',
+    details: 'Flyers, brochures, posters and banners',
+    startingPriceAed: null,
+    price: 'Custom quote',
+  },
 ];
 
 export const pricingNote =
   'Prices in AED, excluding VAT where applicable. Ad budget is paid by you directly to Meta.';
 
-export const draftPricingTerms: string[] = [
+export const pricingTerms: string[] = [
   'Work starts after the 40% advance.',
   'First month: 40% advance to start, the balance on your first delivery. From month 2: the full monthly fee at the start of each month.',
   'Social media management covers Facebook and Instagram.',
@@ -163,7 +196,8 @@ export const draftPricingTerms: string[] = [
   'Website SEO is a one-time project and ongoing SEO is quoted separately.',
   'Websites, domain and hosting are quoted separately.',
   'Website maintenance and major updates are not included.',
+  'Revisions: up to 2 rounds per deliverable; extra rounds are quoted separately.',
+  'Turnaround: first drafts within 48 working hours after we receive your brief and materials.',
+  "Cancellation: monthly plans can be cancelled with 30 days' written notice; the advance is non-refundable once work has started.",
+  'Final files are released after full payment.',
 ];
-
-export const draftTermsPlaceholder =
-  'Cancellation notice, revisions per item and turnaround: to be confirmed.';

@@ -4,11 +4,15 @@ import { Check, ChevronDown, Globe, MenuIcon, MessageCircle, X } from 'lucide-re
 import { Link, useLocation } from 'react-router-dom';
 import { BRAND_NAME, buildWhatsAppMessageUrl } from '@/data/site';
 import { services } from '@/data/services';
+import { approvedTestimonials } from '@/data/testimonials';
 import { LANGUAGES, useI18n, type Lang } from '@/i18n/useI18n';
 
 const navItems = [
   { id: 'services', key: 'nav.services', hasDropdown: true },
   { id: 'portfolio', key: 'nav.work' },
+  ...(approvedTestimonials.length > 0
+    ? ([{ id: 'testimonials', key: 'nav.testimonials' }] as const)
+    : []),
   { id: 'pricing', key: 'nav.pricing' },
   { id: 'faq', key: 'nav.faq' },
   { id: 'contact', key: 'nav.contact' },
@@ -229,7 +233,7 @@ const Navbar = () => {
               <Link
                 to="/dashboard/login/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-full border border-brand-cyan/35 hover:border-brand-cyan text-white hover:text-brand-cyan transition-colors duration-200 text-base font-medium px-6 py-2.5 whitespace-nowrap"
+                className="btn-glow btn-glow--cyan inline-flex items-center justify-center hover:text-brand-cyan text-base font-medium px-6 py-2.5 whitespace-nowrap"
               >
                 {t('nav.clientLogin')}
               </Link>
@@ -295,7 +299,7 @@ const Navbar = () => {
 
           <Link
             to="/dashboard/login/"
-            className="hidden md:inline-flex items-center justify-center rounded-full border border-brand-cyan/30 hover:border-brand-cyan text-white hover:text-brand-cyan font-medium text-xs sm:text-sm px-4 py-2 transition-colors duration-200 whitespace-nowrap shrink-0"
+            className="btn-glow btn-glow--cyan hidden md:inline-flex items-center justify-center hover:text-brand-cyan font-medium text-xs sm:text-sm px-4 py-2 whitespace-nowrap shrink-0"
           >
             {t('nav.clientLogin')}
           </Link>
@@ -304,9 +308,9 @@ const Navbar = () => {
             href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 transition-all duration-200 whitespace-nowrap shrink-0 shadow-[0_0_18px_rgba(63,214,255,0.28)] hover:shadow-[0_0_24px_rgba(63,214,255,0.45)]"
+            className="btn-glow inline-flex items-center gap-2 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 whitespace-nowrap shrink-0"
           >
-            <MessageCircle size={15} aria-hidden="true" />
+            <MessageCircle size={15} className="text-[#2BE38B]" aria-hidden="true" />
             <span>{t('nav.letsTalk')}</span>
           </a>
 

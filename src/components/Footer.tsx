@@ -41,7 +41,7 @@ const Footer = () => {
                 />
               </picture>
             </div>
-            <p className="text-brand-mist mb-3">
+            <p className="text-[var(--text-muted)] mb-3">
               {t('footer.tagline')}
             </p>
             <p className="text-sm text-brand-cyan font-medium mb-4">
@@ -83,7 +83,7 @@ const Footer = () => {
                 <li key={service.slug}>
                   <Link
                     to={service.path}
-                    className="text-brand-mist hover:text-brand-cyan transition-colors duration-200"
+                    className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200"
                   >
                     {t(`services.${service.slug}.title`)}
                   </Link>
@@ -100,7 +100,7 @@ const Footer = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
+                  className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200 break-words"
                 >
                   {t('footer.whatsappPrefix', { number: WHATSAPP_DISPLAY })}
                 </a>
@@ -108,7 +108,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
+                  className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200 break-words"
                 >
                   {t('footer.emailPrefix', { email: CONTACT_EMAIL })}
                 </a>
@@ -120,7 +120,7 @@ const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-mist hover:text-brand-cyan transition-colors duration-200 break-words"
+                      className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200 break-words"
                     >
                       {social.name}: {social.handle}
                     </a>
@@ -151,47 +151,47 @@ const Footer = () => {
             <h3 className="text-lg font-bold text-white mb-4 pe-12">{t('footer.quickLinksHeading')}</h3>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <Link to="/" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.home')}
                 </Link>
               </li>
               <li>
-                <a href="/#how-it-works" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <a href="/#how-it-works" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.howItWorks')}
                 </a>
               </li>
               <li>
-                <a href="/#portfolio" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <a href="/#portfolio" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.work')}
                 </a>
               </li>
               <li>
-                <a href="/#pricing" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <a href="/#pricing" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.pricing')}
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <a href="/#faq" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.faq')}
                 </a>
               </li>
               <li>
-                <a href="/#contact" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <a href="/#contact" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.contact')}
                 </a>
               </li>
               <li>
-                <Link to="/privacy/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <Link to="/privacy/" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.privacy')}
                 </Link>
               </li>
               <li>
-                <Link to="/terms/" className="text-brand-mist hover:text-brand-cyan transition-colors duration-200">
+                <Link to="/terms/" className="text-[var(--text-muted)] hover:text-brand-cyan transition-colors duration-200">
                   {t('footer.links.terms')}
                 </Link>
               </li>
             </ul>
-            <p className="text-brand-mist mt-8 text-sm">
+            <p className="text-[var(--text-muted)] mt-8 text-sm">
               {t('footer.copyright', { year: String(new Date().getFullYear()), brand: BRAND_NAME })}
             </p>
           </div>

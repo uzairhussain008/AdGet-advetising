@@ -1,6 +1,7 @@
 import { faqData } from '@/data/faqData';
 import { socialLinks } from '@/data/socialLinks';
 import { getServiceBySlug, type ServiceItem } from '@/data/services';
+import { approvedTestimonials } from '@/data/testimonials';
 import {
   SITE_URL,
   BRAND_NAME,
@@ -108,18 +109,65 @@ export const buildBreadcrumbSchema = (service: ServiceItem, siteUrl: string) => 
   ],
 });
 
+export const buildReviewExtensions = () => {
+  const rated = approvedTestimonials.filter(
+    (item) =>
+      item.approved === true &&
+      typeof item.rating === 'number' &&
+      Number.isFinite(item.rating) &&
+      item.rating >= 1 &&
+      item.rating <= 5
+  );
+
+  if (rated.length === 0) {
+    return null;
+  }
+
+  const total = rated.reduce((sum, item) => sum + (item.rating ?? 0), 0);
+  const average = Number((total / rated.length).toFixed(2));
+
+  return {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: average,
+      reviewCount: rated.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: rated.map((item) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: item.name,
+      },
+      reviewBody: item.quote,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: item.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    })),
+  };
+};
+
 export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
   const siteUrl = (origin || SITE_URL).replace(/\/$/, '');
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
 
   if (cleanPath === '/') {
+    const reviewExtension = buildReviewExtensions();
+    const orgSchema = reviewExtension
+      ? { ...buildOrganizationSchema(siteUrl), ...reviewExtension }
+      : buildOrganizationSchema(siteUrl);
+
     return {
       title: 'AdGet Advertising | Digital Marketing & Branding Agency',
       description:
         'Social media marketing, performance marketing, branding, websites, and full account management for brands that want to be remembered.',
       canonicalPath: '/',
       ogType: 'website',
-      jsonLd: [buildOrganizationSchema(siteUrl), buildFaqSchema()],
+      jsonLd: [orgSchema, buildFaqSchema()],
     };
   }
 

@@ -1,10 +1,29 @@
+import rawGeneratedPortfolio from './portfolio.generated.json';
+
 export type PortfolioCategory =
   | 'Social media'
   | 'Reels & video'
-  | 'Branding'
-  | 'Websites'
-  | 'Ad creatives'
-  | 'SEO';
+  | 'Logo & Branding'
+  | 'Print Media Designs'
+  | 'Custom T-Shirt Designs'
+  | 'Digital illustrations'
+  | 'Websites';
+
+export type PortfolioCategorySlug =
+  | 'social-media'
+  | 'reels-video'
+  | 'logo-branding'
+  | 'print-media'
+  | 'tshirt-design'
+  | 'illustrations'
+  | 'websites';
+
+export interface PortfolioImage {
+  src: string;
+  thumb: string;
+  w?: number;
+  h?: number;
+}
 
 export interface PortfolioItem {
   id: string;
@@ -13,41 +32,261 @@ export interface PortfolioItem {
   client?: string;
   cover: string;
   gallery?: string[];
+  images?: PortfolioImage[];
   video?: string;
   description?: string;
   tags?: string[];
   link?: string;
   year?: string;
+  featured?: boolean;
 }
 
-export const portfolioCategories: PortfolioCategory[] = [
-  'Social media',
-  'Reels & video',
-  'Branding',
-  'Websites',
-  'Ad creatives',
-  'SEO',
+export interface GeneratedPortfolioProject {
+  id: string;
+  title: string;
+  category: string;
+  client?: string;
+  description?: string;
+  year?: number | string;
+  featured?: boolean;
+  link?: string;
+  video?: string;
+  tags?: string[];
+  cover: string;
+  images: PortfolioImage[];
+}
+
+export interface GeneratedPortfolioCategory {
+  slug: string;
+  layout: 'projects' | 'gallery';
+  projectCount: number;
+  imageCount: number;
+  previews: string[];
+  projects: GeneratedPortfolioProject[];
+}
+
+export interface GeneratedPortfolioData {
+  categories: GeneratedPortfolioCategory[];
+}
+
+export interface PortfolioCategoryMeta {
+  slug: PortfolioCategorySlug;
+  label: PortfolioCategory;
+  defaultLayout: 'projects' | 'gallery';
+  tabKey: string;
+  labelKey: string;
+  descriptorKey: string;
+}
+
+export const portfolioCategoryMetaList: PortfolioCategoryMeta[] = [
+  {
+    slug: 'social-media',
+    label: 'Social media',
+    defaultLayout: 'projects',
+    tabKey: 'portfolio.categories.social-media',
+    labelKey: 'portfolio.categories.social-media',
+    descriptorKey: 'portfolio.descriptors.social-media',
+  },
+  {
+    slug: 'reels-video',
+    label: 'Reels & video',
+    defaultLayout: 'projects',
+    tabKey: 'portfolio.categories.reels-video',
+    labelKey: 'portfolio.categories.reels-video',
+    descriptorKey: 'portfolio.descriptors.reels-video',
+  },
+  {
+    slug: 'logo-branding',
+    label: 'Logo & Branding',
+    defaultLayout: 'projects',
+    tabKey: 'portfolio.categories.logo-branding',
+    labelKey: 'portfolio.categories.logo-branding',
+    descriptorKey: 'portfolio.descriptors.logo-branding',
+  },
+  {
+    slug: 'print-media',
+    label: 'Print Media Designs',
+    defaultLayout: 'gallery',
+    tabKey: 'portfolio.categories.print-media',
+    labelKey: 'portfolio.categories.print-media',
+    descriptorKey: 'portfolio.descriptors.print-media',
+  },
+  {
+    slug: 'tshirt-design',
+    label: 'Custom T-Shirt Designs',
+    defaultLayout: 'gallery',
+    tabKey: 'portfolio.categories.tshirt-design',
+    labelKey: 'portfolio.categories.tshirt-design',
+    descriptorKey: 'portfolio.descriptors.tshirt-design',
+  },
+  {
+    slug: 'illustrations',
+    label: 'Digital illustrations',
+    defaultLayout: 'gallery',
+    tabKey: 'portfolio.categories.illustrations',
+    labelKey: 'portfolio.categories.illustrations',
+    descriptorKey: 'portfolio.descriptors.illustrations',
+  },
+  {
+    slug: 'websites',
+    label: 'Websites',
+    defaultLayout: 'projects',
+    tabKey: 'portfolio.categories.websites',
+    labelKey: 'portfolio.categories.websites',
+    descriptorKey: 'portfolio.descriptors.websites',
+  },
 ];
 
-/**
- * How to add a portfolio item:
- * 1. Place images inside public/images/portfolio/<id>/01.webp, 02.webp, and so on (4:5 aspect ratio, e.g. 1080x1350).
- * 2. Add an entry to `portfolioItems` below:
- *    {
- *      id: 'project-slug',
- *      title: 'Project title',
- *      category: 'Social media',
- *      client: 'Client name', // optional
- *      cover: '/images/portfolio/project-slug/01.webp',
- *      gallery: [
- *        '/images/portfolio/project-slug/01.webp',
- *        '/images/portfolio/project-slug/02.webp',
- *      ], // optional
- *      video: '/images/portfolio/project-slug/reel.mp4', // optional mp4 or embed URL
- *      description: 'Short factual overview of the project.', // optional
- *      tags: ['Instagram', 'Carousel'], // optional
- *      link: 'https://www.behance.net/gallery/...', // optional
- *      year: '2026', // optional
- *    }
- */
-export const portfolioItems: PortfolioItem[] = [];
+export const portfolioCategoryMetaByLabel: Record<PortfolioCategory, PortfolioCategoryMeta> =
+  portfolioCategoryMetaList.reduce(
+    (acc, meta) => {
+      acc[meta.label] = meta;
+      return acc;
+    },
+    {} as Record<PortfolioCategory, PortfolioCategoryMeta>
+  );
+
+export const portfolioCategories: PortfolioCategory[] = portfolioCategoryMetaList.map(
+  (meta) => meta.label
+);
+
+export const portfolioCategoryBySlug: Record<PortfolioCategorySlug, PortfolioCategory> = {
+  'social-media': 'Social media',
+  'reels-video': 'Reels & video',
+  'logo-branding': 'Logo & Branding',
+  'print-media': 'Print Media Designs',
+  'tshirt-design': 'Custom T-Shirt Designs',
+  illustrations: 'Digital illustrations',
+  websites: 'Websites',
+};
+
+export const generatedPortfolio: GeneratedPortfolioData =
+  rawGeneratedPortfolio && Array.isArray(rawGeneratedPortfolio.categories)
+    ? (rawGeneratedPortfolio as GeneratedPortfolioData)
+    : { categories: [] };
+
+const categoryMap = new Map<PortfolioCategory, GeneratedPortfolioCategory>();
+for (const cat of generatedPortfolio.categories) {
+  const mappedLabel =
+    portfolioCategoryBySlug[cat.slug as PortfolioCategorySlug];
+  if (mappedLabel) {
+    categoryMap.set(mappedLabel, cat);
+  }
+}
+
+export const generatedCategoryByLabel = categoryMap;
+
+export const getProjectPreviewImages = (
+  item: Pick<PortfolioItem, 'cover' | 'gallery' | 'images'>
+): PortfolioImage[] => {
+  if (item.images && item.images.length > 0) {
+    return item.images;
+  }
+  if (item.gallery && item.gallery.length > 0) {
+    return item.gallery.map((src) => ({ src, thumb: src }));
+  }
+  if (item.cover) {
+    return [{ src: item.cover, thumb: item.cover }];
+  }
+  return [];
+};
+
+export const portfolioItems: PortfolioItem[] = portfolioCategories.flatMap(
+  (categoryLabel) => {
+    const generatedCategory = categoryMap.get(categoryLabel);
+    if (!generatedCategory || !Array.isArray(generatedCategory.projects)) {
+      return [];
+    }
+
+    return generatedCategory.projects.map((proj) => {
+      const images = Array.isArray(proj.images) ? proj.images : [];
+      const cleanYear =
+        proj.year !== undefined &&
+        proj.year !== null &&
+        String(proj.year).trim() !== ''
+          ? String(proj.year).trim()
+          : undefined;
+
+      return {
+        id: proj.id,
+        title: proj.title,
+        category: categoryLabel,
+        client: proj.client?.trim() || undefined,
+        cover: proj.cover || images[0]?.thumb || images[0]?.src || '',
+        gallery: images.map((img) => img.src),
+        images,
+        video: proj.video?.trim() || undefined,
+        description: proj.description?.trim() || undefined,
+        tags:
+          Array.isArray(proj.tags) && proj.tags.length > 0
+            ? proj.tags
+            : undefined,
+        link: proj.link?.trim() || undefined,
+        year: cleanYear,
+        featured: proj.featured === true ? true : undefined,
+      };
+    });
+  }
+);
+
+export interface FeaturedPortfolioEntry {
+  item: PortfolioItem;
+  thumb: string;
+}
+
+export const getFeaturedPortfolioItems = (
+  items: PortfolioItem[] = portfolioItems,
+  maxItems = 9
+): FeaturedPortfolioEntry[] => {
+  const candidates = items
+    .map((item) => {
+      const firstImg = getProjectPreviewImages(item)[0];
+      const thumb = firstImg?.thumb || firstImg?.src || item.cover;
+      return thumb ? { item, thumb } : null;
+    })
+    .filter((entry): entry is FeaturedPortfolioEntry => entry !== null);
+
+  if (candidates.length === 0) return [];
+
+  const selected: FeaturedPortfolioEntry[] = [];
+  const selectedIds = new Set<string>();
+
+  for (const entry of candidates) {
+    if (selected.length >= maxItems) break;
+    if (entry.item.featured) {
+      selected.push(entry);
+      selectedIds.add(entry.item.id);
+    }
+  }
+
+  if (selected.length < maxItems) {
+    const buckets = new Map<PortfolioCategory, FeaturedPortfolioEntry[]>();
+    for (const category of portfolioCategories) {
+      buckets.set(category, []);
+    }
+    for (const entry of candidates) {
+      if (!selectedIds.has(entry.item.id)) {
+        buckets.get(entry.item.category)?.push(entry);
+      }
+    }
+
+    let cursor = 0;
+    let addedInRound = true;
+    while (selected.length < maxItems && addedInRound) {
+      addedInRound = false;
+      for (const category of portfolioCategories) {
+        if (selected.length >= maxItems) break;
+        const list = buckets.get(category);
+        if (list && cursor < list.length) {
+          const entry = list[cursor];
+          selected.push(entry);
+          selectedIds.add(entry.item.id);
+          addedInRound = true;
+        }
+      }
+      cursor += 1;
+    }
+  }
+
+  return selected;
+};

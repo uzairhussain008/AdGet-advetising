@@ -33,6 +33,7 @@ export interface PaymentMethod {
 }
 
 export const ADVANCE_PERCENT = 40;
+export const FOUNDING_YEAR: number | null = null;
 export const PAYMENT_METHODS: PaymentMethod[] = [];
 
 export interface SiteConfig {
@@ -44,7 +45,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: BRAND_NAME,
-  foundingYear: null,
+  foundingYear: FOUNDING_YEAR,
   projectCount: null,
   socialLinks: socials,
 };

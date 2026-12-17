@@ -5,6 +5,7 @@ import { PortalAuthProvider } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { I18nProvider } from '@/i18n/useI18n';
 import SeoHead from '@/components/SeoHead';
+import RippleCursor from '@/components/RippleCursor';
 import Index from './pages/Index';
 
 const Toaster = lazy(() =>
@@ -43,6 +44,7 @@ export const AppShell: React.FC = () => {
   return (
     <>
       <SeoHead pathname={location.pathname} />
+      <RippleCursor />
       <LazyToaster />
       <Suspense fallback={<RouteFallback />}>
         <Routes>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Navigate, Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Lock, MessageCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Lock, MessageCircle } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { BRAND_NAME, WHATSAPP_URL } from '@/data/site';
 import { getSupabaseClient } from '@/lib/supabase';
@@ -118,7 +118,7 @@ const PortalLoginPage: React.FC = () => {
               <span>{t('portalSection.loginBadge')}</span>
             </div>
             <h1 className="text-2xl font-extrabold text-white">{t('portal.login.heading')}</h1>
-            <p className="text-xs sm:text-sm text-brand-mist">
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
               {t('portal.login.subtitle')}
             </p>
           </div>
@@ -128,12 +128,12 @@ const PortalLoginPage: React.FC = () => {
               <p className="text-sm text-white font-medium">
                 {t('portal.login.notConnected')}
               </p>
-              <p className="text-xs text-brand-mist">
+              <p className="text-xs text-[var(--text-muted)]">
                 {t('portal.login.demoHint')}
               </p>
               <Link
                 to="/dashboard/"
-                className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors"
+                className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 font-semibold text-sm"
               >
                 {t('portal.login.viewDemo')}
               </Link>
@@ -190,15 +190,20 @@ const PortalLoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm px-6 py-2.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
+                className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
               >
-                {submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}
+                <span>{submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}</span>
+                <ArrowRight
+                  size={15}
+                  className="btn-shiny-arrow rtl:rotate-180 shrink-0"
+                  aria-hidden="true"
+                />
               </button>
             </form>
           )}
 
           <div className="pt-3 border-t border-brand-cyan/15 text-center">
-            <p className="text-xs sm:text-sm text-brand-mist">
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
               {t('portal.login.forgotPassword')}{' '}
               <a
                 href={WHATSAPP_URL}

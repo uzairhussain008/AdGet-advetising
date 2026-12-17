@@ -48,7 +48,7 @@ const FaqSection = () => {
               {t('faq.titleStart')}{' '}
               <span className="text-gradient">{t('faq.titleAccent')}</span>
             </h2>
-            <p className="text-brand-mist max-w-xl mx-auto text-base">
+            <p className="text-[var(--text-muted)] max-w-xl mx-auto text-base">
               {t('faq.subtitle')}
             </p>
           </div>
@@ -60,7 +60,7 @@ const FaqSection = () => {
                   <AccordionTrigger className="py-3.5 text-start text-[15px] font-semibold text-white hover:text-brand-cyan hover:no-underline">
                     {t(`faq.items.${faq.id}.q`)}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-3.5 text-brand-mist text-[15px] leading-relaxed">
+                  <AccordionContent className="pb-3.5 text-[var(--text-muted)] text-[15px] leading-relaxed">
                     {t(`faq.items.${faq.id}.a`, {
                       whatsapp: WHATSAPP_DISPLAY,
                       email: CONTACT_EMAIL,

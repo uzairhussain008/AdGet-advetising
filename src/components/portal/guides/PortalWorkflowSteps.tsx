@@ -465,7 +465,7 @@ export const PortalWorkflowStepsStrip: React.FC<PortalWorkflowStepsStripProps> =
               <div className="h-[56px] flex items-center justify-center shrink-0">
                 {step.svg}
               </div>
-              <p className="text-[12px] leading-tight text-brand-mist whitespace-nowrap truncate">
+              <p className="text-[12px] leading-tight text-[var(--text-muted)] whitespace-nowrap truncate">
                 {t(step.captionKey)}
               </p>
             </div>
@@ -493,7 +493,7 @@ export const PortalWorkflowStepsStrip: React.FC<PortalWorkflowStepsStripProps> =
                 <div className="h-[56px] flex items-center justify-center shrink-0">
                   {step.svg}
                 </div>
-                <p className="text-[12px] leading-tight text-brand-mist whitespace-nowrap truncate">
+                <p className="text-[12px] leading-tight text-[var(--text-muted)] whitespace-nowrap truncate">
                   {t(step.captionKey)}
                 </p>
               </div>
@@ -533,7 +533,7 @@ export const PortalWorkflowStepsStrip: React.FC<PortalWorkflowStepsStripProps> =
             </p>
           </div>
           <div className="py-0.5">{step.svg}</div>
-          <p className="text-[11px] leading-snug text-brand-mist">{t(step.captionKey)}</p>
+          <p className="text-[11px] leading-snug text-[var(--text-muted)]">{t(step.captionKey)}</p>
         </div>
       ))}
     </div>

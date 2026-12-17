@@ -1,118 +1,131 @@
-import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   ExternalLink,
   Film,
   Globe,
-  Layers,
-  Megaphone,
-  Palette,
-  Play,
-  Search,
+  PenTool,
+  Printer,
+  Shapes,
   Share2,
+  Shirt,
 } from 'lucide-react';
 import {
+  generatedCategoryByLabel,
+  getFeaturedPortfolioItems,
   portfolioCategories,
+  portfolioCategoryMetaByLabel,
   portfolioItems,
   type PortfolioCategory,
 } from '@/data/portfolio';
 import { SHOW_PORTFOLIO_SAMPLES, socials } from '@/data/site';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
-import type { DisplayPortfolioItem } from './PortfolioViewerModal';
+import type { DisplayPortfolioItem, OriginRect } from './PortfolioViewerModal';
+import type {
+  PortfolioCategorySummary,
+  PortfolioViewerModalState,
+} from './PortfolioCategoryView';
 
 const PortfolioViewerModal = lazy(() => import('./PortfolioViewerModal'));
+const loadCategoryView = () => import('./PortfolioCategoryView');
+const PortfolioCategoryView = lazy(loadCategoryView);
+const PortfolioFeaturedRail = lazy(() => import('./PortfolioFeaturedRail'));
 
 const categoryIcons: Record<PortfolioCategory, React.ReactNode> = {
-  'Social media': <Share2 size={32} className="text-brand-cyan" aria-hidden="true" />,
-  'Reels & video': <Film size={32} className="text-brand-cyan" aria-hidden="true" />,
-  Branding: <Palette size={32} className="text-brand-cyan" aria-hidden="true" />,
-  Websites: <Globe size={32} className="text-brand-cyan" aria-hidden="true" />,
-  'Ad creatives': <Megaphone size={32} className="text-brand-cyan" aria-hidden="true" />,
-  SEO: <Search size={32} className="text-brand-cyan" aria-hidden="true" />,
+  'Social media': <Share2 size={24} className="text-brand-cyan" aria-hidden="true" />,
+  'Reels & video': <Film size={24} className="text-brand-cyan" aria-hidden="true" />,
+  'Logo & Branding': <Shapes size={24} className="text-brand-cyan" aria-hidden="true" />,
+  'Print Media Designs': <Printer size={24} className="text-brand-cyan" aria-hidden="true" />,
+  'Custom T-Shirt Designs': <Shirt size={24} className="text-brand-cyan" aria-hidden="true" />,
+  'Digital illustrations': <PenTool size={24} className="text-brand-cyan" aria-hidden="true" />,
+  Websites: <Globe size={24} className="text-brand-cyan" aria-hidden="true" />,
 };
 
 const categoryTabKeyMap: Record<'All' | PortfolioCategory, string> = {
   All: 'portfolio.tabs.all',
-  'Social media': 'portfolio.tabs.socialMedia',
-  'Reels & video': 'portfolio.tabs.reelsVideo',
-  Branding: 'portfolio.tabs.branding',
-  Websites: 'portfolio.tabs.websites',
-  'Ad creatives': 'portfolio.tabs.adCreatives',
-  SEO: 'portfolio.tabs.seo',
+  'Social media': 'portfolio.categories.social-media',
+  'Reels & video': 'portfolio.categories.reels-video',
+  'Logo & Branding': 'portfolio.categories.logo-branding',
+  'Print Media Designs': 'portfolio.categories.print-media',
+  'Custom T-Shirt Designs': 'portfolio.categories.tshirt-design',
+  'Digital illustrations': 'portfolio.categories.illustrations',
+  Websites: 'portfolio.categories.websites',
+};
+
+const categoryGradients: Record<PortfolioCategory, string> = {
+  'Social media': 'from-[#061F35] via-[#0B3760] to-[#075AA1]',
+  'Reels & video': 'from-[#041729] via-[#093257] to-[#1EA4E0]/45',
+  'Logo & Branding': 'from-[#072642] via-[#075AA1]/70 to-[#3FD6FF]/30',
+  'Print Media Designs': 'from-[#051C32] via-[#0B385E] to-[#1EA4E0]/35',
+  'Custom T-Shirt Designs': 'from-[#061F35] via-[#093B63] to-[#3FD6FF]/25',
+  'Digital illustrations': 'from-[#031628] via-[#075AA1]/65 to-[#1EA4E0]/35',
+  Websites: 'from-[#020911] via-[#061F35] to-[#1EA4E0]/40',
 };
 
 const samplePortfolioItems: DisplayPortfolioItem[] = [
   {
-    id: 'sample-social-design',
-    title: 'Social media design',
+    id: 'placeholder-social-media',
+    title: 'Social media',
     category: 'Social media',
     cover: '',
     description: 'Project details will appear here.',
     isSample: true,
-    sampleGradient: 'from-[#061F35] via-[#0B3760] to-[#075AA1]',
+    sampleGradient: categoryGradients['Social media'],
   },
   {
-    id: 'sample-reels-video',
-    title: 'Reels & video production',
+    id: 'placeholder-reels-video',
+    title: 'Reels & video',
     category: 'Reels & video',
     cover: '',
     description: 'Project details will appear here.',
     isSample: true,
-    sampleGradient: 'from-[#041729] via-[#093257] to-[#1EA4E0]/45',
+    sampleGradient: categoryGradients['Reels & video'],
   },
   {
-    id: 'sample-branding',
-    title: 'Brand identity system',
-    category: 'Branding',
+    id: 'placeholder-logo-branding',
+    title: 'Logo & Branding',
+    category: 'Logo & Branding',
     cover: '',
     description: 'Project details will appear here.',
     isSample: true,
-    sampleGradient: 'from-[#072642] via-[#075AA1]/70 to-[#3FD6FF]/30',
+    sampleGradient: categoryGradients['Logo & Branding'],
   },
   {
-    id: 'sample-websites',
-    title: 'Website design & build',
+    id: 'placeholder-print-media',
+    title: 'Print Media Designs',
+    category: 'Print Media Designs',
+    cover: '',
+    description: 'Project details will appear here.',
+    isSample: true,
+    sampleGradient: categoryGradients['Print Media Designs'],
+  },
+  {
+    id: 'placeholder-tshirt-design',
+    title: 'Custom T-Shirt Designs',
+    category: 'Custom T-Shirt Designs',
+    cover: '',
+    description: 'Project details will appear here.',
+    isSample: true,
+    sampleGradient: categoryGradients['Custom T-Shirt Designs'],
+  },
+  {
+    id: 'placeholder-illustrations',
+    title: 'Digital illustrations',
+    category: 'Digital illustrations',
+    cover: '',
+    description: 'Project details will appear here.',
+    isSample: true,
+    sampleGradient: categoryGradients['Digital illustrations'],
+  },
+  {
+    id: 'placeholder-websites',
+    title: 'Websites',
     category: 'Websites',
     cover: '',
     description: 'Project details will appear here.',
     isSample: true,
-    sampleGradient: 'from-[#020911] via-[#061F35] to-[#1EA4E0]/40',
-  },
-  {
-    id: 'sample-ad-creatives',
-    title: 'Ad creative campaign',
-    category: 'Ad creatives',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: 'from-[#061F35] via-[#075AA1]/60 to-[#020911]',
-  },
-  {
-    id: 'sample-seo',
-    title: 'Website SEO setup',
-    category: 'SEO',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: 'from-[#041B2E] via-[#0A3B63] to-[#3FD6FF]/25',
-  },
-  {
-    id: 'sample-social-carousel',
-    title: 'Monthly content pack',
-    category: 'Social media',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: 'from-[#020911] via-[#0B3357] to-[#075AA1]',
-  },
-  {
-    id: 'sample-reels-launch',
-    title: 'Product launch reel',
-    category: 'Reels & video',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: 'from-[#061F35] via-[#1EA4E0]/35 to-[#041322]',
+    sampleGradient: categoryGradients.Websites,
   },
 ];
 
@@ -123,20 +136,95 @@ const defaultDisplayItems: DisplayPortfolioItem[] =
       ? samplePortfolioItems
       : [];
 
+const FOLDER_PREVIEW_SLOTS = [
+  'portfolio-folder-preview--left',
+  'portfolio-folder-preview--center',
+  'portfolio-folder-preview--right',
+] as const;
+
+const captureRect = (el: HTMLElement | null): OriginRect | null => {
+  if (!el || typeof el.getBoundingClientRect !== 'function') return null;
+  const rect = el.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+  };
+};
+
+interface ActiveModalState extends PortfolioViewerModalState {
+  originRect: OriginRect | null;
+}
+
 const PortfolioSection: React.FC = () => {
   const { t } = useI18n();
   const displayItems = defaultDisplayItems;
 
-  const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
-  const [showAll, setShowAll] = useState<boolean>(false);
-  const [selectedItem, setSelectedItem] = useState<DisplayPortfolioItem | null>(null);
+  const featuredItems = useMemo(() => getFeaturedPortfolioItems(portfolioItems, 9), []);
 
+  const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
+  const [modalState, setModalState] = useState<ActiveModalState | null>(null);
+  const [railShouldMount, setRailShouldMount] = useState(false);
+  const [isSectionInView, setIsSectionInView] = useState(true);
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const railSentinelRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // Pause section animations whenever the portfolio section leaves the viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsSectionInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (featuredItems.length === 0 || railShouldMount || typeof window === 'undefined') {
+      return;
+    }
+
+    const el = railSentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRailShouldMount(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRailShouldMount(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [featuredItems.length, railShouldMount]);
+
+  const getCategoryLabel = useCallback(
+    (cat: PortfolioCategory) => t(portfolioCategoryMetaByLabel[cat].labelKey),
+    [t]
+  );
 
   const getItemTitle = useCallback(
     (item: DisplayPortfolioItem) =>
-      item.isSample ? t(`portfolio.samples.${item.id}.title`) : item.title,
-    [t]
+      item.isSample ? getCategoryLabel(item.category) : item.title,
+    [getCategoryLabel]
   );
 
   const getItemDescription = useCallback(
@@ -145,58 +233,167 @@ const PortfolioSection: React.FC = () => {
     [t]
   );
 
-  const getCategoryLabel = useCallback(
+  const getTabLabel = useCallback(
     (cat: 'All' | PortfolioCategory) => t(categoryTabKeyMap[cat]),
     [t]
   );
 
-  const populatedCategories = useMemo(
-    () =>
-      portfolioCategories.filter((cat) =>
-        displayItems.some((item) => item.category === cat)
-      ),
-    [displayItems]
+  const getCategoryDescriptor = useCallback(
+    (cat: PortfolioCategory) => t(portfolioCategoryMetaByLabel[cat].descriptorKey),
+    [t]
   );
+
+  const formatCountsLine = useCallback(
+    (layout: 'projects' | 'gallery', projectCount: number, imageCount: number) => {
+      const designLabel =
+        imageCount === 1
+          ? t('portfolio.counts.designSingle')
+          : t('portfolio.counts.designPlural');
+
+      if (layout === 'gallery') {
+        return t('portfolio.counts.designsFormat', {
+          count: String(imageCount),
+          designLabel,
+        });
+      }
+
+      const brandLabel =
+        projectCount === 1
+          ? t('portfolio.counts.brandSingle')
+          : t('portfolio.counts.brandPlural');
+
+      return t('portfolio.counts.projectsFormat', {
+        brands: String(projectCount),
+        brandLabel,
+        designs: String(imageCount),
+        designLabel,
+      });
+    },
+    [t]
+  );
+
+  const formatDesignsOnly = useCallback(
+    (count: number) =>
+      t('portfolio.counts.designsFormat', {
+        count: String(count),
+        designLabel:
+          count === 1
+            ? t('portfolio.counts.designSingle')
+            : t('portfolio.counts.designPlural'),
+      }),
+    [t]
+  );
+
+  const categorySummaries = useMemo<PortfolioCategorySummary[]>(() => {
+    return portfolioCategories
+      .map((category): PortfolioCategorySummary | null => {
+        const projects = displayItems.filter((item) => item.category === category);
+        if (projects.length === 0) return null;
+
+        const meta = portfolioCategoryMetaByLabel[category];
+        const generated = generatedCategoryByLabel.get(category);
+
+        if (generated) {
+          return {
+            category,
+            slug: generated.slug,
+            layout: generated.layout,
+            projectCount: generated.projectCount,
+            imageCount: generated.imageCount,
+            previews: generated.previews.slice(0, 4),
+            projects,
+          };
+        }
+
+        const totalImages = projects.reduce(
+          (sum, proj) => sum + (proj.images?.length ?? proj.gallery?.length ?? 1),
+          0
+        );
+        const previews = projects
+          .flatMap((proj) =>
+            proj.images?.map((img) => img.thumb || img.src) ??
+            proj.gallery ??
+            (proj.cover ? [proj.cover] : [])
+          )
+          .filter(Boolean)
+          .slice(0, 4);
+
+        return {
+          category,
+          slug: meta.slug,
+          layout: meta.defaultLayout,
+          projectCount: projects.length,
+          imageCount: totalImages,
+          previews,
+          projects,
+        };
+      })
+      .filter((entry): entry is PortfolioCategorySummary => entry !== null);
+  }, [displayItems]);
 
   const filterTabs: Array<'All' | PortfolioCategory> = useMemo(
-    () => ['All', ...populatedCategories],
-    [populatedCategories]
+    () => ['All', ...categorySummaries.map((entry) => entry.category)],
+    [categorySummaries]
   );
 
-  const filteredItems = useMemo(() => {
-    if (activeCategory === 'All') return displayItems;
-    return displayItems.filter((item) => item.category === activeCategory);
-  }, [activeCategory, displayItems]);
+  const activeCategoryData = useMemo(
+    () =>
+      activeCategory === 'All'
+        ? null
+        : categorySummaries.find((entry) => entry.category === activeCategory) ?? null,
+    [activeCategory, categorySummaries]
+  );
 
-  const visibleItems = useMemo(() => {
-    if (activeCategory === 'All' && !showAll) {
-      return filteredItems.slice(0, 8);
+  const scrollSectionIntoViewIfNeeded = useCallback(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 0) {
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
-    return filteredItems;
-  }, [activeCategory, filteredItems, showAll]);
+  }, []);
 
-  const hasMoreOnAll = activeCategory === 'All' && filteredItems.length > 8 && !showAll;
+  const selectCategory = useCallback(
+    (next: 'All' | PortfolioCategory) => {
+      setActiveCategory(next);
+      scrollSectionIntoViewIfNeeded();
+    },
+    [scrollSectionIntoViewIfNeeded]
+  );
 
-  const openModal = (item: DisplayPortfolioItem, trigger: HTMLButtonElement) => {
-    lastTriggerRef.current = trigger;
-    setSelectedItem(item);
-  };
+  const openModal = useCallback(
+    (nextState: PortfolioViewerModalState, trigger: HTMLButtonElement) => {
+      lastTriggerRef.current = trigger;
+      setModalState({
+        ...nextState,
+        originRect: captureRect(trigger),
+      });
+    },
+    []
+  );
 
   const closeModal = useCallback(() => {
-    setSelectedItem(null);
+    setModalState(null);
     requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus();
+      lastTriggerRef.current?.focus({ preventScroll: true });
     });
   }, []);
+
+  const getOriginElement = useCallback(() => lastTriggerRef.current, []);
 
   if (displayItems.length === 0) {
     return null;
   }
 
   const behanceUrl = sanitizeHref(socials.behance);
+  const isViewerOpen = modalState !== null;
 
   return (
-    <section id="portfolio" className="section-padding bg-brand-abyss">
+    <section ref={sectionRef} id="portfolio" className="section-padding bg-brand-abyss">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
@@ -206,14 +403,14 @@ const PortfolioSection: React.FC = () => {
             {t('portfolio.titleStart')}{' '}
             <span className="text-gradient">{t('portfolio.titleAccent')}</span>
           </h2>
-          <p className="text-brand-mist max-w-2xl mx-auto text-base">
+          <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-base">
             {t('portfolio.subtitle')}
           </p>
 
           {filterTabs.length > 1 && (
             <div className="mt-7 space-y-2.5">
               <div
-                className="flex flex-wrap justify-center gap-2.5"
+                className="flex flex-nowrap overflow-x-auto justify-start sm:flex-wrap sm:justify-center gap-2.5 pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 role="group"
                 aria-label={t('portfolio.filterAria')}
               >
@@ -221,105 +418,191 @@ const PortfolioSection: React.FC = () => {
                   <button
                     type="button"
                     key={category}
-                    onClick={() => {
-                      setActiveCategory(category);
-                      setShowAll(false);
+                    onMouseEnter={() => {
+                      if (category !== 'All') void loadCategoryView();
                     }}
+                    onFocus={() => {
+                      if (category !== 'All') void loadCategoryView();
+                    }}
+                    onClick={() => selectCategory(category)}
                     aria-pressed={activeCategory === category}
-                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                    className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 motion-reduce:transition-none ${
                       activeCategory === category
                         ? 'bg-brand-cyan text-brand-abyss font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
                         : 'bg-brand-navy text-white border border-brand-cyan/20 hover:border-brand-cyan/50'
                     }`}
                   >
-                    {getCategoryLabel(category)}
+                    {getTabLabel(category)}
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-brand-mist">{t('portfolio.moreBeingAdded')}</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('portfolio.moreBeingAdded')}</p>
             </div>
           )}
         </div>
 
-        {/* 4 columns on desktop (~250px wide), 2 columns on mobile */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-[1060px] mx-auto">
-          {visibleItems.map((item) => {
-            const safeCover = item.cover ? sanitizeHref(item.cover) : null;
-            const hasVideo = Boolean(item.video && sanitizeHref(item.video));
-            const galleryCount = item.gallery?.length ?? 0;
-            const itemTitle = getItemTitle(item);
+        {/* "All" View: Lazy 3D Featured Rail + 7 Glass Folder Cards (4 + 3 centred on desktop, 2 cols on mobile/tablet) */}
+        {activeCategory === 'All' && (
+          <>
+            {featuredItems.length > 0 && (
+              <div ref={railSentinelRef} className="content-vis-auto">
+                {railShouldMount ? (
+                  <Suspense fallback={<div className="mb-10 h-[360px]" aria-hidden="true" />}>
+                    <PortfolioFeaturedRail
+                      items={featuredItems}
+                      isPaused={isViewerOpen || !isSectionInView}
+                      getItemTitle={getItemTitle}
+                      getCategoryLabel={getCategoryLabel}
+                      onOpenItem={(item, trigger) =>
+                        openModal({ item, initialSlideIndex: 0 }, trigger)
+                      }
+                    />
+                  </Suspense>
+                ) : (
+                  <div className="mb-10 h-[360px]" aria-hidden="true" />
+                )}
+              </div>
+            )}
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={(e) => openModal(item, e.currentTarget)}
-                className="group text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-[16px] min-w-0"
-              >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-brand-navy border border-brand-cyan/15 group-hover:border-brand-cyan/55 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_24px_rgba(63,214,255,0.2)]">
-                  {item.isSample || !safeCover ? (
-                    <div
-                      className={`w-full h-full bg-gradient-to-br ${
-                        item.sampleGradient ?? 'from-[#061F35] via-[#0B3760] to-[#075AA1]'
-                      } grid-pattern flex items-center justify-center`}
-                    >
-                      <div className="w-16 h-16 rounded-2xl bg-brand-abyss/65 border border-brand-cyan/30 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        {categoryIcons[item.category]}
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1160px] mx-auto">
+              {categorySummaries.map((cat) => {
+                const catLabel = getCategoryLabel(cat.category);
+                const catCounts = formatCountsLine(
+                  cat.layout,
+                  cat.projectCount,
+                  cat.imageCount
+                );
+                const previewThumbs = cat.previews
+                  .map((src) => sanitizeHref(src))
+                  .filter((src): src is string => Boolean(src))
+                  .slice(0, 3);
+                const gradient = categoryGradients[cat.category];
+
+                // Order up to 3 thumbs so index 0 sits center when only 1 thumb exists
+                const slotThumbs: Array<string | null> =
+                  previewThumbs.length === 1
+                    ? [null, previewThumbs[0], null]
+                    : previewThumbs.length === 2
+                      ? [previewThumbs[1], previewThumbs[0], null]
+                      : [
+                          previewThumbs[1] ?? null,
+                          previewThumbs[0] ?? null,
+                          previewThumbs[2] ?? null,
+                        ];
+
+                return (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    onMouseEnter={() => void loadCategoryView()}
+                    onFocus={() => void loadCategoryView()}
+                    onClick={() => selectCategory(cat.category)}
+                    aria-label={t('portfolio.folderOpenAria', {
+                      category: catLabel,
+                      counts: catCounts,
+                    })}
+                    className="portfolio-folder-card group w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-brand-abyss rounded-[16px]"
+                  >
+                    {/* Top-left folder tab with glowing green dot */}
+                    <span className="portfolio-folder-tab self-start" aria-hidden="true">
+                      <span className="portfolio-folder-tab-dot" />
+                    </span>
+
+                    {/* Glass folder body */}
+                    <div className="portfolio-folder-body">
+                      {/* 3 preview thumbnails peeking out of the front pocket */}
+                      <div className="portfolio-folder-previews" aria-hidden="true">
+                        {FOLDER_PREVIEW_SLOTS.map((slotClass, slotIdx) => {
+                          const thumb = slotThumbs[slotIdx];
+                          const isCenter = slotIdx === 1;
+                          return (
+                            <div
+                              key={`${cat.slug}-fan-${slotIdx}`}
+                              className={`portfolio-folder-preview ${slotClass}`}
+                            >
+                              {thumb ? (
+                                <img
+                                  src={thumb}
+                                  alt=""
+                                  width={164}
+                                  height={204}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div
+                                  className={`w-full h-full bg-gradient-to-br ${gradient} grid-pattern flex items-center justify-center`}
+                                >
+                                  <span className={isCenter ? 'opacity-95' : 'opacity-40'}>
+                                    {categoryIcons[cat.category]}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Front glass pocket with category title, counts, and arrow */}
+                      <div className="portfolio-folder-pocket">
+                        <h3 className="text-[17px] font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
+                          {catLabel}
+                        </h3>
+                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                          <p className="text-xs font-medium text-brand-cyan/90 tabular-nums truncate">
+                            {catCounts}
+                          </p>
+                          <ArrowRight
+                            size={15}
+                            className="portfolio-folder-arrow shrink-0 text-brand-cyan rtl:rotate-180"
+                            aria-hidden="true"
+                          />
+                        </div>
                       </div>
                     </div>
-                  ) : (
-                    <img
-                      src={safeCover}
-                      alt={itemTitle}
-                      width={1080}
-                      height={1350}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
+                  </button>
+                );
+              })}
+            </div>
 
-                  {hasVideo ? (
-                    <span
-                      aria-label={t('portfolio.containsVideo')}
-                      className="absolute top-2.5 end-2.5 w-8 h-8 rounded-full bg-brand-abyss/80 border border-brand-cyan/40 text-brand-cyan flex items-center justify-center backdrop-blur-sm"
-                    >
-                      <Play size={14} className="fill-brand-cyan ms-0.5" aria-hidden="true" />
-                    </span>
-                  ) : galleryCount > 1 ? (
-                    <span className="absolute top-2.5 end-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-abyss/80 border border-brand-cyan/35 text-xs font-medium text-white backdrop-blur-sm tabular-nums">
-                      <Layers size={12} className="text-brand-cyan" aria-hidden="true" />
-                      <span>{t('portfolio.filesCount', { count: String(galleryCount) })}</span>
-                    </span>
-                  ) : null}
-                </div>
+            {/* Preserve static SSR project titles in initial HTML without visual clutter */}
+            <div className="sr-only">
+              <h3>{t('portfolio.indexHeading')}</h3>
+              <ul>
+                {displayItems.map((item) => (
+                  <li key={`index-${item.id}`}>
+                    {getItemTitle(item)} ({getCategoryLabel(item.category)})
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
 
-                {/* Caption under the cover */}
-                <div className="pt-2.5 px-0.5 space-y-1.5">
-                  <h3 className="text-sm sm:text-base font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
-                    {itemTitle}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-navy border border-brand-cyan/25 text-[11px] font-medium text-brand-cyan">
-                      {getCategoryLabel(item.category)}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Show more button on All when > 8 items */}
-        {hasMoreOnAll && (
-          <div className="text-center mt-8">
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-brand-navy border border-brand-cyan/35 hover:border-brand-cyan text-white text-sm font-semibold transition-colors"
-            >
-              {t('portfolio.showMore', { count: String(filteredItems.length - 8) })}
-            </button>
-          </div>
+        {/* Lazily loaded Category View (Header + Moving Scroll-Grid / Static Wrapped Fallback) */}
+        {activeCategory !== 'All' && activeCategoryData && (
+          <Suspense fallback={null}>
+            <PortfolioCategoryView
+              key={activeCategoryData.slug}
+              categoryData={activeCategoryData}
+              categoryLabel={getCategoryLabel(activeCategoryData.category)}
+              categoryDescriptor={getCategoryDescriptor(activeCategoryData.category)}
+              countsLine={formatCountsLine(
+                activeCategoryData.layout,
+                activeCategoryData.projectCount,
+                activeCategoryData.imageCount
+              )}
+              categoryIcon={categoryIcons[activeCategoryData.category]}
+              categoryGradient={categoryGradients[activeCategoryData.category]}
+              isSectionInView={isSectionInView}
+              isViewerOpen={isViewerOpen}
+              getItemTitle={getItemTitle}
+              formatDesignsOnly={formatDesignsOnly}
+              onBackToAll={() => selectCategory('All')}
+              onOpenModal={openModal}
+            />
+          </Suspense>
         )}
 
         {/* More work on Behance CTA */}
@@ -329,7 +612,7 @@ const PortfolioSection: React.FC = () => {
               href={behanceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white font-semibold text-sm transition-colors shadow-[0_0_20px_rgba(7,90,161,0.35)]"
+              className="btn-glow btn-glow--cyan inline-flex items-center gap-2 px-6 py-3 hover:text-brand-cyan font-semibold text-sm"
             >
               <span>{t('portfolio.moreOnBehance')}</span>
               <ExternalLink size={15} className="rtl:-scale-x-100" aria-hidden="true" />
@@ -338,15 +621,18 @@ const PortfolioSection: React.FC = () => {
         )}
       </div>
 
-      {/* Lazily loaded Portfolio Viewer Modal */}
-      {selectedItem && (
+      {/* Lazily loaded FLIP Zoom Viewer Modal */}
+      {modalState && (
         <Suspense fallback={null}>
           <PortfolioViewerModal
-            item={selectedItem}
-            title={getItemTitle(selectedItem)}
-            description={getItemDescription(selectedItem)}
-            categoryLabel={getCategoryLabel(selectedItem.category)}
-            categoryIcon={categoryIcons[selectedItem.category]}
+            item={modalState.item}
+            initialSlideIndex={modalState.initialSlideIndex}
+            originRect={modalState.originRect}
+            getOriginElement={getOriginElement}
+            title={modalState.overrideTitle ?? getItemTitle(modalState.item)}
+            description={getItemDescription(modalState.item)}
+            categoryLabel={getCategoryLabel(modalState.item.category)}
+            categoryIcon={categoryIcons[modalState.item.category]}
             onClose={closeModal}
           />
         </Suspense>

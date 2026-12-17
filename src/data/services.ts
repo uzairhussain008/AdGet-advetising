@@ -126,26 +126,30 @@ export const services: ServiceItem[] = [
     slug: 'branding',
     path: '/services/branding/',
     title: 'Logo & Branding',
-    serviceType: 'Brand Identity and Logo Design',
-    seoTitle: 'Logo & Branding Design | AdGet Advertising',
+    serviceType: 'Logo & Branding, Print Media Designs, Custom T-Shirt Designs & Digital illustrations',
+    seoTitle: 'Logo & Branding, Print Media, T-Shirt & Illustrations | AdGet',
     seoDescription:
-      'Custom logo design and full brand identity systems including colors, typography, guidelines, and stationery by AdGet Advertising.',
-    eyebrow: 'Brand Identity',
+      'Logo & Branding, Print Media Designs, Custom T-Shirt Designs, and Digital illustrations created by AdGet Advertising.',
+    eyebrow: 'Logo & Branding',
     summary:
-      'Memorable logo design, color palettes, typography systems, basic guidelines, and stationery.',
+      'Logo & Branding, Print Media Designs, Custom T-Shirt Designs, and Digital illustrations.',
     intro:
-      'We build clear, cohesive brand identities that give your business a recognizable look across digital platforms, packaging, and print.',
+      'We build clear, cohesive visual identities across Logo & Branding, stationery, Print Media Designs, Custom T-Shirt Designs, and Digital illustrations for digital platforms, packaging, and merchandise.',
     included: [
       'Custom logo design tailored to your business positioning',
       'Curated brand color palette and font hierarchy pairing',
       'Basic brand guidelines covering logo usage, colors, and typography',
       'Stationery design assets such as business cards and letterheads (Brand Identity package)',
       'Vector and raster logo exports prepared for print and digital use',
+      'Print Media Designs such as flyers, brochures, posters and banners',
+      'Custom T-Shirt Designs with print-ready artwork',
+      'Digital illustrations for brands, social media and merchandise',
     ],
     whoItsFor: [
       'New businesses launching with a cohesive visual identity from day one',
       'Growing brands replacing inconsistent or outdated visuals',
       'Founders preparing collateral for websites, social feeds, and print',
+      'Brands that need merchandise or print materials',
     ],
     howItWorks: [
       {

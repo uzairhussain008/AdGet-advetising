@@ -38,6 +38,12 @@ export const faqData: FaqItem[] = [
       'Yes. You can book individual one-time projects such as logo design, brand identity, a social media template set, reel editing, Website SEO, or a custom website without committing to a monthly plan.',
   },
   {
+    id: 'tshirt-illustrations-print',
+    question: 'Do you design T-shirts, illustrations and print materials?',
+    answer:
+      'Yes. We create Custom T-Shirt Designs, Digital illustrations and Print Media Designs, quoted per project.',
+  },
+  {
     id: 'outside-uae',
     question: 'Do you work with brands outside the UAE?',
     answer: 'We work with brands in the UAE, USA and beyond.',
@@ -51,22 +57,26 @@ export const faqData: FaqItem[] = [
   {
     id: 'revisions',
     question: 'How many revisions are included?',
-    answer: '[Policy to be confirmed by AdGet]',
+    answer:
+      'Each deliverable includes up to 2 rounds of revisions. Extra rounds are quoted separately.',
   },
   {
     id: 'payment',
     question: 'What are your payment terms?',
-    answer: '[Policy to be confirmed by AdGet]',
+    answer:
+      'Monthly plans: 40% advance to start, the balance on your first delivery, then the full monthly fee at the start of each month. One-time projects: 40% advance and the remaining 60% after the project is completed. Prices are in AED and exclude VAT where applicable.',
   },
   {
     id: 'turnaround',
     question: 'What is your typical turnaround time?',
-    answer: '[Policy to be confirmed by AdGet]',
+    answer:
+      'First drafts are shared within 48 working hours for posts and reels once we have your brief and materials. Websites and brand identities follow the timeline in your quote.',
   },
   {
     id: 'cancellation',
     question: 'What is your cancellation notice policy?',
-    answer: '[Policy to be confirmed by AdGet]',
+    answer:
+      "Monthly plans can be cancelled with 30 days' written notice. The advance starts the work and is non-refundable once work has started.",
   },
   {
     id: 'contact',

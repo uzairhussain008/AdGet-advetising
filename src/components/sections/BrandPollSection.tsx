@@ -87,7 +87,7 @@ const BrandPollSection = () => {
           <h2 className="font-bold text-white mb-2">
             {t('poll.title')}
           </h2>
-          <p className="text-sm text-brand-mist mb-5">
+          <p className="text-sm text-[var(--text-muted)] mb-5">
             {t('poll.subtitle')}
           </p>
 
@@ -120,7 +120,7 @@ const BrandPollSection = () => {
 
           {selectedLabel && (
             <div className="mt-5 pt-4 border-t border-brand-cyan/15 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <p className="text-sm text-brand-mist">
+              <p className="text-sm text-[var(--text-muted)]">
                 {t('poll.selectedLabel')}{' '}
                 <span className="text-white font-semibold">{selectedLabel}</span>
               </p>
@@ -128,9 +128,9 @@ const BrandPollSection = () => {
                 href={buildPollWhatsAppUrl(selectedLabel)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm px-5 py-2.5 transition-colors"
+                className="btn-glow inline-flex items-center gap-2 font-semibold text-sm px-5 py-2.5"
               >
-                <MessageCircle size={15} aria-hidden="true" />
+                <MessageCircle size={15} className="text-[#2BE38B]" aria-hidden="true" />
                 <span>{t('poll.cta')}</span>
               </a>
             </div>

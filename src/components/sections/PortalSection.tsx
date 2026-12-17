@@ -1,20 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   BarChart3,
   Calendar,
+  CalendarCheck,
   Check,
   CheckCircle2,
+  Eye,
   FolderOpen,
   Globe,
   MessageSquare,
+  Upload,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
 import { getSupabaseClient } from '@/lib/supabase';
-import { PortalWorkflowStepsStrip } from '@/components/portal/guides/PortalWorkflowSteps';
 
 const floatingChips = [
   {
@@ -67,6 +70,27 @@ const floatingChips = [
   },
 ] as const;
 
+const minimalPortalSteps = [
+  {
+    id: 'step-upload',
+    icon: Upload,
+    titleKey: 'portal.guides.steps.1.title',
+    captionKey: 'portal.guides.steps.1.caption',
+  },
+  {
+    id: 'step-review',
+    icon: Eye,
+    titleKey: 'portal.guides.steps.2.title',
+    captionKey: 'portal.guides.steps.2.caption',
+  },
+  {
+    id: 'step-scheduled',
+    icon: CalendarCheck,
+    titleKey: 'portal.guides.steps.3.title',
+    captionKey: 'portal.guides.steps.3.caption',
+  },
+] as const;
+
 const websiteStageKeys = ['brief', 'design', 'build', 'review', 'live'] as const;
 
 const PortalSection: React.FC = () => {
@@ -75,10 +99,30 @@ const PortalSection: React.FC = () => {
   const { toast } = useToast();
   const { t } = useI18n();
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isInView, setIsInView] = useState(true);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,8 +183,11 @@ const PortalSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="portal"
-      className="py-[36px] md:py-[42px] px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden"
+      className={`py-[36px] md:py-[42px] px-4 bg-brand-navy/50 border-y border-brand-cyan/10 relative overflow-hidden ${
+        isInView ? '' : 'is-paused'
+      }`}
     >
       <div className="absolute inset-0 bg-gradient-to-tr from-brand-cobalt/15 via-transparent to-brand-cyan/10 pointer-events-none" />
 
@@ -153,7 +200,7 @@ const PortalSection: React.FC = () => {
             {t('portalSection.titleStart')}{' '}
             <span className="text-gradient">{t('portalSection.titleAccent')}</span>
           </h2>
-          <p className="text-brand-mist max-w-3xl mx-auto text-base">
+          <p className="text-[var(--text-muted)] max-w-3xl mx-auto text-base">
             {t('portalSection.subtitle')}
           </p>
         </div>
@@ -164,7 +211,7 @@ const PortalSection: React.FC = () => {
             <div className="glass-card rounded-2xl border border-brand-cyan/25 p-5 space-y-4">
               <div className="space-y-1">
                 <h3 className="text-xl font-bold text-white">{t('portalSection.loginHeading')}</h3>
-                <p className="text-xs sm:text-sm text-brand-mist">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)]">
                   {t('portalSection.loginSub')}
                 </p>
               </div>
@@ -176,7 +223,7 @@ const PortalSection: React.FC = () => {
                   </p>
                   <Link
                     to="/dashboard/"
-                    className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm transition-colors"
+                    className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 font-semibold text-sm"
                   >
                     {t('portalSection.openPortal')}
                   </Link>
@@ -236,23 +283,33 @@ const PortalSection: React.FC = () => {
                   {isDemoMode ? (
                     <Link
                       to="/dashboard/login/"
-                      className="w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-brand-cyan hover:bg-[#6BE2FF] text-brand-abyss font-semibold text-sm px-6 py-2.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
+                      className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
                     >
-                      {t('portalSection.signIn')}
+                      <span>{t('portalSection.signIn')}</span>
+                      <ArrowRight
+                        size={15}
+                        className="btn-shiny-arrow rtl:rotate-180 shrink-0"
+                        aria-hidden="true"
+                      />
                     </Link>
                   ) : (
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full min-h-[44px] rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm px-6 py-2.5 transition-colors shadow-[0_0_20px_rgba(63,214,255,0.28)]"
+                      className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
                     >
-                      {submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}
+                      <span>{submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}</span>
+                      <ArrowRight
+                        size={15}
+                        className="btn-shiny-arrow rtl:rotate-180 shrink-0"
+                        aria-hidden="true"
+                      />
                     </button>
                   )}
                 </form>
               )}
 
-              <p className="pt-3 border-t border-brand-cyan/15 text-xs sm:text-sm text-brand-mist">
+              <p className="pt-3 border-t border-brand-cyan/15 text-xs sm:text-sm text-[var(--text-muted)]">
                 {t('portalSection.notCustomerYet')}{' '}
                 <a
                   href="#pricing"
@@ -264,7 +321,7 @@ const PortalSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right column: HTML & CSS Dashboard UI with floating icon chips */}
+          {/* Right column: HTML & CSS Dashboard UI with floating icon chips + minimal soft strip */}
           <div className="min-w-0">
             {/* Floating-chip wrapper wraps only the dashboard preview frame */}
             <div className="relative lg:mx-9">
@@ -322,7 +379,7 @@ const PortalSection: React.FC = () => {
                     <div className="h-1.5 rounded-full bg-brand-abyss overflow-hidden">
                       <div className="h-full w-3/5 rounded-full bg-brand-gradient" />
                     </div>
-                    <p className="text-[11px] text-brand-mist">{t('portalSection.preview.postsCaption')}</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">{t('portalSection.preview.postsCaption')}</p>
                   </div>
 
                   <div className="rounded-xl bg-brand-navy/85 border border-brand-cyan/15 p-3 space-y-2 min-w-0">
@@ -335,7 +392,7 @@ const PortalSection: React.FC = () => {
                     <div className="h-1.5 rounded-full bg-brand-abyss overflow-hidden">
                       <div className="h-full w-2/3 rounded-full bg-brand-gradient" />
                     </div>
-                    <p className="text-[11px] text-brand-mist">{t('portalSection.preview.reelsCaption')}</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">{t('portalSection.preview.reelsCaption')}</p>
                   </div>
 
                   <div className="rounded-xl bg-brand-navy/85 border border-brand-cyan/15 p-3 space-y-2 min-w-0">
@@ -352,14 +409,14 @@ const PortalSection: React.FC = () => {
                               ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
                               : stageKey === 'brief' || stageKey === 'design'
                                 ? 'bg-brand-cobalt/50 text-white border-brand-cyan/25'
-                                : 'bg-brand-abyss text-brand-mist border-white/10'
+                                : 'bg-brand-abyss text-[var(--text-muted)] border-white/10'
                           }`}
                         >
                           {t(`portal.stages.${stageKey}`)}
                         </span>
                       ))}
                     </div>
-                    <p className="text-[11px] text-brand-mist">{t('portalSection.preview.milestoneStage')}</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">{t('portalSection.preview.milestoneStage')}</p>
                   </div>
                 </div>
 
@@ -376,7 +433,7 @@ const PortalSection: React.FC = () => {
                       <p className="text-xs font-semibold text-white">
                         {t('portalSection.preview.cardTitle')}
                       </p>
-                      <p className="text-[11px] text-brand-mist">{t('portalSection.preview.readyForReview')}</p>
+                      <p className="text-[11px] text-[var(--text-muted)]">{t('portalSection.preview.readyForReview')}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-cyan text-brand-abyss text-[11px] font-semibold">
@@ -411,9 +468,94 @@ const PortalSection: React.FC = () => {
               })}
             </div>
 
-            {/* Compact 3-step guide strip outside the floating-chip wrapper */}
-            <div className="mt-6 lg:mt-8 px-6 sm:px-0">
-              <PortalWorkflowStepsStrip compact />
+            {/* Minimal soft 3-node strip centred directly under preview, matching its width */}
+            <div className="mt-7 lg:mt-10 lg:mx-9 relative">
+              {/* Desktop/tablet horizontal travelling-gradient SVG line (7s loop) */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 600 4"
+                preserveAspectRatio="none"
+                className="hidden sm:block pointer-events-none absolute top-[19px] inset-x-0 w-full h-[4px] z-0"
+              >
+                <defs>
+                  <linearGradient id="portal-travel-grad-h" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#3FD6FF" />
+                    <stop offset="100%" stopColor="#2BE38B" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 100 2 L 500 2"
+                  fill="none"
+                  stroke="rgba(63, 214, 255, 0.18)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 100 2 L 500 2"
+                  fill="none"
+                  stroke="url(#portal-travel-grad-h)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="travel-path-7s"
+                />
+              </svg>
+
+              {/* Mobile vertical travelling-gradient SVG line (7s loop) */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 4 200"
+                preserveAspectRatio="none"
+                className="sm:hidden pointer-events-none absolute start-[18px] top-[20px] bottom-[20px] w-[4px] h-[calc(100%-40px)] z-0"
+              >
+                <defs>
+                  <linearGradient id="portal-travel-grad-v" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#3FD6FF" />
+                    <stop offset="100%" stopColor="#2BE38B" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 2 0 L 2 200"
+                  fill="none"
+                  stroke="rgba(63, 214, 255, 0.18)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 2 0 L 2 200"
+                  fill="none"
+                  stroke="url(#portal-travel-grad-v)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="travel-path-7s-v"
+                />
+              </svg>
+
+              <ol
+                aria-label={t('portalSection.stepsAria')}
+                className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 relative z-10"
+              >
+                {minimalPortalSteps.map((step) => {
+                  const StepIcon = step.icon;
+                  return (
+                    <li
+                      key={step.id}
+                      className="flex flex-row sm:flex-col items-center sm:items-center text-start sm:text-center gap-3.5 sm:gap-2.5 min-w-0"
+                    >
+                      <span className="w-10 h-10 rounded-full shrink-0 bg-[var(--surface-1)]/90 border border-[var(--edge-strong)] backdrop-blur-md shadow-[0_6px_18px_rgba(2,9,17,0.65)] flex items-center justify-center text-brand-cyan">
+                        <StepIcon size={18} strokeWidth={1.6} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[15px] font-semibold text-white leading-snug">
+                          {t(step.titleKey)}
+                        </p>
+                        <p className="text-[13px] text-[var(--text-muted)] leading-snug mt-0.5">
+                          {t(step.captionKey)}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
           </div>
         </div>
