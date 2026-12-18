@@ -132,7 +132,7 @@ const ServicesSection = () => {
                   <div className="pt-2 border-t border-brand-cyan/15 flex items-center justify-between gap-2 shrink-0">
                     <Link
                       to={service.path}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-cyan hover:text-white transition-colors whitespace-nowrap"
+                      className="link-glow-underline gap-1 text-xs font-semibold text-brand-cyan hover:text-white transition-colors whitespace-nowrap"
                     >
                       <span>{t('servicesSection.learnMore')}</span>
                       <ArrowRight

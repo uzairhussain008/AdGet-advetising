@@ -182,7 +182,7 @@ const Navbar = () => {
                   aria-expanded={mobileLangOpen}
                   aria-haspopup="listbox"
                   aria-label={t('nav.language')}
-                  className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/35 bg-brand-navy/80 px-4 py-2 text-sm font-medium text-white hover:border-brand-cyan transition-colors"
+                  className="btn-glow btn-glow--cyan inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white hover:text-brand-cyan"
                 >
                   <Globe size={15} className="text-brand-cyan" aria-hidden="true" />
                   <span>{currentLangOption.shortLabel}</span>
@@ -254,7 +254,7 @@ const Navbar = () => {
               aria-expanded={langMenuOpen}
               aria-haspopup="listbox"
               aria-label={t('nav.language')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-cyan/30 hover:border-brand-cyan bg-brand-navy/60 text-white hover:text-brand-cyan font-medium text-xs px-3 py-2 transition-colors whitespace-nowrap"
+              className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 text-white hover:text-brand-cyan font-medium text-xs px-3 py-2 whitespace-nowrap"
             >
               <Globe size={14} className="text-brand-cyan" aria-hidden="true" />
               <span>{currentLangOption.shortLabel}</span>

@@ -458,7 +458,7 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
               type="button"
               onClick={() => stepRing(1)}
               aria-label={t('portfolio.featured.prev')}
-              className="w-8 h-8 rounded-full bg-[var(--surface-1)] border border-[var(--edge)] hover:border-[var(--edge-strong)] text-white hover:text-brand-cyan flex items-center justify-center transition-colors"
+              className="btn-glow btn-glow--cyan w-8 h-8 text-white hover:text-brand-cyan flex items-center justify-center"
             >
               <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
             </button>
@@ -466,7 +466,7 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
               type="button"
               onClick={() => stepRing(-1)}
               aria-label={t('portfolio.featured.next')}
-              className="w-8 h-8 rounded-full bg-[var(--surface-1)] border border-[var(--edge)] hover:border-[var(--edge-strong)] text-white hover:text-brand-cyan flex items-center justify-center transition-colors"
+              className="btn-glow btn-glow--cyan w-8 h-8 text-white hover:text-brand-cyan flex items-center justify-center"
             >
               <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </button>

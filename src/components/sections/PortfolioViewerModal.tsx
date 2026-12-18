@@ -500,7 +500,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
           type="button"
           onClick={requestClose}
           aria-label={t('portfolio.modal.closeAria')}
-          className="fixed sm:absolute top-3 end-3 sm:top-4 sm:end-4 z-30 w-9 h-9 rounded-full bg-brand-abyss/90 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors motion-reduce:transition-none"
+          className="btn-glow btn-glow--cyan fixed sm:absolute top-3 end-3 sm:top-4 sm:end-4 z-30 w-9 h-9 text-white hover:text-brand-cyan inline-flex items-center justify-center"
         >
           <X size={18} aria-hidden="true" />
         </button>
@@ -672,7 +672,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
                         type="button"
                         onClick={goPrevSlide}
                         aria-label={t('portfolio.modal.prevSlide')}
-                        className="absolute start-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors motion-reduce:transition-none"
+                        className="btn-glow btn-glow--cyan absolute start-2.5 top-1/2 -translate-y-1/2 w-10 h-10 text-white hover:text-brand-cyan inline-flex items-center justify-center"
                       >
                         <ChevronLeft size={20} className="rtl:rotate-180" aria-hidden="true" />
                       </button>
@@ -680,7 +680,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
                         type="button"
                         onClick={goNextSlide}
                         aria-label={t('portfolio.modal.nextSlide')}
-                        className="absolute end-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-abyss/85 border border-brand-cyan/35 hover:border-brand-cyan text-white inline-flex items-center justify-center transition-colors motion-reduce:transition-none"
+                        className="btn-glow btn-glow--cyan absolute end-2.5 top-1/2 -translate-y-1/2 w-10 h-10 text-white hover:text-brand-cyan inline-flex items-center justify-center"
                       >
                         <ChevronRight size={20} className="rtl:rotate-180" aria-hidden="true" />
                       </button>

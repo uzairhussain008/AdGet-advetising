@@ -452,7 +452,7 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
                       disabled
                       aria-disabled="true"
                       title={t('portal.admin.clientViewOnlyClientHint')}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500/40 text-brand-abyss/80 font-semibold text-sm opacity-55 cursor-not-allowed"
+                      className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
                     >
                       <Check size={16} aria-hidden="true" />
                       <span>{t('portal.dashboard.approve')}</span>
@@ -463,7 +463,7 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
                       disabled
                       aria-disabled="true"
                       title={t('portal.admin.clientViewOnlyClientHint')}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 rounded-full border border-brand-cyan/35 bg-brand-navy/40 text-white/70 font-semibold text-sm opacity-55 cursor-not-allowed"
+                      className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
                     >
                       <MessageSquare size={16} className="text-brand-cyan/70" aria-hidden="true" />
                       <span>{t('portal.dashboard.requestChanges')}</span>

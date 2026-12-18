@@ -135,7 +135,7 @@ const FileUploadPage: React.FC = () => {
                 href={demoMonthlyReportRow.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/45 bg-brand-abyss/70 hover:bg-brand-navy text-white font-semibold text-sm transition-colors shrink-0"
+                className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 text-white hover:text-brand-cyan font-semibold text-sm shrink-0"
               >
                 <span>{t('portal.files.openDrive')}</span>
                 <ExternalLink

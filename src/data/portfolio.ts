@@ -90,7 +90,7 @@ export const portfolioCategoryMetaList: PortfolioCategoryMeta[] = [
   {
     slug: 'reels-video',
     label: 'Reels & video',
-    defaultLayout: 'projects',
+    defaultLayout: 'gallery',
     tabKey: 'portfolio.categories.reels-video',
     labelKey: 'portfolio.categories.reels-video',
     descriptorKey: 'portfolio.descriptors.reels-video',
@@ -130,7 +130,7 @@ export const portfolioCategoryMetaList: PortfolioCategoryMeta[] = [
   {
     slug: 'websites',
     label: 'Websites',
-    defaultLayout: 'projects',
+    defaultLayout: 'gallery',
     tabKey: 'portfolio.categories.websites',
     labelKey: 'portfolio.categories.websites',
     descriptorKey: 'portfolio.descriptors.websites',

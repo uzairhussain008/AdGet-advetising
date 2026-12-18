@@ -47,7 +47,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={t('nav.language')}
-        className="inline-flex items-center gap-1.5 rounded-full border border-brand-cyan/30 hover:border-brand-cyan bg-brand-abyss/70 text-white hover:text-brand-cyan font-medium text-xs px-3 py-1.5 transition-colors whitespace-nowrap"
+        className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 text-white hover:text-brand-cyan font-medium text-xs px-3 py-1.5 whitespace-nowrap"
       >
         <Globe size={13} className="text-brand-cyan" aria-hidden="true" />
         <span>{currentLangOption.shortLabel}</span>

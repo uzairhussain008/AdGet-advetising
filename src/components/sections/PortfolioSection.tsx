@@ -302,6 +302,7 @@ const PortfolioSection: React.FC = () => {
             imageCount: generated.imageCount,
             previews: generated.previews.slice(0, 4),
             projects,
+            isPlaceholder: false,
           };
         }
 
@@ -326,6 +327,7 @@ const PortfolioSection: React.FC = () => {
           imageCount: totalImages,
           previews,
           projects,
+          isPlaceholder: projects.every((proj) => Boolean(proj.isSample)),
         };
       })
       .filter((entry): entry is PortfolioCategorySummary => entry !== null);
@@ -426,10 +428,10 @@ const PortfolioSection: React.FC = () => {
                     }}
                     onClick={() => selectCategory(category)}
                     aria-pressed={activeCategory === category}
-                    className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 motion-reduce:transition-none ${
+                    className={`btn-glow btn-glow--cyan shrink-0 px-4 py-2 text-sm font-medium whitespace-nowrap ${
                       activeCategory === category
-                        ? 'bg-brand-cyan text-brand-abyss font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
-                        : 'bg-brand-navy text-white border border-brand-cyan/20 hover:border-brand-cyan/50'
+                        ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
+                        : 'text-white hover:text-brand-cyan'
                     }`}
                   >
                     {getTabLabel(category)}
@@ -467,6 +469,7 @@ const PortfolioSection: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1160px] mx-auto">
               {categorySummaries.map((cat) => {
                 const catLabel = getCategoryLabel(cat.category);
+                const catDescriptor = getCategoryDescriptor(cat.category);
                 const catCounts = formatCountsLine(
                   cat.layout,
                   cat.projectCount,
@@ -499,7 +502,7 @@ const PortfolioSection: React.FC = () => {
                     onClick={() => selectCategory(cat.category)}
                     aria-label={t('portfolio.folderOpenAria', {
                       category: catLabel,
-                      counts: catCounts,
+                      counts: cat.isPlaceholder ? catDescriptor : catCounts,
                     })}
                     className="portfolio-folder-card group w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-brand-abyss rounded-[16px]"
                   >
@@ -550,9 +553,15 @@ const PortfolioSection: React.FC = () => {
                           {catLabel}
                         </h3>
                         <div className="mt-1.5 flex items-center justify-between gap-2">
-                          <p className="text-xs font-medium text-brand-cyan/90 tabular-nums truncate">
-                            {catCounts}
-                          </p>
+                          {cat.isPlaceholder ? (
+                            <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug">
+                              {catDescriptor}
+                            </p>
+                          ) : (
+                            <p className="text-xs font-medium text-brand-cyan/90 tabular-nums truncate">
+                              {catCounts}
+                            </p>
+                          )}
                           <ArrowRight
                             size={15}
                             className="portfolio-folder-arrow shrink-0 text-brand-cyan rtl:rotate-180"

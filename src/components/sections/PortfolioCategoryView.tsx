@@ -17,6 +17,7 @@ export interface PortfolioCategorySummary {
   imageCount: number;
   previews: string[];
   projects: DisplayPortfolioItem[];
+  isPlaceholder: boolean;
 }
 
 export interface PortfolioViewerModalState {
@@ -43,8 +44,8 @@ interface PortfolioCategoryViewProps {
 interface GalleryTile {
   key: string;
   thumb: string;
-  w: number;
-  h: number;
+  w?: number;
+  h?: number;
   alt: string;
   slideIndex: number;
   imageNumber: number;
@@ -112,6 +113,8 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
   const [isDesktop, setIsDesktop] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isGridInView, setIsGridInView] = useState(true);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isFocusPaused, setIsFocusPaused] = useState(false);
   const [isTouchPaused, setIsTouchPaused] = useState(false);
   const [isDocHidden, setIsDocHidden] = useState(false);
 
@@ -257,8 +260,8 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
         return {
           key: `${categoryData.slug}-img-${idx}`,
           thumb: safeThumb,
-          w: img.w ?? 1080,
-          h: img.h ?? 1350,
+          w: img.w,
+          h: img.h,
           alt: t('portfolio.modal.imageLabel', {
             title: categoryLabel,
             index: String(idx + 1),
@@ -302,7 +305,27 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
       : Boolean(galleryPayload && !galleryPayload.isSampleGallery && galleryPayload.tiles.length >= 3));
 
   const isRowsPaused =
-    !isSectionInView || !isGridInView || isViewerOpen || isTouchPaused || isDocHidden;
+    !isSectionInView ||
+    !isGridInView ||
+    isViewerOpen ||
+    isHoverPaused ||
+    isFocusPaused ||
+    isTouchPaused ||
+    isDocHidden;
+
+  const gridPauseHandlers = {
+    onMouseEnter: () => setIsHoverPaused(true),
+    onMouseLeave: () => setIsHoverPaused(false),
+    onFocus: () => setIsFocusPaused(true),
+    onBlur: (e: React.FocusEvent<HTMLDivElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        setIsFocusPaused(false);
+      }
+    },
+    onTouchStart: () => setIsTouchPaused(true),
+    onTouchEnd: () => setIsTouchPaused(false),
+    onTouchCancel: () => setIsTouchPaused(false),
+  };
 
   const renderProjectCard = (project: DisplayPortfolioItem, isClone: boolean, keySuffix: string) => {
     const itemTitle = getItemTitle(project);
@@ -389,42 +412,57 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
     virtualItem: DisplayPortfolioItem,
     isClone: boolean,
     keySuffix: string
-  ) => (
-    <button
-      key={`${tile.key}-${keySuffix}`}
-      type="button"
-      tabIndex={isClone ? -1 : undefined}
-      aria-label={
-        isClone
-          ? undefined
-          : t('portfolio.openGalleryImage', {
-              category: categoryLabel,
-              index: String(tile.imageNumber),
-            })
-      }
-      onClick={(e) =>
-        onOpenModal(
-          {
-            item: virtualItem,
-            initialSlideIndex: tile.slideIndex,
-            overrideTitle: categoryLabel,
-          },
-          e.currentTarget
-        )
-      }
-      className="portfolio-scroll-card group relative flex items-center justify-center rounded-[14px] bg-[var(--surface-1)]/85 border border-[var(--edge)] hover:border-brand-cyan/60 backdrop-blur-md transition-colors duration-200 shadow-[0_12px_26px_-10px_rgba(2,9,17,0.85)] overflow-hidden p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan motion-reduce:transition-none"
-    >
-      <img
-        src={tile.thumb}
-        alt={isClone ? '' : tile.alt}
-        width={tile.w}
-        height={tile.h}
-        loading="lazy"
-        decoding="async"
-        className="max-w-full max-h-full w-auto h-auto object-contain rounded-[8px] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:!transform-none"
-      />
-    </button>
-  );
+  ) => {
+    const hasDimensions =
+      typeof tile.w === 'number' &&
+      tile.w > 0 &&
+      typeof tile.h === 'number' &&
+      tile.h > 0;
+
+    return (
+      <button
+        key={`${tile.key}-${keySuffix}`}
+        type="button"
+        tabIndex={isClone ? -1 : undefined}
+        aria-label={
+          isClone
+            ? undefined
+            : t('portfolio.openGalleryImage', {
+                category: categoryLabel,
+                index: String(tile.imageNumber),
+              })
+        }
+        onClick={(e) =>
+          onOpenModal(
+            {
+              item: virtualItem,
+              initialSlideIndex: tile.slideIndex,
+              overrideTitle: categoryLabel,
+            },
+            e.currentTarget
+          )
+        }
+        style={
+          hasDimensions
+            ? ({ aspectRatio: `${tile.w} / ${tile.h}` } as React.CSSProperties)
+            : undefined
+        }
+        className="portfolio-scroll-gallery-card group relative flex items-center justify-center rounded-[14px] bg-[var(--surface-1)]/85 border border-[var(--edge)] hover:border-brand-cyan/60 backdrop-blur-md transition-colors duration-200 shadow-[0_12px_26px_-10px_rgba(2,9,17,0.85)] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan motion-reduce:transition-none"
+      >
+        <img
+          src={tile.thumb}
+          alt={isClone ? '' : tile.alt}
+          width={tile.w}
+          height={tile.h}
+          loading="lazy"
+          decoding="async"
+          className={`${
+            hasDimensions ? 'w-full h-full object-cover' : 'h-full w-auto max-w-none block'
+          } transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:!transform-none`}
+        />
+      </button>
+    );
+  };
 
   return (
     <div className="max-w-[1180px] mx-auto">
@@ -502,9 +540,7 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
             <div
               ref={scrollGridRef}
               aria-label={t('portfolio.scrollGridAria', { category: categoryLabel })}
-              onTouchStart={() => setIsTouchPaused(true)}
-              onTouchEnd={() => setIsTouchPaused(false)}
-              onTouchCancel={() => setIsTouchPaused(false)}
+              {...gridPauseHandlers}
               className={`portfolio-scroll-rows ${isRowsPaused ? 'is-paused' : ''}`}
             >
               {projectRows.map((rowItems, rowIndex) => {
@@ -584,9 +620,7 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
             <div
               ref={scrollGridRef}
               aria-label={t('portfolio.scrollGridAria', { category: categoryLabel })}
-              onTouchStart={() => setIsTouchPaused(true)}
-              onTouchEnd={() => setIsTouchPaused(false)}
-              onTouchCancel={() => setIsTouchPaused(false)}
+              {...gridPauseHandlers}
               className={`portfolio-scroll-rows ${isRowsPaused ? 'is-paused' : ''}`}
             >
               {galleryRows.map((rowTiles, rowIndex) => {

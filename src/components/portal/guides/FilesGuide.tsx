@@ -282,14 +282,14 @@ export const FilesGuide: React.FC<FilesGuideProps> = ({ clientName }) => {
             href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-[#2BE38B] hover:bg-[#12B76A] active:bg-[#12B76A] text-[#04152A] font-semibold text-sm transition-colors whitespace-nowrap"
+            className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 font-semibold text-sm whitespace-nowrap"
           >
             <MessageCircle size={15} aria-hidden="true" />
             <span>{t('portal.shell.whatsapp')}</span>
           </a>
           <a
             href={emailHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full border border-brand-cyan/35 bg-brand-abyss/70 hover:border-brand-cyan text-white font-semibold text-sm transition-colors whitespace-nowrap"
+            className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 text-white hover:text-brand-cyan font-semibold text-sm whitespace-nowrap"
           >
             <Mail size={15} className="text-brand-cyan" aria-hidden="true" />
             <span>{t('portal.shell.email')}</span>

@@ -524,7 +524,7 @@ const PackagesSection: React.FC = () => {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="text-[13px] text-[var(--text-muted)] hover:text-white transition-opacity underline-offset-4 hover:underline"
+                        className="link-glow-underline text-[13px] text-[var(--text-muted)] hover:text-white transition-colors"
                       >
                         {t('pricing.summary.askQuestion')}
                       </a>
@@ -833,10 +833,10 @@ const PackagesSection: React.FC = () => {
                       e.stopPropagation();
                       toggleProject(project.id);
                     }}
-                    className={`relative z-[3] mt-4 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[13px] tabular-nums whitespace-nowrap transition-all ${
+                    className={`btn-glow relative z-[3] mt-4 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] tabular-nums whitespace-nowrap ${
                       isChecked
-                        ? 'bg-[#2BE38B]/15 border-[#2BE38B] ring-2 ring-[#2BE38B]/70 text-[#2BE38B] font-semibold shadow-[0_0_14px_rgba(43,227,139,0.25)]'
-                        : 'bg-[var(--surface-2)] border-[var(--edge)] text-brand-cyan font-medium hover:border-[var(--edge-strong)] hover:text-white'
+                        ? '!bg-[#2BE38B]/15 !border-[#2BE38B] ring-2 ring-[#2BE38B]/70 !text-[#2BE38B] font-semibold shadow-[0_0_14px_rgba(43,227,139,0.25)]'
+                        : 'btn-glow--cyan !text-brand-cyan font-medium hover:!text-white'
                     }`}
                   >
                     {isChecked && (

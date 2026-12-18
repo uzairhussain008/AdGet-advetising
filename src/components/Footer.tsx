@@ -144,7 +144,7 @@ const Footer = () => {
               type="button"
               onClick={scrollToTop}
               aria-label={t('footer.backToTopAria')}
-              className="absolute end-0 top-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-brand-cobalt hover:bg-brand-azure text-white"
+              className="btn-glow btn-glow--cyan absolute end-0 top-0 w-10 h-10 flex items-center justify-center text-white hover:text-brand-cyan"
             >
               <ArrowUp size={18} aria-hidden="true" />
             </button>

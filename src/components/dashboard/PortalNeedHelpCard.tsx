@@ -33,14 +33,14 @@ export const PortalNeedHelpCard: React.FC<PortalNeedHelpCardProps> = ({
           href={whatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-brand-abyss font-semibold text-sm transition-colors whitespace-nowrap"
+          className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 font-semibold text-sm whitespace-nowrap"
         >
           <MessageCircle size={15} aria-hidden="true" />
           <span>{t('portal.shell.whatsapp')}</span>
         </a>
         <a
           href={emailHref}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-brand-cyan/35 bg-brand-abyss/70 hover:border-brand-cyan text-white font-semibold text-sm transition-colors whitespace-nowrap"
+          className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-white hover:text-brand-cyan font-semibold text-sm whitespace-nowrap"
         >
           <Mail size={15} className="text-brand-cyan" aria-hidden="true" />
           <span>{t('portal.shell.email')}</span>

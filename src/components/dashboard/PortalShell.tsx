@@ -167,7 +167,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
                 onClick={() => setHelpOpen((prev) => !prev)}
                 aria-expanded={helpOpen}
                 aria-haspopup="menu"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-cyan/25 text-xs font-semibold text-white hover:border-brand-cyan hover:text-brand-cyan transition-colors whitespace-nowrap"
+                className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white hover:text-brand-cyan whitespace-nowrap"
               >
                 <HelpCircle size={14} className="text-brand-cyan" aria-hidden="true" />
                 <span>{t('portal.shell.help')}</span>
@@ -190,7 +190,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setHelpOpen(false)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-brand-abyss text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                    className="btn-glow btn-glow--solid w-full min-h-[40px] px-3 py-2 text-xs font-semibold inline-flex items-center gap-2"
                   >
                     <MessageCircle size={14} aria-hidden="true" />
                     <span>{t('portal.shell.whatsapp')}</span>
@@ -199,7 +199,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
                     role="menuitem"
                     href={emailHref}
                     onClick={() => setHelpOpen(false)}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-lg border border-brand-cyan/25 bg-brand-abyss/80 hover:border-brand-cyan text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                    className="btn-glow btn-glow--cyan w-full min-h-[40px] px-3 py-2 text-white hover:text-brand-cyan text-xs font-semibold inline-flex items-center gap-2"
                   >
                     <Mail size={14} className="text-brand-cyan" aria-hidden="true" />
                     <span>{t('portal.shell.email')}</span>
@@ -220,7 +220,7 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
               <button
                 type="button"
                 onClick={() => void handleSignOut()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-cyan/30 text-xs font-semibold text-white hover:border-brand-cyan hover:text-brand-cyan transition-colors whitespace-nowrap"
+                className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white hover:text-brand-cyan whitespace-nowrap"
               >
                 <LogOut size={13} className="rtl:rotate-180" aria-hidden="true" />
                 <span>{t('portal.shell.signOut')}</span>

@@ -103,7 +103,7 @@ const PortalAccountPage: React.FC = () => {
                 type="button"
                 disabled={refreshing}
                 onClick={() => void handleRefresh()}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full border border-brand-cyan/35 bg-brand-abyss/70 hover:border-brand-cyan text-white text-sm font-semibold transition-colors disabled:opacity-60"
+                className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-white hover:text-brand-cyan text-sm font-semibold"
               >
                 <RefreshCw
                   size={15}
@@ -119,7 +119,7 @@ const PortalAccountPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white text-sm font-semibold transition-colors"
+                  className="btn-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-white text-sm font-semibold"
                 >
                   <LogOut size={15} className="rtl:rotate-180" aria-hidden="true" />
                   <span>{t('portal.shell.signOut')}</span>

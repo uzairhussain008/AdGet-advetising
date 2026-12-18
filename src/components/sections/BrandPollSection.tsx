@@ -105,10 +105,10 @@ const BrandPollSection = () => {
                   type="button"
                   onClick={() => setSelectedId(id)}
                   aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 border ${
+                  className={`btn-glow inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold ${
                     isSelected
-                      ? 'bg-brand-navy border-[#2BE38B] text-[#2BE38B] shadow-[0_0_20px_rgba(43,227,139,0.22)]'
-                      : 'bg-brand-navy/80 text-white border-[#2BE38B]/25 hover:border-[#2BE38B]/60 hover:bg-brand-navy'
+                      ? '!border-[#2BE38B] !text-[#2BE38B] shadow-[0_0_20px_rgba(43,227,139,0.22)]'
+                      : 'text-white hover:text-[#2BE38B]'
                   }`}
                 >
                   <PollFaceIcon id={id} selected={isSelected} />

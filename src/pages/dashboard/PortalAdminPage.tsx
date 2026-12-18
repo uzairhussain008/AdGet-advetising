@@ -427,10 +427,10 @@ const PortalAdminPage: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedClientId(client.id)}
                     aria-pressed={active}
-                    className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                    className={`btn-glow btn-glow--cyan px-4 py-2 text-sm font-semibold ${
                       active
-                        ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
-                        : 'bg-brand-abyss/70 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                        ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
+                        : 'text-white hover:text-brand-cyan'
                     }`}
                   >
                     <span>{client.full_name || t('portal.admin.unnamedClient')}</span>
@@ -456,10 +456,10 @@ const PortalAdminPage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveTab('manage')}
                 aria-pressed={activeTab === 'manage'}
-                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                className={`btn-glow btn-glow--cyan inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-sm font-semibold ${
                   activeTab === 'manage'
-                    ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
-                    : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                    ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
+                    : 'text-white hover:text-brand-cyan'
                 }`}
               >
                 <SlidersHorizontal size={15} aria-hidden="true" />
@@ -470,10 +470,10 @@ const PortalAdminPage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveTab('clientView')}
                 aria-pressed={activeTab === 'clientView'}
-                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                className={`btn-glow btn-glow--cyan inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-sm font-semibold ${
                   activeTab === 'clientView'
-                    ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
-                    : 'bg-brand-navy/80 text-white border-brand-cyan/25 hover:border-brand-cyan/60'
+                    ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
+                    : 'text-white hover:text-brand-cyan'
                 }`}
               >
                 <Eye size={15} aria-hidden="true" />
@@ -541,7 +541,7 @@ const PortalAdminPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={savingWeb}
-                      className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                      className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                     >
                       <Save size={15} aria-hidden="true" />
                       <span>
@@ -606,7 +606,7 @@ const PortalAdminPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={addingLink}
-                      className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                      className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                     >
                       <Plus size={15} aria-hidden="true" />
                       <span>
@@ -724,7 +724,7 @@ const PortalAdminPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={addingItem}
-                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-brand-cyan hover:bg-[#6BE2FF] disabled:opacity-60 text-brand-abyss font-semibold text-sm transition-colors"
+                    className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                   >
                     <Plus size={15} aria-hidden="true" />
                     <span>
@@ -850,7 +850,7 @@ const PortalAdminPage: React.FC = () => {
                               <button
                                 type="submit"
                                 disabled={postingCommentItemId === item.id}
-                                className="min-h-[40px] px-4 py-2 rounded-full bg-brand-cobalt hover:bg-brand-azure text-white text-xs font-semibold transition-colors shrink-0"
+                                className="btn-glow min-h-[40px] px-4 py-2 text-white text-xs font-semibold shrink-0"
                               >
                                 {postingCommentItemId === item.id
                                   ? t('portal.admin.postingComment')
