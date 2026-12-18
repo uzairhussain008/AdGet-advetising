@@ -1,56 +1,119 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services, type ServiceSlug } from '@/data/services';
 import { buildWhatsAppMessageUrl } from '@/data/site';
-import ServiceMiniGraphic from '@/components/ServiceMiniGraphic';
+import ServiceBentoScene from '@/components/services/ServiceBentoScene';
 import { useI18n } from '@/i18n/useI18n';
 
 interface BentoCardConfig {
   gridClass: string;
   glowClass: string;
-  horizontalDesktop?: boolean;
-  compactDesktop?: boolean;
+  isLarge: boolean;
+  copyClass: string;
+  sceneClass: string;
+  descClampClass: string;
 }
 
 const bentoConfigBySlug: Record<ServiceSlug, BentoCardConfig> = {
   'social-media': {
     gridClass: 'lg:col-span-2 lg:row-span-2',
     glowClass: 'service-bento-glow--cyan-tr',
+    isLarge: true,
+    copyClass: 'lg:max-w-[78%]',
+    sceneClass:
+      'relative h-[150px] md:h-[175px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[62%]',
+    descClampClass: 'line-clamp-3',
   },
   video: {
     gridClass: 'lg:col-span-1 lg:row-span-2',
     glowClass: 'service-bento-glow--green-bl',
+    isLarge: true,
+    copyClass: '',
+    sceneClass:
+      'relative h-[150px] md:h-[175px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[58%]',
+    descClampClass: 'line-clamp-3',
   },
   branding: {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-tl',
-    compactDesktop: true,
+    isLarge: false,
+    copyClass: 'lg:max-w-[92%]',
+    sceneClass:
+      'relative h-[142px] md:h-[150px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[172px] lg:h-[156px]',
+    descClampClass: 'line-clamp-2',
   },
   'web-design': {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--cyan-br',
-    compactDesktop: true,
+    isLarge: false,
+    copyClass: 'lg:max-w-[92%]',
+    sceneClass:
+      'relative h-[142px] md:h-[150px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[210px] lg:h-[146px]',
+    descClampClass: 'line-clamp-2',
   },
   seo: {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--green-tr',
-    horizontalDesktop: true,
+    isLarge: true,
+    copyClass: 'lg:max-w-[52%]',
+    sceneClass:
+      'relative h-[148px] md:h-[164px] lg:absolute lg:end-0 lg:inset-y-0 lg:w-[50%] lg:h-full',
+    descClampClass: 'line-clamp-3',
   },
   'meta-ads': {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-bl',
-    horizontalDesktop: true,
+    isLarge: true,
+    copyClass: 'lg:max-w-[48%]',
+    sceneClass:
+      'relative h-[148px] md:h-[164px] lg:absolute lg:end-0 lg:inset-y-0 lg:w-[54%] lg:h-full',
+    descClampClass: 'line-clamp-3',
   },
 };
 
-const ServicesSection = () => {
+const ServicesSection: React.FC = () => {
   const { t } = useI18n();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isInView, setIsInView] = useState(true);
+  const [isDocHidden, setIsDocHidden] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === 'undefined') return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          setIsInView(entries.some((entry) => entry.isIntersecting));
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(el);
+    }
+
+    const onVisibility = () => {
+      setIsDocHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  const isPaused = !isInView || isDocHidden;
 
   return (
-    <section id="services" className="section-padding bg-brand-abyss relative">
+    <section
+      ref={sectionRef}
+      id="services"
+      className={`section-padding bg-brand-abyss relative ${isPaused ? 'is-paused' : ''}`}
+    >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-7">
+        <div className="text-center mb-8">
           <p className="text-sm font-medium tracking-wider text-brand-cyan mb-1.5">
             {t('servicesSection.eyebrow')}
           </p>
@@ -63,76 +126,53 @@ const ServicesSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[206px] gap-4 max-w-[1120px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[250px] gap-4 max-w-[1160px] mx-auto">
           {services.map((service) => {
             const title = t(`services.${service.slug}.title`);
+            const summary = t(`services.${service.slug}.summary`);
             const config = bentoConfigBySlug[service.slug];
-            const isTall = service.slug === 'social-media' || service.slug === 'video';
 
             return (
               <article
                 key={service.slug}
-                data-spotlight
-                className={`spotlight-card service-bento-card group flex flex-col ${
-                  config.horizontalDesktop ? 'lg:flex-row lg:items-stretch lg:gap-4' : 'gap-2.5'
-                } ${
-                  config.compactDesktop ? 'p-4 lg:p-3.5' : 'p-4 lg:p-5'
-                } max-h-[272px] md:max-h-none ${config.gridClass}`}
+                className={`service-bento-card group flex flex-col justify-between max-h-[340px] md:max-h-none md:min-h-[300px] lg:min-h-0 ${config.gridClass}`}
               >
                 <div
                   aria-hidden="true"
                   className={`service-bento-glow ${config.glowClass}`}
                 />
 
-                {/* Mini-graphic slot */}
+                {/* Top-left copy & actions */}
                 <div
-                  className={`relative z-10 shrink-0 ${
-                    isTall
-                      ? 'lg:flex-1 lg:min-h-0'
-                      : config.horizontalDesktop
-                        ? 'lg:w-[45%] lg:h-full'
-                        : ''
-                  }`}
+                  className={`relative z-20 flex flex-col items-start text-start ${
+                    config.isLarge ? 'p-5 lg:p-6' : 'p-4 lg:p-[18px]'
+                  } ${config.copyClass}`}
                 >
-                  <ServiceMiniGraphic slug={service.slug} bento />
-                </div>
-
-                {/* Copy & Action Links */}
-                <div className="relative z-10 flex flex-col flex-1 min-w-0 justify-between gap-2">
                   <Link
                     to={service.path}
-                    className="group/link flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg"
+                    className="group/title inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                   >
                     <h3
                       className={`${
-                        config.compactDesktop
-                          ? 'text-[16px] lg:text-[15px]'
-                          : 'text-[16px] lg:text-[17px]'
-                      } leading-[1.25] font-bold text-white group-hover/link:text-brand-cyan transition-colors duration-200 flex items-start justify-between gap-1.5`}
+                        config.isLarge
+                          ? 'text-[20px] lg:text-[22px]'
+                          : 'text-[18px]'
+                      } font-medium leading-[1.22] tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200 line-clamp-2`}
                     >
-                      <span
-                        className={
-                          config.compactDesktop ? 'line-clamp-2 lg:line-clamp-1' : 'line-clamp-2'
-                        }
-                      >
-                        {title}
-                      </span>
-                      <ArrowRight
-                        size={14}
-                        className="mt-0.5 text-brand-cyan opacity-85 transition-transform duration-200 group-hover/link:translate-x-1 rtl:rotate-180 rtl:group-hover/link:-translate-x-1 shrink-0 motion-reduce:transition-none motion-reduce:!transform-none"
-                        aria-hidden="true"
-                      />
+                      {title}
                     </h3>
-
-                    <p className="text-[var(--text-muted)] text-[12.5px] lg:text-[13px] leading-[1.4] line-clamp-1 mt-1">
-                      {t(`services.${service.slug}.summary`)}
-                    </p>
                   </Link>
 
-                  <div className="pt-2 border-t border-brand-cyan/15 flex items-center justify-between gap-2 shrink-0">
+                  <p
+                    className={`mt-1.5 text-[14px] leading-[1.45] text-[var(--text-muted)] ${config.descClampClass}`}
+                  >
+                    {summary}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
                     <Link
                       to={service.path}
-                      className="link-glow-underline gap-1 text-xs font-semibold text-brand-cyan hover:text-white transition-colors whitespace-nowrap"
+                      className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-medium text-white hover:text-brand-cyan whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                     >
                       <span>{t('servicesSection.learnMore')}</span>
                       <ArrowRight
@@ -148,11 +188,16 @@ const ServicesSection = () => {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-glow btn-glow--solid inline-flex items-center justify-center font-semibold text-[11px] px-3 py-1 whitespace-nowrap"
+                      className="btn-glow btn-glow--solid inline-flex items-center justify-center font-semibold text-[11.5px] px-3 py-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BE38B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                     >
                       {t('servicesSection.getQuote')}
                     </a>
                   </div>
+                </div>
+
+                {/* Cropped bottom-right glass scene */}
+                <div className={`${config.sceneClass} z-10 overflow-visible`}>
+                  <ServiceBentoScene slug={service.slug} />
                 </div>
               </article>
             );
