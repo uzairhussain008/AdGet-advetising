@@ -946,5 +946,9 @@
   "numbers.items.clientsServed": "Clients served",
   "numbers.items.projectsDelivered": "Projects delivered",
   "numbers.items.portfolioDesigns": "Designs in our portfolio",
-  "numbers.items.portfolioBrands": "Brands in our portfolio"
+  "numbers.items.portfolioBrands": "Brands in our portfolio",
+  "numbers.items.experience": "Experience",
+  "numbers.items.clients": "Clients satisfied",
+  "numbers.suffixes.experience": " years",
+  "numbers.suffixes.clients": "+"
 }

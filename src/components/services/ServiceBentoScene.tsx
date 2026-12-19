@@ -5,6 +5,7 @@ import { useI18n } from '@/i18n/useI18n';
 interface ServiceBentoSceneProps {
   slug: ServiceSlug;
   hideTags?: boolean;
+  size?: 'full' | 'compact';
 }
 
 const WAVE_HEIGHTS = [7, 13, 18, 10, 21, 15, 23, 12, 19, 14, 9, 16] as const;
@@ -20,8 +21,103 @@ const CursorTag: React.FC<{ label: string; green?: boolean }> = ({ label, green 
   </div>
 );
 
-const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug, hideTags = false }) => {
+const CompactServiceScene: React.FC<{ slug: ServiceSlug }> = ({ slug }) => {
+  switch (slug) {
+    case 'social-media':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <rect x="20" y="18" width="60" height="62" rx="10" transform="rotate(-9 50 49)" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" />
+          <rect x="34" y="13" width="62" height="66" rx="10" transform="rotate(-3 65 46)" fill="rgba(11,46,78,0.68)" stroke="rgba(63,214,255,0.25)" />
+          <rect x="52" y="8" width="68" height="72" rx="11" fill="rgba(7,29,51,0.92)" stroke="rgba(255,255,255,0.18)" />
+          <rect x="60" y="24" width="52" height="36" rx="6" fill="rgba(30,164,224,0.42)" stroke="rgba(63,214,255,0.32)" />
+          <circle cx="65" cy="16" r="4" fill="#3FD6FF" />
+          <rect x="60" y="65" width="18" height="8" rx="4" fill="rgba(43,227,139,0.28)" stroke="#2BE38B" strokeWidth="0.9" />
+          <circle cx="69" cy="69" r="2.2" fill="#2BE38B" />
+        </svg>
+      );
+    case 'video':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <rect x="44" y="4" width="56" height="80" rx="12" fill="rgba(7,29,51,0.92)" stroke="rgba(255,255,255,0.18)" />
+          <rect x="50" y="13" width="44" height="44" rx="7" fill="rgba(10,77,140,0.65)" stroke="rgba(63,214,255,0.28)" />
+          <circle cx="72" cy="33" r="11" fill="rgba(43,227,139,0.16)" stroke="#2BE38B" strokeWidth="1.4" />
+          <polygon points="69,28 78,33 69,38" fill="#2BE38B" />
+          <rect x="50" y="63" width="44" height="3" rx="1.5" fill="rgba(255,255,255,0.16)" />
+          <rect x="50" y="63" width="28" height="3" rx="1.5" fill="#3FD6FF" />
+          <rect x="50" y="70" width="13" height="8" rx="2.5" fill="rgba(63,214,255,0.4)" />
+          <rect x="65" y="70" width="14" height="8" rx="2.5" fill="rgba(43,227,139,0.42)" />
+          <rect x="81" y="70" width="13" height="8" rx="2.5" fill="rgba(30,164,224,0.34)" />
+        </svg>
+      );
+    case 'branding':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <rect x="34" y="2" width="76" height="76" rx="18" fill="none" stroke="rgba(63,214,255,0.14)" />
+          <rect x="44" y="10" width="56" height="56" rx="14" fill="none" stroke="rgba(30,164,224,0.28)" />
+          <rect x="54" y="19" width="36" height="36" rx="10" fill="rgba(14,49,82,0.9)" stroke="rgba(255,255,255,0.22)" />
+          <path d="M72 26L82 46H76.5L72 36.5L67.5 46H62Z" fill="#3FD6FF" />
+          <path d="M72 40L75.6 47.5H68.4Z" fill="#2BE38B" />
+          <circle cx="57" cy="77" r="4.5" fill="#3FD6FF" />
+          <circle cx="67" cy="77" r="4.5" fill="#1EA4E0" />
+          <circle cx="77" cy="77" r="4.5" fill="#0A4D8C" />
+          <circle cx="87" cy="77" r="4.5" fill="#071B2E" stroke="rgba(63,214,255,0.5)" />
+        </svg>
+      );
+    case 'web-design':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="8" width="124" height="72" rx="11" fill="rgba(7,29,51,0.92)" stroke="rgba(255,255,255,0.18)" />
+          <circle cx="22" cy="18" r="2.3" fill="#2BE38B" />
+          <circle cx="30" cy="18" r="2.3" fill="#3FD6FF" />
+          <circle cx="38" cy="18" r="2.3" fill="#1EA4E0" />
+          <rect x="48" y="15.5" width="44" height="5" rx="2.5" fill="rgba(255,255,255,0.14)" />
+          <rect x="18" y="28" width="108" height="22" rx="5" fill="rgba(10,77,140,0.68)" stroke="rgba(63,214,255,0.28)" />
+          <rect x="92" y="35" width="24" height="8" rx="4" fill="rgba(43,227,139,0.82)" />
+          <rect x="18" y="55" width="51" height="17" rx="4" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" />
+          <rect x="75" y="55" width="51" height="17" rx="4" fill="rgba(63,214,255,0.12)" stroke="rgba(63,214,255,0.26)" />
+        </svg>
+      );
+    case 'seo':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <path d="M18 82A54 54 0 0 1 126 82" fill="none" stroke="rgba(63,214,255,0.18)" />
+          <path d="M36 82A36 36 0 0 1 108 82" fill="none" stroke="rgba(63,214,255,0.3)" />
+          <rect x="16" y="10" width="112" height="20" rx="10" fill="rgba(7,29,51,0.92)" stroke="rgba(255,255,255,0.18)" />
+          <circle cx="30" cy="20" r="4.5" fill="none" stroke="#3FD6FF" strokeWidth="1.8" />
+          <path d="M33.5 23.5L36.5 26.5" stroke="#3FD6FF" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="16" y="38" width="112" height="22" rx="7" fill="rgba(43,227,139,0.14)" stroke="rgba(43,227,139,0.45)" />
+          <circle cx="29" cy="49" r="4" fill="#2BE38B" />
+          <rect x="40" y="46" width="52" height="6" rx="3" fill="rgba(255,255,255,0.55)" />
+          <polyline points="102,54 109,49 115,51 122,42" fill="none" stroke="#3FD6FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="122" cy="42" r="2.8" fill="#2BE38B" />
+        </svg>
+      );
+    case 'meta-ads':
+      return (
+        <svg viewBox="0 0 144 88" className="w-full h-full" aria-hidden="true">
+          <rect x="26" y="16" width="92" height="66" rx="11" fill="rgba(7,29,51,0.92)" stroke="rgba(255,255,255,0.18)" />
+          <rect x="34" y="25" width="76" height="32" rx="6" fill="rgba(10,77,140,0.72)" stroke="rgba(63,214,255,0.28)" />
+          <circle cx="96" cy="36" r="5" fill="rgba(43,227,139,0.65)" />
+          <rect x="34" y="64" width="42" height="6" rx="3" fill="rgba(255,255,255,0.45)" />
+          <rect x="86" y="62" width="24" height="10" rx="5" fill="rgba(43,227,139,0.85)" />
+          <rect x="8" y="8" width="26" height="16" rx="8" fill="rgba(7,38,36,0.92)" stroke="rgba(43,227,139,0.55)" />
+          <path d="M21 12V20M17.5 16.5L21 20L24.5 16.5" fill="none" stroke="#2BE38B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="110" y="8" width="26" height="16" rx="8" fill="rgba(7,33,54,0.92)" stroke="rgba(63,214,255,0.55)" />
+          <path d="M123 20V12M119.5 15.5L123 12L126.5 15.5" fill="none" stroke="#3FD6FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+};
+
+const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({
+  slug,
+  hideTags = false,
+  size = 'full',
+}) => {
   const { t } = useI18n();
+  if (size === 'compact') {
+    return <CompactServiceScene slug={slug} />;
+  }
   const aria = t(`servicesSection.scenes.${slug}.aria`);
   const wrap = 'service-scene relative w-full h-full select-none pointer-events-none';
 

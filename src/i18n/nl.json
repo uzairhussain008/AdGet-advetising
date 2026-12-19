@@ -947,5 +947,9 @@
   "numbers.items.clientsServed": "Klanten geholpen",
   "numbers.items.projectsDelivered": "Projecten opgeleverd",
   "numbers.items.portfolioDesigns": "Ontwerpen in ons portfolio",
-  "numbers.items.portfolioBrands": "Merken in ons portfolio"
+  "numbers.items.portfolioBrands": "Merken in ons portfolio",
+  "numbers.items.experience": "Ervaring",
+  "numbers.items.clients": "Tevreden klanten",
+  "numbers.suffixes.experience": " jaar",
+  "numbers.suffixes.clients": "+"
 }

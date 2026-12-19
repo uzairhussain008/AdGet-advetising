@@ -948,5 +948,9 @@
   "numbers.items.clientsServed": "العملاء الذين خدمناهم",
   "numbers.items.projectsDelivered": "المشاريع المنجزة",
   "numbers.items.portfolioDesigns": "التصاميم في معرض أعمالنا",
-  "numbers.items.portfolioBrands": "العلامات في معرض أعمالنا"
+  "numbers.items.portfolioBrands": "العلامات في معرض أعمالنا",
+  "numbers.items.experience": "خبرة",
+  "numbers.items.clients": "عملاء راضون",
+  "numbers.suffixes.experience": " سنوات",
+  "numbers.suffixes.clients": "+"
 }

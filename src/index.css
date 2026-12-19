@@ -1365,10 +1365,35 @@
   }
 
   .hero-float-card {
+    position: relative;
+    overflow: hidden;
     backdrop-filter: blur(14px);
-    background-color: rgba(6, 31, 53, 0.78);
-    border: 1px solid rgba(63, 214, 255, 0.22);
-    box-shadow: 0 14px 32px -12px rgba(2, 9, 17, 0.85), 0 0 24px -10px rgba(63, 214, 255, 0.25);
+    -webkit-backdrop-filter: blur(14px);
+    background:
+      radial-gradient(120px circle at 100% 0%, rgba(63, 214, 255, 0.14), transparent 72%),
+      radial-gradient(100px circle at 0% 100%, rgba(43, 227, 139, 0.08), transparent 72%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+      var(--surface-1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 34px -14px rgba(2, 9, 17, 0.9);
+  }
+
+  .hero-float-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 30%,
+      rgba(63, 214, 255, 0.42) 50%,
+      rgba(255, 255, 255, 0.22) 70%,
+      transparent 100%
+    );
+    pointer-events: none;
   }
 
   .section-padding {

@@ -947,5 +947,9 @@
   "numbers.items.clientsServed": "Betreute Kunden",
   "numbers.items.projectsDelivered": "Abgeschlossene Projekte",
   "numbers.items.portfolioDesigns": "Designs in unserem Portfolio",
-  "numbers.items.portfolioBrands": "Marken in unserem Portfolio"
+  "numbers.items.portfolioBrands": "Marken in unserem Portfolio",
+  "numbers.items.experience": "Erfahrung",
+  "numbers.items.clients": "Zufriedene Kunden",
+  "numbers.suffixes.experience": " Jahre",
+  "numbers.suffixes.clients": "+"
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { buildWhatsAppMessageUrl } from '@/data/site';
 import type { ServiceSlug } from '@/data/services';
-import ServiceMiniGraphic from '@/components/ServiceMiniGraphic';
+import ServiceBentoScene from '@/components/services/ServiceBentoScene';
 import { useI18n } from '@/i18n/useI18n';
 
 interface HeroCardSpec {
@@ -197,7 +197,7 @@ const HeroSection = () => {
         aria-hidden="true"
       >
         <div
-          className="hero-float-card rounded-2xl p-2.5 w-36 xl:w-[152px] animate-hero-float-var"
+          className="hero-float-card rounded-[20px] p-2.5 w-[168px] h-[136px] flex flex-col justify-between animate-hero-float-var"
           style={
             {
               '--hero-rotate': rotated,
@@ -207,10 +207,12 @@ const HeroSection = () => {
             } as React.CSSProperties
           }
         >
-          <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
+          <p className="relative z-10 text-[12px] leading-tight font-medium text-white truncate">
             {t(`hero.cards.${card.slug}`)}
           </p>
-          <ServiceMiniGraphic slug={card.slug} compact />
+          <div className="relative z-10 flex-1 min-h-0 mt-1.5">
+            <ServiceBentoScene slug={card.slug} size="compact" />
+          </div>
         </div>
       </div>
     );
@@ -219,12 +221,14 @@ const HeroSection = () => {
   const renderStripCard = (card: HeroCardSpec, keyPrefix: string) => (
     <div
       key={`${keyPrefix}-${card.slug}`}
-      className="hero-float-card rounded-2xl p-2.5 w-36 shrink-0 mx-2"
+      className="hero-float-card rounded-[20px] p-2.5 w-[168px] h-[136px] flex flex-col justify-between shrink-0 mx-2"
     >
-      <p className="text-[11px] font-semibold text-white mb-1.5 truncate">
+      <p className="relative z-10 text-[12px] leading-tight font-medium text-white truncate">
         {t(`hero.cards.${card.slug}`)}
       </p>
-      <ServiceMiniGraphic slug={card.slug} compact />
+      <div className="relative z-10 flex-1 min-h-0 mt-1.5">
+        <ServiceBentoScene slug={card.slug} size="compact" />
+      </div>
     </div>
   );
 
@@ -300,7 +304,7 @@ const HeroSection = () => {
         {heroCards.map(renderFloatingCard)}
 
         {/* Centered Copy & CTAs (constrained so it never overlaps perimeter floating cards) */}
-        <div className="relative z-20 text-center max-w-[470px] xl:max-w-[560px] mx-auto space-y-5 py-4">
+        <div className="relative z-20 text-center max-w-[436px] xl:max-w-[560px] mx-auto space-y-5 py-4">
           <h1 className="text-[clamp(2.2rem,4.3vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
             {renderHeroHeadline(t('hero.h1'), heroVisible)}
           </h1>
