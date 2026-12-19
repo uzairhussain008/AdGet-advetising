@@ -25,7 +25,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="glass-card p-8 md:p-10 rounded-2xl border border-brand-cyan/20">
+          <div className="glass-card p-8 md:p-10 rounded-[26px]">
             {lang !== 'en' && (
               <div className="mb-6 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 px-4 py-3 text-sm text-brand-cyan">
                 {t('legal.englishOnlyNote')}
@@ -40,7 +40,7 @@ const PrivacyPolicyPage: React.FC = () => {
                 AdGet Advertising — Privacy Notice
               </p>
 
-              <div className="space-y-8 text-gray-200 leading-relaxed">
+              <div className="space-y-8 text-white/90 leading-relaxed">
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">1. Who We Are</h2>
                   <p>
@@ -74,13 +74,13 @@ const PrivacyPolicyPage: React.FC = () => {
                   <p className="mb-3">
                     For visitors accessing our website from the United States:
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-200">
+                  <ul className="list-disc pl-6 space-y-2 text-white/90">
                     <li>
                       <strong>Data Collected via Contact Form:</strong> When you fill out our contact form, we collect only the details you voluntarily enter: your name, email address, subject, and message description.
                     </li>
                     <li>
                       <strong>How to Request Deletion or Access:</strong> You may request that we confirm, update, or delete any personal inquiry information you submitted through the contact form by emailing{' '}
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-cyan hover:underline">
                         {CONTACT_EMAIL}
                       </a>{' '}
                       with the subject line &ldquo;Data Deletion Request&rdquo;.
@@ -95,7 +95,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   <h2 className="text-xl font-bold text-white mb-2">6. Contact Us</h2>
                   <p>
                     For any privacy questions or requests, please contact{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-cyan hover:underline">
                       {CONTACT_EMAIL}
                     </a>{' '}
                     or reach us on WhatsApp at {WHATSAPP_DISPLAY}.
@@ -104,11 +104,11 @@ const PrivacyPolicyPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 text-sm">
-              <Link to="/terms/" className="text-blue-400 hover:underline">
+            <div className="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap gap-4 text-sm">
+              <Link to="/terms/" className="text-brand-cyan hover:underline">
                 {t('legal.readTerms')}
               </Link>
-              <Link to="/" className="text-gray-300 hover:text-white">
+              <Link to="/" className="text-[var(--text-muted)] hover:text-white transition-colors">
                 {t('legal.returnBrand', { brand: BRAND_NAME })}
               </Link>
             </div>

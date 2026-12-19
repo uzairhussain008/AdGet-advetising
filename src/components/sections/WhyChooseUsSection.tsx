@@ -28,12 +28,12 @@ const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
   const Icon = feature.icon;
   
   return (
-    <div className="glass-card p-6 rounded-lg hover-scale">
-      <div className="mb-4 w-12 h-12 rounded-full bg-electric/10 flex items-center justify-center text-electric">
+    <div className="glass-card p-6 rounded-[24px] hover-scale">
+      <div className="mb-4 w-12 h-12 rounded-full bg-brand-cyan/10 border border-white/[0.08] flex items-center justify-center text-brand-cyan">
         <Icon size={24} />
       </div>
-      <h3 className="text-xl font-bold mb-3 text-white">{feature.title}</h3>
-      <p className="text-gray-400">{feature.description}</p>
+      <h3 className="text-[20px] font-bold mb-3 text-white">{feature.title}</h3>
+      <p className="text-[var(--text-muted)]">{feature.description}</p>
     </div>
   );
 };
@@ -43,8 +43,8 @@ const WhyChooseUsSection = () => {
     <section id="why-choose-us" className="section-padding bg-dark-lighter">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why <span className="text-gradient">Choose Us</span></h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <h2 className="font-bold mb-4">Why <span className="text-gradient">Choose Us</span></h2>
+          <p className="text-[var(--text-muted)] max-w-2xl mx-auto">
             We combine creativity, efficiency, and strategy to deliver results that elevate your brand.
           </p>
         </div>

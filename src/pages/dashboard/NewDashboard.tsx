@@ -308,7 +308,7 @@ const NewDashboard: React.FC = () => {
       <PortalShell>
         <div className="space-y-6">
           {/* Compact greeting card */}
-          <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="glass-card rounded-[22px] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-medium tracking-wider text-brand-cyan">
                 {t('portal.dashboard.thisMonth')}
@@ -316,19 +316,19 @@ const NewDashboard: React.FC = () => {
               <h1 className="text-xl sm:text-2xl font-extrabold text-white">
                 {t('portal.dashboard.hi', { name: demoPortalProfile.greetingName })}
               </h1>
-              <p className="text-xs text-brand-mist mt-0.5">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 {t('portal.dashboard.demoDisclaimer')}
               </p>
             </div>
 
-            <span className="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-abyss border border-brand-cyan/35 text-xs sm:text-sm font-medium text-brand-cyan whitespace-nowrap">
+            <span className="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.12] text-xs sm:text-sm font-medium text-brand-cyan whitespace-nowrap">
               {t('portal.dashboard.demoPlan')}
             </span>
           </div>
 
           <section aria-label={t('portal.dashboard.progressAria')}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+              <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
                     {t('portal.dashboard.postsTitle')}
@@ -341,7 +341,7 @@ const NewDashboard: React.FC = () => {
                   </span>
                 </div>
                 <div
-                  className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                  className="w-full h-2 rounded-full bg-brand-abyss border border-white/[0.08] overflow-hidden"
                   role="progressbar"
                   aria-valuenow={demoMonthlyProgress.posts.completed}
                   aria-valuemin={0}
@@ -353,12 +353,12 @@ const NewDashboard: React.FC = () => {
                     style={{ width: `${demoMonthlyProgress.posts.percentage}%` }}
                   />
                 </div>
-                <p className="text-xs text-brand-mist">
+                <p className="text-xs text-[var(--text-muted)]">
                   {t('portal.dashboard.postsDemoCaption')}
                 </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+              <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
                     {t('portal.dashboard.reelsTitle')}
@@ -371,7 +371,7 @@ const NewDashboard: React.FC = () => {
                   </span>
                 </div>
                 <div
-                  className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                  className="w-full h-2 rounded-full bg-brand-abyss border border-white/[0.08] overflow-hidden"
                   role="progressbar"
                   aria-valuenow={demoMonthlyProgress.reels.completed}
                   aria-valuemin={0}
@@ -383,12 +383,12 @@ const NewDashboard: React.FC = () => {
                     style={{ width: `${demoMonthlyProgress.reels.percentage}%` }}
                   />
                 </div>
-                <p className="text-xs text-brand-mist">
+                <p className="text-xs text-[var(--text-muted)]">
                   {t('portal.dashboard.reelsDemoCaption')}
                 </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+              <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <h2 className="text-sm font-bold text-white">
                     {t('portal.dashboard.websiteTitle')}
@@ -411,7 +411,7 @@ const NewDashboard: React.FC = () => {
                         <div
                           className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
                             isCurrent
-                              ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
+                              ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
                               : isCompleted
                               ? 'bg-brand-cobalt/50 text-white border-brand-cyan/30'
                               : 'bg-brand-abyss/70 text-brand-mist border-white/10'
@@ -433,14 +433,14 @@ const NewDashboard: React.FC = () => {
 
           <section
             aria-labelledby="needs-approval-heading"
-            className="gradient-border-card rounded-2xl p-5 sm:p-6 shadow-[0_0_28px_rgba(63,214,255,0.12)]"
+            className="glass-card rounded-[24px] p-5 sm:p-6"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-brand-cyan/15">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.08]">
               <div className="min-w-0">
                 <h2 id="needs-approval-heading" className="text-lg sm:text-xl font-bold text-white">
                   {t('portal.dashboard.demoOkHeading')}
                 </h2>
-                <p className="text-xs sm:text-sm text-brand-mist mt-0.5">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
                   {t('portal.dashboard.demoOkSubtitle')}
                 </p>
               </div>
@@ -459,7 +459,7 @@ const NewDashboard: React.FC = () => {
                 return (
                   <article
                     key={item.id}
-                    className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/20 p-4 space-y-3"
+                    className="rounded-[18px] bg-white/[0.03] border border-white/[0.08] p-4 space-y-3"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                       <div className="space-y-1 min-w-0">
@@ -496,7 +496,7 @@ const NewDashboard: React.FC = () => {
                     </div>
 
                     {decision && decision.status !== 'pending' ? (
-                      <div className="rounded-xl bg-brand-navy/80 border border-brand-cyan/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="rounded-[16px] bg-white/[0.03] border border-white/[0.08] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-start gap-2.5 text-sm min-w-0">
                           <CheckCircle2
                             size={18}
@@ -574,7 +574,7 @@ const NewDashboard: React.FC = () => {
                               }
                               placeholder={t('portal.dashboard.noteDemoPlaceholder')}
                               required
-                              className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                              className="glass-input w-full min-h-[88px] px-3.5 py-2.5 text-sm"
                             />
                             <div className="flex flex-wrap items-center gap-2.5">
                               <Button type="submit" variant="glow" glow="green">
@@ -616,7 +616,7 @@ const NewDashboard: React.FC = () => {
     <PortalShell>
       <div className="space-y-6">
         {/* Compact greeting card with plan chip */}
-        <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="glass-card rounded-[22px] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-medium tracking-wider text-brand-cyan">
               {t('portal.dashboard.thisMonth')}
@@ -627,7 +627,7 @@ const NewDashboard: React.FC = () => {
           </div>
 
           {profile?.plan && (
-            <span className="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-abyss border border-brand-cyan/35 text-xs sm:text-sm font-medium text-brand-cyan whitespace-nowrap">
+            <span className="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.12] text-xs sm:text-sm font-medium text-brand-cyan whitespace-nowrap">
               {profile.plan}
             </span>
           )}
@@ -636,11 +636,11 @@ const NewDashboard: React.FC = () => {
         {dataLoading ? (
           <div className="space-y-5 animate-pulse" aria-busy="true" aria-label={t('portal.shell.loadingAria')}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="h-[120px] rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
-              <div className="h-[120px] rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
-              <div className="h-[120px] rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
+              <div className="h-[120px] rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
+              <div className="h-[120px] rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
+              <div className="h-[120px] rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
             </div>
-            <div className="h-48 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
+            <div className="h-48 rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
           </div>
         ) : (
           <>
@@ -650,7 +650,7 @@ const NewDashboard: React.FC = () => {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Posts card */}
-                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                     <div className="flex items-baseline justify-between gap-2 min-w-0">
                       <h2 className="text-sm font-bold text-white">
                         {t('portal.dashboard.postsTitle')}
@@ -663,7 +663,7 @@ const NewDashboard: React.FC = () => {
                       </span>
                     </div>
                     <div
-                      className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                      className="w-full h-2 rounded-full bg-brand-abyss border border-white/[0.08] overflow-hidden"
                       role="progressbar"
                       aria-valuenow={liveMetrics.posts.done}
                       aria-valuemin={0}
@@ -675,13 +675,13 @@ const NewDashboard: React.FC = () => {
                         style={{ width: `${liveMetrics.posts.percentage}%` }}
                       />
                     </div>
-                    <p className="text-xs text-brand-mist">
+                    <p className="text-xs text-[var(--text-muted)]">
                       {t('portal.dashboard.postsLiveCaption')}
                     </p>
                   </div>
 
                   {/* Reels card */}
-                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                     <div className="flex items-baseline justify-between gap-2 min-w-0">
                       <h2 className="text-sm font-bold text-white">
                         {t('portal.dashboard.reelsTitle')}
@@ -694,7 +694,7 @@ const NewDashboard: React.FC = () => {
                       </span>
                     </div>
                     <div
-                      className="w-full h-2 rounded-full bg-brand-abyss border border-brand-cyan/20 overflow-hidden"
+                      className="w-full h-2 rounded-full bg-brand-abyss border border-white/[0.08] overflow-hidden"
                       role="progressbar"
                       aria-valuenow={liveMetrics.reels.done}
                       aria-valuemin={0}
@@ -706,13 +706,13 @@ const NewDashboard: React.FC = () => {
                         style={{ width: `${liveMetrics.reels.percentage}%` }}
                       />
                     </div>
-                    <p className="text-xs text-brand-mist">
+                    <p className="text-xs text-[var(--text-muted)]">
                       {t('portal.dashboard.reelsLiveCaption')}
                     </p>
                   </div>
 
                   {/* Website stage card */}
-                  <div className="glass-card rounded-2xl p-4 border border-brand-cyan/20 min-h-[120px] flex flex-col justify-between gap-2">
+                  <div className="glass-card rounded-[22px] p-4 min-h-[120px] flex flex-col justify-between gap-2">
                     <div className="flex items-baseline justify-between gap-2 min-w-0">
                       <h2 className="text-sm font-bold text-white">
                         {t('portal.dashboard.websiteTitle')}
@@ -744,7 +744,7 @@ const NewDashboard: React.FC = () => {
                                 <div
                                   className={`py-1 px-1 rounded-md text-[10px] sm:text-[11px] font-semibold border transition-colors truncate ${
                                     isCurrent
-                                      ? 'bg-brand-cyan text-brand-abyss border-brand-cyan shadow-[0_0_12px_rgba(63,214,255,0.35)]'
+                                      ? 'bg-brand-cyan text-brand-abyss border-brand-cyan'
                                       : isCompleted
                                       ? 'bg-brand-cobalt/50 text-white border-brand-cyan/30'
                                       : 'bg-brand-abyss/70 text-brand-mist border-white/10'
@@ -774,9 +774,9 @@ const NewDashboard: React.FC = () => {
             {/* Needs your OK */}
             <section
               aria-labelledby="needs-approval-heading"
-              className="gradient-border-card rounded-2xl p-5 sm:p-6 shadow-[0_0_28px_rgba(63,214,255,0.12)]"
+              className="glass-card rounded-[24px] p-5 sm:p-6"
             >
-              <div className="mb-4 pb-3 border-b border-brand-cyan/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="mb-4 pb-3 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="min-w-0">
                   <h2
                     id="needs-approval-heading"
@@ -784,7 +784,7 @@ const NewDashboard: React.FC = () => {
                   >
                     {t('portal.dashboard.liveOkHeading')}
                   </h2>
-                  <p className="text-xs sm:text-sm text-brand-mist mt-0.5">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
                     {t('portal.dashboard.liveOkSubtitle')}
                   </p>
                 </div>
@@ -799,7 +799,7 @@ const NewDashboard: React.FC = () => {
                 items.length === 0 ? (
                   <NeedsOkGuide />
                 ) : (
-                  <div className="rounded-xl bg-brand-abyss/60 border border-brand-cyan/15 p-5 text-center">
+                  <div className="rounded-[18px] bg-white/[0.03] border border-white/[0.08] p-5 text-center">
                     <p className="text-sm sm:text-base font-medium text-white">
                       {t('portal.dashboard.nothingWaiting')}
                     </p>
@@ -820,7 +820,7 @@ const NewDashboard: React.FC = () => {
                     return (
                       <article
                         key={item.id}
-                        className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/20 p-4 space-y-3"
+                        className="rounded-[18px] bg-white/[0.03] border border-white/[0.08] p-4 space-y-3"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                           <div className="space-y-1 min-w-0">
@@ -936,7 +936,7 @@ const NewDashboard: React.FC = () => {
                                   }
                                   placeholder={t('portal.dashboard.noteLivePlaceholder')}
                                   required
-                                  className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                                  className="glass-input w-full min-h-[88px] px-3.5 py-2.5 text-sm"
                                 />
                                 <div className="flex flex-wrap items-center gap-2.5">
                                   <Button

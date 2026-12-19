@@ -201,9 +201,9 @@ const ServiceDetailPage: React.FC = () => {
         </section>
 
         {/* What's Included: 2-column grid of glass cards */}
-        <section className="py-14 md:py-16 bg-brand-navy/40 border-y border-white/[0.06]">
+        <section className="section-padding bg-brand-navy/40 border-y border-white/[0.08]">
           <div className="container mx-auto px-4 max-w-[1160px]">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-7">
+            <h2 className="font-bold text-white mb-7">
               {t('servicePage.whatsIncluded')}
             </h2>
 
@@ -249,9 +249,9 @@ const ServiceDetailPage: React.FC = () => {
         </section>
 
         {/* Who It's For */}
-        <section className="py-14 md:py-16 bg-brand-abyss">
+        <section className="section-padding bg-brand-abyss">
           <div className="container mx-auto px-4 max-w-[1160px]">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-7">
+            <h2 className="font-bold text-white mb-7">
               {t('servicePage.whoItsFor')}
             </h2>
             <ul
@@ -279,7 +279,7 @@ const ServiceDetailPage: React.FC = () => {
         {/* How It Works: 3 steps joined by the travelling gradient line (matching portal steps) */}
         <section
           ref={stepsRef}
-          className={`py-14 md:py-16 bg-brand-navy/35 border-y border-white/[0.06] ${
+          className={`section-padding bg-brand-navy/35 border-y border-white/[0.08] ${
             isPaused ? 'is-paused' : ''
           }`}
         >
@@ -288,7 +288,7 @@ const ServiceDetailPage: React.FC = () => {
               <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
                 {t('servicePage.processEyebrow')}
               </p>
-              <h2 className="text-2xl md:text-3xl font-bold text-white">
+              <h2 className="font-bold text-white">
                 {t('servicePage.howItWorksStart')}{' '}
                 <span className="text-gradient">{t('servicePage.howItWorksAccent')}</span>
               </h2>
@@ -391,9 +391,9 @@ const ServiceDetailPage: React.FC = () => {
         </section>
 
         {/* Related services: 3 small bento cards with scenes at 0.6x */}
-        <section className="py-14 md:py-16 bg-brand-abyss">
+        <section className="section-padding bg-brand-abyss">
           <div className="container mx-auto px-4 max-w-[1160px]">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="font-bold text-white mb-8 text-center">
               {t('servicePage.relatedTitleStart')}{' '}
               <span className="text-gradient">{t('servicePage.relatedTitleAccent')}</span>
             </h2>
@@ -483,9 +483,9 @@ const ServiceDetailPage: React.FC = () => {
         </section>
 
         {/* Internal links to the other 5 services */}
-        <section className="py-14 bg-brand-navy/35 border-t border-white/[0.06]">
+        <section className="section-padding bg-brand-navy/35 border-t border-white/[0.08]">
           <div className="container mx-auto px-4 max-w-[1160px]">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="font-bold text-white mb-8 text-center">
               {t('servicePage.otherTitleStart')}{' '}
               <span className="text-gradient">{t('servicePage.otherTitleAccent')}</span>
             </h2>

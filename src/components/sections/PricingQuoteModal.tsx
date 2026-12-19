@@ -54,9 +54,9 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-brand-navy border border-brand-cyan/30 text-white max-w-lg rounded-2xl">
+      <DialogContent className="glass-card text-white max-w-lg rounded-[26px]">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-white">
+          <DialogTitle className="text-[20px] font-bold text-white">
             {t('pricing.modal.title')}
           </DialogTitle>
           <DialogDescription className="text-sm text-[var(--text-muted)]">
@@ -85,7 +85,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 value={clientName}
                 onChange={(e) => onClientNameChange(e.target.value)}
                 placeholder={t('pricing.modal.namePlaceholder')}
-                className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
+                className="glass-input w-full min-h-[42px] px-3.5 py-2 text-sm"
               />
             </div>
             <div>
@@ -102,7 +102,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 value={clientBrand}
                 onChange={(e) => onClientBrandChange(e.target.value)}
                 placeholder={t('pricing.modal.brandPlaceholder')}
-                className="w-full min-h-[42px] rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 px-3.5 py-2 text-sm text-white placeholder:text-brand-mist/55 focus:border-brand-cyan focus:outline-none"
+                className="glass-input w-full min-h-[42px] px-3.5 py-2 text-sm"
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
           </div>
 
           {hasContinued && (
-            <div className="rounded-xl bg-brand-abyss/80 border border-brand-cyan/25 p-4 space-y-2.5">
+            <div className="rounded-[18px] bg-white/[0.03] border border-white/[0.08] p-4 space-y-2.5">
               <h4 className="text-sm font-bold text-brand-cyan">{t('pricing.modal.nextTitle')}</h4>
               <ol className="space-y-2 text-xs sm:text-sm text-white/90">
                 <li>

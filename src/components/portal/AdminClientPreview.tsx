@@ -495,16 +495,16 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
             {liveWeeks.map((week) => (
               <div
                 key={week.id}
-                className="glass-card rounded-2xl border border-brand-cyan/20 overflow-hidden"
+                className="glass-card rounded-[22px] overflow-hidden"
               >
-                <div className="px-5 py-3.5 bg-brand-navy/90 border-b border-brand-cyan/15">
+                <div className="px-5 py-3.5 bg-white/[0.025] border-b border-white/[0.08]">
                   <h4 className="text-base font-bold text-white">{week.weekLabel}</h4>
                 </div>
-                <div className="divide-y divide-brand-cyan/10">
+                <div className="divide-y divide-white/[0.06]">
                   {week.items.map((item) => {
                     const meta = portalStatusBadgeMeta[item.status] ?? {
                       label: item.status,
-                      style: 'bg-slate-500/15 text-slate-300 border-slate-400/35',
+                      style: 'bg-white/[0.06] text-[var(--text-muted)] border-white/[0.14]',
                     };
                     const statusKey = getStatusTranslationKey(item.status);
                     return (

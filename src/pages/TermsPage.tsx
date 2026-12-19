@@ -25,7 +25,7 @@ const TermsPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="glass-card p-8 md:p-10 rounded-2xl border border-brand-cyan/20">
+          <div className="glass-card p-8 md:p-10 rounded-[26px]">
             {lang !== 'en' && (
               <div className="mb-6 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 px-4 py-3 text-sm text-brand-cyan">
                 {t('legal.englishOnlyNote')}
@@ -40,7 +40,7 @@ const TermsPage: React.FC = () => {
                 AdGet Advertising — Service Terms
               </p>
 
-              <div className="space-y-8 text-gray-200 leading-relaxed">
+              <div className="space-y-8 text-white/90 leading-relaxed">
                 <section>
                   <h2 className="text-xl font-bold text-white mb-2">1. Scope of Services</h2>
                   <p>
@@ -73,7 +73,7 @@ const TermsPage: React.FC = () => {
                   <h2 className="text-xl font-bold text-white mb-2">5. Contact</h2>
                   <p>
                     For questions regarding these terms, contact{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:underline">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-cyan hover:underline">
                       {CONTACT_EMAIL}
                     </a>{' '}
                     or WhatsApp {WHATSAPP_DISPLAY}.
@@ -82,11 +82,11 @@ const TermsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 text-sm">
-              <Link to="/privacy/" className="text-blue-400 hover:underline">
+            <div className="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap gap-4 text-sm">
+              <Link to="/privacy/" className="text-brand-cyan hover:underline">
                 {t('legal.readPrivacy')}
               </Link>
-              <Link to="/" className="text-gray-300 hover:text-white">
+              <Link to="/" className="text-[var(--text-muted)] hover:text-white transition-colors">
                 {t('legal.returnBrand', { brand: BRAND_NAME })}
               </Link>
             </div>

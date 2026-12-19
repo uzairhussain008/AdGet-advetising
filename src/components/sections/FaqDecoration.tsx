@@ -16,8 +16,8 @@ interface FaqFloatSpec {
 const faqFloats: FaqFloatSpec[] = [
   {
     id: 'faq-float-question',
-    sizePx: 72,
-    positionStyle: { top: '18%', left: '6%' },
+    sizePx: 64,
+    positionStyle: { top: '16%', left: '1.5%' },
     rotate: '-5deg',
     amplitude: '8px',
     duration: '7.4s',
@@ -25,8 +25,8 @@ const faqFloats: FaqFloatSpec[] = [
     parallaxFactor: 0.75,
     renderIcon: () => (
       <svg
-        width="34"
-        height="34"
+        width="30"
+        height="30"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -43,67 +43,67 @@ const faqFloats: FaqFloatSpec[] = [
   },
   {
     id: 'faq-float-revisions',
-    sizePx: 56,
-    positionStyle: { top: '46%', left: 'min(12%, calc(50% - 448px))' },
+    sizePx: 50,
+    positionStyle: { top: '48%', left: '2.2%' },
     rotate: '4deg',
     amplitude: '10px',
     duration: '8.6s',
     delay: '-2.3s',
     parallaxFactor: 1.0,
     renderIcon: () => (
-      <RefreshCw size={24} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
+      <RefreshCw size={21} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
     ),
   },
   {
     id: 'faq-float-policy',
-    sizePx: 56,
-    positionStyle: { top: '74%', left: '4%' },
+    sizePx: 50,
+    positionStyle: { top: '76%', left: '1.2%' },
     rotate: '-3deg',
     amplitude: '7px',
     duration: '6.4s',
     delay: '-4.1s',
     parallaxFactor: 0.6,
     renderIcon: () => (
-      <Shield size={24} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
+      <Shield size={21} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
     ),
   },
   {
     id: 'faq-float-turnaround',
-    sizePx: 56,
-    positionStyle: { top: '10%', right: '5%' },
+    sizePx: 50,
+    positionStyle: { top: '12%', right: '1.8%' },
     rotate: '5deg',
     amplitude: '9px',
     duration: '6.8s',
     delay: '-1.4s',
     parallaxFactor: -0.7,
     renderIcon: () => (
-      <Clock size={24} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
+      <Clock size={21} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
     ),
   },
   {
     id: 'faq-float-payment',
-    sizePx: 56,
-    positionStyle: { top: '40%', right: 'min(11%, calc(50% - 448px))' },
+    sizePx: 50,
+    positionStyle: { top: '44%', right: '2.4%' },
     rotate: '-4deg',
     amplitude: '6px',
     duration: '8.9s',
     delay: '-3.2s',
     parallaxFactor: -1.0,
     renderIcon: () => (
-      <CreditCard size={24} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
+      <CreditCard size={21} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
     ),
   },
   {
     id: 'faq-float-support',
-    sizePx: 56,
-    positionStyle: { top: '68%', right: '3%' },
+    sizePx: 50,
+    positionStyle: { top: '74%', right: '1.4%' },
     rotate: '3deg',
     amplitude: '8px',
     duration: '6.1s',
     delay: '-0.8s',
     parallaxFactor: -0.65,
     renderIcon: () => (
-      <MessageCircle size={24} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
+      <MessageCircle size={21} strokeWidth={2} className="text-[#2BE38B]" aria-hidden="true" />
     ),
   },
 ];

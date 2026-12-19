@@ -243,7 +243,7 @@ const TestimonialsSection: React.FC = () => {
               return (
                 <div
                   key={logo.id}
-                  className="h-10 px-4 rounded-lg border border-dashed border-brand-cyan/20 bg-brand-abyss/50 flex items-center justify-center shrink-0"
+                  className="h-10 px-4 rounded-[14px] border border-white/[0.08] bg-white/[0.025] flex items-center justify-center shrink-0"
                 >
                   {logoUrl ? (
                     <img

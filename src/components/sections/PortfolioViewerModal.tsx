@@ -495,7 +495,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="portfolio-modal-title"
-        className="portfolio-zoom-dialog relative w-full h-dvh sm:h-auto max-w-none sm:max-w-4xl max-h-none sm:max-h-[92vh] overflow-y-auto rounded-none sm:rounded-2xl bg-brand-navy border-0 sm:border sm:border-brand-cyan/30 shadow-[0_24px_60px_rgba(2,9,17,0.9)] p-4 pt-5 sm:p-6"
+        className="portfolio-zoom-dialog glass-card relative w-full h-dvh sm:h-auto max-w-none sm:max-w-4xl max-h-none sm:max-h-[92vh] overflow-y-auto rounded-none sm:rounded-[26px] border-0 sm:border p-4 pt-5 sm:p-6"
       >
         <Button
           variant="glow"
@@ -524,17 +524,17 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
                 <div
                   role="tablist"
                   aria-label={t('portfolio.modal.viewModeAria')}
-                  className="inline-flex items-center rounded-lg bg-brand-abyss border border-brand-cyan/25 p-0.5"
+                  className="inline-flex items-center rounded-full bg-brand-abyss/80 border border-white/[0.1] p-0.5"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={viewMode === 'carousel'}
                     onClick={() => setViewMode('carousel')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors motion-reduce:transition-none ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors motion-reduce:transition-none ${
                       viewMode === 'carousel'
                         ? 'bg-brand-cyan text-brand-abyss font-semibold'
-                        : 'text-brand-mist hover:text-white'
+                        : 'text-[var(--text-muted)] hover:text-white'
                     }`}
                   >
                     <GalleryHorizontalEnd size={13} aria-hidden="true" />
@@ -545,10 +545,10 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
                     role="tab"
                     aria-selected={viewMode === 'grid'}
                     onClick={() => setViewMode('grid')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors motion-reduce:transition-none ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors motion-reduce:transition-none ${
                       viewMode === 'grid'
                         ? 'bg-brand-cyan text-brand-abyss font-semibold'
-                        : 'text-brand-mist hover:text-white'
+                        : 'text-[var(--text-muted)] hover:text-white'
                     }`}
                   >
                     <LayoutGrid size={13} aria-hidden="true" />
@@ -559,7 +559,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
             </div>
 
             {viewMode === 'grid' && canShowGrid ? (
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2 max-h-[60dvh] sm:max-h-[66vh] overflow-y-auto rounded-2xl bg-brand-abyss/80 border border-brand-cyan/20 p-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2 max-h-[60dvh] sm:max-h-[66vh] overflow-y-auto rounded-[20px] bg-brand-abyss/80 border border-white/[0.08] p-2">
                 {slides.map((slide, idx) => {
                   const isActive = idx === activeSlideIndex;
                   const gridThumb = slide.thumb ?? slide.src;
@@ -617,7 +617,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
             ) : (
               <>
                 <div
-                  className="relative aspect-[4/5] max-h-[56dvh] sm:max-h-[65vh] w-full overflow-hidden rounded-2xl bg-brand-abyss border border-brand-cyan/20 flex items-center justify-center"
+                  className="relative aspect-[4/5] max-h-[56dvh] sm:max-h-[65vh] w-full overflow-hidden rounded-[20px] bg-brand-abyss/80 border border-white/[0.08] flex items-center justify-center"
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
                 >
@@ -781,7 +781,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg bg-brand-abyss/80 border border-brand-cyan/15 text-xs text-white/90"
+                    className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-white/90"
                   >
                     {tag}
                   </span>
@@ -789,7 +789,7 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
               </div>
             )}
 
-            <div className="pt-3 border-t border-brand-cyan/15 flex flex-col gap-3">
+            <div className="pt-3 border-t border-white/[0.08] flex flex-col gap-3">
               <Button
                 variant="glow"
                 glow="green"

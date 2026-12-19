@@ -790,25 +790,25 @@ const PackagesSection: React.FC = () => {
                   onClick={() => toggleProject(project.id)}
                   className={`spotlight-card project-glass-card w-full max-w-[300px] min-h-[150px] p-[18px] cursor-pointer flex flex-col justify-between transition-all duration-200 hover:-translate-y-[2px] border ${
                     isChecked
-                      ? 'border-brand-cyan ring-1 ring-inset ring-brand-cyan/70 shadow-[0_0_24px_rgba(63,214,255,0.22)]'
-                      : 'border-[var(--edge)] hover:border-[var(--edge-strong)]'
+                      ? 'border-brand-cyan/70 ring-1 ring-inset ring-brand-cyan/40'
+                      : 'border-white/[0.08] hover:border-brand-cyan/30'
                   }`}
                 >
                   <div className="relative z-[3]">
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <span
                         aria-hidden="true"
-                        className={`w-9 h-9 rounded-[10px] border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-9 h-9 rounded-[12px] border flex items-center justify-center shrink-0 transition-colors ${
                           isChecked
-                            ? 'bg-brand-cyan/15 border-brand-cyan/50 text-brand-cyan shadow-[0_0_16px_rgba(63,214,255,0.32)]'
-                            : 'bg-[var(--surface-2)] border-[var(--edge-strong)] text-brand-cyan shadow-[0_0_14px_rgba(63,214,255,0.18)]'
+                            ? 'bg-brand-cyan/15 border-brand-cyan/45 text-brand-cyan'
+                            : 'bg-white/[0.04] border-white/[0.1] text-brand-cyan'
                         }`}
                       >
                         <IconComponent size={18} />
                       </span>
                     </div>
 
-                    <h4 className="text-[17px] leading-snug font-semibold text-white break-words">
+                    <h4 className="text-[18px] leading-snug font-semibold text-white break-words">
                       {titleText}
                     </h4>
                     <p
@@ -889,13 +889,13 @@ const PackagesSection: React.FC = () => {
         <div className="max-w-[720px] mx-auto mt-8 space-y-2.5">
           <p className="text-xs text-[var(--text-muted)] text-center">{t('pricing.note')}</p>
 
-          <div className="rounded-xl border border-brand-cyan/20 bg-brand-navy overflow-hidden">
+          <div className="glass-card rounded-[22px] overflow-hidden">
             <button
               type="button"
               onClick={() => setTermsOpen((prev) => !prev)}
               aria-expanded={termsOpen}
               aria-controls="pricing-terms-panel"
-              className="w-full px-4 py-2.5 flex items-center justify-between text-start hover:bg-brand-cyan/[0.04] transition-colors"
+              className="w-full px-5 py-3 flex items-center justify-between text-start hover:bg-white/[0.03] transition-colors"
             >
               <span className="text-xs sm:text-sm font-semibold text-white">
                 {t('pricing.terms.title')}
@@ -926,7 +926,7 @@ const PackagesSection: React.FC = () => {
 
       {/* Mobile sticky summary bar while at least one project is selected */}
       {selectedProjectIds.length > 0 && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-[45] bg-brand-navy/95 backdrop-blur-md border-t border-brand-cyan/30 px-4 py-3 shadow-[0_-8px_28px_rgba(4,21,42,0.75)]">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-[45] bg-[var(--surface-1)]/95 backdrop-blur-md border-t border-white/[0.1] px-4 py-3">
           <div className="max-w-[640px] mx-auto space-y-1.5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs sm:text-sm font-semibold text-white tabular-nums min-w-0">

@@ -21,7 +21,7 @@ const CompanyLogoSlider = () => {
   const renderSlot = (item: (typeof items)[number], keyPrefix: string) => (
     <div
       key={`${keyPrefix}-${item.id}`}
-      className="flex-shrink-0 w-40 h-14 rounded-lg border border-dashed border-brand-cyan/25 bg-brand-abyss/50 flex items-center justify-center px-4 mx-2.5"
+      className="flex-shrink-0 w-40 h-14 rounded-[14px] border border-white/[0.08] bg-white/[0.025] flex items-center justify-center px-4 mx-2.5"
     >
       {'logoUrl' in item && item.logoUrl ? (
         <img

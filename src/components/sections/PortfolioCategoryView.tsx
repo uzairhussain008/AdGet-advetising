@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Play, Search, X } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, LayoutGrid, Play, Search, X } from 'lucide-react';
 import {
   getProjectPreviewImages,
   type PortfolioCategory,
@@ -9,6 +9,9 @@ import { getIntlLocale, useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
 import { Button } from '@/components/ui/Button';
 import type { DisplayPortfolioItem } from './PortfolioViewerModal';
+
+const loadMosaicView = () => import('./PortfolioMosaicView');
+const PortfolioMosaicView = lazy(loadMosaicView);
 
 export interface PortfolioCategorySummary {
   category: PortfolioCategory;
@@ -40,6 +43,7 @@ interface PortfolioCategoryViewProps {
   formatDesignsOnly: (count: number) => string;
   onBackToAll: () => void;
   onOpenModal: (state: PortfolioViewerModalState, trigger: HTMLButtonElement) => void;
+  onMosaicExpandedChange?: (expanded: boolean) => void;
 }
 
 interface GalleryTile {
@@ -107,9 +111,12 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
   formatDesignsOnly,
   onBackToAll,
   onOpenModal,
+  onMosaicExpandedChange,
 }) => {
   const { t, lang } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedProject, setSelectedProject] = useState<DisplayPortfolioItem | null>(null);
+  const [showGalleryMosaic, setShowGalleryMosaic] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -120,6 +127,8 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
   const [isDocHidden, setIsDocHidden] = useState(false);
 
   const scrollGridRef = useRef<HTMLDivElement | null>(null);
+  const lastProjectTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const viewMosaicBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setIsHydrated(true);
@@ -340,9 +349,12 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
         key={`${project.id}-${keySuffix}`}
         type="button"
         tabIndex={isClone ? -1 : undefined}
-        onClick={(e) =>
-          onOpenModal({ item: project, initialSlideIndex: 0 }, e.currentTarget)
-        }
+        onMouseEnter={() => void loadMosaicView()}
+        onFocus={() => void loadMosaicView()}
+        onClick={(e) => {
+          lastProjectTriggerRef.current = e.currentTarget;
+          setSelectedProject(project);
+        }}
         className="portfolio-scroll-card group flex flex-col text-start rounded-[14px] bg-[var(--surface-1)]/85 border border-[var(--edge)] hover:border-brand-cyan/60 transition-colors duration-200 shadow-[0_12px_26px_-10px_rgba(2,9,17,0.85)] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan motion-reduce:transition-none"
       >
         <div className="relative flex-1 w-full overflow-hidden bg-brand-abyss/80">
@@ -465,6 +477,73 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
     );
   };
 
+  // Entering a project folder shows its dense FLIP mosaic
+  if (categoryData.layout === 'projects' && selectedProject) {
+    const projImages = getProjectPreviewImages(selectedProject);
+    const projCounts = selectedProject.isSample
+      ? t('portfolio.mosaic.samplePendingCount')
+      : formatDesignsOnly(projImages.length + (selectedProject.video ? 1 : 0) || 1);
+
+    return (
+      <Suspense fallback={null}>
+        <PortfolioMosaicView
+          item={selectedProject}
+          title={getItemTitle(selectedProject)}
+          categoryLabel={categoryLabel}
+          categoryIcon={categoryIcon}
+          countsText={projCounts}
+          backLabel={t('portfolio.mosaic.back')}
+          onBack={() => {
+            setSelectedProject(null);
+            onMosaicExpandedChange?.(false);
+            requestAnimationFrame(() => {
+              lastProjectTriggerRef.current?.focus({ preventScroll: true });
+            });
+          }}
+          onExpandedChange={onMosaicExpandedChange}
+        />
+      </Suspense>
+    );
+  }
+
+  // Gallery categories with no real images show the 12-tile dummy mosaic immediately;
+  // real gallery categories keep moving rows with a "View mosaic" switch.
+  if (
+    categoryData.layout === 'gallery' &&
+    galleryPayload &&
+    (galleryPayload.isSampleGallery || showGalleryMosaic)
+  ) {
+    const isSample = galleryPayload.isSampleGallery;
+    const galleryCounts = isSample
+      ? t('portfolio.mosaic.samplePendingCount')
+      : formatDesignsOnly(galleryPayload.tiles.length);
+
+    return (
+      <Suspense fallback={null}>
+        <PortfolioMosaicView
+          item={galleryPayload.virtualItem}
+          title={categoryLabel}
+          categoryLabel={categoryLabel}
+          categoryIcon={categoryIcon}
+          countsText={galleryCounts}
+          backLabel={isSample ? t('portfolio.backToAll') : t('portfolio.mosaic.back')}
+          onBack={() => {
+            onMosaicExpandedChange?.(false);
+            if (isSample) {
+              onBackToAll();
+            } else {
+              setShowGalleryMosaic(false);
+              requestAnimationFrame(() => {
+                viewMosaicBtnRef.current?.focus({ preventScroll: true });
+              });
+            }
+          }}
+          onExpandedChange={onMosaicExpandedChange}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="max-w-[1180px] mx-auto">
       {/* Category Header */}
@@ -491,6 +570,22 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
             </p>
           </div>
 
+          {categoryData.layout === 'gallery' && galleryPayload && !galleryPayload.isSampleGallery && (
+            <Button
+              ref={viewMosaicBtnRef}
+              variant="glow"
+              glow="cyan"
+              size="sm"
+              onMouseEnter={() => void loadMosaicView()}
+              onFocus={() => void loadMosaicView()}
+              onClick={() => setShowGalleryMosaic(true)}
+              className="shrink-0 self-start md:self-auto"
+            >
+              <LayoutGrid size={15} className="text-brand-cyan shrink-0" aria-hidden="true" />
+              <span>{t('portfolio.mosaic.viewMosaic')}</span>
+            </Button>
+          )}
+
           {showSearch && (
             <div className="relative w-full md:w-72 shrink-0">
               <Search
@@ -504,7 +599,7 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('portfolio.searchPlaceholder')}
                 aria-label={t('portfolio.searchAria', { category: categoryLabel })}
-                className="w-full h-10 rounded-xl bg-brand-navy border border-brand-cyan/25 focus:border-brand-cyan text-sm text-white placeholder:text-brand-mist/70 ps-9 pe-9 focus:outline-none"
+                className="glass-input w-full h-10 text-sm ps-9 pe-9"
               />
               {searchQuery && (
                 <button

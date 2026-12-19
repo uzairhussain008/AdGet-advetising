@@ -167,6 +167,7 @@ const PortfolioSection: React.FC = () => {
 
   const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
   const [modalState, setModalState] = useState<ActiveModalState | null>(null);
+  const [isMosaicExpanded, setIsMosaicExpanded] = useState(false);
   const [railShouldMount, setRailShouldMount] = useState(false);
   const [isSectionInView, setIsSectionInView] = useState(true);
 
@@ -362,6 +363,7 @@ const PortfolioSection: React.FC = () => {
 
   const selectCategory = useCallback(
     (next: 'All' | PortfolioCategory) => {
+      setIsMosaicExpanded(false);
       setActiveCategory(next);
       scrollSectionIntoViewIfNeeded();
     },
@@ -393,7 +395,7 @@ const PortfolioSection: React.FC = () => {
   }
 
   const behanceUrl = sanitizeHref(socials.behance);
-  const isViewerOpen = modalState !== null;
+  const isViewerOpen = modalState !== null || isMosaicExpanded;
 
   return (
     <section ref={sectionRef} id="portfolio" className="section-padding bg-brand-abyss">
@@ -614,6 +616,7 @@ const PortfolioSection: React.FC = () => {
               formatDesignsOnly={formatDesignsOnly}
               onBackToAll={() => selectCategory('All')}
               onOpenModal={openModal}
+              onMosaicExpandedChange={setIsMosaicExpanded}
             />
           </Suspense>
         )}

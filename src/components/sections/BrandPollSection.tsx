@@ -81,7 +81,7 @@ const BrandPollSection = () => {
       className="py-[56px] md:py-[88px] px-4 bg-brand-abyss relative overflow-hidden"
     >
       <div className="container mx-auto">
-        <div className="max-w-[760px] mx-auto glass-card rounded-2xl p-6 text-center border border-brand-cyan/20">
+        <div className="max-w-[760px] mx-auto glass-card rounded-[24px] p-6 sm:p-8 text-center">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1.5">
             {t('poll.eyebrow')}
           </p>

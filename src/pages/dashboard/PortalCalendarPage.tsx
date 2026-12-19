@@ -117,12 +117,12 @@ const PortalCalendarPage: React.FC = () => {
     return (
       <PortalShell>
         <div className="space-y-6">
-          <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4">
+          <div className="glass-card rounded-[22px] px-5 py-4">
             <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
               {t('portal.calendar.eyebrow')}
             </p>
             <h1 className="text-2xl font-extrabold text-white">{t('portal.calendar.title')}</h1>
-            <p className="text-xs sm:text-sm text-brand-mist mt-1">
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
               {t('portal.calendar.demoSubtitle')} {t('portal.dashboard.demoDisclaimer')}
             </p>
           </div>
@@ -132,9 +132,9 @@ const PortalCalendarPage: React.FC = () => {
               <section
                 key={week.id}
                 aria-labelledby={`week-${week.id}`}
-                className="glass-card rounded-2xl border border-brand-cyan/20 overflow-hidden"
+                className="glass-card rounded-[22px] overflow-hidden"
               >
-                <div className="px-5 py-3.5 bg-brand-navy/90 border-b border-brand-cyan/15">
+                <div className="px-5 py-3.5 bg-white/[0.025] border-b border-white/[0.08]">
                   <h2 id={`week-${week.id}`} className="text-base font-bold text-white">
                     {t(`portal.calendar.demoWeeks.${week.id}`)}
                   </h2>
@@ -188,20 +188,20 @@ const PortalCalendarPage: React.FC = () => {
   return (
     <PortalShell>
       <div className="space-y-6">
-        <div className="rounded-2xl bg-brand-navy/85 border border-brand-cyan/20 px-5 py-4">
+        <div className="glass-card rounded-[22px] px-5 py-4">
           <p className="text-xs font-medium tracking-wider text-brand-cyan mb-1">
             {t('portal.calendar.eyebrow')}
           </p>
           <h1 className="text-2xl font-extrabold text-white">{t('portal.calendar.title')}</h1>
-          <p className="text-xs sm:text-sm text-brand-mist mt-1">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
             {t('portal.calendar.liveSubtitle')}
           </p>
         </div>
 
         {loading ? (
           <div className="space-y-4 animate-pulse" aria-busy="true" aria-label={t('portal.shell.loadingAria')}>
-            <div className="h-40 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
-            <div className="h-40 rounded-2xl bg-brand-navy/60 border border-brand-cyan/10" />
+            <div className="h-40 rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
+            <div className="h-40 rounded-[22px] bg-white/[0.03] border border-white/[0.08]" />
           </div>
         ) : liveWeeks.length === 0 ? (
           <CalendarGuide />
@@ -211,19 +211,19 @@ const PortalCalendarPage: React.FC = () => {
               <section
                 key={week.id}
                 aria-labelledby={`week-${week.id}`}
-                className="glass-card rounded-2xl border border-brand-cyan/20 overflow-hidden"
+                className="glass-card rounded-[22px] overflow-hidden"
               >
-                <div className="px-5 py-3.5 bg-brand-navy/90 border-b border-brand-cyan/15">
+                <div className="px-5 py-3.5 bg-white/[0.025] border-b border-white/[0.08]">
                   <h2 id={`week-${week.id}`} className="text-base font-bold text-white">
                     {week.weekLabel}
                   </h2>
                 </div>
 
-                <div className="divide-y divide-brand-cyan/10">
+                <div className="divide-y divide-white/[0.06]">
                   {week.items.map((item) => {
                     const meta = portalStatusBadgeMeta[item.status] ?? {
                       label: item.status,
-                      style: 'bg-slate-500/15 text-slate-300 border-slate-400/35',
+                      style: 'bg-white/[0.06] text-[var(--text-muted)] border-white/[0.14]',
                     };
                     const statusKey = getStatusTranslationKey(item.status);
                     return (

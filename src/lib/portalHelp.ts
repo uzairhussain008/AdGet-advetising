@@ -88,7 +88,7 @@ export const portalStatusBadgeMeta: Record<
 > = {
   planned: {
     label: 'planned',
-    style: 'bg-slate-500/15 text-slate-300 border-slate-400/35',
+    style: 'bg-white/[0.06] text-[var(--text-muted)] border-white/[0.14]',
   },
   in_progress: {
     label: 'in progress',

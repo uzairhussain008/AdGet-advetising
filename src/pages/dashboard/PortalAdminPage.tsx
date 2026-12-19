@@ -407,7 +407,7 @@ const PortalAdminPage: React.FC = () => {
         {/* Client selector */}
         <section
           aria-label={t('portal.admin.clientsTitle')}
-          className="glass-card rounded-2xl border border-brand-cyan/20 p-5"
+          className="glass-card rounded-[24px] p-5"
         >
           <div className="flex items-center gap-2 text-sm font-bold text-white mb-4">
             <Users size={16} className="text-brand-cyan" aria-hidden="true" />
@@ -496,7 +496,7 @@ const PortalAdminPage: React.FC = () => {
                   {/* Website Stage Form */}
                   <form
                     onSubmit={(e) => void handleSaveWebsiteProgress(e)}
-                    className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                    className="glass-card rounded-[24px] p-6 space-y-4"
                   >
                     <h2 className="text-lg font-bold text-white">
                       {t('portal.admin.websiteProgress')}
@@ -510,7 +510,7 @@ const PortalAdminPage: React.FC = () => {
                         id="admin-web-stage"
                         value={webStage}
                         onChange={(e) => setWebStage(e.target.value as WebsiteStage)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       >
                         {webStages.map((s) => (
                           <option key={s} value={s}>
@@ -529,7 +529,7 @@ const PortalAdminPage: React.FC = () => {
                         value={webNote}
                         onChange={(e) => setWebNote(e.target.value)}
                         placeholder={t('portal.admin.notePlaceholder')}
-                        className="w-full min-h-[76px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 py-2 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[76px] px-3 py-2 text-sm"
                       />
                     </div>
 
@@ -549,7 +549,7 @@ const PortalAdminPage: React.FC = () => {
                   {/* Add Shared Link Form */}
                   <form
                     onSubmit={(e) => void handleAddLink(e)}
-                    className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                    className="glass-card rounded-[24px] p-6 space-y-4"
                   >
                     <h2 className="text-lg font-bold text-white">
                       {t('portal.admin.addLinkTitle')}
@@ -566,7 +566,7 @@ const PortalAdminPage: React.FC = () => {
                         value={newLinkLabel}
                         onChange={(e) => setNewLinkLabel(e.target.value)}
                         placeholder={t('portal.admin.linkLabelPlaceholder')}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -582,7 +582,7 @@ const PortalAdminPage: React.FC = () => {
                         value={newLinkUrl}
                         onChange={(e) => setNewLinkUrl(e.target.value)}
                         placeholder="https://drive.google.com/..."
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -595,7 +595,7 @@ const PortalAdminPage: React.FC = () => {
                         type="date"
                         value={newLinkMonth}
                         onChange={(e) => setNewLinkMonth(e.target.value)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -616,7 +616,7 @@ const PortalAdminPage: React.FC = () => {
                 {/* Add Item Form */}
                 <form
                   onSubmit={(e) => void handleAddItem(e)}
-                  className="glass-card rounded-2xl border border-brand-cyan/20 p-6 space-y-4"
+                  className="glass-card rounded-[24px] p-6 space-y-4"
                 >
                   <h2 className="text-lg font-bold text-white">
                     {t('portal.admin.addItemTitle', {
@@ -633,7 +633,7 @@ const PortalAdminPage: React.FC = () => {
                         id="admin-item-kind"
                         value={newItemKind}
                         onChange={(e) => setNewItemKind(e.target.value as ItemKind)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       >
                         {itemKinds.map((k) => (
                           <option key={k} value={k}>
@@ -654,7 +654,7 @@ const PortalAdminPage: React.FC = () => {
                         value={newItemTitle}
                         onChange={(e) => setNewItemTitle(e.target.value)}
                         placeholder={t('portal.admin.titlePlaceholder')}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -667,7 +667,7 @@ const PortalAdminPage: React.FC = () => {
                         type="date"
                         value={newItemMonth}
                         onChange={(e) => setNewItemMonth(e.target.value)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -680,7 +680,7 @@ const PortalAdminPage: React.FC = () => {
                         type="date"
                         value={newItemScheduledFor}
                         onChange={(e) => setNewItemScheduledFor(e.target.value)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
 
@@ -692,7 +692,7 @@ const PortalAdminPage: React.FC = () => {
                         id="admin-item-status"
                         value={newItemStatus}
                         onChange={(e) => setNewItemStatus(e.target.value as ItemStatus)}
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       >
                         {itemStatuses.map((s) => (
                           <option key={s} value={s}>
@@ -713,7 +713,7 @@ const PortalAdminPage: React.FC = () => {
                         value={newItemPreviewUrl}
                         onChange={(e) => setNewItemPreviewUrl(e.target.value)}
                         placeholder="https://drive.google.com/..."
-                        className="w-full min-h-[42px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                        className="glass-input w-full min-h-[42px] px-3 text-sm"
                       />
                     </div>
                   </div>
@@ -737,7 +737,7 @@ const PortalAdminPage: React.FC = () => {
                     {t('portal.admin.deliverablesHeading')}
                   </h2>
                   {items.length === 0 ? (
-                    <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
+                    <div className="glass-card rounded-[24px] p-6 text-sm text-[var(--text-muted)]">
                       {t('portal.admin.noItems')}
                     </div>
                   ) : (
@@ -748,7 +748,7 @@ const PortalAdminPage: React.FC = () => {
                       return (
                         <article
                           key={item.id}
-                          className="glass-card rounded-2xl border border-brand-cyan/20 p-5 space-y-4"
+                          className="glass-card rounded-[24px] p-5 space-y-4"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="min-w-0">
@@ -794,7 +794,7 @@ const PortalAdminPage: React.FC = () => {
                                 onChange={(e) =>
                                   void handleStatusChange(item.id, e.target.value as ItemStatus)
                                 }
-                                className="min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/30 px-3 text-xs font-semibold text-white focus:border-brand-cyan focus:outline-none"
+                                className="glass-input min-h-[40px] px-3 text-xs font-semibold"
                               >
                                 {itemStatuses.map((s) => (
                                   <option key={s} value={s}>
@@ -814,7 +814,7 @@ const PortalAdminPage: React.FC = () => {
                             </div>
 
                             {thread.length > 0 && (
-                              <ul className="space-y-2 bg-brand-abyss/60 rounded-xl p-3 border border-brand-cyan/10">
+                              <ul className="space-y-2 bg-white/[0.03] rounded-[16px] p-3 border border-white/[0.08]">
                                 {thread.map((c) => (
                                   <li key={c.id} className="text-xs sm:text-sm break-words">
                                     <span className="font-semibold text-white">
@@ -843,7 +843,7 @@ const PortalAdminPage: React.FC = () => {
                                   }))
                                 }
                                 placeholder={t('portal.admin.commentPlaceholder')}
-                                className="flex-1 min-w-0 min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
+                                className="glass-input flex-1 min-w-0 min-h-[40px] px-3 text-sm"
                               />
                               <Button
                                 type="submit"
@@ -871,11 +871,11 @@ const PortalAdminPage: React.FC = () => {
                     {t('portal.admin.sharedLinksHeading')}
                   </h2>
                   {links.length === 0 ? (
-                    <div className="glass-card rounded-2xl border border-brand-cyan/20 p-6 text-sm text-brand-mist">
+                    <div className="glass-card rounded-[24px] p-6 text-sm text-[var(--text-muted)]">
                       {t('portal.admin.noLinks')}
                     </div>
                   ) : (
-                    <div className="glass-card rounded-2xl border border-brand-cyan/20 divide-y divide-brand-cyan/10 overflow-hidden">
+                    <div className="glass-card rounded-[24px] divide-y divide-white/[0.06] overflow-hidden">
                       {links.map((linkRow) => {
                         const safeUrl = sanitizeHref(linkRow.url);
                         return (
