@@ -9,65 +9,90 @@ import { useI18n } from '@/i18n/useI18n';
 interface BentoCardConfig {
   gridClass: string;
   glowClass: string;
+  isOneByOne: boolean;
   isLarge: boolean;
+  cardClass: string;
   copyClass: string;
-  sceneClass: string;
+  sceneZoneClass: string;
+  sceneScaleClass: string;
   descClampClass: string;
+  hideTags?: boolean;
 }
 
 const bentoConfigBySlug: Record<ServiceSlug, BentoCardConfig> = {
   'social-media': {
     gridClass: 'lg:col-span-2 lg:row-span-2',
     glowClass: 'service-bento-glow--cyan-tr',
+    isOneByOne: false,
     isLarge: true,
-    copyClass: 'lg:max-w-[78%]',
-    sceneClass:
-      'relative h-[150px] md:h-[175px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[62%]',
+    cardClass: 'flex flex-col justify-between md:min-h-[300px] lg:min-h-0',
+    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[150px] md:h-[168px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-[68%]',
+    sceneScaleClass: 'scale-[0.6] md:scale-[0.66] lg:scale-[0.86] xl:scale-[0.98]',
     descClampClass: 'line-clamp-3',
   },
   video: {
     gridClass: 'lg:col-span-1 lg:row-span-2',
     glowClass: 'service-bento-glow--green-bl',
+    isOneByOne: false,
     isLarge: true,
-    copyClass: '',
-    sceneClass:
-      'relative h-[150px] md:h-[175px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[58%]',
+    cardClass: 'flex flex-col justify-between md:min-h-[300px] lg:min-h-0',
+    copyClass: 'p-5 lg:p-4 lg:h-[42%]',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[156px] md:h-[172px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[58%]',
+    sceneScaleClass: 'scale-[0.58] md:scale-[0.64] lg:scale-[0.6] xl:scale-[0.72]',
     descClampClass: 'line-clamp-3',
+    hideTags: true,
   },
   branding: {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-tl',
+    isOneByOne: true,
     isLarge: false,
-    copyClass: 'lg:max-w-[92%]',
-    sceneClass:
-      'relative h-[142px] md:h-[150px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[172px] lg:h-[156px]',
+    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
+    copyClass: 'p-4 pb-2 lg:p-4 lg:pb-0 lg:h-[58%]',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[102px] max-h-[42%] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[42%]',
+    sceneScaleClass: 'scale-[0.64] lg:scale-[0.66]',
     descClampClass: 'line-clamp-2',
+    hideTags: true,
   },
   'web-design': {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--cyan-br',
+    isOneByOne: true,
     isLarge: false,
-    copyClass: 'lg:max-w-[92%]',
-    sceneClass:
-      'relative h-[142px] md:h-[150px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[210px] lg:h-[146px]',
+    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
+    copyClass: 'p-4 pb-2 lg:p-4 lg:pb-0 lg:h-[58%]',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[102px] max-h-[42%] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[42%]',
+    sceneScaleClass: 'scale-[0.56] sm:scale-[0.62] lg:scale-[0.56] xl:scale-[0.62]',
     descClampClass: 'line-clamp-2',
+    hideTags: true,
   },
   seo: {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--green-tr',
+    isOneByOne: false,
     isLarge: true,
-    copyClass: 'lg:max-w-[52%]',
-    sceneClass:
-      'relative h-[148px] md:h-[164px] lg:absolute lg:end-0 lg:inset-y-0 lg:w-[50%] lg:h-full',
+    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
+    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[132px] md:h-[144px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-full',
+    sceneScaleClass: 'scale-[0.66] md:scale-[0.72] lg:scale-[0.86] xl:scale-[0.96]',
     descClampClass: 'line-clamp-3',
   },
   'meta-ads': {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-bl',
+    isOneByOne: false,
     isLarge: true,
-    copyClass: 'lg:max-w-[48%]',
-    sceneClass:
-      'relative h-[148px] md:h-[164px] lg:absolute lg:end-0 lg:inset-y-0 lg:w-[54%] lg:h-full',
+    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
+    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
+    sceneZoneClass:
+      'relative ms-auto w-[58%] max-w-[58%] h-[132px] md:h-[144px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-full',
+    sceneScaleClass: 'scale-[0.62] md:scale-[0.68] lg:scale-[0.82] xl:scale-[0.94]',
     descClampClass: 'line-clamp-3',
   },
 };
@@ -135,44 +160,49 @@ const ServicesSection: React.FC = () => {
             return (
               <article
                 key={service.slug}
-                className={`service-bento-card group flex flex-col justify-between max-h-[340px] md:max-h-none md:min-h-[300px] lg:min-h-0 ${config.gridClass}`}
+                className={`service-bento-card group ${config.cardClass} ${config.gridClass}`}
               >
                 <div
                   aria-hidden="true"
                   className={`service-bento-glow ${config.glowClass}`}
                 />
 
-                {/* Top-left copy & actions */}
+                {/* Zone 1: Text & Actions (higher z-index, zero overlap) */}
                 <div
-                  className={`relative z-20 flex flex-col items-start text-start ${
-                    config.isLarge ? 'p-5 lg:p-6' : 'p-4 lg:p-[18px]'
-                  } ${config.copyClass}`}
+                  className={`relative z-20 flex flex-col items-start text-start min-w-0 ${config.copyClass}`}
                 >
-                  <Link
-                    to={service.path}
-                    className="group/title inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
-                  >
-                    <h3
-                      className={`${
-                        config.isLarge
-                          ? 'text-[20px] lg:text-[22px]'
-                          : 'text-[18px]'
-                      } font-medium leading-[1.22] tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200 line-clamp-2`}
-                    >
-                      {title}
-                    </h3>
-                  </Link>
-
-                  <p
-                    className={`mt-1.5 text-[14px] leading-[1.45] text-[var(--text-muted)] ${config.descClampClass}`}
-                  >
-                    {summary}
-                  </p>
-
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                  <div className="min-w-0 w-full">
                     <Link
                       to={service.path}
-                      className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-medium text-white hover:text-brand-cyan whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
+                      className="group/title inline-block max-w-full rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
+                    >
+                      <h3
+                        className={`${
+                          config.isOneByOne
+                            ? 'text-[17px] leading-[1.2]'
+                            : 'text-[20px] lg:text-[22px] leading-[1.22]'
+                        } font-medium tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200 line-clamp-2`}
+                      >
+                        {title}
+                      </h3>
+                    </Link>
+
+                    <p
+                      className={`mt-1.5 ${
+                        config.isOneByOne
+                          ? 'text-[13px] leading-[1.35]'
+                          : 'text-[14px] leading-[1.45]'
+                      } text-[var(--text-muted)] ${config.descClampClass}`}
+                    >
+                      {summary}
+                    </p>
+                  </div>
+
+                  {/* Single row at bottom-left of text zone with 12px gap; stacks only below 240px card width */}
+                  <div className="service-bento-actions mt-auto pt-3">
+                    <Link
+                      to={service.path}
+                      className="btn-glow btn-glow--cyan inline-flex items-center gap-1 px-3 py-1.5 text-[11.5px] font-medium text-white hover:text-brand-cyan whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                     >
                       <span>{t('servicesSection.learnMore')}</span>
                       <ArrowRight
@@ -195,9 +225,15 @@ const ServicesSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Cropped bottom-right glass scene */}
-                <div className={`${config.sceneClass} z-10 overflow-visible`}>
-                  <ServiceBentoScene slug={service.slug} />
+                {/* Zone 2: Clipped Bottom-Right Scene with Left-Edge Fade */}
+                <div
+                  className={`${config.sceneZoneClass} z-10 pointer-events-none overflow-hidden service-scene-mask`}
+                >
+                  <div
+                    className={`service-scene-anchor sc-stage-${service.slug} ${config.sceneScaleClass}`}
+                  >
+                    <ServiceBentoScene slug={service.slug} hideTags={config.hideTags} />
+                  </div>
                 </div>
               </article>
             );

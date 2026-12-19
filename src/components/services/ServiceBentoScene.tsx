@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n/useI18n';
 
 interface ServiceBentoSceneProps {
   slug: ServiceSlug;
+  hideTags?: boolean;
 }
 
 const WAVE_HEIGHTS = [7, 13, 18, 10, 21, 15, 23, 12, 19, 14, 9, 16] as const;
@@ -19,7 +20,7 @@ const CursorTag: React.FC<{ label: string; green?: boolean }> = ({ label, green 
   </div>
 );
 
-const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
+const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug, hideTags = false }) => {
   const { t } = useI18n();
   const aria = t(`servicesSection.scenes.${slug}.aria`);
   const wrap = 'service-scene relative w-full h-full select-none pointer-events-none';
@@ -28,12 +29,12 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
     case 'social-media':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-1 absolute end-6 -bottom-6 w-48 h-48 sm:w-52 sm:h-56 lg:w-60 lg:h-60">
+          <div className="service-scene-depth-1 absolute end-5 -bottom-4 w-[184px] h-[196px]">
             <div className="absolute inset-0 -translate-x-9 translate-y-3 -rotate-6 rounded-2xl border border-white/10 bg-white/[0.03] opacity-45" />
             <div className="absolute inset-0 -translate-x-4 translate-y-1.5 -rotate-3 rounded-2xl border border-brand-cyan/15 bg-brand-navy/80 opacity-70" />
           </div>
 
-          <div className="service-scene-depth-2 absolute end-4 -bottom-6 w-48 h-48 sm:w-52 sm:h-56 lg:w-60 lg:h-60">
+          <div className="service-scene-depth-2 absolute end-3 -bottom-4 w-[184px] h-[196px]">
             <div className="sc-glass w-full h-full rounded-2xl p-3 flex flex-col gap-2.5">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-gradient-to-br from-brand-cyan to-brand-green ring-1 ring-white/25 shrink-0" />
@@ -67,26 +68,30 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
           </div>
 
           <div className="service-scene-depth-3 absolute inset-0">
-            <div className="service-float-a absolute end-10 top-1 lg:top-8">
+            <div className="service-float-a absolute end-12 top-3">
               <div className="sc-tile sc-tile--green w-10 h-10 rounded-xl rotate-12 flex items-center justify-center">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#2BE38B" aria-hidden="true">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
               </div>
             </div>
-            <div className="service-float-b absolute end-1 top-11 lg:top-20">
+            <div className="service-float-b absolute end-2 top-12">
               <div className="sc-tile w-9 h-9 rounded-xl -rotate-12 flex items-center justify-center">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3FD6FF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
               </div>
             </div>
-            <div className="service-float-b absolute end-44 sm:end-52 lg:end-56 bottom-24 lg:bottom-36">
-              <CursorTag label={t('servicesSection.tags.designer')} />
-            </div>
-            <div className="service-float-c absolute end-40 sm:end-44 lg:end-48 bottom-5 lg:bottom-8">
-              <CursorTag label={t('servicesSection.tags.copywriter')} green />
-            </div>
+            {!hideTags && (
+              <>
+                <div className="service-float-b sc-tag-collapsible absolute start-2 bottom-28">
+                  <CursorTag label={t('servicesSection.tags.designer')} />
+                </div>
+                <div className="service-float-c sc-tag-collapsible absolute start-6 bottom-6">
+                  <CursorTag label={t('servicesSection.tags.copywriter')} green />
+                </div>
+              </>
+            )}
           </div>
         </div>
       );
@@ -94,11 +99,11 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
     case 'video':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-1 absolute end-2 -bottom-6 w-40 h-56 lg:w-44 lg:h-64">
+          <div className="service-scene-depth-1 absolute end-3 -bottom-5 w-[156px] h-[242px]">
             <div className="absolute -inset-2 rounded-3xl border border-brand-cyan/15 bg-gradient-to-b from-brand-cyan/10 to-transparent" />
           </div>
 
-          <div className="service-scene-depth-2 absolute end-3 -bottom-6 w-40 h-56 lg:w-44 lg:h-64">
+          <div className="service-scene-depth-2 absolute end-3 -bottom-5 w-[156px] h-[242px]">
             <div className="sc-glass w-full h-full rounded-3xl p-2.5 flex flex-col justify-between gap-2">
               <span className="mx-auto w-9 h-1 rounded-full bg-white/20 shrink-0" />
 
@@ -137,24 +142,26 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
             </div>
           </div>
 
-          <div className="service-scene-depth-3 absolute end-36 lg:end-40 bottom-24 lg:bottom-36">
-            <div className="service-float-a">
-              <div className="sc-tile w-10 h-10 rounded-xl -rotate-12 flex items-center justify-center">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3FD6FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="6" cy="6" r="3" />
-                  <circle cx="6" cy="18" r="3" />
-                  <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
-                </svg>
+          {!hideTags && (
+            <div className="service-scene-depth-3 sc-tag-collapsible absolute start-2 bottom-28">
+              <div className="service-float-a">
+                <div className="sc-tile w-10 h-10 rounded-xl -rotate-12 flex items-center justify-center">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3FD6FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+                  </svg>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       );
 
     case 'branding':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-1 absolute -end-7 -bottom-8 w-44 h-44 lg:w-40 lg:h-40 flex items-center justify-center">
+          <div className="service-scene-depth-1 absolute -end-6 -bottom-8 w-[176px] h-[176px] flex items-center justify-center">
             <svg viewBox="0 0 180 180" className="w-full h-full" aria-hidden="true">
               <rect x="6" y="6" width="168" height="168" rx="34" fill="none" stroke="#3FD6FF" strokeOpacity="0.08" />
               <rect x="20" y="20" width="140" height="140" rx="28" fill="none" stroke="#3FD6FF" strokeOpacity="0.14" />
@@ -164,7 +171,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
             </svg>
           </div>
 
-          <div className="service-scene-depth-2 absolute end-12 bottom-11 lg:end-11 lg:bottom-10">
+          <div className="service-scene-depth-2 absolute end-[54px] bottom-[52px]">
             <div className="sc-glass w-14 h-14 rounded-2xl flex items-center justify-center">
               <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <path d="M16 4L27 24H20.8L16 14.8L11.2 24H5Z" fill="#3FD6FF" />
@@ -187,7 +194,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
     case 'web-design':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-2 absolute -end-8 -bottom-5 w-48 h-32">
+          <div className="service-scene-depth-2 absolute -end-7 -bottom-4 w-[198px] h-[126px]">
             <div className="sc-glass w-full h-full rounded-2xl overflow-hidden flex flex-col">
               <div className="px-2.5 py-1.5 border-b border-white/10 bg-white/[0.03] flex items-center gap-1.5 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-green" />
@@ -216,13 +223,17 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
           </div>
 
           <div className="service-scene-depth-3 absolute inset-0">
-            <div className="service-float-a absolute end-32 bottom-20">
-              <CursorTag label={t('servicesSection.tags.design')} />
-            </div>
-            <div className="service-float-b absolute end-24 bottom-2.5">
-              <CursorTag label={t('servicesSection.tags.developer')} green />
-            </div>
-            <div className="service-float-c absolute end-2.5 bottom-20">
+            {!hideTags && (
+              <>
+                <div className="service-float-a sc-tag-collapsible absolute start-2 bottom-[78px]">
+                  <CursorTag label={t('servicesSection.tags.design')} />
+                </div>
+                <div className="service-float-b sc-tag-collapsible absolute start-4 bottom-3">
+                  <CursorTag label={t('servicesSection.tags.developer')} green />
+                </div>
+              </>
+            )}
+            <div className="service-float-c absolute end-2 bottom-[88px]">
               <div className="sc-tile w-8 h-8 rounded-lg rotate-6 flex items-center justify-center">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3FD6FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
@@ -236,7 +247,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
     case 'seo':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-1 absolute -end-6 -bottom-8 w-60 h-40 lg:w-64 lg:h-44">
+          <div className="service-scene-depth-1 absolute -end-4 -bottom-6 w-[250px] h-[160px]">
             <svg viewBox="0 0 240 150" className="w-full h-full" aria-hidden="true">
               <path d="M30 146A90 90 0 0 1 210 146" fill="none" stroke="#3FD6FF" strokeOpacity="0.14" />
               <path d="M56 146A64 64 0 0 1 184 146" fill="none" stroke="#3FD6FF" strokeOpacity="0.22" />
@@ -247,7 +258,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
             </svg>
           </div>
 
-          <div className="service-scene-depth-2 absolute end-4 -bottom-4 w-52 sm:w-56 lg:w-60 space-y-2">
+          <div className="service-scene-depth-2 absolute end-5 -bottom-2 w-[228px] space-y-2">
             <div className="sc-glass h-8 rounded-full px-3 flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3FD6FF" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
@@ -294,7 +305,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
     case 'meta-ads':
       return (
         <div role="img" aria-label={aria} className={wrap}>
-          <div className="service-scene-depth-1 absolute end-36 sm:end-40 bottom-5 w-28 h-28">
+          <div className="service-scene-depth-1 absolute start-1 bottom-4 w-[110px] h-[112px]">
             <svg viewBox="0 0 110 112" className="w-full h-full overflow-visible" aria-hidden="true">
               <path d="M34 22C66 22 74 48 108 52" fill="none" stroke="#3FD6FF" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="3 4" />
               <path d="M26 58H108" fill="none" stroke="#2BE38B" strokeOpacity="0.5" strokeWidth="1.4" strokeDasharray="3 4" />
@@ -317,7 +328,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
             </svg>
           </div>
 
-          <div className="service-scene-depth-2 absolute -end-3 -bottom-4 w-44 lg:w-48">
+          <div className="service-scene-depth-2 absolute -end-2 -bottom-2 w-[178px]">
             <div className="sc-glass rounded-2xl p-2.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="px-2 py-0.5 rounded-full bg-brand-cyan/15 border border-brand-cyan/35 text-[10px] font-medium text-brand-cyan leading-none">
@@ -348,7 +359,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
           </div>
 
           <div className="service-scene-depth-3 absolute inset-0">
-            <div className="service-float-a absolute end-28 sm:end-32 bottom-28 lg:bottom-36">
+            <div className="service-float-a absolute start-[94px] bottom-[126px]">
               <div className="sc-tile sc-tile--green inline-flex items-center gap-1 px-2.5 py-1 rounded-full">
                 <span className="text-[10px] font-semibold tracking-wide text-white">{t('servicesSection.tags.cpl')}</span>
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#2BE38B" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -356,7 +367,7 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({ slug }) => {
                 </svg>
               </div>
             </div>
-            <div className="service-float-c absolute end-3 bottom-32 lg:bottom-36">
+            <div className="service-float-c absolute end-3 bottom-[134px]">
               <div className="sc-tile inline-flex items-center gap-1 px-2.5 py-1 rounded-full">
                 <span className="text-[10px] font-semibold tracking-wide text-white">{t('servicesSection.tags.ctr')}</span>
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#3FD6FF" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

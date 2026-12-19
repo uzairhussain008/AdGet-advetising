@@ -995,6 +995,7 @@
   /* Services Bento v2 Glass Cards & Parallax Scenes */
   .service-bento-card {
     position: relative;
+    container-type: inline-size;
     border-radius: 26px;
     background:
       linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
@@ -1067,6 +1068,117 @@
 
   .service-bento-glow--azure-bl {
     background: radial-gradient(260px circle at 0% 100%, rgba(30, 164, 224, 0.14), transparent 72%);
+  }
+
+  .service-bento-glow--dual {
+    background:
+      radial-gradient(360px circle at 12% 18%, rgba(63, 214, 255, 0.18), transparent 68%),
+      radial-gradient(360px circle at 88% 82%, rgba(43, 227, 139, 0.16), transparent 68%);
+  }
+
+  /* Two-zone bento button row: one row with 12px gap; stacks only below 240px card width */
+  .service-bento-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .service-bento-actions > a {
+    flex-shrink: 0;
+  }
+
+  @container (max-width: 290px) {
+    .service-bento-actions > a {
+      padding-left: 10px;
+      padding-right: 10px;
+      font-size: 11px;
+    }
+  }
+
+  @container (max-width: 239px) {
+    .service-bento-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+
+  /* Scene left-edge fade (flips in RTL so fade faces the text zone) */
+  .service-scene-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
+  }
+
+  [dir='rtl'] .service-scene-mask {
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 18%, #000 100%);
+  }
+
+  /* Bottom-right anchor for scaled inline scenes */
+  .service-scene-anchor {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+    transform-origin: bottom right;
+  }
+
+  [dir='rtl'] .service-scene-anchor {
+    transform-origin: bottom left;
+  }
+
+  /* Hide floating name tags/cursors on narrow cards so they never collide */
+  @container (max-width: 319px) {
+    .sc-tag-collapsible {
+      display: none !important;
+    }
+  }
+
+  /* Intrinsic coordinate stages for the six ServiceBentoScene visuals */
+  .sc-stage-social-media { width: 280px; height: 244px; }
+  .sc-stage-video { width: 220px; height: 268px; }
+  .sc-stage-branding { width: 192px; height: 152px; }
+  .sc-stage-web-design { width: 248px; height: 152px; }
+  .sc-stage-seo { width: 274px; height: 190px; }
+  .sc-stage-meta-ads { width: 294px; height: 190px; }
+
+  /* Compact bento-matched glass panel for detail page list items */
+  .service-glass-tile {
+    position: relative;
+    border-radius: 20px;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+      var(--surface-1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 26px -14px rgba(2, 9, 17, 0.85);
+    overflow: hidden;
+    transition: border-color 220ms ease;
+  }
+
+  .service-glass-tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 30%,
+      rgba(63, 214, 255, 0.36) 50%,
+      rgba(255, 255, 255, 0.22) 70%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service-glass-tile:hover {
+      border-color: rgba(63, 214, 255, 0.24);
+    }
   }
 
   .service-scene-depth-1,
