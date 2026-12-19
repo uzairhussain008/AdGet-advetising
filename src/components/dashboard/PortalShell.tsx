@@ -19,6 +19,7 @@ import { BRAND_NAME } from '@/data/site';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
+import { Button } from '@/components/ui/Button';
 import { buildPortalHelpLinks } from '@/lib/portalHelp';
 
 interface PortalShellProps {
@@ -162,48 +163,56 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
 
             {/* Top bar Help menu with WhatsApp & Email buttons */}
             <div ref={helpMenuRef} className="relative">
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="cyan"
+                size="sm"
                 onClick={() => setHelpOpen((prev) => !prev)}
                 aria-expanded={helpOpen}
                 aria-haspopup="menu"
-                className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white hover:text-brand-cyan whitespace-nowrap"
+                className="!px-3"
               >
-                <HelpCircle size={14} className="text-brand-cyan" aria-hidden="true" />
+                <HelpCircle size={14} className="text-brand-cyan shrink-0" aria-hidden="true" />
                 <span>{t('portal.shell.help')}</span>
                 <ChevronDown
                   size={12}
-                  className={`transition-transform ${helpOpen ? 'rotate-180' : ''}`}
+                  className={`transition-transform shrink-0 ${helpOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
                 />
-              </button>
+              </Button>
 
               {helpOpen && (
                 <div
                   role="menu"
                   aria-label={t('portal.shell.helpMenuAria')}
-                  className="absolute end-0 mt-2 w-52 rounded-xl bg-brand-navy border border-brand-cyan/30 shadow-2xl p-2 space-y-1.5 z-50"
+                  className="absolute end-0 mt-2 w-52 rounded-xl bg-brand-navy border border-brand-cyan/30 shadow-2xl p-2.5 space-y-2.5 z-50"
                 >
-                  <a
+                  <Button
                     role="menuitem"
+                    variant="glow"
+                    glow="green"
+                    size="sm"
+                    fullWidth
                     href={whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setHelpOpen(false)}
-                    className="btn-glow btn-glow--solid w-full min-h-[40px] px-3 py-2 text-xs font-semibold inline-flex items-center gap-2"
                   >
-                    <MessageCircle size={14} aria-hidden="true" />
+                    <MessageCircle size={14} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                     <span>{t('portal.shell.whatsapp')}</span>
-                  </a>
-                  <a
+                  </Button>
+                  <Button
                     role="menuitem"
+                    variant="glow"
+                    glow="cyan"
+                    size="sm"
+                    fullWidth
                     href={emailHref}
                     onClick={() => setHelpOpen(false)}
-                    className="btn-glow btn-glow--cyan w-full min-h-[40px] px-3 py-2 text-white hover:text-brand-cyan text-xs font-semibold inline-flex items-center gap-2"
                   >
-                    <Mail size={14} className="text-brand-cyan" aria-hidden="true" />
+                    <Mail size={14} className="text-brand-cyan shrink-0" aria-hidden="true" />
                     <span>{t('portal.shell.email')}</span>
-                  </a>
+                  </Button>
                 </div>
               )}
             </div>
@@ -217,14 +226,16 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
             </Link>
 
             {!isDemoMode && session && (
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="cyan"
+                size="sm"
                 onClick={() => void handleSignOut()}
-                className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white hover:text-brand-cyan whitespace-nowrap"
+                className="!px-3"
               >
-                <LogOut size={13} className="rtl:rotate-180" aria-hidden="true" />
+                <LogOut size={13} className="rtl:rotate-180 shrink-0" aria-hidden="true" />
                 <span>{t('portal.shell.signOut')}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

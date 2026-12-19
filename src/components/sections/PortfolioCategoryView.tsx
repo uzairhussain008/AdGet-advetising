@@ -7,6 +7,7 @@ import {
 } from '@/data/portfolio';
 import { getIntlLocale, useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import type { DisplayPortfolioItem } from './PortfolioViewerModal';
 
 export interface PortfolioCategorySummary {
@@ -528,13 +529,14 @@ const PortfolioCategoryView: React.FC<PortfolioCategoryViewProps> = ({
               <p className="text-sm text-[var(--text-muted)]">
                 {t('portfolio.noSearchResults', { query: trimmedSearch })}
               </p>
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="cyan"
+                size="sm"
                 onClick={() => setSearchQuery('')}
-                className="btn-glow btn-glow--cyan inline-flex items-center justify-center px-4 py-2 text-xs font-semibold hover:text-brand-cyan"
               >
                 {t('portfolio.searchClear')}
-              </button>
+              </Button>
             </div>
           ) : shouldUseMovingGrid ? (
             <div

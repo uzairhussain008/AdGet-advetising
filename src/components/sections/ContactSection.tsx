@@ -4,7 +4,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   AlertCircle,
-  ArrowRight,
   Check,
   CheckCircle2,
   Copy,
@@ -24,6 +23,7 @@ import {
 } from '@/data/site';
 import SocialIcon from '@/components/SocialIcon';
 import { Tooltip } from '@/components/ui/tooltip';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 type SubmissionStatus =
@@ -277,25 +277,28 @@ const ContactSection = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <a
+                <Button
+                  variant="glow"
+                  glow="green"
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 font-semibold text-sm whitespace-nowrap"
                 >
-                  <MessageCircle size={16} className="text-[#2BE38B]" aria-hidden="true" />
+                  <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                   <span dir="ltr">{t('contact.whatsappBtn', { number: WHATSAPP_DISPLAY })}</span>
-                </a>
+                </Button>
 
                 <div className="inline-flex items-center gap-2 h-[44px] ps-3.5 pe-1.5 rounded-full bg-brand-abyss/80 border border-brand-cyan/25 min-w-0 max-w-full">
                   <span className="text-sm text-white select-all truncate" dir="ltr">
                     {CONTACT_EMAIL}
                   </span>
-                  <button
-                    type="button"
+                  <Button
+                    variant="glow"
+                    glow="cyan"
+                    size="sm"
                     onClick={handleCopyEmail}
                     aria-label={copiedEmail ? t('contact.copiedAria') : t('contact.copyAria')}
-                    className="btn-glow btn-glow--cyan inline-flex items-center gap-1 h-[32px] px-3 text-xs font-semibold hover:text-brand-cyan shrink-0"
+                    className="!h-[32px] !px-3 !text-xs shrink-0"
                   >
                     {copiedEmail ? (
                       <>
@@ -308,7 +311,7 @@ const ContactSection = () => {
                         <span>{t('contact.copy')}</span>
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -353,22 +356,17 @@ const ContactSection = () => {
               <p className="text-[var(--text-muted)] mb-3.5 text-sm">
                 {t('contact.readyDesc')}
               </p>
-              <a
+              <Button
+                variant="shiny"
+                arrow
+                paused={!contactVisible}
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn-shiny ${
-                  contactVisible ? '' : 'is-paused'
-                } inline-flex items-center gap-2 font-semibold text-sm px-5 py-2.5`}
               >
                 <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                 <span>{t('contact.letsTalk')}</span>
-                <ArrowRight
-                  size={15}
-                  className="btn-shiny-arrow rtl:rotate-180 shrink-0"
-                  aria-hidden="true"
-                />
-              </a>
+              </Button>
             </div>
           </div>
 
@@ -528,34 +526,40 @@ const ContactSection = () => {
 
                     {status.isSendFailure && (
                       <div className="flex flex-wrap items-center gap-2.5 pt-0.5 ps-7">
-                        <a
+                        <Button
+                          variant="glow"
+                          glow="green"
+                          size="sm"
                           href={buildPrefilledWhatsAppHref()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-glow inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 font-semibold text-xs sm:text-sm whitespace-nowrap"
                         >
                           <MessageCircle size={14} className="shrink-0 text-[#2BE38B]" aria-hidden="true" />
                           <span>{t('contact.sendWhatsappBtn')}</span>
-                        </a>
-                        <a
+                        </Button>
+                        <Button
+                          variant="glow"
+                          glow="cyan"
+                          size="sm"
                           href={buildMailtoHref()}
-                          className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-1.5 hover:text-brand-cyan font-medium text-xs sm:text-sm whitespace-nowrap"
                         >
                           <Mail size={14} className="shrink-0 text-brand-cyan" aria-hidden="true" />
                           <span>{t('contact.sendEmailBtn')}</span>
-                        </a>
+                        </Button>
                       </div>
                     )}
                   </div>
                 )}
 
-                <button
+                <Button
                   type="submit"
+                  variant="glow"
+                  glow="green"
+                  fullWidth
                   disabled={isSubmitting}
-                  className="btn-glow w-full h-[44px] inline-flex items-center justify-center font-semibold text-sm px-6"
                 >
                   {isSubmitting ? t('contact.submittingBtn') : t('contact.submitBtn')}
-                </button>
+                </Button>
               </div>
             </form>
           </div>

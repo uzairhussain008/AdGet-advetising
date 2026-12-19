@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
-  ArrowRight,
   BarChart3,
   Calendar,
   CalendarCheck,
@@ -17,6 +16,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/i18n/useI18n';
+import { Button } from '@/components/ui/Button';
 import { getSupabaseClient } from '@/lib/supabase';
 
 const floatingChips = [
@@ -221,12 +221,9 @@ const PortalSection: React.FC = () => {
                   <p className="text-sm font-medium text-white">
                     {t('portalSection.alreadySignedIn')}
                   </p>
-                  <Link
-                    to="/dashboard/"
-                    className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 font-semibold text-sm"
-                  >
+                  <Button variant="glow" glow="green" fullWidth to="/dashboard/">
                     {t('portalSection.openPortal')}
-                  </Link>
+                  </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -281,30 +278,26 @@ const PortalSection: React.FC = () => {
                   )}
 
                   {isDemoMode ? (
-                    <Link
+                    <Button
+                      variant="shiny"
+                      fullWidth
+                      arrow
+                      paused={!isInView}
                       to="/dashboard/login/"
-                      className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
                     >
-                      <span>{t('portalSection.signIn')}</span>
-                      <ArrowRight
-                        size={15}
-                        className="btn-shiny-arrow rtl:rotate-180 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                      {t('portalSection.signIn')}
+                    </Button>
                   ) : (
-                    <button
+                    <Button
                       type="submit"
+                      variant="shiny"
+                      fullWidth
+                      arrow
+                      paused={!isInView}
                       disabled={submitting}
-                      className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
                     >
-                      <span>{submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}</span>
-                      <ArrowRight
-                        size={15}
-                        className="btn-shiny-arrow rtl:rotate-180 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </button>
+                      {submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}
+                    </Button>
                   )}
                 </form>
               )}

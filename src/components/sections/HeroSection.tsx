@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
+import { ChevronDown, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { buildWhatsAppMessageUrl } from '@/data/site';
 import type { ServiceSlug } from '@/data/services';
 import ServiceBentoScene from '@/components/services/ServiceBentoScene';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 interface HeroCardSpec {
@@ -314,29 +315,27 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-            <a
+            <Button
+              variant="shiny"
+              arrow
+              paused={!heroVisible}
               href={buildWhatsAppMessageUrl(t('messages.whatsappDefault'))}
               target="_blank"
               rel="noopener noreferrer"
-              className={`btn-shiny ${
-                heroVisible ? '' : 'is-paused'
-              } w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold text-base px-7 py-3`}
+              className="w-full sm:w-auto"
             >
-              <MessageCircle size={18} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
+              <MessageCircle size={17} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
               <span>{t('hero.ctaTalk')}</span>
-              <ArrowRight
-                size={16}
-                className="btn-shiny-arrow rtl:rotate-180 shrink-0"
-                aria-hidden="true"
-              />
-            </a>
-            <a
+            </Button>
+            <Button
+              variant="glow"
+              glow="cyan"
               href="#portfolio"
-              className="btn-glow btn-glow--cyan w-full sm:w-auto inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold text-base px-7 py-3"
+              className="w-full sm:w-auto"
             >
-              <ImageIcon size={18} className="text-brand-cyan" aria-hidden="true" />
+              <ImageIcon size={17} className="text-brand-cyan shrink-0" aria-hidden="true" />
               <span>{t('hero.ctaWork')}</span>
-            </a>
+            </Button>
           </div>
         </div>
 

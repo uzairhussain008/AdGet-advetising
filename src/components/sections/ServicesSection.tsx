@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services, type ServiceSlug } from '@/data/services';
 import { buildWhatsAppMessageUrl } from '@/data/site';
 import ServiceBentoScene from '@/components/services/ServiceBentoScene';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 interface BentoCardConfig {
@@ -200,28 +200,27 @@ const ServicesSection: React.FC = () => {
 
                   {/* Single row at bottom-left of text zone with 12px gap; stacks only below 240px card width */}
                   <div className="service-bento-actions mt-auto pt-3">
-                    <Link
+                    <Button
+                      variant="text"
+                      size="sm"
+                      arrow
                       to={service.path}
-                      className="btn-glow btn-glow--cyan inline-flex items-center gap-1 px-3 py-1.5 text-[11.5px] font-medium text-white hover:text-brand-cyan whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                     >
-                      <span>{t('servicesSection.learnMore')}</span>
-                      <ArrowRight
-                        size={12}
-                        className="rtl:rotate-180 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                      {t('servicesSection.learnMore')}
+                    </Button>
 
-                    <a
+                    <Button
+                      variant="glow"
+                      glow="green"
+                      size="sm"
                       href={buildWhatsAppMessageUrl(
                         t('messages.whatsappQuote', { service: title })
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-glow btn-glow--solid inline-flex items-center justify-center font-semibold text-[11.5px] px-3 py-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BE38B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                     >
                       {t('servicesSection.getQuote')}
-                    </a>
+                    </Button>
                   </div>
                 </div>
 

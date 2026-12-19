@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate, Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, Lock, MessageCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Lock, MessageCircle } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { Button } from '@/components/ui/Button';
 import { BRAND_NAME, WHATSAPP_URL } from '@/data/site';
 import { getSupabaseClient } from '@/lib/supabase';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
@@ -131,12 +132,14 @@ const PortalLoginPage: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)]">
                 {t('portal.login.demoHint')}
               </p>
-              <Link
+              <Button
+                variant="glow"
+                glow="green"
+                fullWidth
                 to="/dashboard/"
-                className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 font-semibold text-sm"
               >
                 {t('portal.login.viewDemo')}
-              </Link>
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -187,18 +190,15 @@ const PortalLoginPage: React.FC = () => {
                 </div>
               )}
 
-              <button
+              <Button
                 type="submit"
+                variant="shiny"
+                fullWidth
+                arrow
                 disabled={submitting}
-                className="btn-shiny w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-2.5"
               >
-                <span>{submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}</span>
-                <ArrowRight
-                  size={15}
-                  className="btn-shiny-arrow rtl:rotate-180 shrink-0"
-                  aria-hidden="true"
-                />
-              </button>
+                {submitting ? t('portalSection.signingIn') : t('portalSection.signIn')}
+              </Button>
             </form>
           )}
 

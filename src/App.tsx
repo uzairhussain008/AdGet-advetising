@@ -21,6 +21,7 @@ const PortalCalendarPage = lazy(() => import('./pages/dashboard/PortalCalendarPa
 const FileUploadPage = lazy(() => import('./pages/dashboard/FileUploadPage'));
 const PortalAccountPage = lazy(() => import('./pages/dashboard/PortalAccountPage'));
 const PortalAdminPage = lazy(() => import('./pages/dashboard/PortalAdminPage'));
+const DesignButtonsPage = lazy(() => import('./pages/DesignButtonsPage'));
 
 const LazyToaster: React.FC = () => {
   const { toasts } = useToast();
@@ -58,6 +59,7 @@ export const AppShell: React.FC = () => {
           <Route path="/dashboard/files" element={<FileUploadPage />} />
           <Route path="/dashboard/account" element={<PortalAccountPage />} />
           <Route path="/dashboard/admin" element={<PortalAdminPage />} />
+          <Route path="/design/buttons" element={<DesignButtonsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

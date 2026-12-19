@@ -14,6 +14,7 @@ import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import { getSupabaseClient, type PortalLink } from '@/lib/supabase';
 
 const formatMonthHeading = (
@@ -131,19 +132,22 @@ const FileUploadPage: React.FC = () => {
                 </div>
               </div>
 
-              <a
+              <Button
+                variant="glow"
+                glow="cyan"
+                size="sm"
                 href={demoMonthlyReportRow.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 text-white hover:text-brand-cyan font-semibold text-sm shrink-0"
+                className="shrink-0"
               >
                 <span>{t('portal.files.openDrive')}</span>
                 <ExternalLink
                   size={14}
-                  className="text-brand-cyan rtl:-scale-x-100"
+                  className="text-brand-cyan rtl:-scale-x-100 shrink-0"
                   aria-hidden="true"
                 />
-              </a>
+              </Button>
             </div>
           </section>
 

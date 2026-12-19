@@ -283,6 +283,17 @@ export const getSeoForRoute = (pathname: string, origin?: string): RouteSeo => {
     };
   }
 
+  if (cleanPath === '/design/buttons') {
+    return {
+      title: 'Button System Preview | AdGet Advertising',
+      description: 'Internal button system preview showing all variants and states.',
+      canonicalPath: '/design/buttons/',
+      ogType: 'website',
+      noindex: true,
+      jsonLd: [],
+    };
+  }
+
   return {
     title: 'Page Not Found | AdGet Advertising',
     description:

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import { LANGUAGES, useI18n, type Lang } from '@/i18n/useI18n';
+import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
 interface LanguageSwitcherProps {
@@ -41,22 +42,24 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
 
   return (
     <div ref={containerRef} className={cn('relative inline-flex items-center', className)}>
-      <button
-        type="button"
+      <Button
+        variant="glow"
+        glow="cyan"
+        size="sm"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={t('nav.language')}
-        className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 text-white hover:text-brand-cyan font-medium text-xs px-3 py-1.5 whitespace-nowrap"
+        className="!px-3"
       >
-        <Globe size={13} className="text-brand-cyan" aria-hidden="true" />
+        <Globe size={13} className="text-brand-cyan shrink-0" aria-hidden="true" />
         <span>{currentLangOption.shortLabel}</span>
         <ChevronDown
           size={12}
-          className={cn('text-brand-mist transition-transform', open && 'rotate-180')}
+          className={cn('text-brand-mist transition-transform shrink-0', open && 'rotate-180')}
           aria-hidden="true"
         />
-      </button>
+      </Button>
 
       {open && (
         <ul

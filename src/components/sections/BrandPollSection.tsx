@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/data/site';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 type PollOptionId = 'not-yet' | 'sometimes' | 'always';
@@ -100,20 +101,17 @@ const BrandPollSection = () => {
               const label = t(`poll.options.${id}`);
               const isSelected = selectedId === id;
               return (
-                <button
+                <Button
                   key={id}
-                  type="button"
+                  variant="glow"
+                  glow={isSelected ? 'green' : 'cyan'}
                   onClick={() => setSelectedId(id)}
                   aria-pressed={isSelected}
-                  className={`btn-glow inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold ${
-                    isSelected
-                      ? '!border-[#2BE38B] !text-[#2BE38B] shadow-[0_0_20px_rgba(43,227,139,0.22)]'
-                      : 'text-white hover:text-[#2BE38B]'
-                  }`}
+                  className={isSelected ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
                 >
                   <PollFaceIcon id={id} selected={isSelected} />
                   <span>{label}</span>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -124,15 +122,16 @@ const BrandPollSection = () => {
                 {t('poll.selectedLabel')}{' '}
                 <span className="text-white font-semibold">{selectedLabel}</span>
               </p>
-              <a
+              <Button
+                variant="glow"
+                glow="green"
                 href={buildPollWhatsAppUrl(selectedLabel)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-glow inline-flex items-center gap-2 font-semibold text-sm px-5 py-2.5"
               >
-                <MessageCircle size={15} className="text-[#2BE38B]" aria-hidden="true" />
+                <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                 <span>{t('poll.cta')}</span>
-              </a>
+              </Button>
             </div>
           )}
         </div>

@@ -7,6 +7,7 @@ import { ThisMonthGuide } from '@/components/portal/guides/ThisMonthGuide';
 import { getIntlLocale, useI18n, type Lang } from '@/i18n/useI18n';
 import { getStatusTranslationKey, portalStatusBadgeMeta } from '@/lib/portalHelp';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import type {
   ItemComment,
   PortalItem,
@@ -446,28 +447,28 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
-                    <button
-                      type="button"
+                  <div className="grid grid-cols-1 sm:flex sm:flex-row gap-3">
+                    <Button
+                      variant="glow"
+                      glow="green"
                       disabled
-                      aria-disabled="true"
                       title={t('portal.admin.clientViewOnlyClientHint')}
-                      className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
+                      className="w-full sm:w-auto"
                     >
-                      <Check size={16} aria-hidden="true" />
+                      <Check size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                       <span>{t('portal.dashboard.approve')}</span>
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
+                    <Button
+                      variant="glow"
+                      glow="cyan"
                       disabled
-                      aria-disabled="true"
                       title={t('portal.admin.clientViewOnlyClientHint')}
-                      className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
+                      className="w-full sm:w-auto"
                     >
-                      <MessageSquare size={16} className="text-brand-cyan/70" aria-hidden="true" />
+                      <MessageSquare size={16} className="text-brand-cyan/70 shrink-0" aria-hidden="true" />
                       <span>{t('portal.dashboard.requestChanges')}</span>
-                    </button>
+                    </Button>
                   </div>
                 </article>
               );

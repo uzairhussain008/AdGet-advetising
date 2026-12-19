@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, MessageCircle } from 'lucide-react';
 import { buildPortalHelpLinks } from '@/lib/portalHelp';
 import type { PortalGhostSample } from '@/data/portalSamples';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 interface PortalNeedHelpCardProps {
@@ -28,23 +29,21 @@ export const PortalNeedHelpCard: React.FC<PortalNeedHelpCardProps> = ({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-        <a
+      <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <Button
+          variant="glow"
+          glow="green"
           href={whatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 font-semibold text-sm whitespace-nowrap"
         >
-          <MessageCircle size={15} aria-hidden="true" />
+          <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
           <span>{t('portal.shell.whatsapp')}</span>
-        </a>
-        <a
-          href={emailHref}
-          className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-white hover:text-brand-cyan font-semibold text-sm whitespace-nowrap"
-        >
-          <Mail size={15} className="text-brand-cyan" aria-hidden="true" />
+        </Button>
+        <Button variant="glow" glow="cyan" href={emailHref}>
+          <Mail size={15} className="text-brand-cyan shrink-0" aria-hidden="true" />
           <span>{t('portal.shell.email')}</span>
-        </a>
+        </Button>
       </div>
     </section>
   );

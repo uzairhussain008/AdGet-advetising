@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { FeaturedPortfolioEntry, PortfolioCategory } from '@/data/portfolio';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import type { DisplayPortfolioItem } from './PortfolioViewerModal';
 
 interface PortfolioFeaturedRailProps {
@@ -454,22 +455,26 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
 
         {!isFlatMode && count > 1 && (
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="glow"
+              glow="cyan"
+              size="sm"
               onClick={() => stepRing(1)}
               aria-label={t('portfolio.featured.prev')}
-              className="btn-glow btn-glow--cyan w-8 h-8 text-white hover:text-brand-cyan flex items-center justify-center"
+              className="!w-8 !h-8 !p-0"
             >
               <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="glow"
+              glow="cyan"
+              size="sm"
               onClick={() => stepRing(-1)}
               aria-label={t('portfolio.featured.next')}
-              className="btn-glow btn-glow--cyan w-8 h-8 text-white hover:text-brand-cyan flex items-center justify-center"
+              className="!w-8 !h-8 !p-0"
             >
               <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         )}
       </div>

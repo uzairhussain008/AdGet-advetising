@@ -1,6 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Brush,
   Check,
   ChevronDown,
@@ -30,6 +29,7 @@ import {
   CONTACT_EMAIL,
   WHATSAPP_NUMBER,
 } from '@/data/site';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 const PricingQuoteModal = lazy(() => import('./PricingQuoteModal'));
@@ -485,36 +485,28 @@ const PackagesSection: React.FC = () => {
                     </div>
 
                     {/* Full-width 44px pill CTA */}
-                    <button
-                      type="button"
+                    <Button
+                      variant={isStandard ? 'shiny' : 'glow'}
+                      glow={isStandard ? undefined : 'green'}
+                      fullWidth
+                      arrow
+                      paused={isStandard ? !monthlyVisible : false}
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedPlanId(plan.id);
                         openModal('monthly');
                       }}
                       onKeyDown={(e) => e.stopPropagation()}
-                      className={
-                        isStandard
-                          ? `btn-shiny ${
-                              monthlyVisible ? '' : 'is-paused'
-                            } mt-4 w-full h-[44px] inline-flex items-center justify-center gap-2 px-5 font-semibold text-[14px] leading-none`
-                          : 'plan-cta-pale mt-4 w-full inline-flex items-center justify-center gap-2 px-5 font-semibold text-[14px] leading-none'
-                      }
+                      className="mt-4"
                     >
-                      <span>{t('pricing.summary.startNow')}</span>
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={2}
-                        className={`${
-                          isStandard ? 'btn-shiny-arrow' : 'plan-cta-arrow'
-                        } rtl:rotate-180 shrink-0`}
-                        aria-hidden="true"
-                      />
-                    </button>
+                      {t('pricing.summary.startNow')}
+                    </Button>
 
                     {/* Small muted "Ask a question" link + tiny advance line */}
                     <div className="mt-2.5 text-center">
-                      <a
+                      <Button
+                        variant="text"
+                        size="sm"
                         href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
                           t('messages.askQuestion', {
                             summary: buildPlanSummary(plan.id, plan.priceAed).summaryLine,
@@ -524,10 +516,9 @@ const PackagesSection: React.FC = () => {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="link-glow-underline text-[13px] text-[var(--text-muted)] hover:text-white transition-colors"
                       >
                         {t('pricing.summary.askQuestion')}
-                      </a>
+                      </Button>
                       <p className="mt-0.5 text-[11px] text-[var(--text-muted)]/75 tabular-nums">
                         {t('pricing.cardAdvanceNote', { percent: ADVANCE_PERCENT })}
                       </p>
@@ -742,23 +733,25 @@ const PackagesSection: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <a
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <Button
+                      variant="text"
+                      size="sm"
                       href={askQuestionHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-1.5 h-[36px] px-4 hover:text-brand-cyan text-[13px] font-medium whitespace-nowrap"
                     >
                       <MessageCircle size={13} className="shrink-0" aria-hidden="true" />
                       <span>{t('pricing.summary.askQuestion')}</span>
-                    </a>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant="glow"
+                      glow="green"
+                      size="sm"
                       onClick={() => openModal('monthly')}
-                      className="btn-glow btn-glow--solid inline-flex items-center justify-center h-[36px] px-4 font-semibold text-[13px] whitespace-nowrap"
                     >
                       {t('pricing.addons.getQuote')}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -826,24 +819,26 @@ const PackagesSection: React.FC = () => {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="glow"
+                    glow={isChecked ? 'green' : 'cyan'}
+                    size="sm"
                     aria-pressed={isChecked}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleProject(project.id);
                     }}
-                    className={`btn-glow relative z-[3] mt-4 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] tabular-nums whitespace-nowrap ${
+                    className={`relative z-[3] mt-4 self-start tabular-nums ${
                       isChecked
-                        ? '!bg-[#2BE38B]/15 !border-[#2BE38B] ring-2 ring-[#2BE38B]/70 !text-[#2BE38B] font-semibold shadow-[0_0_14px_rgba(43,227,139,0.25)]'
-                        : 'btn-glow--cyan !text-brand-cyan font-medium hover:!text-white'
+                        ? '!border-[#2BE38B] text-[#2BE38B]'
+                        : 'text-brand-cyan hover:text-white'
                     }`}
                   >
                     {isChecked && (
                       <Check size={13} strokeWidth={3} className="text-[#2BE38B]" aria-hidden="true" />
                     )}
                     <span>{priceText}</span>
-                  </button>
+                  </Button>
                 </div>
               );
             })}
@@ -868,13 +863,15 @@ const PackagesSection: React.FC = () => {
                 )}
               </p>
 
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="green"
+                size="sm"
                 onClick={() => openModal('one-time')}
-                className="btn-glow inline-flex items-center justify-center h-[38px] px-5 font-semibold text-sm whitespace-nowrap shrink-0"
+                className="shrink-0"
               >
                 {t('pricing.oneTime.getQuote')}
-              </button>
+              </Button>
             </div>
 
             <p className="mt-2 text-xs text-[var(--text-muted)]">
@@ -940,13 +937,15 @@ const PackagesSection: React.FC = () => {
                   · {oneTimeComputation.priceSummary}
                 </span>
               </p>
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="green"
+                size="sm"
                 onClick={() => openModal('one-time')}
-                className="btn-glow inline-flex items-center justify-center h-[36px] px-4 font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0"
+                className="shrink-0"
               >
                 {t('pricing.oneTime.getQuote')}
-              </button>
+              </Button>
             </div>
             <p className="text-[11px] leading-snug text-[var(--text-muted)]">
               {t('pricing.oneTime.paymentLine', {

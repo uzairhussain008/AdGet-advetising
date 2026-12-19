@@ -21,6 +21,7 @@ import {
 import { SHOW_PORTFOLIO_SAMPLES, socials } from '@/data/site';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import type { DisplayPortfolioItem, OriginRect } from './PortfolioViewerModal';
 import type {
   PortfolioCategorySummary,
@@ -416,27 +417,30 @@ const PortfolioSection: React.FC = () => {
                 role="group"
                 aria-label={t('portfolio.filterAria')}
               >
-                {filterTabs.map((category) => (
-                  <button
-                    type="button"
-                    key={category}
-                    onMouseEnter={() => {
-                      if (category !== 'All') void loadCategoryView();
-                    }}
-                    onFocus={() => {
-                      if (category !== 'All') void loadCategoryView();
-                    }}
-                    onClick={() => selectCategory(category)}
-                    aria-pressed={activeCategory === category}
-                    className={`btn-glow btn-glow--cyan shrink-0 px-4 py-2 text-sm font-medium whitespace-nowrap ${
-                      activeCategory === category
-                        ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan font-semibold shadow-[0_0_16px_rgba(63,214,255,0.3)]'
-                        : 'text-white hover:text-brand-cyan'
-                    }`}
-                  >
-                    {getTabLabel(category)}
-                  </button>
-                ))}
+                {filterTabs.map((category) => {
+                  const isActive = activeCategory === category;
+                  return (
+                    <Button
+                      key={category}
+                      variant="glow"
+                      glow={isActive ? 'green' : 'cyan'}
+                      size="sm"
+                      onMouseEnter={() => {
+                        if (category !== 'All') void loadCategoryView();
+                      }}
+                      onFocus={() => {
+                        if (category !== 'All') void loadCategoryView();
+                      }}
+                      onClick={() => selectCategory(category)}
+                      aria-pressed={isActive}
+                      className={`shrink-0 ${
+                        isActive ? '!border-[#2BE38B] text-[#2BE38B]' : 'text-white hover:text-brand-cyan'
+                      }`}
+                    >
+                      {getTabLabel(category)}
+                    </Button>
+                  );
+                })}
               </div>
               <p className="text-xs text-[var(--text-muted)]">{t('portfolio.moreBeingAdded')}</p>
             </div>
@@ -617,15 +621,16 @@ const PortfolioSection: React.FC = () => {
         {/* More work on Behance CTA */}
         {behanceUrl && (
           <div className="text-center mt-10">
-            <a
+            <Button
+              variant="glow"
+              glow="cyan"
               href={behanceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-glow btn-glow--cyan inline-flex items-center gap-2 px-6 py-3 hover:text-brand-cyan font-semibold text-sm"
             >
               <span>{t('portfolio.moreOnBehance')}</span>
-              <ExternalLink size={15} className="rtl:-scale-x-100" aria-hidden="true" />
-            </a>
+              <ExternalLink size={15} className="rtl:-scale-x-100 shrink-0" aria-hidden="true" />
+            </Button>
           </div>
         )}
       </div>

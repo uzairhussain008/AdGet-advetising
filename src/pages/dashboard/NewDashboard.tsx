@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
 import { PortalNeedHelpCard } from '@/components/dashboard/PortalNeedHelpCard';
+import { Button } from '@/components/ui/Button';
 import { NeedsOkGuide } from '@/components/portal/guides/NeedsOkGuide';
 import { ThisMonthGuide } from '@/components/portal/guides/ThisMonthGuide';
 import {
@@ -516,38 +517,42 @@ const NewDashboard: React.FC = () => {
                           </div>
                         </div>
 
-                        <button
-                          type="button"
+                        <Button
+                          variant="glow"
+                          glow="cyan"
+                          size="sm"
                           onClick={() => handleDemoReset(item.id)}
-                          className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 text-xs font-semibold text-white hover:text-brand-cyan shrink-0"
+                          className="shrink-0"
                         >
                           <RotateCcw size={13} className="rtl:-scale-x-100" aria-hidden="true" />
                           <span>{t('portal.dashboard.reset')}</span>
-                        </button>
+                        </Button>
                       </div>
                     ) : (
                       <div className="space-y-3">
                         <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
-                          <button
-                            type="button"
+                          <Button
+                            variant="glow"
+                            glow="green"
                             onClick={() => handleDemoApprove(item.id)}
-                            className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
+                            className="w-full sm:w-auto"
                           >
                             <Check size={16} aria-hidden="true" />
                             <span>{t('portal.dashboard.approve')}</span>
-                          </button>
+                          </Button>
 
-                          <button
-                            type="button"
+                          <Button
+                            variant="glow"
+                            glow="cyan"
                             onClick={() =>
                               setOpenCommentId((prev) => (prev === item.id ? null : item.id))
                             }
                             aria-expanded={isCommenting}
-                            className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 text-white hover:text-brand-cyan font-semibold text-sm"
+                            className="w-full sm:w-auto"
                           >
                             <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
                             <span>{t('portal.dashboard.requestChanges')}</span>
-                          </button>
+                          </Button>
                         </div>
 
                         {isCommenting && (
@@ -572,19 +577,16 @@ const NewDashboard: React.FC = () => {
                               className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                             />
                             <div className="flex flex-wrap items-center gap-2.5">
-                              <button
-                                type="submit"
-                                className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] px-5 py-2 font-semibold text-sm"
-                              >
+                              <Button type="submit" variant="glow" glow="green">
                                 {t('portal.dashboard.sendNote')}
-                              </button>
-                              <button
-                                type="button"
+                              </Button>
+                              <Button
+                                variant="glow"
+                                glow="cyan"
                                 onClick={() => setOpenCommentId(null)}
-                                className="btn-glow btn-glow--cyan inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-brand-mist hover:text-white text-sm font-medium"
                               >
                                 {t('portal.dashboard.cancel')}
-                              </button>
+                              </Button>
                             </div>
                           </form>
                         )}
@@ -884,30 +886,32 @@ const NewDashboard: React.FC = () => {
                         {isAwaiting && (
                           <div className="space-y-3">
                             <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
-                              <button
-                                type="button"
+                              <Button
+                                variant="glow"
+                                glow="green"
                                 disabled={isBusy}
                                 onClick={() => void handleLiveRespond(item.id, 'approved')}
-                                className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 font-semibold text-sm"
+                                className="w-full sm:w-auto"
                               >
                                 <Check size={16} aria-hidden="true" />
                                 <span>
                                   {isBusy ? t('portal.dashboard.saving') : t('portal.dashboard.approve')}
                                 </span>
-                              </button>
+                              </Button>
 
-                              <button
-                                type="button"
+                              <Button
+                                variant="glow"
+                                glow="cyan"
                                 disabled={isBusy}
                                 onClick={() =>
                                   setOpenCommentId((prev) => (prev === item.id ? null : item.id))
                                 }
                                 aria-expanded={isCommenting}
-                                className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-2.5 text-white hover:text-brand-cyan font-semibold text-sm"
+                                className="w-full sm:w-auto"
                               >
                                 <MessageSquare size={16} className="text-brand-cyan" aria-hidden="true" />
                                 <span>{t('portal.dashboard.requestChanges')}</span>
-                              </button>
+                              </Button>
                             </div>
 
                             {isCommenting && (
@@ -935,21 +939,22 @@ const NewDashboard: React.FC = () => {
                                   className="w-full min-h-[88px] rounded-xl bg-brand-navy border border-brand-cyan/30 px-3.5 py-2.5 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                                 />
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                  <button
+                                  <Button
                                     type="submit"
+                                    variant="glow"
+                                    glow="green"
                                     disabled={isBusy}
-                                    className="btn-glow btn-glow--solid inline-flex items-center justify-center min-h-[44px] px-5 py-2 font-semibold text-sm"
                                   >
                                     {isBusy ? t('portal.dashboard.sending') : t('portal.dashboard.sendNote')}
-                                  </button>
-                                  <button
-                                    type="button"
+                                  </Button>
+                                  <Button
+                                    variant="glow"
+                                    glow="cyan"
                                     disabled={isBusy}
                                     onClick={() => setOpenCommentId(null)}
-                                    className="btn-glow btn-glow--cyan inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-brand-mist hover:text-white text-sm font-medium"
                                   >
                                     {t('portal.dashboard.cancel')}
-                                  </button>
+                                  </Button>
                                 </div>
                               </form>
                             )}

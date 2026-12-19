@@ -11,6 +11,7 @@ import {
 import { services } from '@/data/services';
 import SocialIcon from '@/components/SocialIcon';
 import { Tooltip } from '@/components/ui/tooltip';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 const Footer = () => {
@@ -140,14 +141,16 @@ const Footer = () => {
           </div>
 
           <div className="relative min-w-0">
-            <button
-              type="button"
+            <Button
+              variant="glow"
+              glow="cyan"
+              size="sm"
               onClick={scrollToTop}
               aria-label={t('footer.backToTopAria')}
-              className="btn-glow btn-glow--cyan absolute end-0 top-0 w-10 h-10 flex items-center justify-center text-white hover:text-brand-cyan"
+              className="!absolute end-0 top-0 !w-10 !h-10 !p-0"
             >
               <ArrowUp size={18} aria-hidden="true" />
-            </button>
+            </Button>
             <h3 className="text-lg font-bold text-white mb-4 pe-12">{t('footer.quickLinksHeading')}</h3>
             <ul className="space-y-2.5">
               <li>

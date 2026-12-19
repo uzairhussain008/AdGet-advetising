@@ -8,6 +8,7 @@ import ServiceBentoScene from '@/components/services/ServiceBentoScene';
 import { getServiceBySlug, services, type ServiceSlug } from '@/data/services';
 import { buildWhatsAppMessageUrl } from '@/data/site';
 import NotFound from '@/pages/NotFound';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 const glowBySlug: Record<ServiceSlug, string> = {
@@ -138,23 +139,20 @@ const ServiceDetailPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <Button
+                    variant="glow"
+                    glow="green"
                     href={quoteHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 font-semibold px-6 py-3 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BE38B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
+                    <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                     <span>{t('servicesSection.getQuote')}</span>
-                  </a>
-                  <a
-                    href="/#pricing"
-                    className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 text-white hover:text-brand-cyan font-semibold px-6 py-3 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
-                  >
-                    <span>{t('servicesSection.seePlans')}</span>
-                    <ArrowRight size={16} className="rtl:rotate-180 shrink-0" aria-hidden="true" />
-                  </a>
+                  </Button>
+                  <Button variant="glow" glow="cyan" arrow href="/#pricing">
+                    {t('servicesSection.seePlans')}
+                  </Button>
                 </div>
 
                 <div className="mt-6">
@@ -425,13 +423,15 @@ const ServiceDetailPage: React.FC = () => {
                       <p className="mt-1.5 text-sm text-[var(--text-muted)] line-clamp-2">
                         {t(`services.${rel.slug}.summary`)}
                       </p>
-                      <Link
+                      <Button
+                        variant="text"
+                        size="sm"
+                        arrow
                         to={rel.path}
-                        className="mt-3.5 btn-glow btn-glow--cyan inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-medium text-white hover:text-brand-cyan whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
+                        className="mt-3"
                       >
-                        <span>{t('servicesSection.learnMore')}</span>
-                        <ArrowRight size={12} className="rtl:rotate-180 shrink-0" aria-hidden="true" />
-                      </Link>
+                        {t('servicesSection.learnMore')}
+                      </Button>
                     </div>
 
                     {/* Scene zone at 0.6x with left-edge fade */}
@@ -463,22 +463,19 @@ const ServiceDetailPage: React.FC = () => {
                   {t('servicePage.exploreSubtitle')}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3.5">
-                  <a
+                  <Button
+                    variant="glow"
+                    glow="green"
                     href={quoteHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-glow btn-glow--solid inline-flex items-center justify-center gap-2 font-semibold text-sm px-7 py-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BE38B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
+                    <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                     <span>{t('servicesSection.getQuote')}</span>
-                  </a>
-                  <a
-                    href="/#pricing"
-                    className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 text-white hover:text-brand-cyan font-semibold text-sm px-7 py-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
-                  >
-                    <span>{t('servicesSection.seePlans')}</span>
-                    <ArrowRight size={16} className="rtl:rotate-180 shrink-0" aria-hidden="true" />
-                  </a>
+                  </Button>
+                  <Button variant="glow" glow="cyan" arrow href="/#pricing">
+                    {t('servicesSection.seePlans')}
+                  </Button>
                 </div>
               </div>
             </div>

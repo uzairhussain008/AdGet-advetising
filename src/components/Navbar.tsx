@@ -6,6 +6,7 @@ import { BRAND_NAME, buildWhatsAppMessageUrl } from '@/data/site';
 import { services } from '@/data/services';
 import { approvedTestimonials } from '@/data/testimonials';
 import { LANGUAGES, useI18n, type Lang } from '@/i18n/useI18n';
+import { Button } from '@/components/ui/Button';
 
 const navItems = [
   { id: 'services', key: 'nav.services', hasDropdown: true },
@@ -176,25 +177,26 @@ const Navbar = () => {
             {/* Mobile menu Language Switcher */}
             <li className="md:hidden pt-1">
               <div className="relative flex flex-col items-center">
-                <button
-                  type="button"
+                <Button
+                  variant="glow"
+                  glow="cyan"
+                  size="sm"
                   onClick={() => setMobileLangOpen((prev) => !prev)}
                   aria-expanded={mobileLangOpen}
                   aria-haspopup="listbox"
                   aria-label={t('nav.language')}
-                  className="btn-glow btn-glow--cyan inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white hover:text-brand-cyan"
                 >
-                  <Globe size={15} className="text-brand-cyan" aria-hidden="true" />
+                  <Globe size={15} className="text-brand-cyan shrink-0" aria-hidden="true" />
                   <span>{currentLangOption.shortLabel}</span>
                   <ChevronDown
                     size={14}
                     className={cn(
-                      'text-brand-mist transition-transform',
+                      'text-brand-mist transition-transform shrink-0',
                       mobileLangOpen && 'rotate-180'
                     )}
                     aria-hidden="true"
                   />
-                </button>
+                </Button>
 
                 {mobileLangOpen && (
                   <ul
@@ -230,13 +232,14 @@ const Navbar = () => {
             </li>
 
             <li className="md:hidden pt-1">
-              <Link
+              <Button
+                variant="glow"
+                glow="cyan"
                 to="/dashboard/login/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn-glow btn-glow--cyan inline-flex items-center justify-center hover:text-brand-cyan text-base font-medium px-6 py-2.5 whitespace-nowrap"
               >
                 {t('nav.clientLogin')}
-              </Link>
+              </Button>
             </li>
           </ul>
         </nav>
@@ -248,22 +251,24 @@ const Navbar = () => {
             ref={langDropdownRef}
             className="hidden md:flex items-center relative"
           >
-            <button
-              type="button"
+            <Button
+              variant="glow"
+              glow="cyan"
+              size="sm"
               onClick={() => setLangMenuOpen((prev) => !prev)}
               aria-expanded={langMenuOpen}
               aria-haspopup="listbox"
               aria-label={t('nav.language')}
-              className="btn-glow btn-glow--cyan inline-flex items-center gap-1.5 text-white hover:text-brand-cyan font-medium text-xs px-3 py-2 whitespace-nowrap"
+              className="!px-3"
             >
-              <Globe size={14} className="text-brand-cyan" aria-hidden="true" />
+              <Globe size={14} className="text-brand-cyan shrink-0" aria-hidden="true" />
               <span>{currentLangOption.shortLabel}</span>
               <ChevronDown
                 size={13}
-                className={cn('text-brand-mist transition-transform', langMenuOpen && 'rotate-180')}
+                className={cn('text-brand-mist transition-transform shrink-0', langMenuOpen && 'rotate-180')}
                 aria-hidden="true"
               />
-            </button>
+            </Button>
 
             {langMenuOpen && (
               <ul
@@ -297,22 +302,28 @@ const Navbar = () => {
             )}
           </div>
 
-          <Link
+          <Button
+            variant="glow"
+            glow="cyan"
+            size="sm"
             to="/dashboard/login/"
-            className="btn-glow btn-glow--cyan hidden md:inline-flex items-center justify-center hover:text-brand-cyan font-medium text-xs sm:text-sm px-4 py-2 whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex shrink-0"
           >
             {t('nav.clientLogin')}
-          </Link>
+          </Button>
 
-          <a
+          <Button
+            variant="glow"
+            glow="green"
+            size="sm"
             href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-glow inline-flex items-center gap-2 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 whitespace-nowrap shrink-0"
+            className="shrink-0"
           >
-            <MessageCircle size={15} className="text-[#2BE38B]" aria-hidden="true" />
+            <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
             <span>{t('nav.letsTalk')}</span>
-          </a>
+          </Button>
 
           <button
             type="button"

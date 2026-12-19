@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ExternalLink, Eye, MessageSquare, Plus, Save, SlidersHorizontal, Users } from 'lucide-react';
 import PortalShell from '@/components/dashboard/PortalShell';
 import { AdminClientPreview } from '@/components/portal/AdminClientPreview';
+import { Button } from '@/components/ui/Button';
 import NotFound from '@/pages/NotFound';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -422,26 +423,24 @@ const PortalAdminPage: React.FC = () => {
               {clients.map((client) => {
                 const active = client.id === selectedClientId;
                 return (
-                  <button
+                  <Button
                     key={client.id}
-                    type="button"
+                    variant="glow"
+                    glow={active ? 'green' : 'cyan'}
+                    size="sm"
                     onClick={() => setSelectedClientId(client.id)}
                     aria-pressed={active}
-                    className={`btn-glow btn-glow--cyan px-4 py-2 text-sm font-semibold ${
-                      active
-                        ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
-                        : 'text-white hover:text-brand-cyan'
-                    }`}
+                    className={active ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
                   >
                     <span>{client.full_name || t('portal.admin.unnamedClient')}</span>
                     {client.plan && (
                       <span
-                        className={`ms-2 text-xs ${active ? 'text-brand-abyss/80' : 'text-brand-mist'}`}
+                        className={`ms-2 text-xs ${active ? 'text-[#2BE38B]/80' : 'text-brand-mist'}`}
                       >
                         ({client.plan})
                       </span>
                     )}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -452,33 +451,29 @@ const PortalAdminPage: React.FC = () => {
           <>
             {/* Mode switcher: Manage vs read-only Client view */}
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow={activeTab === 'manage' ? 'green' : 'cyan'}
+                size="sm"
                 onClick={() => setActiveTab('manage')}
                 aria-pressed={activeTab === 'manage'}
-                className={`btn-glow btn-glow--cyan inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-sm font-semibold ${
-                  activeTab === 'manage'
-                    ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
-                    : 'text-white hover:text-brand-cyan'
-                }`}
+                className={activeTab === 'manage' ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
               >
                 <SlidersHorizontal size={15} aria-hidden="true" />
                 <span>{t('portal.admin.manageTab')}</span>
-              </button>
+              </Button>
 
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow={activeTab === 'clientView' ? 'green' : 'cyan'}
+                size="sm"
                 onClick={() => setActiveTab('clientView')}
                 aria-pressed={activeTab === 'clientView'}
-                className={`btn-glow btn-glow--cyan inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-sm font-semibold ${
-                  activeTab === 'clientView'
-                    ? '!bg-brand-cyan !text-brand-abyss !border-brand-cyan'
-                    : 'text-white hover:text-brand-cyan'
-                }`}
+                className={activeTab === 'clientView' ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
               >
                 <Eye size={15} aria-hidden="true" />
                 <span>{t('portal.admin.clientViewTab')}</span>
-              </button>
+              </Button>
             </div>
 
             {detailLoading ? (
@@ -538,16 +533,17 @@ const PortalAdminPage: React.FC = () => {
                       />
                     </div>
 
-                    <button
+                    <Button
                       type="submit"
+                      variant="glow"
+                      glow="green"
                       disabled={savingWeb}
-                      className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                     >
                       <Save size={15} aria-hidden="true" />
                       <span>
                         {savingWeb ? t('portal.admin.savingWeb') : t('portal.admin.saveWeb')}
                       </span>
-                    </button>
+                    </Button>
                   </form>
 
                   {/* Add Shared Link Form */}
@@ -603,16 +599,17 @@ const PortalAdminPage: React.FC = () => {
                       />
                     </div>
 
-                    <button
+                    <Button
                       type="submit"
+                      variant="glow"
+                      glow="green"
                       disabled={addingLink}
-                      className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                     >
                       <Plus size={15} aria-hidden="true" />
                       <span>
                         {addingLink ? t('portal.admin.addingLink') : t('portal.admin.addLinkBtn')}
                       </span>
-                    </button>
+                    </Button>
                   </form>
                 </div>
 
@@ -721,16 +718,17 @@ const PortalAdminPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <button
+                  <Button
                     type="submit"
+                    variant="glow"
+                    glow="green"
                     disabled={addingItem}
-                    className="btn-glow btn-glow--solid inline-flex items-center gap-2 min-h-[42px] px-5 py-2 font-semibold text-sm"
                   >
                     <Plus size={15} aria-hidden="true" />
                     <span>
                       {addingItem ? t('portal.admin.addingItem') : t('portal.admin.addItemBtn')}
                     </span>
-                  </button>
+                  </Button>
                 </form>
 
                 {/* Client Items & Comments */}
@@ -847,15 +845,18 @@ const PortalAdminPage: React.FC = () => {
                                 placeholder={t('portal.admin.commentPlaceholder')}
                                 className="flex-1 min-w-0 min-h-[40px] rounded-xl bg-brand-abyss border border-brand-cyan/25 px-3 text-sm text-white placeholder:text-brand-mist/60 focus:border-brand-cyan focus:outline-none"
                               />
-                              <button
+                              <Button
                                 type="submit"
+                                variant="glow"
+                                glow="green"
+                                size="sm"
                                 disabled={postingCommentItemId === item.id}
-                                className="btn-glow min-h-[40px] px-4 py-2 text-white text-xs font-semibold shrink-0"
+                                className="shrink-0"
                               >
                                 {postingCommentItemId === item.id
                                   ? t('portal.admin.postingComment')
                                   : t('portal.admin.postCommentBtn')}
-                              </button>
+                              </Button>
                             </form>
                           </div>
                         </article>

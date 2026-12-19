@@ -13,6 +13,7 @@ import type { PortfolioCategory, PortfolioItem } from '@/data/portfolio';
 import { WHATSAPP_NUMBER } from '@/data/site';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 
 export interface DisplayPortfolioItem extends PortfolioItem {
   isSample?: boolean;
@@ -496,14 +497,16 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
         aria-labelledby="portfolio-modal-title"
         className="portfolio-zoom-dialog relative w-full h-dvh sm:h-auto max-w-none sm:max-w-4xl max-h-none sm:max-h-[92vh] overflow-y-auto rounded-none sm:rounded-2xl bg-brand-navy border-0 sm:border sm:border-brand-cyan/30 shadow-[0_24px_60px_rgba(2,9,17,0.9)] p-4 pt-5 sm:p-6"
       >
-        <button
-          type="button"
+        <Button
+          variant="glow"
+          glow="cyan"
+          size="sm"
           onClick={requestClose}
           aria-label={t('portfolio.modal.closeAria')}
-          className="btn-glow btn-glow--cyan fixed sm:absolute top-3 end-3 sm:top-4 sm:end-4 z-30 w-9 h-9 text-white hover:text-brand-cyan inline-flex items-center justify-center"
+          className="!fixed sm:!absolute top-3 end-3 sm:top-4 sm:end-4 z-30 !w-9 !h-9 !p-0"
         >
           <X size={18} aria-hidden="true" />
-        </button>
+        </Button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
           {/* Media Stage Column */}
@@ -668,22 +671,26 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
 
                   {slides.length > 1 && (
                     <>
-                      <button
-                        type="button"
+                      <Button
+                        variant="glow"
+                        glow="cyan"
+                        size="sm"
                         onClick={goPrevSlide}
                         aria-label={t('portfolio.modal.prevSlide')}
-                        className="btn-glow btn-glow--cyan absolute start-2.5 top-1/2 -translate-y-1/2 w-10 h-10 text-white hover:text-brand-cyan inline-flex items-center justify-center"
+                        className="!absolute start-2.5 top-1/2 -translate-y-1/2 !w-10 !h-10 !p-0"
                       >
                         <ChevronLeft size={20} className="rtl:rotate-180" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+                      <Button
+                        variant="glow"
+                        glow="cyan"
+                        size="sm"
                         onClick={goNextSlide}
                         aria-label={t('portfolio.modal.nextSlide')}
-                        className="btn-glow btn-glow--cyan absolute end-2.5 top-1/2 -translate-y-1/2 w-10 h-10 text-white hover:text-brand-cyan inline-flex items-center justify-center"
+                        className="!absolute end-2.5 top-1/2 -translate-y-1/2 !w-10 !h-10 !p-0"
                       >
                         <ChevronRight size={20} className="rtl:rotate-180" aria-hidden="true" />
-                      </button>
+                      </Button>
                     </>
                   )}
                 </div>
@@ -782,27 +789,31 @@ const PortfolioViewerModal: React.FC<PortfolioViewerModalProps> = ({
               </div>
             )}
 
-            <div className="pt-3 border-t border-brand-cyan/15 flex flex-col gap-2.5">
-              <a
+            <div className="pt-3 border-t border-brand-cyan/15 flex flex-col gap-3">
+              <Button
+                variant="glow"
+                glow="green"
+                fullWidth
                 href={whatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-glow btn-glow--solid min-h-[44px] w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-5 py-2.5 text-center"
               >
-                <MessageCircle size={16} className="shrink-0" aria-hidden="true" />
+                <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                 <span>{t('portfolio.modal.getSimilar')}</span>
-              </a>
+              </Button>
 
               {safeSelectedLink && (
-                <a
+                <Button
+                  variant="glow"
+                  glow="cyan"
+                  fullWidth
                   href={safeSelectedLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glow btn-glow--cyan min-h-[44px] w-full inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold text-sm px-5 py-2.5"
                 >
                   <span>{t('portfolio.modal.viewOnBehance')}</span>
                   <ExternalLink size={15} className="rtl:-scale-x-100 shrink-0" aria-hidden="true" />
-                </a>
+                </Button>
               )}
             </div>
           </div>

@@ -3,6 +3,7 @@ import { LogOut, RefreshCw, Shield, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import PortalShell from '@/components/dashboard/PortalShell';
 import { PortalNeedHelpCard } from '@/components/dashboard/PortalNeedHelpCard';
+import { Button } from '@/components/ui/Button';
 import { demoPortalProfile } from '@/data/demoPortal';
 import { usePortalAuth } from '@/hooks/usePortalAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -99,11 +100,11 @@ const PortalAccountPage: React.FC = () => {
 
           {!isDemoMode && (
             <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-brand-cyan/15">
-              <button
-                type="button"
+              <Button
+                variant="glow"
+                glow="cyan"
                 disabled={refreshing}
                 onClick={() => void handleRefresh()}
-                className="btn-glow btn-glow--cyan inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-white hover:text-brand-cyan text-sm font-semibold"
               >
                 <RefreshCw
                   size={15}
@@ -113,17 +114,17 @@ const PortalAccountPage: React.FC = () => {
                 <span>
                   {refreshing ? t('portal.account.refreshing') : t('portal.account.refreshBtn')}
                 </span>
-              </button>
+              </Button>
 
               {session && (
-                <button
-                  type="button"
+                <Button
+                  variant="glow"
+                  glow="cyan"
                   onClick={() => void handleSignOut()}
-                  className="btn-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-white text-sm font-semibold"
                 >
                   <LogOut size={15} className="rtl:rotate-180" aria-hidden="true" />
                   <span>{t('portal.shell.signOut')}</span>
-                </button>
+                </Button>
               )}
             </div>
           )}

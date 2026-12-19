@@ -10,6 +10,7 @@ import {
 import { formatAed } from '@/data/pricing';
 import { ADVANCE_PERCENT, PAYMENT_METHODS } from '@/data/site';
 import { sanitizeHref } from '@/lib/sanitizeHref';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 interface PricingQuoteModalProps {
@@ -107,25 +108,29 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a
+            <Button
+              variant="glow"
+              glow="green"
+              fullWidth
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onContinue}
-              className="btn-glow min-h-[48px] inline-flex items-center justify-center gap-2 font-semibold text-sm px-4 py-3"
             >
-              <MessageCircle size={18} className="text-[#2BE38B]" aria-hidden="true" />
+              <MessageCircle size={17} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
               <span>{t('pricing.modal.whatsapp')}</span>
-            </a>
+            </Button>
 
-            <a
+            <Button
+              variant="glow"
+              glow="cyan"
+              fullWidth
               href={mailtoHref}
               onClick={onContinue}
-              className="btn-glow btn-glow--cyan min-h-[48px] inline-flex items-center justify-center gap-2 hover:text-brand-cyan font-semibold text-sm px-4 py-3"
             >
-              <Mail size={18} className="text-brand-cyan" aria-hidden="true" />
+              <Mail size={17} className="text-brand-cyan shrink-0" aria-hidden="true" />
               <span>{t('pricing.modal.email')}</span>
-            </a>
+            </Button>
           </div>
 
           {hasContinued && (

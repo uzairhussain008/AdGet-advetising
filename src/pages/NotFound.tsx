@@ -1,5 +1,6 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
 const NotFound = () => {
@@ -18,12 +19,9 @@ const NotFound = () => {
         <p className="text-[var(--text-muted)] mb-6">
           {t('notFound.subtitle')}
         </p>
-        <Link
-          to="/"
-          className="btn-glow btn-glow--cyan inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 hover:text-brand-cyan"
-        >
+        <Button variant="glow" glow="cyan" to="/">
           {t('notFound.cta')}
-        </Link>
+        </Button>
       </div>
     </div>
   );
