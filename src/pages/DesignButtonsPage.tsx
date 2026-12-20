@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '@/components/ui/Button';
+import { Button, type ButtonTone, type ButtonVariant } from '@/components/ui/Button';
 
 type PreviewState = {
   label: string;
@@ -8,7 +8,7 @@ type PreviewState = {
 };
 
 const STATES: PreviewState[] = [
-  { label: 'Default' },
+  { label: 'Rest' },
   { label: 'Hover', className: 'is-hover' },
   { label: 'Focus', className: 'is-focus' },
   { label: 'Active', className: 'is-active' },
@@ -18,41 +18,46 @@ const STATES: PreviewState[] = [
 type VariantSpec = {
   title: string;
   subtitle: string;
-  variant: 'glow' | 'shiny' | 'text';
-  glow?: 'cyan' | 'green';
+  variant: ButtonVariant;
+  tone?: ButtonTone;
   sampleText: string;
+  sizeNote: string;
   arrow?: boolean;
 };
 
 const VARIANTS: VariantSpec[] = [
   {
-    title: 'Glow — Cyan (Default)',
-    subtitle: 'Secondary actions, navigation links, portfolio & modal actions',
-    variant: 'glow',
-    glow: 'cyan',
-    sampleText: 'See our work',
-    arrow: true,
-  },
-  {
-    title: 'Glow — Green (Primary)',
-    subtitle: 'Primary conversions, quotes, Basic & Premium plans, WhatsApp & submit',
-    variant: 'glow',
-    glow: 'green',
-    sampleText: 'Start now',
-    arrow: true,
-  },
-  {
-    title: 'Shiny',
-    subtitle: "Hero Let's talk, Recommended plan Start now, Contact Let's talk, Portal Sign in",
+    title: 'Shiny — Cyan (Default)',
+    subtitle: 'Static arc at rest; sweep animates only on hover and focus-visible',
     variant: 'shiny',
+    tone: 'cyan',
+    sampleText: 'See our work',
+    sizeNote: 'Normal (46px) · Small (36px)',
+    arrow: true,
+  },
+  {
+    title: 'Shiny — Green (Primary)',
+    subtitle: 'Primary conversions, quotes, Start now (Basic & Premium), Approve, WhatsApp & submit',
+    variant: 'shiny',
+    tone: 'green',
+    sampleText: 'Start now',
+    sizeNote: 'Normal (46px) · Small (36px)',
+    arrow: true,
+  },
+  {
+    title: 'CTA — Special',
+    subtitle: "Hero Let's talk, Recommended Standard Start now, Contact Let's talk, Portal Sign in (runs only in viewport)",
+    variant: 'cta',
     sampleText: "Let's talk",
+    sizeNote: 'Normal (52px) · Small (36px)',
     arrow: true,
   },
   {
     title: 'Text',
-    subtitle: 'Ask a question & Learn more inline links',
+    subtitle: 'Inline link with animated cyan-to-green gradient underline',
     variant: 'text',
-    sampleText: 'Learn more',
+    sampleText: 'Show all questions',
+    sizeNote: 'Normal (14px) · Small (13px)',
     arrow: true,
   },
 ];
@@ -66,11 +71,12 @@ const DesignButtonsPage: React.FC = () => {
             Internal Preview · noindex
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-white">
-            Button System — Variants &amp; States
+            Buttons v3 — Variants &amp; States
           </h1>
           <p className="mt-2 text-sm text-[#A9C2D3] max-w-2xl">
-            Every variant rendered across default, hover, focus, active, and disabled states in both
-            normal (44px) and small (36px) sizes on the dark site background.
+            Plain CSS port of .btn-shiny (cyan &amp; green), .btn-cta (viewport-gated sweep), and
+            .btn-text rendered in rest, hover, focus, active, and disabled states across normal and
+            small sizes as both &lt;button&gt; and &lt;a&gt; on #020911.
           </p>
         </header>
 
@@ -80,28 +86,31 @@ const DesignButtonsPage: React.FC = () => {
               key={spec.title}
               className="rounded-3xl border border-white/[0.08] bg-[#04101C]/70 p-6 sm:p-8"
             >
-              <div className="mb-6">
-                <h2 className="text-lg font-medium text-white">{spec.title}</h2>
-                <p className="text-sm text-[#8CA6BA] mt-1">{spec.subtitle}</p>
+              <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <h2 className="text-lg font-medium text-white">{spec.title}</h2>
+                  <p className="text-sm text-[#8CA6BA] mt-1">{spec.subtitle}</p>
+                </div>
+                <span className="text-xs text-[#6F8FA6] shrink-0">{spec.sizeNote}</span>
               </div>
 
               <div className="space-y-6">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#6F8FA6] mb-3">
-                    Normal (44px)
+                    Normal — &lt;button&gt;
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     {STATES.map((state) => (
                       <div
                         key={`md-${state.label}`}
-                        className="flex flex-col items-start gap-3 p-4 rounded-2xl bg-[#020911]/80 border border-white/[0.05]"
+                        className="flex flex-col items-start gap-3 p-4 rounded-2xl bg-[#020911] border border-white/[0.05]"
                       >
                         <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
                           {state.label}
                         </span>
                         <Button
                           variant={spec.variant}
-                          glow={spec.glow}
+                          tone={spec.tone}
                           size="md"
                           arrow={spec.arrow}
                           disabled={state.disabled}
@@ -116,20 +125,20 @@ const DesignButtonsPage: React.FC = () => {
 
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#6F8FA6] mb-3">
-                    Small (36px)
+                    Small (36px) — &lt;button&gt;
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     {STATES.map((state) => (
                       <div
                         key={`sm-${state.label}`}
-                        className="flex flex-col items-start gap-3 p-4 rounded-2xl bg-[#020911]/80 border border-white/[0.05]"
+                        className="flex flex-col items-start gap-3 p-4 rounded-2xl bg-[#020911] border border-white/[0.05]"
                       >
                         <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
                           {state.label}
                         </span>
                         <Button
                           variant={spec.variant}
-                          glow={spec.glow}
+                          tone={spec.tone}
                           size="sm"
                           arrow={spec.arrow}
                           disabled={state.disabled}
@@ -144,28 +153,51 @@ const DesignButtonsPage: React.FC = () => {
 
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#6F8FA6] mb-3">
-                    Without Arrow / Real Anchor
+                    As &lt;a&gt; Link &amp; Without Arrow
                   </p>
-                  <div className="flex flex-wrap items-center gap-6 p-4 rounded-2xl bg-[#020911]/80 border border-white/[0.05]">
-                    <Button variant={spec.variant} glow={spec.glow} size="md">
-                      {spec.sampleText}
-                    </Button>
-                    <Button variant={spec.variant} glow={spec.glow} size="sm">
-                      {spec.sampleText}
-                    </Button>
+                  <div className="flex flex-wrap items-center gap-5 p-4 rounded-2xl bg-[#020911] border border-white/[0.05]">
                     <Button
                       variant={spec.variant}
-                      glow={spec.glow}
+                      tone={spec.tone}
                       size="md"
                       arrow={spec.arrow}
                       href="#preview"
                       onClick={(e) => e.preventDefault()}
                     >
-                      As link
+                      As link (md)
                     </Button>
                     <Button
                       variant={spec.variant}
-                      glow={spec.glow}
+                      tone={spec.tone}
+                      size="sm"
+                      arrow={spec.arrow}
+                      href="#preview"
+                      onClick={(e) => e.preventDefault()}
+                    >
+                      As link (sm)
+                    </Button>
+                    <Button
+                      variant={spec.variant}
+                      tone={spec.tone}
+                      size="md"
+                      arrow={spec.arrow}
+                      href="#preview"
+                      className="is-hover"
+                      onClick={(e) => e.preventDefault()}
+                    >
+                      Link hover
+                    </Button>
+                    <Button
+                      variant={spec.variant}
+                      tone={spec.tone}
+                      size="md"
+                      arrow={false}
+                    >
+                      No arrow
+                    </Button>
+                    <Button
+                      variant={spec.variant}
+                      tone={spec.tone}
                       size="md"
                       arrow={spec.arrow}
                       disabled

@@ -425,12 +425,12 @@ const PortalAdminPage: React.FC = () => {
                 return (
                   <Button
                     key={client.id}
-                    variant="glow"
-                    glow={active ? 'green' : 'cyan'}
+                    variant="shiny"
+                    tone={active ? 'green' : 'cyan'}
                     size="sm"
                     onClick={() => setSelectedClientId(client.id)}
                     aria-pressed={active}
-                    className={active ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
+                    className={active ? 'text-[#A6F7CF]' : undefined}
                   >
                     <span>{client.full_name || t('portal.admin.unnamedClient')}</span>
                     {client.plan && (
@@ -452,24 +452,24 @@ const PortalAdminPage: React.FC = () => {
             {/* Mode switcher: Manage vs read-only Client view */}
             <div className="flex flex-wrap items-center gap-2">
               <Button
-                variant="glow"
-                glow={activeTab === 'manage' ? 'green' : 'cyan'}
+                variant="shiny"
+                tone={activeTab === 'manage' ? 'green' : 'cyan'}
                 size="sm"
                 onClick={() => setActiveTab('manage')}
                 aria-pressed={activeTab === 'manage'}
-                className={activeTab === 'manage' ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
+                className={activeTab === 'manage' ? 'text-[#A6F7CF]' : undefined}
               >
                 <SlidersHorizontal size={15} aria-hidden="true" />
                 <span>{t('portal.admin.manageTab')}</span>
               </Button>
 
               <Button
-                variant="glow"
-                glow={activeTab === 'clientView' ? 'green' : 'cyan'}
+                variant="shiny"
+                tone={activeTab === 'clientView' ? 'green' : 'cyan'}
                 size="sm"
                 onClick={() => setActiveTab('clientView')}
                 aria-pressed={activeTab === 'clientView'}
-                className={activeTab === 'clientView' ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
+                className={activeTab === 'clientView' ? 'text-[#A6F7CF]' : undefined}
               >
                 <Eye size={15} aria-hidden="true" />
                 <span>{t('portal.admin.clientViewTab')}</span>
@@ -535,8 +535,8 @@ const PortalAdminPage: React.FC = () => {
 
                     <Button
                       type="submit"
-                      variant="glow"
-                      glow="green"
+                      variant="shiny"
+                      tone="green"
                       disabled={savingWeb}
                     >
                       <Save size={15} aria-hidden="true" />
@@ -601,8 +601,8 @@ const PortalAdminPage: React.FC = () => {
 
                     <Button
                       type="submit"
-                      variant="glow"
-                      glow="green"
+                      variant="shiny"
+                      tone="green"
                       disabled={addingLink}
                     >
                       <Plus size={15} aria-hidden="true" />
@@ -720,8 +720,8 @@ const PortalAdminPage: React.FC = () => {
 
                   <Button
                     type="submit"
-                    variant="glow"
-                    glow="green"
+                    variant="shiny"
+                    tone="green"
                     disabled={addingItem}
                   >
                     <Plus size={15} aria-hidden="true" />
@@ -847,8 +847,8 @@ const PortalAdminPage: React.FC = () => {
                               />
                               <Button
                                 type="submit"
-                                variant="glow"
-                                glow="green"
+                                variant="shiny"
+                                tone="green"
                                 size="sm"
                                 disabled={postingCommentItemId === item.id}
                                 className="shrink-0"

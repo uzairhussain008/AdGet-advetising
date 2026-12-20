@@ -280,8 +280,8 @@ export const FilesGuide: React.FC<FilesGuideProps> = ({ clientName }) => {
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <Button
-            variant="glow"
-            glow="green"
+            variant="shiny"
+            tone="green"
             size="sm"
             href={whatsAppHref}
             target="_blank"
@@ -290,7 +290,7 @@ export const FilesGuide: React.FC<FilesGuideProps> = ({ clientName }) => {
             <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
             <span>{t('portal.shell.whatsapp')}</span>
           </Button>
-          <Button variant="glow" glow="cyan" size="sm" href={emailHref}>
+          <Button variant="shiny" tone="cyan" size="sm" href={emailHref}>
             <Mail size={15} className="text-brand-cyan shrink-0" aria-hidden="true" />
             <span>{t('portal.shell.email')}</span>
           </Button>

@@ -133,8 +133,8 @@ const FileUploadPage: React.FC = () => {
               </div>
 
               <Button
-                variant="glow"
-                glow="cyan"
+                variant="shiny"
+                tone="cyan"
                 size="sm"
                 href={demoMonthlyReportRow.url}
                 target="_blank"

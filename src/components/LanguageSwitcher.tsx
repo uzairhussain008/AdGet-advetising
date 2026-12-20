@@ -43,8 +43,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
   return (
     <div ref={containerRef} className={cn('relative inline-flex items-center', className)}>
       <Button
-        variant="glow"
-        glow="cyan"
+        variant="shiny"
+        tone="cyan"
         size="sm"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}

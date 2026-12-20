@@ -103,11 +103,12 @@ const BrandPollSection = () => {
               return (
                 <Button
                   key={id}
-                  variant="glow"
-                  glow={isSelected ? 'green' : 'cyan'}
+                  variant="shiny"
+                  tone={isSelected ? 'green' : 'cyan'}
+                  size="sm"
                   onClick={() => setSelectedId(id)}
                   aria-pressed={isSelected}
-                  className={isSelected ? '!border-[#2BE38B] text-[#2BE38B]' : undefined}
+                  className={isSelected ? 'text-[#A6F7CF]' : undefined}
                 >
                   <PollFaceIcon id={id} selected={isSelected} />
                   <span>{label}</span>
@@ -123,8 +124,9 @@ const BrandPollSection = () => {
                 <span className="text-white font-semibold">{selectedLabel}</span>
               </p>
               <Button
-                variant="glow"
-                glow="green"
+                variant="shiny"
+                tone="green"
+                size="sm"
                 href={buildPollWhatsAppUrl(selectedLabel)}
                 target="_blank"
                 rel="noopener noreferrer"

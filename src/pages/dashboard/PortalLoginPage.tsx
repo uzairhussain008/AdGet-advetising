@@ -133,8 +133,8 @@ const PortalLoginPage: React.FC = () => {
                 {t('portal.login.demoHint')}
               </p>
               <Button
-                variant="glow"
-                glow="green"
+                variant="shiny"
+                tone="green"
                 fullWidth
                 to="/dashboard/"
               >
@@ -192,7 +192,7 @@ const PortalLoginPage: React.FC = () => {
 
               <Button
                 type="submit"
-                variant="shiny"
+                variant="cta"
                 fullWidth
                 arrow
                 disabled={submitting}

@@ -48,18 +48,16 @@ const StatCard: React.FC<StatCardProps> = ({
   }, [item.value, prefersReducedMotion, shouldAnimate]);
 
   return (
-    <div className="stat-orbit-card h-[150px] rounded-[20px] bg-[var(--surface-1)]/85 border border-[var(--edge)] backdrop-blur-md p-6 flex flex-col items-center justify-center text-center relative">
+    <div className="stat-orbit-card w-full max-w-[280px] h-[128px] rounded-[20px] backdrop-blur-md px-5 py-4 flex flex-col items-center justify-center text-center relative">
       <span aria-hidden="true" className="stat-orbit-dot" />
       <p
-        className="relative z-[2] text-[36px] sm:text-[42px] font-bold leading-none tracking-tight text-white tabular-nums"
+        className="relative z-[2] text-[34px] sm:text-[38px] font-bold leading-none tracking-tight tabular-nums bg-gradient-to-r from-[#3FD6FF] to-[#1EA4E0] bg-clip-text text-transparent"
         dir={item.id === 'clients' ? 'ltr' : undefined}
       >
         <span dir="ltr">{displayValue.toLocaleString('en-US')}</span>
-        {suffix && (
-          <span className="text-[#2BE38B] font-semibold">{suffix}</span>
-        )}
+        {suffix && <span className="font-semibold">{suffix}</span>}
       </p>
-      <p className="relative z-[2] mt-2.5 text-[14px] leading-snug text-[var(--text-muted)]">
+      <p className="relative z-[2] mt-1.5 text-[13px] sm:text-[14px] leading-snug text-[var(--text-muted)]">
         {label}
       </p>
     </div>
@@ -127,12 +125,12 @@ const NumbersSection: React.FC = () => {
       id="numbers"
       ref={sectionRef}
       aria-label={t('numbers.sectionAria')}
-      className={`py-12 md:py-16 px-4 bg-brand-abyss relative overflow-hidden ${
+      className={`pt-[40px] pb-[32px] px-4 bg-brand-abyss relative overflow-hidden ${
         isPaused ? 'is-paused' : ''
       }`}
     >
-      <div className="container mx-auto max-w-[720px]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="container mx-auto max-w-[576px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 justify-items-center">
           {qualifiedStats.map((item) => (
             <StatCard
               key={item.id}

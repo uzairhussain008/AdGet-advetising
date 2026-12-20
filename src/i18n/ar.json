@@ -49,7 +49,7 @@
   "hero.cards.meta-ads": "إعلانات Meta",
 
   "brandsSlider.sectionAria": "العلامات التجارية التي نعمل معها",
-  "brandsSlider.eyebrow": "علامات تجارية نتعاون معها",
+  "brandsSlider.eyebrow": "علامتك التجارية قد تكون التالية",
   "brandsSlider.placeholderLogo": "شعارك هنا",
 
   "servicesSection.eyebrow": "ماذا نقدم",
@@ -96,6 +96,7 @@
   "servicePage.nextService": "الخدمة التالية",
 
   "services.social-media.title": "التسويق وإدارة وسائل التواصل الاجتماعي",
+  "services.social-media.cardTitle": "التسويق عبر التواصل الاجتماعي",
   "services.social-media.serviceType": "التسويق عبر وسائل التواصل وإدارة الحسابات",
   "services.social-media.eyebrow": "وسائل التواصل الاجتماعي",
   "services.social-media.summary": "منشورات شهرية متواصلة، فيديوهات ريلز، كتابة محتوى، جدولة، وإدارة حسابات Facebook وInstagram.",
@@ -207,6 +208,7 @@
   "services.seo.note": "تعتمد النتائج على المنافسة والسوق؛ نحن لا نعد بتصدر الترتيب. SEO المستمر: عرض سعر مخصص.",
 
   "services.meta-ads.title": "إعلانات Meta، تسويق بالأداء",
+  "services.meta-ads.cardTitle": "إعلانات Meta",
   "services.meta-ads.serviceType": "إدارة إعلانات Meta لـ Facebook وInstagram",
   "services.meta-ads.eyebrow": "التسويق بالأداء",
   "services.meta-ads.summary": "إدارة إعلانات Meta لـ Facebook وInstagram وتشمل إعداد الحملات والتصاميم وربط Pixel والتحسين الأسبوعي.",
@@ -306,6 +308,9 @@
   "portfolio.modal.whatsappSimilar": "مرحباً AdGet Advertising، أود الحصول على مشروع مشابه لـ \"{title}\" ({category}).",
   "portfolio.modal.viewOnBehance": "عرض على Behance",
   "portfolio.mosaic.back": "رجوع",
+  "portfolio.wall.aria": "جدار عرض {title}",
+  "portfolio.wall.openSetAria": "فتح {title} — {count}",
+  "portfolio.wall.setBack": "العودة إلى {category}",
   "portfolio.mosaic.viewMosaic": "عرض الفسيفساء",
   "portfolio.mosaic.gridAria": "معرض فسيفساء {title}",
   "portfolio.mosaic.tileAria": "فتح {title} — تصميم {index} من {total}",

@@ -109,8 +109,9 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Button
-              variant="glow"
-              glow="green"
+              variant="shiny"
+              tone="green"
+              size="sm"
               fullWidth
               href={whatsAppHref}
               target="_blank"
@@ -122,8 +123,9 @@ const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
             </Button>
 
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
+              size="sm"
               fullWidth
               href={mailtoHref}
               onClick={onContinue}

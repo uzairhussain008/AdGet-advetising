@@ -221,7 +221,7 @@ const PortalSection: React.FC = () => {
                   <p className="text-sm font-medium text-white">
                     {t('portalSection.alreadySignedIn')}
                   </p>
-                  <Button variant="glow" glow="green" fullWidth to="/dashboard/">
+                  <Button variant="shiny" tone="green" fullWidth to="/dashboard/">
                     {t('portalSection.openPortal')}
                   </Button>
                 </div>
@@ -279,7 +279,7 @@ const PortalSection: React.FC = () => {
 
                   {isDemoMode ? (
                     <Button
-                      variant="shiny"
+                      variant="cta"
                       fullWidth
                       arrow
                       paused={!isInView}
@@ -290,7 +290,7 @@ const PortalSection: React.FC = () => {
                   ) : (
                     <Button
                       type="submit"
-                      variant="shiny"
+                      variant="cta"
                       fullWidth
                       arrow
                       paused={!isInView}

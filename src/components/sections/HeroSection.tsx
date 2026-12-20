@@ -88,13 +88,25 @@ const renderHeroHeadline = (text: string, isVisible: boolean): React.ReactNode =
   for (const phrase of HERO_SHINY_PHRASES) {
     const idx = text.indexOf(phrase);
     if (idx !== -1) {
+      const afterPhrase = text.slice(idx + phrase.length);
+      const punctMatch = afterPhrase.match(/^\s*([.!?۔]+)/);
+      const trailingPunct = punctMatch ? punctMatch[1] : '';
+      const rest = punctMatch ? afterPhrase.slice(punctMatch[0].length) : afterPhrase;
+      const lastSpaceIdx = phrase.lastIndexOf(' ');
+      const prefix = lastSpaceIdx !== -1 ? phrase.slice(0, lastSpaceIdx + 1) : '';
+      const lastWord = lastSpaceIdx !== -1 ? phrase.slice(lastSpaceIdx + 1) : phrase;
+
       return (
         <>
           {text.slice(0, idx)}
           <span className={`hero-shiny-text${isVisible ? '' : ' is-paused'}`}>
-            {phrase}
+            {prefix}
+            <span className="whitespace-nowrap">
+              {lastWord}
+              {trailingPunct}
+            </span>
           </span>
-          {text.slice(idx + phrase.length)}
+          {rest}
         </>
       );
     }
@@ -316,7 +328,7 @@ const HeroSection = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <Button
-              variant="shiny"
+              variant="cta"
               arrow
               paused={!heroVisible}
               href={buildWhatsAppMessageUrl(t('messages.whatsappDefault'))}
@@ -324,12 +336,12 @@ const HeroSection = () => {
               rel="noopener noreferrer"
               className="w-full sm:w-auto"
             >
-              <MessageCircle size={17} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
+              <MessageCircle size={17} className="text-[#8FD8FF] shrink-0" aria-hidden="true" />
               <span>{t('hero.ctaTalk')}</span>
             </Button>
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               href="#portfolio"
               className="w-full sm:w-auto"
             >

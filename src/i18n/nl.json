@@ -48,7 +48,7 @@
   "hero.cards.meta-ads": "Meta ads",
 
   "brandsSlider.sectionAria": "Merken waarmee we samenwerken",
-  "brandsSlider.eyebrow": "Merken waarmee we samenwerken",
+  "brandsSlider.eyebrow": "Uw merk kan de volgende zijn",
   "brandsSlider.placeholderLogo": "Uw logo hier",
 
   "servicesSection.eyebrow": "Wat we doen",
@@ -95,6 +95,7 @@
   "servicePage.nextService": "Volgende dienst",
 
   "services.social-media.title": "Socialmediamarketing & beheer",
+  "services.social-media.cardTitle": "Socialmediamarketing",
   "services.social-media.serviceType": "Socialmediamarketing en accountbeheer",
   "services.social-media.eyebrow": "Social media",
   "services.social-media.summary": "Doorlopende socialmediaposts, reels, teksten, planning en Facebook- en Instagram-beheer.",
@@ -206,6 +207,7 @@
   "services.seo.note": "Resultaten hangen af van concurrentie en markt; we beloven geen posities. Doorlopende SEO: offerte op maat.",
 
   "services.meta-ads.title": "Meta Ads, performancemarketing",
+  "services.meta-ads.cardTitle": "Meta Ads",
   "services.meta-ads.serviceType": "Meta Ads beheer voor Facebook en Instagram",
   "services.meta-ads.eyebrow": "Performancemarketing",
   "services.meta-ads.summary": "Meta Ads beheer voor Facebook en Instagram met campagneopzet, creatives, Pixel-tracking en wekelijkse optimalisatie.",
@@ -305,6 +307,9 @@
   "portfolio.modal.whatsappSimilar": "Hallo AdGet Advertising, ik wil graag zoiets als \"{title}\" ({category}).",
   "portfolio.modal.viewOnBehance": "Bekijk op Behance",
   "portfolio.mosaic.back": "Terug",
+  "portfolio.wall.aria": "{title} masonry-wand",
+  "portfolio.wall.openSetAria": "{title} openen — {count}",
+  "portfolio.wall.setBack": "Terug naar {category}",
   "portfolio.mosaic.viewMosaic": "Mozaïek bekijken",
   "portfolio.mosaic.gridAria": "Mozaïekgalerij {title}",
   "portfolio.mosaic.tileAria": "Open {title} — ontwerp {index} van {total}",

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const FooterWordmark: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const shellRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const rafRef = useRef<number | null>(null);
@@ -45,7 +46,7 @@ const FooterWordmark: React.FC = () => {
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-      const rect = el.getBoundingClientRect();
+      const rect = (shellRef.current ?? el).getBoundingClientRect();
       pendingCoordsRef.current = {
         x: e.clientX - rect.left,
         y: e.clientY - rect.top,
@@ -79,9 +80,17 @@ const FooterWordmark: React.FC = () => {
       aria-hidden="true"
       className={`footer-wordmark-wrap ${isVisible ? '' : 'is-paused'} ${isHovered ? 'is-hovered' : ''}`}
     >
-      <div className="footer-wordmark-shell">
+      <div ref={shellRef} className="footer-wordmark-shell">
         <div className="footer-wordmark-base" />
-        <div className="footer-wordmark-glow" />
+        <img
+          src="/images/logo-full.webp"
+          alt=""
+          width={813}
+          height={329}
+          loading="lazy"
+          decoding="async"
+          className="footer-wordmark-glow"
+        />
       </div>
     </div>
   );

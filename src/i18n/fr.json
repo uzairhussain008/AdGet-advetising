@@ -49,7 +49,7 @@
   "hero.cards.meta-ads": "Meta ads",
 
   "brandsSlider.sectionAria": "Marques avec lesquelles nous travaillons",
-  "brandsSlider.eyebrow": "Marques avec lesquelles nous collaborons",
+  "brandsSlider.eyebrow": "Votre marque pourrait être la suivante",
   "brandsSlider.placeholderLogo": "Votre logo ici",
 
   "servicesSection.eyebrow": "Ce que nous faisons",
@@ -96,6 +96,7 @@
   "servicePage.nextService": "Service suivant",
 
   "services.social-media.title": "Marketing et gestion des réseaux sociaux",
+  "services.social-media.cardTitle": "Marketing réseaux sociaux",
   "services.social-media.serviceType": "Marketing social media et gestion de comptes",
   "services.social-media.eyebrow": "Réseaux sociaux",
   "services.social-media.summary": "Publications continues, reels, légendes, planification et gestion de vos comptes Facebook et Instagram.",
@@ -207,6 +208,7 @@
   "services.seo.note": "Les résultats dépendent de la concurrence et du marché ; nous ne promettons aucun classement. SEO continu : sur devis.",
 
   "services.meta-ads.title": "Meta Ads, marketing à la performance",
+  "services.meta-ads.cardTitle": "Meta Ads",
   "services.meta-ads.serviceType": "Gestion Meta Ads pour Facebook et Instagram",
   "services.meta-ads.eyebrow": "Marketing à la performance",
   "services.meta-ads.summary": "Gestion Meta Ads pour Facebook et Instagram : configuration de campagnes, créas, suivi Pixel et optimisation hebdomadaire.",
@@ -464,6 +466,9 @@
   "portfolio.modal.whatsappSimilar": "Bonjour AdGet Advertising, je souhaite réaliser quelque chose de similaire à « {title} » ({category}).",
   "portfolio.modal.viewOnBehance": "Voir sur Behance",
   "portfolio.mosaic.back": "Retour",
+  "portfolio.wall.aria": "Mur visuel {title}",
+  "portfolio.wall.openSetAria": "Ouvrir {title} — {count}",
+  "portfolio.wall.setBack": "Retour à {category}",
   "portfolio.mosaic.viewMosaic": "Voir la mosaïque",
   "portfolio.mosaic.gridAria": "Galerie mosaïque {title}",
   "portfolio.mosaic.tileAria": "Ouvrir {title} — création {index} sur {total}",

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import {
   Brush,
   Check,
@@ -71,20 +71,6 @@ const PackagesSection: React.FC = () => {
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const monthlyBlockRef = useRef<HTMLDivElement>(null);
-  const [monthlyVisible, setMonthlyVisible] = useState<boolean>(true);
-
-  useEffect(() => {
-    const el = monthlyBlockRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setMonthlyVisible(Boolean(entry?.isIntersecting));
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const selectedPlan = useMemo(
     () => monthlyPlans.find((plan) => plan.id === selectedPlanId) ?? monthlyPlans[1],
@@ -358,11 +344,11 @@ const PackagesSection: React.FC = () => {
 
         {/* Monthly Plans Block */}
         <div id="monthly-plans" ref={monthlyBlockRef} className="scroll-mt-24">
-          <div className="text-center mb-5">
-            <h3 className="text-[26px] md:text-[28px] leading-tight font-bold text-white">
+          <div className="text-center mb-6">
+            <h3 className="text-[30px] leading-tight font-semibold text-white">
               {t('pricing.monthlyBlock.title')}
             </h3>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
+            <p className="mt-1.5 text-[15px] text-[var(--text-muted)]">
               {t('pricing.monthlyBlock.subtitle')}
             </p>
           </div>
@@ -370,15 +356,22 @@ const PackagesSection: React.FC = () => {
           <div
             role="radiogroup"
             aria-label={t('pricing.switch.monthly')}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[1040px] mx-auto items-stretch"
+            className="grid grid-cols-1 md:grid-cols-3 gap-[22px] max-w-[1120px] mx-auto items-stretch"
           >
             {monthlyPlans.map((plan, index) => {
               const isSelected = selectedPlanId === plan.id;
               const isStandard = Boolean(plan.badge);
+              const planDesc = t(`pricing.plans.${plan.id}.description`);
+              const planAskHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+                t('messages.askQuestion', {
+                  summary: buildPlanSummary(plan.id, plan.priceAed).summaryLine,
+                })
+              )}`;
 
               return (
                 <div
                   key={plan.id}
+                  data-spotlight
                   ref={(el) => {
                     cardRefs.current[index] = el;
                   }}
@@ -387,73 +380,63 @@ const PackagesSection: React.FC = () => {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedPlanId(plan.id)}
                   onKeyDown={(e) => handlePlanKeyDown(e, index)}
-                  className={`plan-soft-card w-full h-full cursor-pointer select-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
+                  className={`spotlight-card plan-soft-card w-full h-full cursor-pointer select-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
                     isStandard ? 'plan-soft-card--recommended' : ''
-                  } ${
-                    isSelected
-                      ? 'ring-1 ring-inset ring-brand-cyan/70 !border-brand-cyan/55'
-                      : ''
-                  }`}
+                  } ${isSelected ? 'plan-soft-card--selected' : ''}`}
                 >
                   {isStandard && (
                     <>
-                      <span
-                        aria-hidden="true"
-                        className="plan-soft-glow plan-soft-glow--cyan"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="plan-soft-glow plan-soft-glow--green"
-                      />
+                      <span aria-hidden="true" className="plan-recommended-glows" />
                       <svg
                         aria-hidden="true"
-                        viewBox="0 0 340 500"
-                        fill="none"
+                        viewBox="0 0 360 520"
                         preserveAspectRatio="none"
-                        className="pointer-events-none absolute inset-0 w-full h-full z-[1] opacity-40"
+                        fill="none"
+                        className="plan-recommended-curves"
                       >
                         <path
-                          d="M-30 140 C 70 85, 220 190, 370 110"
-                          stroke="rgba(166, 238, 255, 0.14)"
+                          d="M-40 90 C 90 10, 220 150, 400 45"
+                          stroke="#3FD6FF"
                           strokeWidth="1"
                         />
                         <path
-                          d="M-30 235 C 95 165, 235 280, 370 195"
-                          stroke="rgba(43, 227, 139, 0.11)"
+                          d="M-40 165 C 110 85, 250 225, 400 120"
+                          stroke="#2BE38B"
                           strokeWidth="1"
                         />
                         <path
-                          d="M-20 390 C 110 315, 240 430, 365 345"
-                          stroke="rgba(166, 238, 255, 0.1)"
+                          d="M-40 420 C 120 330, 230 480, 400 370"
+                          stroke="#3FD6FF"
                           strokeWidth="1"
                         />
                       </svg>
                     </>
                   )}
+                  <span aria-hidden="true" className="plan-glass-border-glow" />
 
-                  <div className="relative z-[2] flex flex-col flex-1">
-                    {/* Plan name + Recommended pill */}
+                  <div className="relative z-[3] flex flex-col flex-1">
+                    {/* Top row: round radio + plan name (22px/500) + Recommended pill */}
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
                           aria-hidden="true"
-                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                          className={`w-[18px] h-[18px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition-colors ${
                             isSelected
-                              ? 'border-brand-cyan bg-brand-cyan/15'
-                              : 'border-white/25 bg-transparent'
+                              ? 'border-[#3FD6FF] ring-2 ring-[#3FD6FF]/25'
+                              : 'border-white/30 bg-transparent'
                           }`}
                         >
                           {isSelected && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan" />
+                            <span className="w-[10px] h-[10px] rounded-full bg-[#3FD6FF]" />
                           )}
                         </span>
-                        <h3 className="text-[20px] leading-snug font-medium text-white truncate">
+                        <h3 className="text-[22px] leading-snug font-medium text-white truncate">
                           {t(`pricing.plans.${plan.id}.title`)}
                         </h3>
                       </div>
 
                       {plan.badge && (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/[0.16] text-white font-medium whitespace-nowrap shrink-0">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-brand-cyan/35 text-white font-medium whitespace-nowrap shrink-0">
                           <span
                             className="w-1.5 h-1.5 rounded-full bg-[#2BE38B]"
                             aria-hidden="true"
@@ -463,18 +446,21 @@ const PackagesSection: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Description (14px muted, max 2 lines) */}
-                    <p className="mt-1.5 text-[14px] leading-[1.4] text-[var(--text-muted)] line-clamp-2 min-h-[2.8em]">
-                      {t(`pricing.plans.${plan.id}.description`)}
+                    {/* One-line description (14px muted, max 2 lines) */}
+                    <p
+                      title={planDesc}
+                      className="mt-2 text-[14px] leading-snug text-[var(--text-muted)] line-clamp-2 min-h-[2.6em]"
+                    >
+                      {planDesc}
                     </p>
 
-                    {/* Price 48px weight 300 + two-line muted suffix */}
+                    {/* Price row: AED top-aligned 13px muted, number 56px light (300), two-line suffix 11px muted */}
                     <div className="mt-4 flex items-center gap-2.5 tabular-nums">
                       <div dir="ltr" className="inline-flex items-start shrink-0">
-                        <span className="text-[13px] font-normal text-white/70 leading-none mt-[6px] me-1">
+                        <span className="text-[13px] font-normal text-[var(--text-muted)] me-1 mt-1.5">
                           AED
                         </span>
-                        <span className="text-[48px] font-light leading-none tracking-[-0.025em] text-white">
+                        <span className="text-[56px] font-light leading-none tracking-[-0.03em] text-white">
                           {plan.priceAed.toLocaleString('en-US')}
                         </span>
                       </div>
@@ -484,68 +470,61 @@ const PackagesSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Full-width 44px pill CTA */}
-                    <Button
-                      variant={isStandard ? 'shiny' : 'glow'}
-                      glow={isStandard ? undefined : 'green'}
-                      fullWidth
-                      arrow
-                      paused={isStandard ? !monthlyVisible : false}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedPlanId(plan.id);
-                        openModal('monthly');
-                      }}
-                      onKeyDown={(e) => e.stopPropagation()}
-                      className="mt-4"
-                    >
-                      {t('pricing.summary.startNow')}
-                    </Button>
-
-                    {/* Small muted "Ask a question" link + tiny advance line */}
-                    <div className="mt-2.5 text-center">
+                    {/* Call to action: full-width Start now, centred small Ask a question, tiny advance note */}
+                    <div className="mt-5 flex flex-col items-center">
                       <Button
-                        variant="text"
+                        variant={isStandard ? 'cta' : 'shiny'}
+                        tone={isStandard ? undefined : 'green'}
+                        size="md"
+                        fullWidth
+                        arrow
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedPlanId(plan.id);
+                          openModal('monthly');
+                        }}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        {t('pricing.summary.startNow')}
+                      </Button>
+
+                      <Button
+                        variant="shiny"
+                        tone="cyan"
                         size="sm"
-                        href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-                          t('messages.askQuestion', {
-                            summary: buildPlanSummary(plan.id, plan.priceAed).summaryLine,
-                          })
-                        )}`}
+                        href={planAskHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
+                        className="mt-2.5"
                       >
                         {t('pricing.summary.askQuestion')}
                       </Button>
-                      <p className="mt-0.5 text-[11px] text-[var(--text-muted)]/75 tabular-nums">
+
+                      <p className="mt-2 text-center text-[11px] text-[var(--text-muted)]/80 tabular-nums">
                         {t('pricing.cardAdvanceNote', { percent: ADVANCE_PERCENT })}
                       </p>
                     </div>
 
-                    {/* Thin checklist with key-numbers line first */}
-                    <div className="my-3.5 border-t border-white/[0.07]" />
+                    {/* 1px divider */}
+                    <div className="my-5 border-t border-white/[0.1]" />
 
-                    <ul className="space-y-1.5 flex-1">
-                      <li className="flex items-start gap-2.5 text-[15px] leading-[1.5] font-medium text-white">
-                        <Check
-                          size={15}
-                          strokeWidth={1.65}
-                          className="text-[#2BE38B] mt-[4px] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{t(`pricing.plans.${plan.id}.headline`)}</span>
-                      </li>
-                      {plan.features.map((_, featureIndex) => (
+                    {/* Checklist: bold key-numbers line first, then thin green check icons with 15px text (max 6 lines) */}
+                    <p className="text-[15px] font-semibold text-white leading-snug">
+                      {t(`pricing.plans.${plan.id}.headline`)}
+                    </p>
+
+                    <ul className="mt-3 space-y-2.5 flex-1">
+                      {plan.features.slice(0, 6).map((_, featureIndex) => (
                         <li
                           key={featureIndex}
-                          className="flex items-start gap-2.5 text-[15px] leading-[1.5] text-white/85"
+                          className="flex items-start gap-2.5 text-[15px] leading-[1.4] text-white/90"
                         >
                           <Check
-                            size={15}
+                            size={16}
                             strokeWidth={1.65}
-                            className="text-[#2BE38B] mt-[4px] shrink-0"
+                            className="text-[#2BE38B] mt-[3px] shrink-0"
                             aria-hidden="true"
                           />
                           <span>
@@ -560,11 +539,11 @@ const PackagesSection: React.FC = () => {
             })}
           </div>
 
-          {/* Soft Checkbox Table for Add-ons */}
-          <div className="mt-5 max-w-[1040px] mx-auto">
+          {/* Compact Checkbox Table for Add-ons (max-width 860px, <= 230px tall on desktop) */}
+          <div className="mt-5 max-w-[860px] mx-auto">
             <div className="addon-table-shell">
-              {/* Header row */}
-              <div className="hidden sm:grid sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-4 px-5 py-2.5 border-b border-white/[0.07] text-[12px] font-medium text-[var(--text-muted)]">
+              {/* Header row (28px, 12px text) */}
+              <div className="hidden sm:grid sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] items-center gap-3 px-3.5 h-[28px] border-b border-white/[0.08] text-[12px] font-medium text-[var(--text-muted)]">
                 <span>{t('pricing.addons.colAddon')}</span>
                 <span>{t('pricing.addons.colDetails')}</span>
                 <span className="text-end">{t('pricing.addons.colPrice')}</span>
@@ -577,30 +556,30 @@ const PackagesSection: React.FC = () => {
                   role="checkbox"
                   aria-checked={includeMetaAds}
                   onClick={() => setIncludeMetaAds((prev) => !prev)}
-                  className={`w-full min-h-[52px] px-5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 text-start transition-colors ${
+                  className={`w-full min-h-[42px] sm:h-[42px] px-3.5 py-1.5 sm:py-0 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-start transition-colors rounded-[8px] ${
                     includeMetaAds
-                      ? 'bg-[#2BE38B]/[0.06] hover:bg-[#2BE38B]/[0.085]'
-                      : 'hover:bg-white/[0.025]'
+                      ? 'bg-[#2BE38B]/[0.07] hover:bg-[#2BE38B]/[0.1]'
+                      : 'hover:bg-white/[0.03]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0">
                     <span
                       aria-hidden="true"
                       className={`addon-checkbox ${
                         includeMetaAds ? 'addon-checkbox--checked' : ''
                       }`}
                     >
-                      {includeMetaAds && <Check size={13} strokeWidth={2.75} />}
+                      {includeMetaAds && <Check size={12} strokeWidth={3} />}
                     </span>
-                    <span className="text-[15px] font-medium text-white truncate">
+                    <span className="text-[14px] font-medium text-white truncate">
                       {t('pricing.addons.metaAdsName')}
                     </span>
                   </span>
-                  <span className="col-start-1 row-start-2 ps-8 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[13px] text-[var(--text-muted)]">
+                  <span className="col-start-1 row-start-2 ps-7 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[12px] text-[var(--text-muted)] truncate">
                     {t('pricing.addons.metaAdsNote')}
                   </span>
                   <span
-                    className={`col-start-2 row-start-1 sm:col-start-3 text-end text-[14px] font-medium tabular-nums whitespace-nowrap ${
+                    className={`col-start-2 row-start-1 sm:col-start-3 text-end text-[13px] font-medium tabular-nums whitespace-nowrap ${
                       includeMetaAds ? 'text-[#2BE38B]' : 'text-white/90'
                     }`}
                   >
@@ -610,10 +589,10 @@ const PackagesSection: React.FC = () => {
 
                 {/* 2. Extra reels */}
                 <div
-                  className={`min-h-[52px] px-5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 transition-colors ${
+                  className={`min-h-[42px] sm:h-[42px] px-3.5 py-1.5 sm:py-0 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 transition-colors rounded-[8px] ${
                     extraReels > 0
-                      ? 'bg-[#2BE38B]/[0.06] hover:bg-[#2BE38B]/[0.085]'
-                      : 'hover:bg-white/[0.025]'
+                      ? 'bg-[#2BE38B]/[0.07] hover:bg-[#2BE38B]/[0.1]'
+                      : 'hover:bg-white/[0.03]'
                   }`}
                 >
                   <button
@@ -621,7 +600,7 @@ const PackagesSection: React.FC = () => {
                     role="checkbox"
                     aria-checked={extraReels > 0}
                     onClick={() => setExtraReels((prev) => (prev > 0 ? 0 : 1))}
-                    className="flex items-center gap-3 min-w-0 text-start"
+                    className="flex items-center gap-2.5 min-w-0 text-start"
                   >
                     <span
                       aria-hidden="true"
@@ -629,32 +608,32 @@ const PackagesSection: React.FC = () => {
                         extraReels > 0 ? 'addon-checkbox--checked' : ''
                       }`}
                     >
-                      {extraReels > 0 && <Check size={13} strokeWidth={2.75} />}
+                      {extraReels > 0 && <Check size={12} strokeWidth={3} />}
                     </span>
-                    <span className="text-[15px] font-medium text-white truncate">
+                    <span className="text-[14px] font-medium text-white truncate">
                       {t('pricing.addons.extraReels')}
                     </span>
                   </button>
 
-                  <span className="col-start-1 row-start-2 ps-8 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[13px] text-[var(--text-muted)]">
+                  <span className="col-start-1 row-start-2 ps-7 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[12px] text-[var(--text-muted)] truncate">
                     {t('pricing.addons.extraReelsNote')}
                   </span>
 
-                  <div className="col-start-2 row-start-1 sm:col-start-3 flex items-center justify-end gap-3 shrink-0">
+                  <div className="col-start-2 row-start-1 sm:col-start-3 flex items-center justify-end gap-2 shrink-0">
                     {extraReels > 0 && (
-                      <div className="inline-flex items-center gap-1.5 text-white">
+                      <div className="inline-flex items-center gap-1 text-white">
                         <button
                           type="button"
                           onClick={() =>
                             setExtraReels((prev) => Math.max(extraReelAddOn.min, prev - 1))
                           }
                           aria-label={t('pricing.addons.decreaseReels')}
-                          className="w-6 h-6 rounded-md border border-white/20 hover:border-brand-cyan inline-flex items-center justify-center text-white transition-colors"
+                          className="w-5 h-5 rounded border border-white/25 hover:border-brand-cyan inline-flex items-center justify-center text-white transition-colors"
                         >
-                          <Minus size={12} aria-hidden="true" />
+                          <Minus size={11} aria-hidden="true" />
                         </button>
                         <span
-                          className="w-5 text-center text-sm font-semibold text-white tabular-nums"
+                          className="w-4 text-center text-xs font-semibold text-white tabular-nums"
                           aria-live="polite"
                         >
                           {extraReels}
@@ -666,14 +645,14 @@ const PackagesSection: React.FC = () => {
                           }
                           disabled={extraReels >= extraReelAddOn.max}
                           aria-label={t('pricing.addons.increaseReels')}
-                          className="w-6 h-6 rounded-md border border-white/20 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
+                          className="w-5 h-5 rounded border border-white/25 hover:border-brand-cyan disabled:opacity-40 inline-flex items-center justify-center text-white transition-colors"
                         >
-                          <Plus size={12} aria-hidden="true" />
+                          <Plus size={11} aria-hidden="true" />
                         </button>
                       </div>
                     )}
                     <span
-                      className={`text-[14px] font-medium tabular-nums whitespace-nowrap ${
+                      className={`text-[13px] font-medium tabular-nums whitespace-nowrap ${
                         extraReels > 0 ? 'text-[#2BE38B]' : 'text-white/90'
                       }`}
                     >
@@ -688,30 +667,30 @@ const PackagesSection: React.FC = () => {
                   role="checkbox"
                   aria-checked={includeWebsite}
                   onClick={() => setIncludeWebsite((prev) => !prev)}
-                  className={`w-full min-h-[52px] px-5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 text-start transition-colors ${
+                  className={`w-full min-h-[42px] sm:h-[42px] px-3.5 py-1.5 sm:py-0 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-start transition-colors rounded-[8px] ${
                     includeWebsite
-                      ? 'bg-[#2BE38B]/[0.06] hover:bg-[#2BE38B]/[0.085]'
-                      : 'hover:bg-white/[0.025]'
+                      ? 'bg-[#2BE38B]/[0.07] hover:bg-[#2BE38B]/[0.1]'
+                      : 'hover:bg-white/[0.03]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0">
                     <span
                       aria-hidden="true"
                       className={`addon-checkbox ${
                         includeWebsite ? 'addon-checkbox--checked' : ''
                       }`}
                     >
-                      {includeWebsite && <Check size={13} strokeWidth={2.75} />}
+                      {includeWebsite && <Check size={12} strokeWidth={3} />}
                     </span>
-                    <span className="text-[15px] font-medium text-white truncate">
+                    <span className="text-[14px] font-medium text-white truncate">
                       {t('pricing.addons.websiteName')}
                     </span>
                   </span>
-                  <span className="col-start-1 row-start-2 ps-8 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[13px] text-[var(--text-muted)]">
+                  <span className="col-start-1 row-start-2 ps-7 sm:col-start-2 sm:row-start-1 sm:ps-0 text-[12px] text-[var(--text-muted)] truncate">
                     {t('pricing.addons.websiteNote')}
                   </span>
                   <span
-                    className={`col-start-2 row-start-1 sm:col-start-3 text-end text-[14px] font-medium tabular-nums whitespace-nowrap ${
+                    className={`col-start-2 row-start-1 sm:col-start-3 text-end text-[13px] font-medium tabular-nums whitespace-nowrap ${
                       includeWebsite ? 'text-[#2BE38B]' : 'text-white/90'
                     }`}
                   >
@@ -719,36 +698,31 @@ const PackagesSection: React.FC = () => {
                   </span>
                 </button>
 
-                {/* Last row: Summary line + Ask a question & Get a quote */}
-                <div className="px-5 py-3.5 bg-white/[0.015] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-[14px] sm:text-[15px] font-semibold text-white tabular-nums">
-                      {monthlyComputation.summaryLine}
-                    </p>
-                    <p className="mt-0.5 text-[12px] text-[var(--text-muted)] tabular-nums">
-                      {t('pricing.summary.advanceLine', {
-                        percent: ADVANCE_PERCENT,
-                        advance: formatAed(monthlyComputation.advance),
-                      })}
-                    </p>
-                  </div>
+                {/* Summary row (44px on desktop, two small buttons) */}
+                <div className="px-3.5 py-2 sm:py-0 sm:h-[44px] bg-white/[0.02] rounded-b-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <p className="text-[13px] sm:text-[13.5px] font-semibold text-white tabular-nums truncate min-w-0">
+                    {monthlyComputation.summaryLine}
+                  </p>
 
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Button
-                      variant="text"
+                      variant="shiny"
+                      tone="cyan"
                       size="sm"
                       href={askQuestionHref}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="!h-[30px] !px-3 !text-[12px]"
                     >
-                      <MessageCircle size={13} className="shrink-0" aria-hidden="true" />
+                      <MessageCircle size={12} className="shrink-0" aria-hidden="true" />
                       <span>{t('pricing.summary.askQuestion')}</span>
                     </Button>
                     <Button
-                      variant="glow"
-                      glow="green"
+                      variant="shiny"
+                      tone="green"
                       size="sm"
                       onClick={() => openModal('monthly')}
+                      className="!h-[30px] !px-3 !text-[12px]"
                     >
                       {t('pricing.addons.getQuote')}
                     </Button>
@@ -756,6 +730,13 @@ const PackagesSection: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <p className="mt-2 text-center text-[11px] text-[var(--text-muted)] tabular-nums">
+              {t('pricing.summary.advanceLine', {
+                percent: ADVANCE_PERCENT,
+                advance: formatAed(monthlyComputation.advance),
+              })}
+            </p>
           </div>
         </div>
       </div>
@@ -820,8 +801,8 @@ const PackagesSection: React.FC = () => {
                   </div>
 
                   <Button
-                    variant="glow"
-                    glow={isChecked ? 'green' : 'cyan'}
+                    variant="shiny"
+                    tone={isChecked ? 'green' : 'cyan'}
                     size="sm"
                     aria-pressed={isChecked}
                     onClick={(e) => {
@@ -829,9 +810,7 @@ const PackagesSection: React.FC = () => {
                       toggleProject(project.id);
                     }}
                     className={`relative z-[3] mt-4 self-start tabular-nums ${
-                      isChecked
-                        ? '!border-[#2BE38B] text-[#2BE38B]'
-                        : 'text-brand-cyan hover:text-white'
+                      isChecked ? 'text-[#A6F7CF]' : 'text-white'
                     }`}
                   >
                     {isChecked && (
@@ -864,8 +843,8 @@ const PackagesSection: React.FC = () => {
               </p>
 
               <Button
-                variant="glow"
-                glow="green"
+                variant="shiny"
+                tone="green"
                 size="sm"
                 onClick={() => openModal('one-time')}
                 className="shrink-0"
@@ -938,8 +917,8 @@ const PackagesSection: React.FC = () => {
                 </span>
               </p>
               <Button
-                variant="glow"
-                glow="green"
+                variant="shiny"
+                tone="green"
                 size="sm"
                 onClick={() => openModal('one-time')}
                 className="shrink-0"

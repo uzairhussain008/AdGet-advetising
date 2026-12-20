@@ -101,8 +101,8 @@ const PortalAccountPage: React.FC = () => {
           {!isDemoMode && (
             <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-brand-cyan/15">
               <Button
-                variant="glow"
-                glow="cyan"
+                variant="shiny"
+                tone="cyan"
                 disabled={refreshing}
                 onClick={() => void handleRefresh()}
               >
@@ -118,8 +118,8 @@ const PortalAccountPage: React.FC = () => {
 
               {session && (
                 <Button
-                  variant="glow"
-                  glow="cyan"
+                  variant="shiny"
+                  tone="cyan"
                   onClick={() => void handleSignOut()}
                 >
                   <LogOut size={15} className="rtl:rotate-180" aria-hidden="true" />

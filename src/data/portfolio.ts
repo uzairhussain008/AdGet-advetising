@@ -41,6 +41,18 @@ export interface PortfolioItem {
   featured?: boolean;
 }
 
+export interface DisplayPortfolioItem extends PortfolioItem {
+  isSample?: boolean;
+  sampleGradient?: string;
+}
+
+export interface OriginRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 export interface GeneratedPortfolioProject {
   id: string;
   title: string;

@@ -449,8 +449,8 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
 
                   <div className="grid grid-cols-1 sm:flex sm:flex-row gap-3">
                     <Button
-                      variant="glow"
-                      glow="green"
+                      variant="shiny"
+                      tone="green"
                       disabled
                       title={t('portal.admin.clientViewOnlyClientHint')}
                       className="w-full sm:w-auto"
@@ -460,8 +460,8 @@ export const AdminClientPreview: React.FC<AdminClientPreviewProps> = ({
                     </Button>
 
                     <Button
-                      variant="glow"
-                      glow="cyan"
+                      variant="shiny"
+                      tone="cyan"
                       disabled
                       title={t('portal.admin.clientViewOnlyClientHint')}
                       className="w-full sm:w-auto"

@@ -178,8 +178,8 @@ const Navbar = () => {
             <li className="md:hidden pt-1">
               <div className="relative flex flex-col items-center">
                 <Button
-                  variant="glow"
-                  glow="cyan"
+                  variant="shiny"
+                  tone="cyan"
                   size="sm"
                   onClick={() => setMobileLangOpen((prev) => !prev)}
                   aria-expanded={mobileLangOpen}
@@ -233,8 +233,9 @@ const Navbar = () => {
 
             <li className="md:hidden pt-1">
               <Button
-                variant="glow"
-                glow="cyan"
+                variant="shiny"
+                tone="cyan"
+                size="sm"
                 to="/dashboard/login/"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -252,8 +253,8 @@ const Navbar = () => {
             className="hidden md:flex items-center relative"
           >
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               size="sm"
               onClick={() => setLangMenuOpen((prev) => !prev)}
               aria-expanded={langMenuOpen}
@@ -303,8 +304,8 @@ const Navbar = () => {
           </div>
 
           <Button
-            variant="glow"
-            glow="cyan"
+            variant="shiny"
+            tone="cyan"
             size="sm"
             to="/dashboard/login/"
             className="hidden md:inline-flex shrink-0"
@@ -313,8 +314,8 @@ const Navbar = () => {
           </Button>
 
           <Button
-            variant="glow"
-            glow="green"
+            variant="shiny"
+            tone="green"
             size="sm"
             href={whatsAppHref}
             target="_blank"

@@ -141,8 +141,8 @@ const ServiceDetailPage: React.FC = () => {
 
                 <div className="flex flex-wrap items-center gap-3.5">
                   <Button
-                    variant="glow"
-                    glow="green"
+                    variant="shiny"
+                    tone="green"
                     href={quoteHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -150,7 +150,7 @@ const ServiceDetailPage: React.FC = () => {
                     <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                     <span>{t('servicesSection.getQuote')}</span>
                   </Button>
-                  <Button variant="glow" glow="cyan" arrow href="/#pricing">
+                  <Button variant="shiny" tone="cyan" arrow href="/#pricing">
                     {t('servicesSection.seePlans')}
                   </Button>
                 </div>
@@ -464,8 +464,8 @@ const ServiceDetailPage: React.FC = () => {
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3.5">
                   <Button
-                    variant="glow"
-                    glow="green"
+                    variant="shiny"
+                    tone="green"
                     href={quoteHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -473,7 +473,7 @@ const ServiceDetailPage: React.FC = () => {
                     <MessageCircle size={16} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
                     <span>{t('servicesSection.getQuote')}</span>
                   </Button>
-                  <Button variant="glow" glow="cyan" arrow href="/#pricing">
+                  <Button variant="shiny" tone="cyan" arrow href="/#pricing">
                     {t('servicesSection.seePlans')}
                   </Button>
                 </div>

@@ -9,13 +9,13 @@ import { useI18n } from '@/i18n/useI18n';
 interface BentoCardConfig {
   gridClass: string;
   glowClass: string;
-  isOneByOne: boolean;
   isLarge: boolean;
+  isOneByOne: boolean;
   cardClass: string;
   copyClass: string;
-  sceneZoneClass: string;
-  sceneScaleClass: string;
+  sceneClass: string;
   descClampClass: string;
+  cardTitleKey?: string;
   hideTags?: boolean;
 }
 
@@ -23,77 +23,67 @@ const bentoConfigBySlug: Record<ServiceSlug, BentoCardConfig> = {
   'social-media': {
     gridClass: 'lg:col-span-2 lg:row-span-2',
     glowClass: 'service-bento-glow--cyan-tr',
-    isOneByOne: false,
     isLarge: true,
-    cardClass: 'flex flex-col justify-between md:min-h-[300px] lg:min-h-0',
-    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[150px] md:h-[168px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-[68%]',
-    sceneScaleClass: 'scale-[0.6] md:scale-[0.66] lg:scale-[0.86] xl:scale-[0.98]',
+    isOneByOne: false,
+    cardClass: 'min-h-[340px] sm:min-h-[360px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 sm:p-5 w-full lg:w-[55%] lg:max-w-[55%]',
+    sceneClass: 'service-cq-social-media service-scene-mask',
     descClampClass: 'line-clamp-3',
+    cardTitleKey: 'services.social-media.cardTitle',
   },
   video: {
     gridClass: 'lg:col-span-1 lg:row-span-2',
     glowClass: 'service-bento-glow--green-bl',
+    isLarge: false,
     isOneByOne: false,
-    isLarge: true,
-    cardClass: 'flex flex-col justify-between md:min-h-[300px] lg:min-h-0',
-    copyClass: 'p-5 lg:p-4 lg:h-[42%]',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[156px] md:h-[172px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[58%]',
-    sceneScaleClass: 'scale-[0.58] md:scale-[0.64] lg:scale-[0.6] xl:scale-[0.72]',
+    cardClass: 'min-h-[390px] sm:min-h-[410px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 w-full',
+    sceneClass: 'service-cq-video service-scene-mask',
     descClampClass: 'line-clamp-3',
     hideTags: true,
   },
   branding: {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-tl',
-    isOneByOne: true,
     isLarge: false,
-    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
-    copyClass: 'p-4 pb-2 lg:p-4 lg:pb-0 lg:h-[58%]',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[102px] max-h-[42%] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[42%]',
-    sceneScaleClass: 'scale-[0.64] lg:scale-[0.66]',
+    isOneByOne: true,
+    cardClass: 'min-h-[268px] sm:min-h-[262px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 w-full',
+    sceneClass: 'service-cq-branding service-scene-mask',
     descClampClass: 'line-clamp-2',
     hideTags: true,
   },
   'web-design': {
     gridClass: 'lg:col-span-1 lg:row-span-1',
     glowClass: 'service-bento-glow--cyan-br',
-    isOneByOne: true,
     isLarge: false,
-    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
-    copyClass: 'p-4 pb-2 lg:p-4 lg:pb-0 lg:h-[58%]',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[102px] max-h-[42%] lg:absolute lg:end-0 lg:bottom-0 lg:w-[58%] lg:h-[42%]',
-    sceneScaleClass: 'scale-[0.56] sm:scale-[0.62] lg:scale-[0.56] xl:scale-[0.62]',
+    isOneByOne: true,
+    cardClass: 'min-h-[268px] sm:min-h-[262px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 w-full',
+    sceneClass: 'service-cq-web-design service-scene-mask',
     descClampClass: 'line-clamp-2',
     hideTags: true,
   },
   seo: {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--green-tr',
+    isLarge: false,
     isOneByOne: false,
-    isLarge: true,
-    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
-    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[132px] md:h-[144px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-full',
-    sceneScaleClass: 'scale-[0.66] md:scale-[0.72] lg:scale-[0.86] xl:scale-[0.96]',
+    cardClass: 'min-h-[296px] sm:min-h-[280px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 sm:p-5 w-full lg:w-[55%] lg:max-w-[55%]',
+    sceneClass: 'service-cq-seo service-scene-mask',
     descClampClass: 'line-clamp-3',
   },
   'meta-ads': {
     gridClass: 'lg:col-span-2 lg:row-span-1',
     glowClass: 'service-bento-glow--azure-bl',
+    isLarge: false,
     isOneByOne: false,
-    isLarge: true,
-    cardClass: 'flex flex-col justify-between md:min-h-[250px] lg:min-h-0',
-    copyClass: 'p-5 lg:p-5 lg:w-[48%] lg:h-full',
-    sceneZoneClass:
-      'relative ms-auto w-[58%] max-w-[58%] h-[132px] md:h-[144px] lg:absolute lg:end-0 lg:bottom-0 lg:w-[52%] lg:h-full',
-    sceneScaleClass: 'scale-[0.62] md:scale-[0.68] lg:scale-[0.82] xl:scale-[0.94]',
+    cardClass: 'min-h-[296px] sm:min-h-[280px] lg:min-h-0 lg:h-auto',
+    copyClass: 'p-4 sm:p-5 w-full lg:w-[55%] lg:max-w-[55%]',
+    sceneClass: 'service-cq-meta-ads service-scene-mask',
     descClampClass: 'line-clamp-3',
+    cardTitleKey: 'services.meta-ads.cardTitle',
   },
 };
 
@@ -135,14 +125,14 @@ const ServicesSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="services"
-      className={`section-padding bg-brand-abyss relative ${isPaused ? 'is-paused' : ''}`}
+      className={`py-12 md:py-14 px-4 bg-brand-abyss relative ${isPaused ? 'is-paused' : ''}`}
     >
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-8">
-          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-1.5">
+      <div className="container mx-auto px-0 sm:px-2">
+        <div className="text-center mb-6">
+          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-1">
             {t('servicesSection.eyebrow')}
           </p>
-          <h2 className="font-bold mb-2 text-white">
+          <h2 className="font-bold mb-1.5 text-white">
             {t('servicesSection.titleStart')}{' '}
             <span className="text-gradient">{t('servicesSection.titleAccent')}</span>
           </h2>
@@ -151,57 +141,57 @@ const ServicesSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[250px] gap-4 max-w-[1160px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[252px] gap-4 max-w-[1160px] mx-auto">
           {services.map((service) => {
-            const title = t(`services.${service.slug}.title`);
-            const summary = t(`services.${service.slug}.summary`);
+            const fullTitle = t(`services.${service.slug}.title`);
             const config = bentoConfigBySlug[service.slug];
+            const cardTitle = config.cardTitleKey ? t(config.cardTitleKey) : fullTitle;
+            const summary = t(`services.${service.slug}.summary`);
 
             return (
               <article
                 key={service.slug}
-                className={`service-bento-card group ${config.cardClass} ${config.gridClass}`}
+                className={`service-bento-card service-bento-card--cq group ${config.cardClass} ${config.gridClass}`}
               >
                 <div
                   aria-hidden="true"
                   className={`service-bento-glow ${config.glowClass}`}
                 />
 
-                {/* Zone 1: Text & Actions (higher z-index, zero overlap) */}
+                {/* Top-left text zone + inline button row directly below description (never pinned to bottom) */}
                 <div
                   className={`relative z-20 flex flex-col items-start text-start min-w-0 ${config.copyClass}`}
                 >
-                  <div className="min-w-0 w-full">
-                    <Link
-                      to={service.path}
-                      className="group/title inline-block max-w-full rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
+                  <Link
+                    to={service.path}
+                    className="group/title inline-block max-w-full rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B2E]"
+                  >
+                    <h3
+                      className={`${
+                        config.isLarge
+                          ? 'text-[22px] leading-[1.22]'
+                          : 'text-[18px] leading-[1.24]'
+                      } font-medium tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200`}
                     >
-                      <h3
-                        className={`${
-                          config.isOneByOne
-                            ? 'text-[17px] leading-[1.2]'
-                            : 'text-[20px] lg:text-[22px] leading-[1.22]'
-                        } font-medium tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200 line-clamp-2`}
-                      >
-                        {title}
-                      </h3>
-                    </Link>
+                      {cardTitle}
+                    </h3>
+                  </Link>
 
-                    <p
-                      className={`mt-1.5 ${
-                        config.isOneByOne
-                          ? 'text-[13px] leading-[1.35]'
-                          : 'text-[14px] leading-[1.45]'
-                      } text-[var(--text-muted)] ${config.descClampClass}`}
-                    >
-                      {summary}
-                    </p>
-                  </div>
+                  <p
+                    className={`mt-1.5 ${
+                      config.isOneByOne
+                        ? 'text-[13px] leading-[1.38]'
+                        : 'text-[13.5px] leading-[1.44]'
+                    } text-[var(--text-muted)] ${config.descClampClass}`}
+                  >
+                    {summary}
+                  </p>
 
-                  {/* Single row at bottom-left of text zone with 12px gap; stacks only below 240px card width */}
-                  <div className="service-bento-actions mt-auto pt-3">
+                  {/* Directly under the description with a 14px gap */}
+                  <div className="service-bento-actions mt-[14px]">
                     <Button
-                      variant="text"
+                      variant="shiny"
+                      tone="cyan"
                       size="sm"
                       arrow
                       to={service.path}
@@ -210,11 +200,11 @@ const ServicesSection: React.FC = () => {
                     </Button>
 
                     <Button
-                      variant="glow"
-                      glow="green"
+                      variant="shiny"
+                      tone="green"
                       size="sm"
                       href={buildWhatsAppMessageUrl(
-                        t('messages.whatsappQuote', { service: title })
+                        t('messages.whatsappQuote', { service: fullTitle })
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -224,15 +214,9 @@ const ServicesSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Zone 2: Clipped Bottom-Right Scene with Left-Edge Fade */}
-                <div
-                  className={`${config.sceneZoneClass} z-10 pointer-events-none overflow-hidden service-scene-mask`}
-                >
-                  <div
-                    className={`service-scene-anchor sc-stage-${service.slug} ${config.sceneScaleClass}`}
-                  >
-                    <ServiceBentoScene slug={service.slug} hideTags={config.hideTags} />
-                  </div>
+                {/* Bottom-right clipped SVG scene (strictly capped width & height, never behind buttons) */}
+                <div className={`service-cq-scene z-10 pointer-events-none ${config.sceneClass}`}>
+                  <ServiceBentoScene slug={service.slug} hideTags={config.hideTags} />
                 </div>
               </article>
             );

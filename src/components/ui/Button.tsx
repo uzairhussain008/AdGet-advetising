@@ -1,14 +1,15 @@
 import React from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 
-export type ButtonVariant = 'glow' | 'shiny' | 'text';
-export type ButtonGlow = 'cyan' | 'green';
+export type ButtonVariant = 'shiny' | 'cta' | 'text';
+export type ButtonTone = 'cyan' | 'green';
 export type ButtonSize = 'md' | 'sm';
 
 interface SharedButtonProps {
   variant?: ButtonVariant;
-  glow?: ButtonGlow;
+  tone?: ButtonTone;
   size?: ButtonSize;
+  icon?: React.ReactNode;
   arrow?: boolean;
   fullWidth?: boolean;
   paused?: boolean;
@@ -43,7 +44,7 @@ function joinClasses(...parts: Array<string | false | null | undefined>): string
 
 const ArrowIcon: React.FC = () => (
   <svg
-    className="ui-btn__arrow"
+    className="btn-arrow"
     width="15"
     height="15"
     viewBox="0 0 16 16"
@@ -63,10 +64,11 @@ const ArrowIcon: React.FC = () => (
 export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   function Button(props, ref) {
     const {
-      variant = 'glow',
-      glow = 'cyan',
+      variant = 'shiny',
+      tone = 'cyan',
       size = 'md',
-      arrow = false,
+      icon,
+      arrow,
       fullWidth = false,
       paused = false,
       disabled = false,
@@ -75,24 +77,61 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       ...rest
     } = props;
 
+    const showArrow = arrow ?? variant === 'cta';
+    const innerRef = React.useRef<HTMLButtonElement | HTMLAnchorElement | null>(null);
+    const [isInView, setIsInView] = React.useState(false);
+
+    const setRefs = React.useCallback(
+      (node: HTMLButtonElement | HTMLAnchorElement | null) => {
+        innerRef.current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          (ref as React.MutableRefObject<HTMLButtonElement | HTMLAnchorElement | null>).current =
+            node;
+        }
+      },
+      [ref]
+    );
+
+    React.useEffect(() => {
+      if (variant !== 'cta' || disabled || paused) {
+        setIsInView(false);
+        return;
+      }
+      const el = innerRef.current;
+      if (!el || typeof IntersectionObserver === 'undefined') {
+        setIsInView(true);
+        return;
+      }
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsInView(entry.isIntersecting);
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, [variant, disabled, paused]);
+
     const classes = joinClasses(
-      'ui-btn',
-      `ui-btn--${variant}`,
-      variant === 'glow' && glow === 'green' && 'ui-btn--green',
-      size === 'sm' && 'ui-btn--sm',
-      fullWidth && 'ui-btn--full',
+      variant === 'shiny' && 'btn-shiny',
+      variant === 'shiny' && `tone-${tone}`,
+      variant === 'cta' && 'btn-cta',
+      variant === 'cta' && isInView && 'is-visible',
+      variant === 'text' && 'btn-text',
+      size === 'sm' && 'btn-sm',
+      fullWidth && 'btn-full',
       paused && 'is-paused',
       className
     );
 
     const content = (
-      <>
-        {variant === 'glow' && <span className="ui-btn__top-line" aria-hidden="true" />}
-        <span className="ui-btn__content">
-          {children}
-          {arrow && <ArrowIcon />}
-        </span>
-      </>
+      <span>
+        {icon}
+        {children}
+        {showArrow && <ArrowIcon />}
+      </span>
     );
 
     if ('href' in rest && typeof rest.href === 'string') {
@@ -110,7 +149,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       };
       return (
         <a
-          ref={ref as React.Ref<HTMLAnchorElement>}
+          ref={setRefs as React.Ref<HTMLAnchorElement>}
           href={disabled ? undefined : href}
           className={classes}
           aria-disabled={disabled || undefined}
@@ -138,7 +177,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       };
       return (
         <Link
-          ref={ref as React.Ref<HTMLAnchorElement>}
+          ref={setRefs as React.Ref<HTMLAnchorElement>}
           to={to}
           className={classes}
           aria-disabled={disabled || undefined}
@@ -157,7 +196,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
     >;
     return (
       <button
-        ref={ref as React.Ref<HTMLButtonElement>}
+        ref={setRefs as React.Ref<HTMLButtonElement>}
         type={type}
         className={classes}
         disabled={disabled}

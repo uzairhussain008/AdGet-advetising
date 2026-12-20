@@ -184,8 +184,8 @@ const FaqSection: React.FC = () => {
                 </div>
 
                 <Button
-                  variant="glow"
-                  glow="green"
+                  variant="shiny"
+                  tone="green"
                   size="sm"
                   href={WHATSAPP_URL}
                   target="_blank"

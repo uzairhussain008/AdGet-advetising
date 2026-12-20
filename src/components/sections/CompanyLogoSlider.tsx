@@ -21,7 +21,7 @@ const CompanyLogoSlider = () => {
   const renderSlot = (item: (typeof items)[number], keyPrefix: string) => (
     <div
       key={`${keyPrefix}-${item.id}`}
-      className="flex-shrink-0 w-40 h-14 rounded-[14px] border border-white/[0.08] bg-white/[0.025] flex items-center justify-center px-4 mx-2.5"
+      className="flex-shrink-0 w-40 h-14 rounded-[14px] border border-[var(--glass-border)] bg-[var(--surface-1)]/70 shadow-[inset_0_1px_0_var(--glass-top-edge)] flex items-center justify-center px-4 mx-2.5"
     >
       {'logoUrl' in item && item.logoUrl ? (
         <img
@@ -43,10 +43,10 @@ const CompanyLogoSlider = () => {
   return (
     <section
       aria-label={t('brandsSlider.sectionAria')}
-      className="py-6 bg-brand-navy/60 border-y border-brand-cyan/15 overflow-hidden"
+      className="pt-[20px] pb-6 bg-brand-navy/60 border-y border-brand-cyan/15 overflow-hidden"
     >
       <div className="container mx-auto px-4">
-        <p className="text-center text-xs font-medium tracking-wider text-brand-cyan mb-4">
+        <p className="text-center text-xs font-medium leading-normal tracking-wider text-brand-cyan mb-4">
           {t('brandsSlider.eyebrow')}
         </p>
 

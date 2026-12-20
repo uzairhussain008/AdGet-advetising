@@ -31,8 +31,8 @@ export const PortalNeedHelpCard: React.FC<PortalNeedHelpCardProps> = ({
 
       <div className="flex flex-wrap items-center gap-3 shrink-0">
         <Button
-          variant="glow"
-          glow="green"
+          variant="shiny"
+          tone="green"
           href={whatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -40,7 +40,7 @@ export const PortalNeedHelpCard: React.FC<PortalNeedHelpCardProps> = ({
           <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
           <span>{t('portal.shell.whatsapp')}</span>
         </Button>
-        <Button variant="glow" glow="cyan" href={emailHref}>
+        <Button variant="shiny" tone="cyan" href={emailHref}>
           <Mail size={15} className="text-brand-cyan shrink-0" aria-hidden="true" />
           <span>{t('portal.shell.email')}</span>
         </Button>

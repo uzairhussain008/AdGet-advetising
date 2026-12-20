@@ -518,8 +518,8 @@ const NewDashboard: React.FC = () => {
                         </div>
 
                         <Button
-                          variant="glow"
-                          glow="cyan"
+                          variant="shiny"
+                          tone="cyan"
                           size="sm"
                           onClick={() => handleDemoReset(item.id)}
                           className="shrink-0"
@@ -532,8 +532,8 @@ const NewDashboard: React.FC = () => {
                       <div className="space-y-3">
                         <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
                           <Button
-                            variant="glow"
-                            glow="green"
+                            variant="shiny"
+                            tone="green"
                             onClick={() => handleDemoApprove(item.id)}
                             className="w-full sm:w-auto"
                           >
@@ -542,8 +542,8 @@ const NewDashboard: React.FC = () => {
                           </Button>
 
                           <Button
-                            variant="glow"
-                            glow="cyan"
+                            variant="shiny"
+                            tone="cyan"
                             onClick={() =>
                               setOpenCommentId((prev) => (prev === item.id ? null : item.id))
                             }
@@ -577,12 +577,12 @@ const NewDashboard: React.FC = () => {
                               className="glass-input w-full min-h-[88px] px-3.5 py-2.5 text-sm"
                             />
                             <div className="flex flex-wrap items-center gap-2.5">
-                              <Button type="submit" variant="glow" glow="green">
+                              <Button type="submit" variant="shiny" tone="green">
                                 {t('portal.dashboard.sendNote')}
                               </Button>
                               <Button
-                                variant="glow"
-                                glow="cyan"
+                                variant="shiny"
+                                tone="cyan"
                                 onClick={() => setOpenCommentId(null)}
                               >
                                 {t('portal.dashboard.cancel')}
@@ -887,8 +887,8 @@ const NewDashboard: React.FC = () => {
                           <div className="space-y-3">
                             <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5">
                               <Button
-                                variant="glow"
-                                glow="green"
+                                variant="shiny"
+                                tone="green"
                                 disabled={isBusy}
                                 onClick={() => void handleLiveRespond(item.id, 'approved')}
                                 className="w-full sm:w-auto"
@@ -900,8 +900,8 @@ const NewDashboard: React.FC = () => {
                               </Button>
 
                               <Button
-                                variant="glow"
-                                glow="cyan"
+                                variant="shiny"
+                                tone="cyan"
                                 disabled={isBusy}
                                 onClick={() =>
                                   setOpenCommentId((prev) => (prev === item.id ? null : item.id))
@@ -941,15 +941,15 @@ const NewDashboard: React.FC = () => {
                                 <div className="flex flex-wrap items-center gap-2.5">
                                   <Button
                                     type="submit"
-                                    variant="glow"
-                                    glow="green"
+                                    variant="shiny"
+                                    tone="green"
                                     disabled={isBusy}
                                   >
                                     {isBusy ? t('portal.dashboard.sending') : t('portal.dashboard.sendNote')}
                                   </Button>
                                   <Button
-                                    variant="glow"
-                                    glow="cyan"
+                                    variant="shiny"
+                                    tone="cyan"
                                     disabled={isBusy}
                                     onClick={() => setOpenCommentId(null)}
                                   >

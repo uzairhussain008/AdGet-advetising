@@ -13,24 +13,25 @@ import {
 import {
   generatedCategoryByLabel,
   getFeaturedPortfolioItems,
+  getProjectPreviewImages,
   portfolioCategories,
   portfolioCategoryMetaByLabel,
   portfolioItems,
+  type DisplayPortfolioItem,
+  type OriginRect,
   type PortfolioCategory,
 } from '@/data/portfolio';
 import { SHOW_PORTFOLIO_SAMPLES, socials } from '@/data/site';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
 import { Button } from '@/components/ui/Button';
-import type { DisplayPortfolioItem, OriginRect } from './PortfolioViewerModal';
-import type {
-  PortfolioCategorySummary,
-  PortfolioViewerModalState,
-} from './PortfolioCategoryView';
+import type { LightboxEntry } from './PortfolioLightbox';
+import type { PortfolioCategorySummary } from './PortfolioWallView';
 
-const PortfolioViewerModal = lazy(() => import('./PortfolioViewerModal'));
-const loadCategoryView = () => import('./PortfolioCategoryView');
-const PortfolioCategoryView = lazy(loadCategoryView);
+const loadLightbox = () => import('./PortfolioLightbox');
+const PortfolioLightbox = lazy(loadLightbox);
+const loadWallView = () => import('./PortfolioWallView');
+const PortfolioWallView = lazy(loadWallView);
 const PortfolioFeaturedRail = lazy(() => import('./PortfolioFeaturedRail'));
 
 const categoryIcons: Record<PortfolioCategory, React.ReactNode> = {
@@ -64,71 +65,15 @@ const categoryGradients: Record<PortfolioCategory, string> = {
   Websites: 'from-[#020911] via-[#061F35] to-[#1EA4E0]/40',
 };
 
-const samplePortfolioItems: DisplayPortfolioItem[] = [
-  {
-    id: 'placeholder-social-media',
-    title: 'Social media',
-    category: 'Social media',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Social media'],
-  },
-  {
-    id: 'placeholder-reels-video',
-    title: 'Reels & video',
-    category: 'Reels & video',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Reels & video'],
-  },
-  {
-    id: 'placeholder-logo-branding',
-    title: 'Logo & Branding',
-    category: 'Logo & Branding',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Logo & Branding'],
-  },
-  {
-    id: 'placeholder-print-media',
-    title: 'Print Media Designs',
-    category: 'Print Media Designs',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Print Media Designs'],
-  },
-  {
-    id: 'placeholder-tshirt-design',
-    title: 'Custom T-Shirt Designs',
-    category: 'Custom T-Shirt Designs',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Custom T-Shirt Designs'],
-  },
-  {
-    id: 'placeholder-illustrations',
-    title: 'Digital illustrations',
-    category: 'Digital illustrations',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients['Digital illustrations'],
-  },
-  {
-    id: 'placeholder-websites',
-    title: 'Websites',
-    category: 'Websites',
-    cover: '',
-    description: 'Project details will appear here.',
-    isSample: true,
-    sampleGradient: categoryGradients.Websites,
-  },
-];
+const samplePortfolioItems: DisplayPortfolioItem[] = portfolioCategories.map((category) => ({
+  id: `placeholder-${portfolioCategoryMetaByLabel[category].slug}`,
+  title: category,
+  category,
+  cover: '',
+  description: 'Project details will appear here.',
+  isSample: true,
+  sampleGradient: categoryGradients[category],
+}));
 
 const defaultDisplayItems: DisplayPortfolioItem[] =
   portfolioItems.length > 0
@@ -143,20 +88,11 @@ const FOLDER_PREVIEW_SLOTS = [
   'portfolio-folder-preview--right',
 ] as const;
 
-const captureRect = (el: HTMLElement | null): OriginRect | null => {
-  if (!el || typeof el.getBoundingClientRect !== 'function') return null;
-  const rect = el.getBoundingClientRect();
-  if (rect.width <= 0 || rect.height <= 0) return null;
-  return {
-    left: rect.left,
-    top: rect.top,
-    width: rect.width,
-    height: rect.height,
-  };
-};
-
-interface ActiveModalState extends PortfolioViewerModalState {
+interface ActiveLightboxState {
+  items: LightboxEntry[];
+  activeIndex: number;
   originRect: OriginRect | null;
+  getOriginRect?: (index: number) => OriginRect | null;
 }
 
 const PortfolioSection: React.FC = () => {
@@ -166,16 +102,14 @@ const PortfolioSection: React.FC = () => {
   const featuredItems = useMemo(() => getFeaturedPortfolioItems(portfolioItems, 9), []);
 
   const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
-  const [modalState, setModalState] = useState<ActiveModalState | null>(null);
-  const [isMosaicExpanded, setIsMosaicExpanded] = useState(false);
+  const [lightbox, setLightbox] = useState<ActiveLightboxState | null>(null);
   const [railShouldMount, setRailShouldMount] = useState(false);
   const [isSectionInView, setIsSectionInView] = useState(true);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const railSentinelRef = useRef<HTMLDivElement | null>(null);
-  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  // Pause section animations whenever the portfolio section leaves the viewport
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
@@ -227,12 +161,6 @@ const PortfolioSection: React.FC = () => {
     (item: DisplayPortfolioItem) =>
       item.isSample ? getCategoryLabel(item.category) : item.title,
     [getCategoryLabel]
-  );
-
-  const getItemDescription = useCallback(
-    (item: DisplayPortfolioItem) =>
-      item.isSample ? t('portfolio.modal.sampleNote') : item.description,
-    [t]
   );
 
   const getTabLabel = useCallback(
@@ -363,39 +291,81 @@ const PortfolioSection: React.FC = () => {
 
   const selectCategory = useCallback(
     (next: 'All' | PortfolioCategory) => {
-      setIsMosaicExpanded(false);
+      setLightbox(null);
       setActiveCategory(next);
       scrollSectionIntoViewIfNeeded();
     },
     [scrollSectionIntoViewIfNeeded]
   );
 
-  const openModal = useCallback(
-    (nextState: PortfolioViewerModalState, trigger: HTMLButtonElement) => {
-      lastTriggerRef.current = trigger;
-      setModalState({
-        ...nextState,
-        originRect: captureRect(trigger),
-      });
+  const openLightbox = useCallback(
+    (
+      items: LightboxEntry[],
+      index: number,
+      originRect: OriginRect | null,
+      getOriginRect?: (idx: number) => OriginRect | null
+    ) => {
+      lastTriggerRef.current = document.activeElement as HTMLElement | null;
+      void loadLightbox();
+      setLightbox({ items, activeIndex: index, originRect, getOriginRect });
     },
     []
   );
 
-  const closeModal = useCallback(() => {
-    setModalState(null);
+  const openFeaturedItem = useCallback(
+    (item: DisplayPortfolioItem, trigger: HTMLButtonElement) => {
+      const imgs = getProjectPreviewImages(item);
+      const itemTitle = getItemTitle(item);
+      const catLabel = getCategoryLabel(item.category);
+      const entries: LightboxEntry[] =
+        imgs.length > 0
+          ? imgs.map((img, idx) => ({
+              id: `${item.id}-f-${idx}`,
+              src: img.src,
+              thumb: img.thumb || img.src,
+              ratio: img.w && img.h ? Math.min(1.8, Math.max(0.6, img.h / img.w)) : 1.25,
+              title: itemTitle,
+              categoryLabel: catLabel,
+              behanceUrl: item.link,
+            }))
+          : [
+              {
+                id: `${item.id}-f-0`,
+                src: '',
+                thumb: '',
+                ratio: 1.25,
+                title: itemTitle,
+                categoryLabel: catLabel,
+                gradient: categoryGradients[item.category],
+                isPlaceholder: true,
+                icon: categoryIcons[item.category],
+              },
+            ];
+      const rect = trigger.getBoundingClientRect();
+      openLightbox(
+        entries,
+        0,
+        rect.width > 0 && rect.height > 0
+          ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+          : null
+      );
+    },
+    [getCategoryLabel, getItemTitle, openLightbox]
+  );
+
+  const closeLightbox = useCallback(() => {
+    setLightbox(null);
     requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus({ preventScroll: true });
+      lastTriggerRef.current?.focus?.({ preventScroll: true });
     });
   }, []);
-
-  const getOriginElement = useCallback(() => lastTriggerRef.current, []);
 
   if (displayItems.length === 0) {
     return null;
   }
 
   const behanceUrl = sanitizeHref(socials.behance);
-  const isViewerOpen = modalState !== null || isMosaicExpanded;
+  const isLightboxOpen = lightbox !== null;
 
   return (
     <section ref={sectionRef} id="portfolio" className="section-padding bg-brand-abyss">
@@ -424,19 +394,19 @@ const PortfolioSection: React.FC = () => {
                   return (
                     <Button
                       key={category}
-                      variant="glow"
-                      glow={isActive ? 'green' : 'cyan'}
+                      variant="shiny"
+                      tone={isActive ? 'green' : 'cyan'}
                       size="sm"
                       onMouseEnter={() => {
-                        if (category !== 'All') void loadCategoryView();
+                        if (category !== 'All') void loadWallView();
                       }}
                       onFocus={() => {
-                        if (category !== 'All') void loadCategoryView();
+                        if (category !== 'All') void loadWallView();
                       }}
                       onClick={() => selectCategory(category)}
                       aria-pressed={isActive}
                       className={`shrink-0 ${
-                        isActive ? '!border-[#2BE38B] text-[#2BE38B]' : 'text-white hover:text-brand-cyan'
+                        isActive ? 'text-[#A6F7CF]' : 'text-white'
                       }`}
                     >
                       {getTabLabel(category)}
@@ -449,7 +419,7 @@ const PortfolioSection: React.FC = () => {
           )}
         </div>
 
-        {/* "All" View: Lazy 3D Featured Rail + 7 Glass Folder Cards (4 + 3 centred on desktop, 2 cols on mobile/tablet) */}
+        {/* "All" View: 7 Glass Folder Cards (+ optional lazy 3D Featured Rail) */}
         {activeCategory === 'All' && (
           <>
             {featuredItems.length > 0 && (
@@ -458,12 +428,10 @@ const PortfolioSection: React.FC = () => {
                   <Suspense fallback={<div className="mb-10 h-[360px]" aria-hidden="true" />}>
                     <PortfolioFeaturedRail
                       items={featuredItems}
-                      isPaused={isViewerOpen || !isSectionInView}
+                      isPaused={isLightboxOpen || !isSectionInView}
                       getItemTitle={getItemTitle}
                       getCategoryLabel={getCategoryLabel}
-                      onOpenItem={(item, trigger) =>
-                        openModal({ item, initialSlideIndex: 0 }, trigger)
-                      }
+                      onOpenItem={openFeaturedItem}
                     />
                   </Suspense>
                 ) : (
@@ -487,7 +455,6 @@ const PortfolioSection: React.FC = () => {
                   .slice(0, 3);
                 const gradient = categoryGradients[cat.category];
 
-                // Order up to 3 thumbs so index 0 sits center when only 1 thumb exists
                 const slotThumbs: Array<string | null> =
                   previewThumbs.length === 1
                     ? [null, previewThumbs[0], null]
@@ -503,8 +470,8 @@ const PortfolioSection: React.FC = () => {
                   <button
                     key={cat.slug}
                     type="button"
-                    onMouseEnter={() => void loadCategoryView()}
-                    onFocus={() => void loadCategoryView()}
+                    onMouseEnter={() => void loadWallView()}
+                    onFocus={() => void loadWallView()}
                     onClick={() => selectCategory(cat.category)}
                     aria-label={t('portfolio.folderOpenAria', {
                       category: catLabel,
@@ -512,14 +479,11 @@ const PortfolioSection: React.FC = () => {
                     })}
                     className="portfolio-folder-card group w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-brand-abyss rounded-[16px]"
                   >
-                    {/* Top-left folder tab with glowing green dot */}
                     <span className="portfolio-folder-tab self-start" aria-hidden="true">
                       <span className="portfolio-folder-tab-dot" />
                     </span>
 
-                    {/* Glass folder body */}
                     <div className="portfolio-folder-body">
-                      {/* 3 preview thumbnails peeking out of the front pocket */}
                       <div className="portfolio-folder-previews" aria-hidden="true">
                         {FOLDER_PREVIEW_SLOTS.map((slotClass, slotIdx) => {
                           const thumb = slotThumbs[slotIdx];
@@ -553,7 +517,6 @@ const PortfolioSection: React.FC = () => {
                         })}
                       </div>
 
-                      {/* Front glass pocket with category title, counts, and arrow */}
                       <div className="portfolio-folder-pocket">
                         <h3 className="text-[17px] font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
                           {catLabel}
@@ -581,7 +544,6 @@ const PortfolioSection: React.FC = () => {
               })}
             </div>
 
-            {/* Preserve static SSR project titles in initial HTML without visual clutter */}
             <div className="sr-only">
               <h3>{t('portfolio.indexHeading')}</h3>
               <ul>
@@ -595,10 +557,10 @@ const PortfolioSection: React.FC = () => {
           </>
         )}
 
-        {/* Lazily loaded Category View (Header + Moving Scroll-Grid / Static Wrapped Fallback) */}
+        {/* Single flow: Folder -> Drifting Masonry Wall -> (Sets) Set's Wall -> FLIP Enlarge */}
         {activeCategory !== 'All' && activeCategoryData && (
           <Suspense fallback={null}>
-            <PortfolioCategoryView
+            <PortfolioWallView
               key={activeCategoryData.slug}
               categoryData={activeCategoryData}
               categoryLabel={getCategoryLabel(activeCategoryData.category)}
@@ -611,22 +573,20 @@ const PortfolioSection: React.FC = () => {
               categoryIcon={categoryIcons[activeCategoryData.category]}
               categoryGradient={categoryGradients[activeCategoryData.category]}
               isSectionInView={isSectionInView}
-              isViewerOpen={isViewerOpen}
+              isLightboxOpen={isLightboxOpen}
               getItemTitle={getItemTitle}
               formatDesignsOnly={formatDesignsOnly}
               onBackToAll={() => selectCategory('All')}
-              onOpenModal={openModal}
-              onMosaicExpandedChange={setIsMosaicExpanded}
+              onOpenLightbox={openLightbox}
             />
           </Suspense>
         )}
 
-        {/* More work on Behance CTA */}
         {behanceUrl && (
           <div className="text-center mt-10">
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               href={behanceUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -638,19 +598,18 @@ const PortfolioSection: React.FC = () => {
         )}
       </div>
 
-      {/* Lazily loaded FLIP Zoom Viewer Modal */}
-      {modalState && (
+      {/* Shared FLIP Enlarge Lightbox */}
+      {lightbox && (
         <Suspense fallback={null}>
-          <PortfolioViewerModal
-            item={modalState.item}
-            initialSlideIndex={modalState.initialSlideIndex}
-            originRect={modalState.originRect}
-            getOriginElement={getOriginElement}
-            title={modalState.overrideTitle ?? getItemTitle(modalState.item)}
-            description={getItemDescription(modalState.item)}
-            categoryLabel={getCategoryLabel(modalState.item.category)}
-            categoryIcon={categoryIcons[modalState.item.category]}
-            onClose={closeModal}
+          <PortfolioLightbox
+            items={lightbox.items}
+            activeIndex={lightbox.activeIndex}
+            originRect={lightbox.originRect}
+            getOriginRect={lightbox.getOriginRect}
+            onChangeIndex={(next) =>
+              setLightbox((prev) => (prev ? { ...prev, activeIndex: next } : null))
+            }
+            onClose={closeLightbox}
           />
         </Suspense>
       )}

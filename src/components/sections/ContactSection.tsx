@@ -278,8 +278,8 @@ const ContactSection = () => {
 
               <div className="flex flex-wrap items-center gap-3">
                 <Button
-                  variant="glow"
-                  glow="green"
+                  variant="shiny"
+                  tone="green"
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -293,8 +293,8 @@ const ContactSection = () => {
                     {CONTACT_EMAIL}
                   </span>
                   <Button
-                    variant="glow"
-                    glow="cyan"
+                    variant="shiny"
+                    tone={copiedEmail ? 'green' : 'cyan'}
                     size="sm"
                     onClick={handleCopyEmail}
                     aria-label={copiedEmail ? t('contact.copiedAria') : t('contact.copyAria')}
@@ -357,14 +357,14 @@ const ContactSection = () => {
                 {t('contact.readyDesc')}
               </p>
               <Button
-                variant="shiny"
+                variant="cta"
                 arrow
                 paused={!contactVisible}
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle size={15} className="text-[#2BE38B] shrink-0" aria-hidden="true" />
+                <MessageCircle size={15} className="text-[#8FD8FF] shrink-0" aria-hidden="true" />
                 <span>{t('contact.letsTalk')}</span>
               </Button>
             </div>
@@ -527,8 +527,8 @@ const ContactSection = () => {
                     {status.isSendFailure && (
                       <div className="flex flex-wrap items-center gap-2.5 pt-0.5 ps-7">
                         <Button
-                          variant="glow"
-                          glow="green"
+                          variant="shiny"
+                          tone="green"
                           size="sm"
                           href={buildPrefilledWhatsAppHref()}
                           target="_blank"
@@ -538,8 +538,8 @@ const ContactSection = () => {
                           <span>{t('contact.sendWhatsappBtn')}</span>
                         </Button>
                         <Button
-                          variant="glow"
-                          glow="cyan"
+                          variant="shiny"
+                          tone="cyan"
                           size="sm"
                           href={buildMailtoHref()}
                         >
@@ -553,8 +553,8 @@ const ContactSection = () => {
 
                 <Button
                   type="submit"
-                  variant="glow"
-                  glow="green"
+                  variant="shiny"
+                  tone="green"
                   fullWidth
                   disabled={isSubmitting}
                 >

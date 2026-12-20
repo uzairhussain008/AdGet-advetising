@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { FeaturedPortfolioEntry, PortfolioCategory } from '@/data/portfolio';
+import type { DisplayPortfolioItem, FeaturedPortfolioEntry, PortfolioCategory } from '@/data/portfolio';
 import { useI18n } from '@/i18n/useI18n';
 import { sanitizeHref } from '@/lib/sanitizeHref';
 import { Button } from '@/components/ui/Button';
-import type { DisplayPortfolioItem } from './PortfolioViewerModal';
 
 interface PortfolioFeaturedRailProps {
   items: FeaturedPortfolioEntry[];
@@ -456,8 +455,8 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
         {!isFlatMode && count > 1 && (
           <div className="flex items-center gap-2">
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               size="sm"
               onClick={() => stepRing(1)}
               aria-label={t('portfolio.featured.prev')}
@@ -466,8 +465,8 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
               <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Button>
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               size="sm"
               onClick={() => stepRing(-1)}
               aria-label={t('portfolio.featured.next')}

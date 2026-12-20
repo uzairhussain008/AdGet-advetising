@@ -4,56 +4,18 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/useI18n';
 
 const steps = [
-  {
-    step: '01',
-    icon: ClipboardList,
-    portalLink: false,
-  },
-  {
-    step: '02',
-    icon: FileCheck2,
-    portalLink: false,
-  },
-  {
-    step: '03',
-    icon: RefreshCw,
-    portalLink: false,
-  },
-  {
-    step: '04',
-    icon: CheckCircle2,
-    portalLink: true,
-  },
+  { step: '01', icon: ClipboardList, portalLink: false },
+  { step: '02', icon: FileCheck2, portalLink: false },
+  { step: '03', icon: RefreshCw, portalLink: false },
+  { step: '04', icon: CheckCircle2, portalLink: true },
 ];
 
-interface SparkleSpec {
-  id: string;
-  top: string;
-  left: string;
-  size: number;
-  color: '#3FD6FF' | '#FFFFFF';
-  dur: string;
-  delay: string;
-  showOnMobile: boolean;
-}
-
-// 14 subtle four-point stars around the heading edges and behind step cards (5 visible < 768px)
-const sparkles: readonly SparkleSpec[] = [
-  { id: 'sp-1', top: '7%', left: '14%', size: 6, color: '#3FD6FF', dur: '3.6s', delay: '0.2s', showOnMobile: true },
-  { id: 'sp-2', top: '12%', left: '84%', size: 7, color: '#FFFFFF', dur: '4.4s', delay: '1.1s', showOnMobile: true },
-  { id: 'sp-3', top: '19%', left: '7%', size: 5, color: '#FFFFFF', dur: '5.2s', delay: '2.3s', showOnMobile: false },
-  { id: 'sp-4', top: '21%', left: '92%', size: 6, color: '#3FD6FF', dur: '3.9s', delay: '0.7s', showOnMobile: false },
-  { id: 'sp-5', top: '9%', left: '26%', size: 4, color: '#3FD6FF', dur: '5.6s', delay: '3.1s', showOnMobile: false },
-  { id: 'sp-6', top: '10%', left: '73%', size: 5, color: '#FFFFFF', dur: '4.8s', delay: '1.8s', showOnMobile: false },
-  { id: 'sp-7', top: '34%', left: '4%', size: 7, color: '#3FD6FF', dur: '4.1s', delay: '2.7s', showOnMobile: true },
-  { id: 'sp-8', top: '38%', left: '95%', size: 5, color: '#FFFFFF', dur: '5.4s', delay: '0.4s', showOnMobile: false },
-  { id: 'sp-9', top: '54%', left: '24%', size: 6, color: '#3FD6FF', dur: '3.4s', delay: '1.5s', showOnMobile: false },
-  { id: 'sp-10', top: '48%', left: '50%', size: 8, color: '#FFFFFF', dur: '5.8s', delay: '2.9s', showOnMobile: true },
-  { id: 'sp-11', top: '56%', left: '75%', size: 5, color: '#3FD6FF', dur: '4.2s', delay: '0.9s', showOnMobile: false },
-  { id: 'sp-12', top: '86%', left: '12%', size: 6, color: '#FFFFFF', dur: '5.1s', delay: '3.6s', showOnMobile: false },
-  { id: 'sp-13', top: '90%', left: '48%', size: 4, color: '#3FD6FF', dur: '3.8s', delay: '2.1s', showOnMobile: false },
-  { id: 'sp-14', top: '87%', left: '87%', size: 7, color: '#3FD6FF', dur: '4.7s', delay: '1.4s', showOnMobile: true },
-];
+const cornerGlyphs = [
+  { id: 'tl', text: '</>', pos: 'top-6 start-5 sm:start-8', dur: '8.5s', delay: '0s' },
+  { id: 'tr', text: '{ }', pos: 'top-6 end-5 sm:end-8', dur: '10.5s', delay: '-2.8s' },
+  { id: 'bl', text: '#', pos: 'bottom-6 start-5 sm:start-8', dur: '9.5s', delay: '-5.2s' },
+  { id: 'br', text: '01', pos: 'bottom-6 end-5 sm:end-8', dur: '11.8s', delay: '-3.4s' },
+] as const;
 
 const HowItWorksSection = () => {
   const { t } = useI18n();
@@ -85,24 +47,21 @@ const HowItWorksSection = () => {
         isInView ? '' : 'is-paused'
       }`}
     >
-      {/* Subtle twinkling four-point CSS sparkles behind content */}
+      {/* Minimal tech motif: corner code glyphs slowly drifting */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {sparkles.map((star) => (
+        {cornerGlyphs.map((glyph) => (
           <span
-            key={star.id}
-            className={`hiw-sparkle ${star.showOnMobile ? 'block' : 'hidden md:block'}`}
+            key={glyph.id}
+            className={`hiw-glyph ${glyph.pos}`}
             style={
               {
-                top: star.top,
-                left: star.left,
-                width: `${star.size}px`,
-                height: `${star.size}px`,
-                backgroundColor: star.color,
-                '--sp-dur': star.dur,
-                '--sp-delay': star.delay,
+                '--glyph-dur': glyph.dur,
+                '--glyph-delay': glyph.delay,
               } as React.CSSProperties
             }
-          />
+          >
+            {glyph.text}
+          </span>
         ))}
       </div>
 
@@ -121,42 +80,27 @@ const HowItWorksSection = () => {
         </div>
 
         <div className="relative">
-          {/* Desktop travelling-gradient SVG line linking the 4 numbered step circles */}
-          <svg
+          {/* Very faint 1px / 24px dot-grid directly behind step cards */}
+          <div aria-hidden="true" className="hiw-dot-grid pointer-events-none absolute -inset-x-4 -inset-y-6 z-0" />
+
+          {/* Desktop gradient connector line + travelling 6px cyan data packets */}
+          <div
             aria-hidden="true"
-            viewBox="0 0 1000 20"
-            preserveAspectRatio="none"
-            className="hidden lg:block pointer-events-none absolute top-[18px] inset-x-0 w-full h-[20px] z-0"
+            className="hidden lg:block pointer-events-none absolute top-[20px] inset-x-[12.5%] h-[2px] z-0"
           >
-            <defs>
-              <linearGradient id="hiw-travel-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#3FD6FF" />
-                <stop offset="100%" stopColor="#2BE38B" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 125 10 L 875 10"
-              fill="none"
-              stroke="rgba(63, 214, 255, 0.16)"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 125 10 L 875 10"
-              fill="none"
-              stroke="url(#hiw-travel-grad)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="travel-path-6s"
-            />
-          </svg>
+            <div className="w-full h-full rounded-full bg-gradient-to-r from-[#3FD6FF]/20 via-[#1EA4E0]/35 to-[#2BE38B]/25" />
+            <div className="hiw-packet-track">
+              <span className="hiw-packet hiw-packet--a" />
+              <span className="hiw-packet hiw-packet--b" />
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
             {steps.map((item, index) => {
               const IconComponent = item.icon;
               return (
                 <div key={item.step} className="flex flex-col items-center">
-                  {/* Numbered circle linked by the travelling gradient path */}
+                  {/* Numbered circle linked by the gradient line */}
                   <div className="mb-3.5 relative z-10 w-10 h-10 rounded-full bg-[var(--surface-1)] border border-[var(--edge-strong)] shadow-[0_6px_18px_rgba(2,9,17,0.75)] flex items-center justify-center">
                     <span className="text-xs font-bold tracking-wider text-brand-cyan tabular-nums">
                       {item.step}

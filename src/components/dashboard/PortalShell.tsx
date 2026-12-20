@@ -164,8 +164,8 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
             {/* Top bar Help menu with WhatsApp & Email buttons */}
             <div ref={helpMenuRef} className="relative">
               <Button
-                variant="glow"
-                glow="cyan"
+                variant="shiny"
+                tone="cyan"
                 size="sm"
                 onClick={() => setHelpOpen((prev) => !prev)}
                 aria-expanded={helpOpen}
@@ -189,8 +189,8 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
                 >
                   <Button
                     role="menuitem"
-                    variant="glow"
-                    glow="green"
+                    variant="shiny"
+                    tone="green"
                     size="sm"
                     fullWidth
                     href={whatsAppHref}
@@ -203,8 +203,8 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
                   </Button>
                   <Button
                     role="menuitem"
-                    variant="glow"
-                    glow="cyan"
+                    variant="shiny"
+                    tone="cyan"
                     size="sm"
                     fullWidth
                     href={emailHref}
@@ -227,8 +227,8 @@ const PortalShell: React.FC<PortalShellProps> = ({ children }) => {
 
             {!isDemoMode && session && (
               <Button
-                variant="glow"
-                glow="cyan"
+                variant="shiny"
+                tone="cyan"
                 size="sm"
                 onClick={() => void handleSignOut()}
                 className="!px-3"

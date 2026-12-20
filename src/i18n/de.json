@@ -48,7 +48,7 @@
   "hero.cards.meta-ads": "Meta Ads",
 
   "brandsSlider.sectionAria": "Marken, mit denen wir arbeiten",
-  "brandsSlider.eyebrow": "Marken, mit denen wir zusammenarbeiten",
+  "brandsSlider.eyebrow": "Ihre Marke könnte die nächste sein",
   "brandsSlider.placeholderLogo": "Ihr Logo hier",
 
   "servicesSection.eyebrow": "Was wir tun",
@@ -95,6 +95,7 @@
   "servicePage.nextService": "Nächste Leistung",
 
   "services.social-media.title": "Social-Media-Marketing & Management",
+  "services.social-media.cardTitle": "Social-Media-Marketing",
   "services.social-media.serviceType": "Social-Media-Marketing und Account-Management",
   "services.social-media.eyebrow": "Social Media",
   "services.social-media.summary": "Laufende Social-Media-Beiträge, Reels, Texte, Planung sowie Facebook- und Instagram-Management.",
@@ -206,6 +207,7 @@
   "services.seo.note": "Ergebnisse hängen von Wettbewerb und Markt ab; Rankings werden nicht garantiert. Laufendes SEO: individuelles Angebot.",
 
   "services.meta-ads.title": "Meta Ads, Performance-Marketing",
+  "services.meta-ads.cardTitle": "Meta Ads",
   "services.meta-ads.serviceType": "Meta Ads Management für Facebook und Instagram",
   "services.meta-ads.eyebrow": "Performance-Marketing",
   "services.meta-ads.summary": "Meta Ads Management für Facebook und Instagram mit Kampagnen-Setup, Creatives, Pixel-Tracking und wöchentlicher Optimierung.",
@@ -305,6 +307,9 @@
   "portfolio.modal.whatsappSimilar": "Hallo AdGet Advertising, ich hätte gerne etwas Ähnliches wie „{title}“ ({category}).",
   "portfolio.modal.viewOnBehance": "Auf Behance ansehen",
   "portfolio.mosaic.back": "Zurück",
+  "portfolio.wall.aria": "{title} Masonry-Wand",
+  "portfolio.wall.openSetAria": "{title} öffnen — {count}",
+  "portfolio.wall.setBack": "Zurück zu {category}",
   "portfolio.mosaic.viewMosaic": "Mosaik ansehen",
   "portfolio.mosaic.gridAria": "Mosaikgalerie {title}",
   "portfolio.mosaic.tileAria": "{title} öffnen — Design {index} von {total}",

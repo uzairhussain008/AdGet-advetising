@@ -240,8 +240,8 @@ const Footer: React.FC = () => {
                     {CONTACT_EMAIL}
                   </a>
                   <Button
-                    variant="glow"
-                    glow={copied ? 'green' : 'cyan'}
+                    variant="shiny"
+                    tone={copied ? 'green' : 'cyan'}
                     size="sm"
                     onClick={handleCopyEmail}
                     aria-label={copied ? t('contact.copiedAria') : t('contact.copyAria')}
@@ -292,8 +292,8 @@ const Footer: React.FC = () => {
             </div>
 
             <Button
-              variant="glow"
-              glow="cyan"
+              variant="shiny"
+              tone="cyan"
               size="sm"
               onClick={scrollToTop}
               aria-label={t('footer.backToTopAria')}

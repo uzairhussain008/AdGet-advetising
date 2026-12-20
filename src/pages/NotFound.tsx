@@ -19,7 +19,7 @@ const NotFound = () => {
         <p className="text-[var(--text-muted)] mb-6">
           {t('notFound.subtitle')}
         </p>
-        <Button variant="glow" glow="cyan" to="/">
+        <Button variant="shiny" tone="cyan" to="/">
           {t('notFound.cta')}
         </Button>
       </div>
