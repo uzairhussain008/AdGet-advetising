@@ -380,7 +380,7 @@ const PackagesSection: React.FC = () => {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedPlanId(plan.id)}
                   onKeyDown={(e) => handlePlanKeyDown(e, index)}
-                  className={`spotlight-card plan-soft-card w-full h-full cursor-pointer select-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
+                  className={`spotlight-card plan-soft-card w-full h-full cursor-pointer select-none flex flex-col focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-cyan/70 ${
                     isStandard ? 'plan-soft-card--recommended' : ''
                   } ${isSelected ? 'plan-soft-card--selected' : ''}`}
                 >
@@ -422,7 +422,7 @@ const PackagesSection: React.FC = () => {
                           aria-hidden="true"
                           className={`w-[18px] h-[18px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition-colors ${
                             isSelected
-                              ? 'border-[#3FD6FF] ring-2 ring-[#3FD6FF]/25'
+                              ? 'border-[#3FD6FF] ring-1 ring-[#3FD6FF]/35'
                               : 'border-white/30 bg-transparent'
                           }`}
                         >

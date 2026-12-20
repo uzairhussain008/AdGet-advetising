@@ -28,7 +28,7 @@ type VariantSpec = {
 const VARIANTS: VariantSpec[] = [
   {
     title: 'Shiny — Cyan (Default)',
-    subtitle: 'Static arc at rest; sweep animates only on hover and focus-visible',
+    subtitle: 'Plain 1px glass border at rest; conic neon arc fades in and runs on hover and focus-visible',
     variant: 'shiny',
     tone: 'cyan',
     sampleText: 'See our work',
@@ -37,7 +37,7 @@ const VARIANTS: VariantSpec[] = [
   },
   {
     title: 'Shiny — Green (Primary)',
-    subtitle: 'Primary conversions, quotes, Start now (Basic & Premium), Approve, WhatsApp & submit',
+    subtitle: 'Plain 1px green glass border at rest; conic neon arc fades in and runs on hover and focus-visible',
     variant: 'shiny',
     tone: 'green',
     sampleText: 'Start now',
@@ -79,6 +79,36 @@ const DesignButtonsPage: React.FC = () => {
             small sizes as both &lt;button&gt; and &lt;a&gt; on #020911.
           </p>
         </header>
+
+        <section className="mb-10 rounded-3xl border border-white/[0.08] bg-[#04101C]/70 p-6 sm:p-8">
+          <div className="mb-5">
+            <h2 className="text-lg font-medium text-white">Hover Row — All Variants</h2>
+            <p className="text-sm text-[#8CA6BA] mt-1">
+              Side-by-side hover preview verifying no outer rectangle, ring, or square appears around
+              any variant on hover, focus, or click.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 p-5 rounded-2xl bg-[#020911] border border-white/[0.05]">
+            <Button variant="shiny" tone="cyan" size="md" arrow className="is-hover">
+              Shiny cyan
+            </Button>
+            <Button variant="shiny" tone="cyan" size="sm" arrow className="is-hover">
+              Cyan sm
+            </Button>
+            <Button variant="shiny" tone="green" size="md" arrow className="is-hover">
+              Shiny green
+            </Button>
+            <Button variant="shiny" tone="green" size="sm" arrow className="is-hover">
+              Green sm
+            </Button>
+            <Button variant="cta" size="md" arrow className="is-hover">
+              CTA hover
+            </Button>
+            <Button variant="text" size="md" arrow className="is-hover">
+              Text hover
+            </Button>
+          </div>
+        </section>
 
         <div className="space-y-12">
           {VARIANTS.map((spec) => (

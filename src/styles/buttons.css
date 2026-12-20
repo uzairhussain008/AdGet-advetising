@@ -27,6 +27,12 @@
   inherits: false;
 }
 
+@property --g-arc-alpha {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: false;
+}
+
 @keyframes g-angle {
   to {
     --g-angle: 360deg;
@@ -53,11 +59,11 @@
 .btn-shiny,
 .btn-cta {
   --fill: #07213a;
-  --inset: rgba(63, 214, 255, 0.34);
+  --rest-border: rgba(63, 214, 255, 0.35);
   --accent: #3fd6ff;
   --accent-soft: #a7eeff;
-
-  --g-transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+  --g-arc-alpha: 0;
+  --g-transition: 380ms cubic-bezier(0.25, 1, 0.5, 1);
 
   position: relative;
   isolation: isolate;
@@ -79,21 +85,24 @@
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
 
   background:
     linear-gradient(var(--fill), var(--fill)) padding-box,
     conic-gradient(
       from calc(var(--g-angle) - var(--g-angle-offset)),
-      transparent,
-      var(--accent) var(--g-percent),
-      var(--g-shine) calc(var(--g-percent) * 2),
-      var(--accent) calc(var(--g-percent) * 3),
-      transparent calc(var(--g-percent) * 4)
+      var(--rest-border),
+      color-mix(in srgb, var(--accent) calc(var(--g-arc-alpha) * 100%), var(--rest-border)) var(--g-percent),
+      color-mix(in srgb, var(--g-shine) calc(var(--g-arc-alpha) * 100%), var(--rest-border)) calc(var(--g-percent) * 2),
+      color-mix(in srgb, var(--accent) calc(var(--g-arc-alpha) * 100%), var(--rest-border)) calc(var(--g-percent) * 3),
+      var(--rest-border) calc(var(--g-percent) * 4)
     ) border-box;
-  box-shadow: inset 0 0 0 1px var(--inset);
+  box-shadow: none;
   transition: var(--g-transition);
   transition-property:
+    --g-arc-alpha,
     --g-angle-offset,
     --g-percent,
     --g-shine,
@@ -106,27 +115,28 @@
   animation-play-state: paused;
 }
 
-/* Tone tokens */
+/* Tone tokens: plain 1px glass border at rest, no frozen neon outline */
 .btn-shiny.tone-cyan {
   --fill: #07213a;
-  --inset: rgba(63, 214, 255, 0.34);
+  --rest-border: rgba(63, 214, 255, 0.35);
   --accent: #3fd6ff;
   --accent-soft: #a7eeff;
 }
 
 .btn-shiny.tone-green {
   --fill: #062b24;
-  --inset: rgba(43, 227, 139, 0.38);
+  --rest-border: rgba(43, 227, 139, 0.4);
   --accent: #2be38b;
   --accent-soft: #a6f7cf;
 }
 
-/* Special CTA button (continuous sweep only while in viewport) */
+/* Special CTA button: continuous neon border sweep while in viewport */
 .btn-cta {
   --accent: #1ea4e0;
   --accent-soft: #8fd8ff;
   --fill: #0a2a4a;
-  --inset: rgba(30, 164, 224, 0.45);
+  --rest-border: rgba(30, 164, 224, 0.42);
+  --g-arc-alpha: 1;
   height: 52px;
   padding: 0 32px;
   font-size: 16px;
@@ -145,7 +155,7 @@
   width: 100%;
 }
 
-/* Speckle dot pattern + rotating sheen */
+/* Speckle dot pattern + rotating sheen (fully clipped inside the pill) */
 .btn-shiny::before,
 .btn-shiny::after,
 .btn-cta::before,
@@ -155,6 +165,7 @@
   pointer-events: none;
   z-index: 0;
   border-radius: inherit;
+  overflow: hidden;
 }
 
 .btn-shiny::before,
@@ -181,8 +192,12 @@
     transparent 10% 90%,
     #000
   );
-  opacity: 0.36;
+  opacity: 0;
   transition: opacity var(--g-transition);
+}
+
+.btn-cta::before {
+  opacity: 0.36;
 }
 
 .btn-shiny::after,
@@ -195,13 +210,17 @@
   background: linear-gradient(-50deg, transparent, var(--accent), transparent);
   mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
   -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  opacity: 0.24;
+  opacity: 0;
   transition: opacity var(--g-transition);
   animation: g-shimmer 4s linear infinite;
   animation-play-state: paused;
 }
 
-/* Inner span label wrapper (hosts breathing inner glow on span::before) */
+.btn-cta::after {
+  opacity: 0.24;
+}
+
+/* Inner span label wrapper (hosts breathing inner glow clipped to the pill) */
 .btn-shiny > span,
 .btn-cta > span {
   position: relative;
@@ -210,6 +229,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  border-radius: inherit;
 }
 
 .btn-shiny > span::before,
@@ -221,7 +241,8 @@
   translate: -50% -50%;
   width: calc(100% + 16px);
   height: calc(100% + 16px);
-  border-radius: 999px;
+  border-radius: inherit;
+  overflow: hidden;
   box-shadow: inset 0 -1ex 2ex 4px var(--accent);
   opacity: 0;
   pointer-events: none;
@@ -241,21 +262,43 @@
   transform: rotate(180deg);
 }
 
-/* Hover & focus-visible: expand conic arc and soften highlight */
+/* Hover: fade in conic neon border & run sweep, NO outline or ring box-shadow */
 .btn-shiny:hover,
 .btn-shiny.is-hover,
-.btn-shiny:focus-visible,
-.btn-shiny.is-focus,
 .btn-cta:hover,
-.btn-cta.is-hover,
-.btn-cta:focus-visible,
-.btn-cta.is-focus {
+.btn-cta.is-hover {
+  --g-arc-alpha: 1;
   --g-percent: 20%;
   --g-angle-offset: 95deg;
   --g-shine: var(--accent-soft);
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+/* Focus-visible: pill-shaped 2px cyan ring with 2px gap + running conic neon arc */
+.btn-shiny:focus-visible,
+.btn-shiny.is-focus,
+.btn-cta:focus-visible,
+.btn-cta.is-focus {
+  --g-arc-alpha: 1;
+  --g-percent: 20%;
+  --g-angle-offset: 95deg;
+  --g-shine: var(--accent-soft);
+  outline: none;
+  outline-offset: 0;
   box-shadow:
-    inset 0 0 0 1px var(--accent),
-    0 8px 24px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+    0 0 0 2px var(--abyss, #020911),
+    0 0 0 4px rgba(63, 214, 255, 0.7);
+}
+
+/* Never show keyboard focus ring on mouse click */
+.btn-shiny:focus:not(:focus-visible),
+.btn-cta:focus:not(:focus-visible),
+.btn-text:focus:not(:focus-visible) {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
 }
 
 .btn-shiny:hover::before,
@@ -266,7 +309,7 @@
 .btn-cta.is-hover::before,
 .btn-cta:focus-visible::before,
 .btn-cta.is-focus::before {
-  opacity: 0.85;
+  opacity: 0.72;
 }
 
 .btn-shiny:hover::after,
@@ -277,7 +320,7 @@
 .btn-cta.is-hover::after,
 .btn-cta:focus-visible::after,
 .btn-cta.is-focus::after {
-  opacity: 0.5;
+  opacity: 0.36;
 }
 
 .btn-shiny:hover > span::before,
@@ -288,7 +331,7 @@
 .btn-cta.is-hover > span::before,
 .btn-cta:focus-visible > span::before,
 .btn-cta.is-focus > span::before {
-  opacity: 0.55;
+  opacity: 0.48;
 }
 
 .btn-shiny:hover .btn-arrow,
@@ -310,7 +353,7 @@
 }
 
 /* Performance animation policy:
-   - .btn-shiny animates ONLY on hover and focus-visible (static arc at rest).
+   - .btn-shiny animates ONLY on hover and focus-visible (plain glass border at rest).
    - .btn-cta animates continuously ONLY while in viewport (.is-visible). */
 .btn-shiny:hover,
 .btn-shiny.is-hover,
@@ -376,22 +419,6 @@
   animation-play-state: paused !important;
 }
 
-/* Focus outline */
-.btn-shiny:focus-visible,
-.btn-shiny.is-focus,
-.btn-cta:focus-visible,
-.btn-cta.is-focus,
-.btn-text:focus-visible,
-.btn-text.is-focus {
-  outline: 2px solid #3fd6ff;
-  outline-offset: 3px;
-}
-
-.btn-shiny.tone-green:focus-visible,
-.btn-shiny.tone-green.is-focus {
-  outline-color: #2be38b;
-}
-
 /* Active press */
 .btn-shiny:active,
 .btn-shiny.is-active,
@@ -399,7 +426,7 @@
 .btn-cta.is-active,
 .btn-text:active,
 .btn-text.is-active {
-  transform: scale(0.98);
+  transform: scale(0.98) translateZ(0);
 }
 
 /* Disabled */
@@ -422,10 +449,10 @@
   justify-content: center;
   gap: 6px;
   height: auto;
-  padding: 4px 0;
+  padding: 4px 8px;
   background: transparent;
   border: none;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.1;
@@ -434,16 +461,18 @@
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
   transition:
     color 200ms ease,
+    box-shadow 200ms ease,
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease;
 }
 
 .btn-text.btn-sm {
   font-size: 13px;
-  padding: 3px 0;
+  padding: 3px 6px;
 }
 
 .btn-text > span {
@@ -455,8 +484,8 @@
 .btn-text::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 8px;
+  right: 8px;
   bottom: 0;
   height: 1.5px;
   border-radius: 999px;
@@ -470,6 +499,11 @@
   pointer-events: none;
 }
 
+.btn-text.btn-sm::after {
+  left: 6px;
+  right: 6px;
+}
+
 .btn-text:hover,
 .btn-text.is-hover,
 .btn-text:focus-visible,
@@ -477,6 +511,20 @@
 .btn-text:active,
 .btn-text.is-active {
   color: #ffffff;
+}
+
+.btn-text:hover,
+.btn-text.is-hover {
+  outline: none;
+  box-shadow: none;
+}
+
+.btn-text:focus-visible,
+.btn-text.is-focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--abyss, #020911),
+    0 0 0 4px rgba(63, 214, 255, 0.7);
 }
 
 .btn-text:hover::after,
@@ -493,7 +541,7 @@
   transform: scaleX(0);
 }
 
-/* Reduced motion: no animations at all, static arc stays, hover only brightens border */
+/* Reduced motion: no animations at all, plain glass border at rest, brighter border on hover */
 @media (prefers-reduced-motion: reduce) {
   .btn-shiny,
   .btn-cta,
@@ -512,17 +560,30 @@
 
   .btn-shiny:hover,
   .btn-shiny.is-hover,
-  .btn-shiny:focus-visible,
-  .btn-shiny.is-focus,
   .btn-cta:hover,
-  .btn-cta.is-hover,
-  .btn-cta:focus-visible,
-  .btn-cta.is-focus {
+  .btn-cta.is-hover {
+    --g-arc-alpha: 0;
     --g-percent: 5%;
     --g-angle-offset: 0deg;
     --g-shine: #ffffff;
-    box-shadow: inset 0 0 0 1px var(--accent);
-    transform: none !important;
+    border-color: var(--accent);
+    box-shadow: none;
+    transform: translateZ(0) !important;
+  }
+
+  .btn-shiny:focus-visible,
+  .btn-shiny.is-focus,
+  .btn-cta:focus-visible,
+  .btn-cta.is-focus {
+    --g-arc-alpha: 0;
+    --g-percent: 5%;
+    --g-angle-offset: 0deg;
+    --g-shine: #ffffff;
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 2px var(--abyss, #020911),
+      0 0 0 4px rgba(63, 214, 255, 0.7);
+    transform: translateZ(0) !important;
   }
 
   .btn-shiny:active,
@@ -549,7 +610,9 @@
     transform: rotate(180deg) !important;
   }
 
+  .btn-shiny::before,
   .btn-shiny::after,
+  .btn-cta::before,
   .btn-cta::after,
   .btn-shiny > span::before,
   .btn-cta > span::before {
