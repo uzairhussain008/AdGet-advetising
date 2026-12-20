@@ -8,8 +8,6 @@ interface ServiceBentoSceneProps {
   size?: 'full' | 'compact';
 }
 
-const WAVE_HEIGHTS = [8, 15, 22, 12, 26, 18, 28, 14, 24, 16, 10, 19, 13, 9] as const;
-
 const CompactServiceScene: React.FC<{ slug: ServiceSlug }> = ({ slug }) => {
   switch (slug) {
     case 'social-media':
@@ -47,7 +45,7 @@ const CompactServiceScene: React.FC<{ slug: ServiceSlug }> = ({ slug }) => {
           <image href="/images/logo-icon.webp" x="62" y="27" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
           <circle cx="57" cy="77" r="4.5" fill="#3FD6FF" />
           <circle cx="67" cy="77" r="4.5" fill="#1EA4E0" />
-          <circle cx="77" cy="77" r="4.5" fill="#0A4D8C" />
+          <circle cx="77" cy="77" r="4.5" fill="#075AA1" />
           <circle cx="87" cy="77" r="4.5" fill="#071B2E" stroke="rgba(63,214,255,0.6)" />
         </svg>
       );
@@ -97,38 +95,28 @@ const CompactServiceScene: React.FC<{ slug: ServiceSlug }> = ({ slug }) => {
   }
 };
 
-const SvgCursorTag: React.FC<{
+const WAVE_PATH_CYAN = 'M72 226v8M90 219v22M108 217v26M144 223v14M162 222v16M180 221v18M198 226v8';
+const WAVE_PATH_AZURE = 'M81 223v14M99 224v12M135 222v16M153 218v24M171 225v10M189 224v12';
+const WAVE_PATH_GREEN = 'M117 218v24M126 216v28';
+
+const CursorTag: React.FC<{
   x: number;
   y: number;
-  width: number;
+  w: number;
   label: string;
-  green?: boolean;
-  floatClass?: string;
-}> = ({ x, y, width, label, green = false, floatClass = '' }) => (
-  <g transform={`translate(${x} ${y})`} className={`sc-tag-collapsible ${floatClass}`}>
-    <path d="M1 1L6 13.5L8.2 8.4L13.5 6.4Z" fill={green ? '#2BE38B' : '#3FD6FF'} />
-    <rect
-      x="11"
-      y="9"
-      width={width}
-      height="22"
-      rx="11"
-      fill={green ? 'rgba(7,38,36,0.94)' : 'rgba(7,33,54,0.94)'}
-      stroke={green ? 'rgba(43,227,139,0.62)' : 'rgba(63,214,255,0.58)'}
-      strokeWidth="1.1"
-    />
-    <text
-      x={11 + width / 2}
-      y="23.5"
-      textAnchor="middle"
-      fontSize="10.5"
-      fontWeight="600"
-      fill={green ? '#CFFCE6' : '#D8F6FF'}
-    >
-      {label}
-    </text>
-  </g>
-);
+  tone?: 'cyan' | 'green' | 'azure';
+  cls?: string;
+}> = ({ x, y, w, label, tone = 'cyan', cls = '' }) => {
+  const s = tone === 'green' ? '#2BE38B' : tone === 'azure' ? '#1EA4E0' : '#3FD6FF';
+  const f = tone === 'green' ? '#062222' : '#061C30';
+  return (
+    <g transform={`translate(${x} ${y})`} className={`sc-tag-collapsible ${cls}`}>
+      <path d="M0 0 5 12 7 7 12 5Z" fill={s} />
+      <rect x="10" y="9" width={w} height="20" rx="10" fill={f} stroke={s} strokeOpacity=".62" />
+      <text x={10 + w / 2} y="22" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#E6F8FF">{label}</text>
+    </g>
+  );
+};
 
 const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({
   slug,
@@ -141,211 +129,130 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({
   }
 
   const aria = t(`servicesSection.scenes.${slug}.aria`);
-  const svgProps = {
-    role: 'img' as const,
-    'aria-label': aria,
-    preserveAspectRatio: 'xMaxYMax meet' as const,
-    className: 'w-full h-full block select-none pointer-events-none overflow-visible',
-  };
+  const cls = 'w-full h-full block select-none pointer-events-none';
 
   switch (slug) {
     case 'social-media':
       return (
-        <svg viewBox="0 0 360 360" {...svgProps}>
+        <svg viewBox="0 0 510 320" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={aria} className={cls}>
           <defs>
-            <linearGradient id="sc-sm-art" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#3FD6FF" stopOpacity="0.65" />
-              <stop offset="52%" stopColor="#1EA4E0" stopOpacity="0.52" />
-              <stop offset="100%" stopColor="#0A4D8C" stopOpacity="0.92" />
-            </linearGradient>
-            <linearGradient id="sc-sm-card" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0E3456" stopOpacity="0.94" />
-              <stop offset="100%" stopColor="#051628" stopOpacity="0.96" />
-            </linearGradient>
+            <linearGradient id="sm-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0D3152" stopOpacity=".88" /><stop offset="1" stopColor="#041322" stopOpacity=".96" /></linearGradient>
+            <linearGradient id="sm-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3FD6FF" stopOpacity=".5" /><stop offset=".55" stopColor="#1EA4E0" stopOpacity=".4" /><stop offset="1" stopColor="#075AA1" stopOpacity=".86" /></linearGradient>
           </defs>
-
           <g className="service-scene-depth-1">
-            <rect
-              x="42"
-              y="92"
-              width="210"
-              height="248"
-              rx="22"
-              transform="rotate(-9 147 216)"
-              fill="rgba(10,42,74,0.44)"
-              stroke="rgba(63,214,255,0.28)"
-              strokeWidth="1.2"
-            />
-            <rect
-              x="82"
-              y="72"
-              width="216"
-              height="258"
-              rx="22"
-              transform="rotate(-3.5 190 201)"
-              fill="rgba(8,34,60,0.72)"
-              stroke="rgba(63,214,255,0.4)"
-              strokeWidth="1.2"
-            />
+            <rect x="24" y="34" width="460" height="286" rx="22" fill="#071F36" fillOpacity=".38" stroke="#3FD6FF" strokeOpacity=".14" />
+            <path d="M14 60v0m0 40v0m0 40v0M496 40v0m0 40v0m0 40v0" stroke="#3FD6FF" strokeOpacity=".22" strokeWidth="3" strokeLinecap="round" />
           </g>
-
           <g className="service-scene-depth-2">
-            <rect
-              x="122"
-              y="54"
-              width="226"
-              height="294"
-              rx="22"
-              fill="url(#sc-sm-card)"
-              stroke="rgba(63,214,255,0.48)"
-              strokeWidth="1.4"
-            />
-            <circle cx="152" cy="84" r="13" fill="#3FD6FF" fillOpacity="0.85" />
-            <circle cx="152" cy="84" r="13" fill="none" stroke="#2BE38B" strokeWidth="1.4" strokeOpacity="0.65" />
-            <rect x="174" y="75" width="84" height="7" rx="3.5" fill="rgba(255,255,255,0.5)" />
-            <rect x="174" y="88" width="52" height="5" rx="2.5" fill="rgba(63,214,255,0.45)" />
-            <circle cx="326" cy="84" r="4.5" fill="#2BE38B" />
-
-            <rect x="138" y="108" width="194" height="176" rx="14" fill="url(#sc-sm-art)" stroke="rgba(63,214,255,0.34)" />
-            <circle cx="288" cy="144" r="20" fill="rgba(255,255,255,0.22)" />
-            <path d="M138 242 Q194 186 244 224 T332 198 V270 Q332 284 318 284 H152 Q138 284 138 270 Z" fill="rgba(4,21,42,0.48)" />
-            <path d="M138 262 Q204 220 264 252 T332 232 V270 Q332 284 318 284 H152 Q138 284 138 270 Z" fill="rgba(43,227,139,0.25)" />
-
-            <rect x="138" y="300" width="44" height="28" rx="14" fill="rgba(43,227,139,0.18)" stroke="rgba(43,227,139,0.55)" />
-            <path
-              d="M160 321.5l-1.1-1c-4-3.6-6.6-6-6.6-8.9 0-2.4 1.9-4.2 4.2-4.2 1.3 0 2.6.6 3.5 1.6.9-1 2.2-1.6 3.5-1.6 2.3 0 4.2 1.8 4.2 4.2 0 2.9-2.6 5.3-6.6 8.9l-1.1 1z"
-              fill="#2BE38B"
-            />
-            <path
-              d="M210 318a2 2 0 0 1-2 2h-11l-4 4v-14a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"
-              fill="none"
-              stroke="#3FD6FF"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-            <rect x="272" y="311" width="60" height="6" rx="3" fill="rgba(255,255,255,0.24)" />
+            <rect x="44" y="14" width="448" height="314" rx="22" fill="url(#sm-w)" stroke="#3FD6FF" strokeOpacity=".34" />
+            <path d="M78 14.5h380" stroke="#3FD6FF" strokeOpacity=".45" />
+            <path d="M44 46h448" stroke="#fff" strokeOpacity=".08" />
+            <path d="M446 30h0" stroke="#2BE38B" strokeWidth="7" strokeLinecap="round" />
+            <path d="M460 30h0" stroke="#3FD6FF" strokeWidth="7" strokeLinecap="round" />
+            <path d="M474 30h0" stroke="#1EA4E0" strokeWidth="7" strokeLinecap="round" />
+            <path d="M74 68h112" stroke="#fff" strokeOpacity=".72" strokeWidth="8.5" strokeLinecap="round" />
+            <path d="M76 88h138m-138 13h124m-124 13h142m-142 13h112m-112 13h130m-130 13h92" stroke="#B8D9EE" strokeOpacity=".28" strokeWidth="4.8" strokeLinecap="round" />
+            <rect x="74" y="176" width="82" height="26" rx="13" fill="#2BE38B" fillOpacity=".2" stroke="#2BE38B" strokeOpacity=".68" />
+            <text x="115" y="193" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#E8FFF3">{t('servicesSection.tags.apply')}</text>
+            <rect x="242" y="62" width="226" height="148" rx="14" fill="url(#sm-p)" stroke="#3FD6FF" strokeOpacity=".44" />
+            <circle cx="418" cy="100" r="14" fill="#fff" fillOpacity=".24" />
+            <path d="M242 184l64-54 42 34 40-26 80 46v12a14 14 0 0 1-14 14H256a14 14 0 0 1-14-14z" fill="#041426" fillOpacity=".46" />
+            <path d="M242 194l80-42 72 34 74-26v36a14 14 0 0 1-14 14H256a14 14 0 0 1-14-14z" fill="#2BE38B" fillOpacity=".2" />
+            <circle cx="355" cy="136" r="16" fill="none" stroke="#fff" strokeOpacity=".34" />
+            <path d="M343 144l8-8 6 6 5-5 6 7" fill="none" stroke="#fff" strokeOpacity=".65" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M62 320A216 146 0 0 1 474 320" fill="#0A2642" fillOpacity=".28" stroke="#3FD6FF" strokeOpacity=".22" />
+            <path d="M134 320A140 94 0 0 1 402 320" fill="none" stroke="#3FD6FF" strokeOpacity=".12" strokeDasharray="3 5" />
           </g>
-
           <g className="service-scene-depth-3">
-            <g className="service-float-a">
-              <rect x="256" y="10" width="48" height="48" rx="14" transform="rotate(10 280 34)" fill="rgba(7,38,36,0.94)" stroke="rgba(43,227,139,0.55)" strokeWidth="1.2" />
-              <path
-                d="M280 43.2l-1.4-1.3c-5-4.5-8.2-7.4-8.2-11 0-3 2.3-5.2 5.2-5.2 1.7 0 3.3.8 4.4 2 1.1-1.2 2.7-2 4.4-2 2.9 0 5.2 2.2 5.2 5.2 0 3.6-3.2 6.5-8.2 11l-1.4 1.3z"
-                fill="#2BE38B"
-              />
-            </g>
-            <g className="service-float-b">
-              <rect x="302" y="96" width="44" height="44" rx="13" transform="rotate(-11 324 118)" fill="rgba(7,33,54,0.94)" stroke="rgba(63,214,255,0.58)" strokeWidth="1.2" />
-              <path
-                d="M332 121a1.8 1.8 0 0 1-1.8 1.8h-9.4l-3.6 3.4v-12.4a1.8 1.8 0 0 1 1.8-1.8h11.2a1.8 1.8 0 0 1 1.8 1.8z"
-                fill="none"
-                stroke="#3FD6FF"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-            </g>
-            {!hideTags && (
-              <>
-                <SvgCursorTag x={18} y={138} width={78} label={t('servicesSection.tags.designer')} floatClass="service-float-b" />
-                <SvgCursorTag x={30} y={292} width={88} label={t('servicesSection.tags.copywriter')} green floatClass="service-float-c" />
-              </>
-            )}
+            <g className="service-float-a"><circle cx="268" cy="264" r="24" fill="#062034" stroke="#2BE38B" strokeOpacity=".6" /><path d="M268 273l-1-1c-4-3.6-6.6-6-6.6-8.7a4 4 0 0 1 7.6-1.7 4 4 0 0 1 7.6 1.7c0 2.7-2.6 5.1-6.6 8.7z" fill="#2BE38B" /></g>
+            <g className="service-float-c"><circle cx="150" cy="286" r="19" fill="#061C30" stroke="#3FD6FF" strokeOpacity=".48" /><path d="M157 288a2 2 0 0 1-2 2h-7l-3 3v-10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" fill="none" stroke="#3FD6FF" strokeWidth="1.6" /></g>
+            <g className="service-float-d"><circle cx="386" cy="286" r="19" fill="#061C30" stroke="#1EA4E0" strokeOpacity=".5" /><path d="M380 286l12-6-4 12-2.6-4.4z" fill="none" stroke="#3FD6FF" strokeWidth="1.5" /></g>
+            {!hideTags && <><CursorTag x={10} y={82} w={84} label={t('servicesSection.tags.copywriter')} cls="service-float-b" /><CursorTag x={136} y={196} w={76} label={t('servicesSection.tags.manager')} tone="green" cls="service-float-c" /><CursorTag x={372} y={198} w={78} label={t('servicesSection.tags.designer')} tone="azure" cls="service-float-a" /></>}
           </g>
         </svg>
       );
 
     case 'video':
       return (
-        <svg viewBox="0 0 180 288" {...svgProps}>
+        <svg viewBox="0 0 268 310" preserveAspectRatio="xMidYMax meet" role="img" aria-label={aria} className={cls}>
           <defs>
-            <linearGradient id="sc-vid-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0A4D8C" stopOpacity="0.88" />
-              <stop offset="55%" stopColor="#071D33" />
-              <stop offset="100%" stopColor="#030D18" />
-            </linearGradient>
-            <linearGradient id="sc-vid-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3FD6FF" />
-              <stop offset="100%" stopColor="#2BE38B" />
-            </linearGradient>
+            <linearGradient id="vd-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#075AA1" stopOpacity=".88" /><stop offset=".6" stopColor="#071D33" /><stop offset="1" stopColor="#030D18" /></linearGradient>
+            <linearGradient id="vd-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3FD6FF" /><stop offset="1" stopColor="#2BE38B" /></linearGradient>
           </defs>
-
           <g className="service-scene-depth-1">
-            <rect x="2" y="2" width="176" height="284" rx="29" fill="rgba(63,214,255,0.06)" stroke="rgba(63,214,255,0.22)" strokeWidth="1.2" />
-          </g>
-
-          <g className="service-scene-depth-2">
-            <rect x="8" y="8" width="164" height="272" rx="24" fill="rgba(6,24,44,0.96)" stroke="rgba(63,214,255,0.52)" strokeWidth="1.4" />
-            <rect x="70" y="18" width="40" height="4.5" rx="2.25" fill="rgba(255,255,255,0.22)" />
-
-            <rect x="18" y="30" width="144" height="162" rx="16" fill="url(#sc-vid-bg)" stroke="rgba(63,214,255,0.34)" />
-            <circle cx="90" cy="108" r="32" fill="rgba(43,227,139,0.14)" stroke="rgba(43,227,139,0.85)" strokeWidth="1.8" />
-            <polygon points="82,94 107,108 82,122" fill="#2BE38B" />
-
-            <rect x="30" y="174" width="120" height="5" rx="2.5" fill="rgba(255,255,255,0.16)" />
-            <rect x="30" y="174" width="80" height="5" rx="2.5" fill="url(#sc-vid-bar)" />
-
-            {WAVE_HEIGHTS.map((h, i) => (
-              <rect
-                key={i}
-                x={22 + i * 10}
-                y={214 - h / 2}
-                width="4.2"
-                height={h}
-                rx="2.1"
-                fill={i === 4 || i === 6 ? '#2BE38B' : i % 2 === 0 ? '#3FD6FF' : '#1EA4E0'}
-                fillOpacity={i === 4 || i === 6 ? 1 : i % 2 === 0 ? 0.88 : 0.56}
-              />
-            ))}
-
-            <rect x="18" y="238" width="44" height="28" rx="6" fill="rgba(63,214,255,0.34)" stroke="rgba(63,214,255,0.52)" />
-            <rect x="68" y="238" width="44" height="28" rx="6" fill="rgba(43,227,139,0.28)" stroke="rgba(43,227,139,0.55)" />
-            <rect x="118" y="238" width="44" height="28" rx="6" fill="rgba(30,164,224,0.28)" stroke="rgba(255,255,255,0.22)" />
-            <rect x="89" y="233" width="2.6" height="38" rx="1.3" fill="#2BE38B" />
-            <circle cx="90.3" cy="233" r="3.8" fill="#2BE38B" />
-          </g>
-
-          {!hideTags && (
-            <g className="service-scene-depth-3 sc-tag-collapsible">
-              <g className="service-float-a">
-                <rect x="122" y="40" width="32" height="32" rx="10" transform="rotate(-10 138 56)" fill="rgba(7,33,54,0.92)" stroke="rgba(63,214,255,0.55)" />
-                <circle cx="133" cy="51" r="2.6" fill="none" stroke="#3FD6FF" strokeWidth="1.6" />
-                <circle cx="133" cy="61" r="2.6" fill="none" stroke="#3FD6FF" strokeWidth="1.6" />
-                <path d="M145 49l-10 10M139 56l6 6M135 53l4 3" fill="none" stroke="#3FD6FF" strokeWidth="1.6" strokeLinecap="round" />
-              </g>
+            <g transform="rotate(-11 72 184)">
+              <rect x="14" y="138" width="112" height="82" rx="14" fill="#0A2A4A" fillOpacity=".48" stroke="#3FD6FF" strokeOpacity=".28" />
+              <path d="M28 161h64" stroke="#fff" strokeOpacity=".34" strokeWidth="5.5" strokeLinecap="round" />
+              <path d="M28 174h46" stroke="#3FD6FF" strokeOpacity=".3" strokeWidth="4" strokeLinecap="round" />
+              <rect x="28" y="192" width="38" height="14" rx="7" fill="#2BE38B" fillOpacity=".22" stroke="#2BE38B" strokeOpacity=".48" />
             </g>
-          )}
+            <path d="M24 276h220" stroke="#3FD6FF" strokeOpacity=".12" strokeDasharray="3 5" />
+          </g>
+          <g className="service-scene-depth-2">
+            <rect x="58" y="24" width="152" height="278" rx="26" fill="#06182C" stroke="#3FD6FF" strokeOpacity=".46" />
+            <path d="M88 24.5h92" stroke="#3FD6FF" strokeOpacity=".58" />
+            <path d="M116 36h36" stroke="#fff" strokeOpacity=".2" strokeWidth="4" strokeLinecap="round" />
+            <rect x="68" y="46" width="132" height="162" rx="16" fill="url(#vd-s)" stroke="#3FD6FF" strokeOpacity=".3" />
+            <circle cx="134" cy="118" r="29" fill="#2BE38B" fillOpacity=".14" stroke="#2BE38B" strokeWidth="1.6" />
+            <path d="M127 105l22 13-22 13z" fill="#2BE38B" />
+            <path d="M82 190h104" stroke="#fff" strokeOpacity=".16" strokeWidth="4.4" strokeLinecap="round" />
+            <path d="M82 190h70" stroke="url(#vd-b)" strokeWidth="4.4" strokeLinecap="round" />
+            <path d={WAVE_PATH_CYAN} stroke="#3FD6FF" strokeWidth="3.6" strokeLinecap="round" />
+            <path d={WAVE_PATH_AZURE} stroke="#1EA4E0" strokeWidth="3.6" strokeLinecap="round" strokeOpacity=".62" />
+            <path d={WAVE_PATH_GREEN} stroke="#2BE38B" strokeWidth="3.6" strokeLinecap="round" />
+            <rect x="68" y="254" width="40" height="32" rx="6" fill="#3FD6FF" fillOpacity=".3" stroke="#3FD6FF" strokeOpacity=".48" />
+            <rect x="114" y="254" width="40" height="32" rx="6" fill="#2BE38B" fillOpacity=".25" stroke="#2BE38B" strokeOpacity=".52" />
+            <rect x="160" y="254" width="40" height="32" rx="6" fill="#1EA4E0" fillOpacity=".26" stroke="#fff" strokeOpacity=".22" />
+            <path d="M134 250v40" stroke="#2BE38B" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="134" cy="249" r="3.4" fill="#2BE38B" />
+          </g>
+          <g className="service-scene-depth-3">
+            <g className="service-float-a"><g transform="rotate(-13 38 74)"><rect x="16" y="52" width="44" height="44" rx="12" fill="#08243E" stroke="#3FD6FF" strokeOpacity=".5" /><path d="M33 66l14 8-14 8z" fill="#3FD6FF" /></g></g>
+            <g className="service-float-b"><g transform="rotate(11 228 84)"><rect x="206" y="62" width="44" height="44" rx="12" fill="#08243E" stroke="#3FD6FF" strokeOpacity=".48" /><circle cx="222" cy="78" r="3" fill="none" stroke="#3FD6FF" strokeWidth="1.6" /><circle cx="222" cy="90" r="3" fill="none" stroke="#3FD6FF" strokeWidth="1.6" /><path d="M236 76l-12 12m4-4l8 8" stroke="#3FD6FF" strokeWidth="1.6" strokeLinecap="round" /></g></g>
+            <g className="service-float-c"><g transform="rotate(8 36 228)"><rect x="16" y="208" width="40" height="40" rx="11" fill="#07242A" stroke="#2BE38B" strokeOpacity=".5" /><path d="M39 220v12a3.5 3.5 0 1 1-2-3.2V222l7-2v8" fill="none" stroke="#2BE38B" strokeWidth="1.7" strokeLinecap="round" /></g></g>
+            {!hideTags && <g className="service-float-d sc-tag-collapsible"><g transform="rotate(-8 228 216)"><rect x="196" y="202" width="62" height="28" rx="10" fill="#061C30" stroke="#3FD6FF" strokeOpacity=".58" /><text x="227" y="220" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#DDF7FF">{t('servicesSection.tags.reel')}</text></g></g>}
+          </g>
         </svg>
       );
 
     case 'branding':
       return (
-        <svg viewBox="0 0 210 210" {...svgProps}>
+        <svg viewBox="0 0 268 122" preserveAspectRatio="xMidYMax meet" role="img" aria-label={aria} className={cls}>
           <g className="service-scene-depth-1">
-            <rect x="10" y="10" width="194" height="194" rx="40" fill="rgba(63,214,255,0.03)" stroke="rgba(63,214,255,0.16)" strokeWidth="1.2" />
-            <rect x="28" y="28" width="166" height="166" rx="34" fill="rgba(63,214,255,0.04)" stroke="rgba(63,214,255,0.26)" strokeWidth="1.2" />
-            <rect x="46" y="46" width="136" height="136" rx="28" fill="rgba(30,164,224,0.06)" stroke="rgba(63,214,255,0.38)" strokeWidth="1.3" />
-            <rect x="64" y="64" width="106" height="106" rx="22" fill="rgba(30,164,224,0.1)" stroke="#1EA4E0" strokeOpacity="0.52" strokeWidth="1.3" />
+            <rect x="16" y="2" width="236" height="162" rx="34" fill="rgba(63,214,255,0.015)" stroke="rgba(63,214,255,0.09)" />
+            <rect x="34" y="10" width="200" height="146" rx="30" fill="rgba(63,214,255,0.025)" stroke="rgba(63,214,255,0.16)" />
+            <rect x="52" y="18" width="164" height="130" rx="26" fill="rgba(30,164,224,0.04)" stroke="rgba(63,214,255,0.24)" />
+            <rect x="70" y="26" width="128" height="114" rx="22" fill="rgba(30,164,224,0.06)" stroke="rgba(63,214,255,0.34)" />
+            <rect x="88" y="34" width="92" height="98" rx="18" fill="rgba(30,164,224,0.09)" stroke="rgba(30,164,224,0.48)" />
+            <rect x="104" y="42" width="60" height="60" rx="15" fill="rgba(7,29,51,0.92)" stroke="rgba(63,214,255,0.68)" strokeWidth="1.3" />
           </g>
 
           <g className="service-scene-depth-2">
-            <rect x="82" y="82" width="76" height="76" rx="18" fill="rgba(7,29,51,0.95)" stroke="rgba(63,214,255,0.68)" strokeWidth="1.5" />
-            <image
-              href="/images/logo-icon.webp"
-              x="98"
-              y="98"
-              width="44"
-              height="44"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            <line x1="114" y1="42.5" x2="154" y2="42.5" stroke="rgba(255,255,255,0.42)" />
+            <image href="/images/logo-icon.webp" x="116" y="54" width="36" height="36" preserveAspectRatio="xMidYMid meet" />
           </g>
 
           <g className="service-scene-depth-3">
             <g className="service-float-c">
-              <rect x="102" y="168" width="96" height="30" rx="15" fill="rgba(4,20,37,0.94)" stroke="rgba(63,214,255,0.34)" strokeWidth="1.1" />
-              <circle cx="120" cy="183" r="8.5" fill="#3FD6FF" />
-              <circle cx="140" cy="183" r="8.5" fill="#1EA4E0" />
-              <circle cx="160" cy="183" r="8.5" fill="#0A4D8C" />
-              <circle cx="180" cy="183" r="8.5" fill="#071B2E" stroke="rgba(63,214,255,0.62)" strokeWidth="1.2" />
+              <rect x="14" y="84" width="84" height="26" rx="13" fill="rgba(4,20,37,0.94)" stroke="rgba(63,214,255,0.34)" />
+              <circle cx="29" cy="97" r="7" fill="#3FD6FF" />
+              <circle cx="47" cy="97" r="7" fill="#1EA4E0" />
+              <circle cx="65" cy="97" r="7" fill="#075AA1" />
+              <circle cx="83" cy="97" r="7" fill="#071B2E" stroke="rgba(63,214,255,0.62)" />
+            </g>
+            {!hideTags && (
+              <g className="service-float-a sc-tag-collapsible">
+                <rect x="196" y="24" width="46" height="34" rx="11" fill="rgba(7,32,56,0.94)" stroke="rgba(63,214,255,0.48)" />
+                <text x="219" y="46" textAnchor="middle" fontSize="14" fontWeight="600" fill="#E6F8FF">
+                  {t('servicesSection.tags.aa')}
+                </text>
+              </g>
+            )}
+            <g className="service-float-b">
+              <circle cx="38" cy="30" r="2.2" fill="#3FD6FF" fillOpacity="0.65" />
+            </g>
+            <g className="service-float-d">
+              <circle cx="232" cy="94" r="2.2" fill="#2BE38B" fillOpacity="0.72" />
             </g>
           </g>
         </svg>
@@ -353,90 +260,107 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({
 
     case 'web-design':
       return (
-        <svg viewBox="0 0 240 160" {...svgProps}>
-          <defs>
-            <linearGradient id="sc-web-hero" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0A4D8C" stopOpacity="0.92" />
-              <stop offset="55%" stopColor="#1EA4E0" stopOpacity="0.58" />
-              <stop offset="100%" stopColor="#3FD6FF" stopOpacity="0.38" />
-            </linearGradient>
-          </defs>
-
-          <g className="service-scene-depth-2">
-            <rect x="8" y="20" width="246" height="156" rx="16" fill="rgba(7,29,51,0.96)" stroke="rgba(63,214,255,0.52)" strokeWidth="1.4" />
-            <line x1="8" y1="46" x2="254" y2="46" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-            <circle cx="25" cy="33" r="4" fill="#2BE38B" />
-            <circle cx="38" cy="33" r="4" fill="#3FD6FF" />
-            <circle cx="51" cy="33" r="4" fill="#1EA4E0" />
-            <rect x="68" y="27" width="114" height="12" rx="6" fill="rgba(255,255,255,0.09)" stroke="rgba(63,214,255,0.28)" />
-
-            <rect x="22" y="58" width="214" height="44" rx="9" fill="url(#sc-web-hero)" stroke="rgba(63,214,255,0.42)" />
-            <rect x="34" y="70" width="84" height="7" rx="3.5" fill="rgba(255,255,255,0.62)" />
-            <rect x="34" y="83" width="54" height="5" rx="2.5" fill="rgba(255,255,255,0.34)" />
-            <rect x="176" y="72" width="46" height="16" rx="8" fill="#2BE38B" fillOpacity="0.9" />
-
-            <rect x="22" y="112" width="102" height="48" rx="8" fill="rgba(30,164,224,0.14)" stroke="rgba(63,214,255,0.36)" />
-            <rect x="34" y="124" width="52" height="6" rx="3" fill="rgba(255,255,255,0.4)" />
-            <rect x="34" y="136" width="76" height="5" rx="2.5" fill="rgba(63,214,255,0.3)" />
-
-            <rect x="134" y="112" width="102" height="48" rx="8" fill="rgba(63,214,255,0.14)" stroke="rgba(63,214,255,0.38)" />
-            <rect x="146" y="124" width="48" height="6" rx="3" fill="rgba(255,255,255,0.4)" />
-            <rect x="146" y="136" width="68" height="5" rx="2.5" fill="rgba(43,227,139,0.42)" />
+        <svg viewBox="0 0 268 122" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={aria} className={cls}>
+          <g className="service-scene-depth-1">
+            <rect x="26" y="6" width="256" height="128" rx="14" fill="rgba(7,29,51,0.4)" stroke="rgba(63,214,255,0.16)" />
           </g>
 
+          {/* Cropped glass code editor */}
+          <g className="service-scene-depth-2">
+            <rect x="38" y="10" width="246" height="124" rx="13" fill="rgba(5,20,36,0.95)" stroke="rgba(63,214,255,0.42)" strokeWidth="1.2" />
+            <line x1="60" y1="10.5" x2="262" y2="10.5" stroke="rgba(63,214,255,0.52)" />
+            <line x1="38" y1="28" x2="284" y2="28" stroke="rgba(255,255,255,0.08)" />
+            <circle cx="51" cy="19" r="2.7" fill="#2BE38B" />
+            <circle cx="60" cy="19" r="2.7" fill="#3FD6FF" />
+            <circle cx="69" cy="19" r="2.7" fill="#1EA4E0" />
+            <rect x="84" y="16" width="70" height="6" rx="3" fill="rgba(255,255,255,0.09)" />
+
+            <g fontFamily="ui-monospace,SFMono-Regular,monospace" fontSize="7.4" fill="rgba(184,217,238,0.34)">
+              <text x="48" y="40">1</text><text x="48" y="50">2</text><text x="48" y="60">3</text>
+              <text x="48" y="70">4</text><text x="48" y="80">5</text><text x="48" y="90">6</text>
+              <text x="48" y="100">7</text><text x="48" y="110">8</text><text x="48" y="120">9</text>
+            </g>
+            <g fontFamily="ui-monospace,SFMono-Regular,monospace" fontSize="7.5">
+              <text x="61" y="40"><tspan fill="#3FD6FF">&lt;section</tspan> <tspan fill="#2BE38B">class=</tspan><tspan fill="#B8D9EE">&quot;hero&quot;</tspan><tspan fill="#3FD6FF">&gt;</tspan></text>
+              <text x="71" y="50"><tspan fill="#1EA4E0">&lt;div</tspan> <tspan fill="#2BE38B">class=</tspan><tspan fill="#B8D9EE">&quot;wrap&quot;</tspan><tspan fill="#1EA4E0">&gt;</tspan></text>
+              <text x="81" y="60"><tspan fill="#3FD6FF">&lt;h1&gt;</tspan><tspan fill="#E5F4FF">AdGet Web</tspan><tspan fill="#3FD6FF">&lt;/h1&gt;</tspan></text>
+              <text x="81" y="70"><tspan fill="#1EA4E0">&lt;p&gt;</tspan><tspan fill="#B8D9EE">Fast &amp; clear</tspan><tspan fill="#1EA4E0">&lt;/p&gt;</tspan></text>
+              <text x="81" y="80"><tspan fill="#2BE38B">&lt;a</tspan> <tspan fill="#3FD6FF">href=</tspan><tspan fill="#B8D9EE">&quot;#start&quot;</tspan><tspan fill="#2BE38B">&gt;</tspan></text>
+              <text x="91" y="90"><tspan fill="#E5F4FF">Launch</tspan></text>
+              <text x="81" y="100"><tspan fill="#2BE38B">&lt;/a&gt;</tspan></text>
+              <text x="71" y="110"><tspan fill="#1EA4E0">&lt;/div&gt;</tspan></text>
+              <text x="61" y="120"><tspan fill="#3FD6FF">&lt;/section&gt;</tspan></text>
+            </g>
+          </g>
+
+          {/* Overlapping floating browser preview + Developer tag */}
           <g className="service-scene-depth-3">
-            <g className="service-float-c">
-              <rect x="190" y="2" width="38" height="38" rx="11" transform="rotate(8 209 21)" fill="rgba(7,33,54,0.95)" stroke="rgba(63,214,255,0.6)" strokeWidth="1.2" />
-              <path d="M214 15l6 6-6 6M204 15l-6 6 6 6" fill="none" stroke="#3FD6FF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            <g className="service-float-b">
+              <rect x="6" y="60" width="76" height="54" rx="9" fill="rgba(7,31,54,0.95)" stroke="rgba(63,214,255,0.58)" strokeWidth="1.1" />
+              <circle cx="15" cy="68" r="1.8" fill="#2BE38B" />
+              <circle cx="21" cy="68" r="1.8" fill="#3FD6FF" />
+              <rect x="13" y="75" width="62" height="16" rx="4" fill="rgba(30,164,224,0.34)" stroke="rgba(63,214,255,0.34)" />
+              <rect x="52" y="80" width="17" height="6" rx="3" fill="#2BE38B" />
+              <rect x="13" y="96" width="28" height="11" rx="3" fill="rgba(63,214,255,0.16)" />
+              <rect x="46" y="96" width="29" height="11" rx="3" fill="rgba(43,227,139,0.16)" />
             </g>
             {!hideTags && (
-              <>
-                <SvgCursorTag x={4} y={66} width={58} label={t('servicesSection.tags.design')} floatClass="service-float-a" />
-                <SvgCursorTag x={10} y={118} width={76} label={t('servicesSection.tags.developer')} green floatClass="service-float-b" />
-              </>
+              <CursorTag x={12} y={14} w={74} label={t('servicesSection.tags.developer')} tone="green" cls="service-float-a" />
             )}
+            <g className="service-float-d">
+              <circle cx="248" cy="20" r="2.2" fill="#2BE38B" />
+            </g>
           </g>
         </svg>
       );
 
     case 'seo':
       return (
-        <svg viewBox="0 0 340 176" {...svgProps}>
+        <svg viewBox="0 0 298 200" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={aria} className={cls}>
+          <defs>
+            <linearGradient id="seo-wedge" x1=".5" y1="0" x2=".5" y2="1">
+              <stop offset="0" stopColor="#3FD6FF" stopOpacity=".28" />
+              <stop offset="1" stopColor="#075AA1" stopOpacity=".02" />
+            </linearGradient>
+            <linearGradient id="seo-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#3FD6FF" stopOpacity=".26" />
+              <stop offset="1" stopColor="#3FD6FF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           <g className="service-scene-depth-1">
-            <path d="M18 176A156 156 0 0 1 330 176" fill="none" stroke="#3FD6FF" strokeOpacity="0.16" strokeWidth="1.2" />
-            <path d="M58 176A116 116 0 0 1 290 176" fill="none" stroke="#3FD6FF" strokeOpacity="0.26" strokeWidth="1.2" />
-            <path d="M98 176A76 76 0 0 1 250 176" fill="none" stroke="#1EA4E0" strokeOpacity="0.38" strokeWidth="1.3" />
-            <circle cx="88" cy="84" r="3.5" fill="#3FD6FF" fillOpacity="0.72" />
-            <circle cx="242" cy="52" r="4" fill="#2BE38B" fillOpacity="0.82" />
-            <circle cx="298" cy="108" r="3" fill="#3FD6FF" fillOpacity="0.6" />
+            <path d="M164 200L66 56A174 174 0 0 1 262 56Z" fill="url(#seo-wedge)" />
+            <path d="M126 200a38 38 0 0 1 76 0M94 200a70 70 0 0 1 140 0M62 200a102 102 0 0 1 204 0M30 200a134 134 0 0 1 268 0M-2 200a166 166 0 0 1 332 0" fill="none" stroke="#3FD6FF" strokeOpacity=".26" />
+            <path d="M164 200L36 108M164 200L108 42M164 200V32M164 200l58-158M164 200l126-92" stroke="#3FD6FF" strokeOpacity=".15" />
+            <path d="M88 118h0M164 96h0M248 126h0" stroke="#3FD6FF" strokeWidth="6.4" strokeLinecap="round" />
+            <path d="M122 76h0M208 70h0M272 170h0" stroke="#2BE38B" strokeWidth="6.8" strokeLinecap="round" />
           </g>
-
           <g className="service-scene-depth-2">
-            <rect x="26" y="10" width="266" height="36" rx="18" fill="rgba(7,29,51,0.95)" stroke="rgba(63,214,255,0.52)" strokeWidth="1.3" />
-            <circle cx="50" cy="28" r="7" fill="none" stroke="#3FD6FF" strokeWidth="2.1" />
-            <path d="M55 33l5 5" stroke="#3FD6FF" strokeWidth="2.1" strokeLinecap="round" />
-            <rect x="70" y="24.5" width="126" height="7" rx="3.5" fill="rgba(255,255,255,0.45)" />
-            <circle cx="272" cy="28" r="4" fill="#2BE38B" />
-
-            <rect x="26" y="56" width="266" height="114" rx="16" fill="rgba(7,29,51,0.92)" stroke="rgba(63,214,255,0.28)" strokeWidth="1.2" />
-            <rect x="38" y="68" width="242" height="36" rx="10" fill="rgba(43,227,139,0.13)" stroke="rgba(43,227,139,0.55)" />
-            <circle cx="54" cy="86" r="5" fill="#2BE38B" />
-            <rect x="68" y="79" width="120" height="6.5" rx="3.25" fill="rgba(255,255,255,0.72)" />
-            <rect x="68" y="90" width="76" height="4.5" rx="2.25" fill="rgba(43,227,139,0.55)" />
-            <path d="M262 93V79M256 85l6-6 6 6" fill="none" stroke="#2BE38B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-
-            <circle cx="54" cy="122" r="3.5" fill="rgba(255,255,255,0.34)" />
-            <rect x="68" y="119" width="110" height="6" rx="3" fill="rgba(255,255,255,0.28)" />
-            <circle cx="54" cy="148" r="3.5" fill="rgba(255,255,255,0.24)" />
-            <rect x="68" y="145" width="84" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            <rect x="26" y="66" width="212" height="58" rx="14" fill="#071D33" fillOpacity=".84" stroke="#3FD6FF" strokeOpacity=".24" />
+            <path d="M40 82h110" stroke="#fff" strokeOpacity=".34" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M40 94h72" stroke="#2BE38B" strokeOpacity=".44" strokeWidth="4.2" strokeLinecap="round" />
+            <path d="M40 108h92" stroke="#fff" strokeOpacity=".16" strokeWidth="3.8" strokeLinecap="round" />
+            <rect x="18" y="18" width="224" height="36" rx="18" fill="#061C30" fillOpacity=".95" stroke="#3FD6FF" strokeOpacity=".52" strokeWidth="1.2" />
+            <path d="M48 18.5h164" stroke="#3FD6FF" strokeOpacity=".52" />
+            <circle cx="40" cy="36" r="6.2" fill="none" stroke="#3FD6FF" strokeWidth="1.9" />
+            <path d="M44.5 40.5l4 4" stroke="#3FD6FF" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M60 36h112" stroke="#fff" strokeOpacity=".48" strokeWidth="5.8" strokeLinecap="round" />
+            <circle cx="222" cy="36" r="3.6" fill="#2BE38B" />
           </g>
-
           <g className="service-scene-depth-3">
             <g className="service-float-b">
-              <rect x="220" y="94" width="110" height="70" rx="14" fill="rgba(7,33,54,0.96)" stroke="rgba(63,214,255,0.58)" strokeWidth="1.3" />
-              <path d="M234 150 L256 138 L276 142 L298 122 L316 108 V152 H234 Z" fill="rgba(63,214,255,0.2)" />
-              <polyline points="234,150 256,138 276,142 298,122 316,108" fill="none" stroke="#3FD6FF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="316" cy="108" r="4.5" fill="#2BE38B" />
+              <rect x="152" y="102" width="132" height="82" rx="14" fill="#061C30" fillOpacity=".95" stroke="#3FD6FF" strokeOpacity=".54" strokeWidth="1.2" />
+              <path d="M166 126h104M166 146h104M166 166h104" stroke="#fff" strokeOpacity=".07" />
+              <path d="M168 164l24-14 22 5 26-23 26-16v50h-98z" fill="url(#seo-area)" />
+              <path d="M168 164l24-14 22 5 26-23 26-16" fill="none" stroke="#3FD6FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="266" cy="116" r="4.2" fill="#2BE38B" />
+            </g>
+            <g className="service-float-a">
+              <rect x="252" y="24" width="24" height="24" rx="8" fill="#072624" fillOpacity=".94" stroke="#2BE38B" strokeOpacity=".54" />
+              <circle cx="264" cy="36" r="3.5" fill="#2BE38B" />
+            </g>
+            <g className="service-float-d">
+              <circle cx="34" cy="166" r="14" fill="#061C30" fillOpacity=".9" stroke="#3FD6FF" strokeOpacity=".4" />
+              <circle cx="34" cy="166" r="3.2" fill="#3FD6FF" />
             </g>
           </g>
         </svg>
@@ -444,70 +368,57 @@ const ServiceBentoScene: React.FC<ServiceBentoSceneProps> = ({
 
     case 'meta-ads':
       return (
-        <svg viewBox="0 0 340 184" {...svgProps}>
+        <svg viewBox="0 0 298 200" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={aria} className={cls}>
           <defs>
-            <linearGradient id="sc-ad-media" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0A4D8C" stopOpacity="0.9" />
-              <stop offset="55%" stopColor="#1EA4E0" stopOpacity="0.56" />
-              <stop offset="100%" stopColor="#3FD6FF" stopOpacity="0.38" />
+            <linearGradient id="ma-img" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#075AA1" stopOpacity=".9" />
+              <stop offset=".54" stopColor="#1EA4E0" stopOpacity=".54" />
+              <stop offset="1" stopColor="#3FD6FF" stopOpacity=".34" />
             </linearGradient>
           </defs>
-
           <g className="service-scene-depth-1">
-            <path d="M48 48 C88 48 92 86 128 90" fill="none" stroke="#3FD6FF" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="4 4" />
-            <path d="M40 96 H128" fill="none" stroke="#2BE38B" strokeOpacity="0.6" strokeWidth="1.6" strokeDasharray="4 4" />
-            <path d="M48 144 C88 144 92 110 128 106" fill="none" stroke="#1EA4E0" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="4 4" />
-
-            <g transform="translate(30 48)">
-              <circle r="17" fill="#08243E" stroke="#3FD6FF" strokeOpacity="0.58" strokeWidth="1.4" />
-              <circle cy="-4" r="4.4" fill="#3FD6FF" />
-              <path d="M-7.5 8C-7.5 3.2 7.5 3.2 7.5 8" fill="none" stroke="#3FD6FF" strokeWidth="2" strokeLinecap="round" />
+            <text x="162" y="148" textAnchor="middle" fontSize="112" fontWeight="700" letterSpacing="6" fill="none" stroke="#fff" strokeOpacity=".14">{t('servicesSection.tags.ads')}</text>
+            <path d="M50 68h232M50 150h232M280 64v90" stroke="#3FD6FF" strokeOpacity=".15" />
+            <text x="162" y="162" textAnchor="middle" fontSize="6.5" fill="#B8D9EE" fillOpacity=".36">24 px</text>
+            <text x="278" y="61" textAnchor="end" fontSize="6.5" fill="#B8D9EE" fillOpacity=".36">16 px</text>
+            <path d="M44 62c30 0 34 34 60 38" fill="none" stroke="#3FD6FF" strokeOpacity=".52" strokeWidth="1.4" strokeDasharray="3.5 3.5" />
+            <path d="M36 112h68" fill="none" stroke="#2BE38B" strokeOpacity=".56" strokeWidth="1.4" strokeDasharray="3.5 3.5" />
+            <path d="M44 162c30 0 34-38 60-42" fill="none" stroke="#1EA4E0" strokeOpacity=".52" strokeWidth="1.4" strokeDasharray="3.5 3.5" />
+            <g fill="#08243E" strokeWidth="1.2">
+              <circle cx="28" cy="62" r="15" stroke="#3FD6FF" strokeOpacity=".58" />
+              <circle cx="20" cy="112" r="14" stroke="#2BE38B" strokeOpacity=".6" />
+              <circle cx="28" cy="162" r="14" stroke="#1EA4E0" strokeOpacity=".58" />
             </g>
-            <g transform="translate(22 96)">
-              <circle r="16" fill="#072629" stroke="#2BE38B" strokeOpacity="0.62" strokeWidth="1.4" />
-              <circle cy="-3.6" r="4" fill="#2BE38B" />
-              <path d="M-6.8 7.5C-6.8 3 6.8 3 6.8 7.5" fill="none" stroke="#2BE38B" strokeWidth="2" strokeLinecap="round" />
-            </g>
-            <g transform="translate(30 144)">
-              <circle r="16" fill="#08243E" stroke="#1EA4E0" strokeOpacity="0.58" strokeWidth="1.4" />
-              <circle cy="-3.6" r="4" fill="#1EA4E0" />
-              <path d="M-6.8 7.5C-6.8 3 6.8 3 6.8 7.5" fill="none" stroke="#1EA4E0" strokeWidth="2" strokeLinecap="round" />
-            </g>
+            <path d="M21.5 69c0-4.2 13-4.2 13 0M28 58.5h0" stroke="#3FD6FF" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+            <path d="M14 118.5c0-3.9 12-3.9 12 0M20 108.8h0" stroke="#2BE38B" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+            <path d="M22 168.5c0-3.9 12-3.9 12 0M28 158.8h0" stroke="#1EA4E0" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+            <circle cx="28" cy="58.5" r="3.6" fill="#3FD6FF" />
+            <circle cx="20" cy="108.8" r="3.3" fill="#2BE38B" />
+            <circle cx="28" cy="158.8" r="3.3" fill="#1EA4E0" />
           </g>
-
           <g className="service-scene-depth-2">
-            <rect x="128" y="34" width="204" height="142" rx="18" fill="rgba(7,29,51,0.96)" stroke="rgba(63,214,255,0.52)" strokeWidth="1.4" />
-            <rect x="142" y="46" width="76" height="20" rx="10" fill="rgba(63,214,255,0.16)" stroke="rgba(63,214,255,0.45)" />
-            <text x="180" y="59.5" textAnchor="middle" fontSize="10" fontWeight="600" fill="#3FD6FF">
-              {t('servicesSection.tags.sponsored')}
-            </text>
-            <circle cx="298" cy="56" r="2" fill="rgba(255,255,255,0.42)" />
-            <circle cx="306" cy="56" r="2" fill="rgba(255,255,255,0.42)" />
-            <circle cx="314" cy="56" r="2" fill="rgba(255,255,255,0.42)" />
-
-            <rect x="142" y="74" width="176" height="62" rx="10" fill="url(#sc-ad-media)" stroke="rgba(63,214,255,0.34)" />
-            <path d="M142 136V108Q192 84 242 104T318 88V126Q318 136 308 136H152Q142 136 142 136Z" fill="rgba(4,21,42,0.46)" />
-            <circle cx="284" cy="92" r="9.5" fill="rgba(43,227,139,0.58)" />
-
-            <rect x="142" y="148" width="92" height="6.5" rx="3.25" fill="rgba(255,255,255,0.52)" />
-            <rect x="142" y="159" width="56" height="4.5" rx="2.25" fill="rgba(255,255,255,0.24)" />
-            <rect x="266" y="146" width="52" height="20" rx="10" fill="#2BE38B" fillOpacity="0.9" />
+            <rect x="102" y="46" width="184" height="140" rx="16" fill="#061A2E" fillOpacity=".94" stroke="#3FD6FF" strokeOpacity=".48" strokeWidth="1.2" />
+            <path d="M126 46.5h136" stroke="#3FD6FF" strokeOpacity=".52" />
+            <rect x="114" y="57" width="68" height="18" rx="9" fill="#3FD6FF" fillOpacity=".16" stroke="#3FD6FF" strokeOpacity=".42" />
+            <text x="148" y="69" textAnchor="middle" fontSize="8.8" fontWeight="600" fill="#3FD6FF">{t('servicesSection.tags.sponsored')}</text>
+            <path d="M256 66h0M263 66h0M270 66h0" stroke="#fff" strokeOpacity=".42" strokeWidth="3.6" strokeLinecap="round" />
+            <rect x="114" y="83" width="160" height="62" rx="10" fill="url(#ma-img)" stroke="#3FD6FF" strokeOpacity=".32" />
+            <path d="M114 145v-27q44-22 90-4t70-16v37q0 10-10 10H124z" fill="#041426" fillOpacity=".48" />
+            <circle cx="244" cy="100" r="8.5" fill="#2BE38B" fillOpacity=".62" />
+            <path d="M116 159h80" stroke="#fff" strokeOpacity=".52" strokeWidth="5.6" strokeLinecap="round" />
+            <path d="M116 169h48" stroke="#fff" strokeOpacity=".24" strokeWidth="4.2" strokeLinecap="round" />
+            <rect x="228" y="155" width="46" height="18" rx="9" fill="#2BE38B" fillOpacity=".9" />
           </g>
-
           <g className="service-scene-depth-3">
             <g className="service-float-a">
-              <rect x="122" y="4" width="66" height="26" rx="13" fill="rgba(7,38,36,0.95)" stroke="rgba(43,227,139,0.65)" strokeWidth="1.2" />
-              <text x="148" y="20.5" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF">
-                {t('servicesSection.tags.cpl')}
-              </text>
-              <path d="M172 11.5v10.5M167.5 18l4.5 4 4.5-4" fill="none" stroke="#2BE38B" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <rect x="98" y="12" width="60" height="24" rx="12" fill="#072624" fillOpacity=".95" stroke="#2BE38B" strokeOpacity=".62" />
+              <text x="122" y="27.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">{t('servicesSection.tags.cpl')}</text>
+              <path d="M144 19v9.5m-4-3.5l4 3.6 4-3.6" fill="none" stroke="#2BE38B" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
             </g>
             <g className="service-float-c">
-              <rect x="254" y="8" width="66" height="26" rx="13" fill="rgba(7,33,54,0.95)" stroke="rgba(63,214,255,0.62)" strokeWidth="1.2" />
-              <text x="280" y="24.5" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF">
-                {t('servicesSection.tags.ctr')}
-              </text>
-              <path d="M304 26.5V16M299.5 20l4.5-4 4.5 4" fill="none" stroke="#3FD6FF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              <rect x="218" y="14" width="60" height="24" rx="12" fill="#072136" fillOpacity=".95" stroke="#3FD6FF" strokeOpacity=".6" />
+              <text x="242" y="29.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">{t('servicesSection.tags.ctr')}</text>
+              <path d="M264 31v-9.5m-4 3.5l4-3.6 4 3.6" fill="none" stroke="#3FD6FF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
             </g>
           </g>
         </svg>
