@@ -110,6 +110,50 @@ const DesignButtonsPage: React.FC = () => {
           </div>
         </section>
 
+        <section className="mb-10 rounded-3xl border border-white/[0.08] bg-[#04101C]/70 p-6 sm:p-8">
+          <div className="mb-5">
+            <h2 className="text-lg font-medium text-white">Neon Running — Continuous (Viewport-Gated)</h2>
+            <p className="text-sm text-[#8CA6BA] mt-1">
+              Buttons that run their conic neon border continuously while visible in the viewport:
+              the primary CTA button and the six service card &ldquo;Get a quote&rdquo; buttons (green tone).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6 p-5 rounded-2xl bg-[#020911] border border-white/[0.05]">
+            <div className="flex flex-col items-start gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
+                CTA (.btn-cta)
+              </span>
+              <Button variant="cta" size="md" arrow>
+                Let&apos;s talk
+              </Button>
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
+                Service Get a quote (.btn-shiny.is-running)
+              </span>
+              <Button variant="shiny" tone="green" size="sm" running>
+                Get a quote
+              </Button>
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
+                Running Green (md)
+              </span>
+              <Button variant="shiny" tone="green" size="md" running arrow>
+                Get a quote
+              </Button>
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-[#7A97AC]">
+                Running Cyan (sm)
+              </span>
+              <Button variant="shiny" tone="cyan" size="sm" running>
+                Learn more
+              </Button>
+            </div>
+          </div>
+        </section>
+
         <div className="space-y-12">
           {VARIANTS.map((spec) => (
             <section

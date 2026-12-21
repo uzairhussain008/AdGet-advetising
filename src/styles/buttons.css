@@ -1,6 +1,6 @@
 /* ==========================================================================
    Buttons v3 — Plain CSS port of .btn-shiny and .btn-cta
-   No styled-jsx, no per-instance @property names, no Google font imports.
+   Strictly clipped pill geometry, zero negative-inset or oversized layers.
    ========================================================================== */
 
 @property --g-angle {
@@ -39,19 +39,22 @@
   }
 }
 
-@keyframes g-shimmer {
-  to {
-    rotate: 360deg;
+@keyframes g-sheen-sweep {
+  0% {
+    transform: translate3d(-115%, 0, 0);
+  }
+  100% {
+    transform: translate3d(115%, 0, 0);
   }
 }
 
-@keyframes g-breathe {
+@keyframes g-breathe-glow {
   0%,
   100% {
-    scale: 1;
+    opacity: 0.24;
   }
   50% {
-    scale: 1.2;
+    opacity: 0.5;
   }
 }
 
@@ -68,13 +71,15 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 999px;
+  clip-path: inset(0 round 999px);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   height: 46px;
   padding: 0 24px;
-  border-radius: 999px;
   border: 1px solid transparent;
   font-size: 15px;
   font-weight: 500;
@@ -86,6 +91,7 @@
   cursor: pointer;
   user-select: none;
   outline: none;
+  outline-offset: 0;
   -webkit-tap-highlight-color: transparent;
   transform: translateZ(0);
 
@@ -130,6 +136,11 @@
   --accent-soft: #a6f7cf;
 }
 
+/* Continuously running neon border for designated .btn-shiny buttons (e.g. service Get a quote) */
+.btn-shiny.is-running {
+  --g-arc-alpha: 1;
+}
+
 /* Special CTA button: continuous neon border sweep while in viewport */
 .btn-cta {
   --accent: #1ea4e0;
@@ -155,7 +166,7 @@
   width: 100%;
 }
 
-/* Speckle dot pattern + rotating sheen (fully clipped inside the pill) */
+/* Pseudo-elements: strictly inside pill bounds (no negative insets, never wider than pill) */
 .btn-shiny::before,
 .btn-shiny::after,
 .btn-cta::before,
@@ -163,11 +174,12 @@
   content: '';
   position: absolute;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   border-radius: inherit;
   overflow: hidden;
 }
 
+/* Speckle dot pattern along the inside border */
 .btn-shiny::before,
 .btn-cta::before {
   --position: 2px;
@@ -196,59 +208,61 @@
   transition: opacity var(--g-transition);
 }
 
-.btn-cta::before {
-  opacity: 0.36;
+.btn-cta::before,
+.btn-shiny.is-running::before {
+  opacity: 0.34;
 }
 
+/* Horizontal sheen sweep clipped strictly to pill dimensions */
 .btn-shiny::after,
 .btn-cta::after {
-  width: 140%;
-  aspect-ratio: 1;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  background: linear-gradient(-50deg, transparent, var(--accent), transparent);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    color-mix(in srgb, var(--accent) 34%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-115%, 0, 0);
   opacity: 0;
   transition: opacity var(--g-transition);
-  animation: g-shimmer 4s linear infinite;
+  animation: g-sheen-sweep 3.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
   animation-play-state: paused;
 }
 
-.btn-cta::after {
-  opacity: 0.24;
+.btn-cta::after,
+.btn-shiny.is-running::after {
+  opacity: 0.4;
 }
 
-/* Inner span label wrapper (hosts breathing inner glow clipped to the pill) */
+/* Inner span stays static so span::before matches the full pill bounds instead of the label box */
 .btn-shiny > span,
 .btn-cta > span {
-  position: relative;
-  z-index: 1;
+  position: static;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: inherit;
 }
 
+/* Breathing inner bottom glow clipped strictly to full pill bounds */
 .btn-shiny > span::before,
 .btn-cta > span::before {
   content: '';
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: calc(100% + 16px);
-  height: calc(100% + 16px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border-radius: inherit;
   overflow: hidden;
-  box-shadow: inset 0 -1ex 2ex 4px var(--accent);
+  box-shadow: inset 0 -10px 18px -6px var(--accent);
   opacity: 0;
   pointer-events: none;
   z-index: -1;
   transition: opacity var(--g-transition);
-  animation: g-breathe 4.5s linear infinite;
+  animation: g-breathe-glow 4.5s ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -262,7 +276,7 @@
   transform: rotate(180deg);
 }
 
-/* Hover: fade in conic neon border & run sweep, NO outline or ring box-shadow */
+/* Hover: fade in conic neon border & run sweep; NO outline, offset, or ring box-shadow */
 .btn-shiny:hover,
 .btn-shiny.is-hover,
 .btn-cta:hover,
@@ -276,7 +290,7 @@
   box-shadow: none;
 }
 
-/* Focus-visible: pill-shaped 2px cyan ring with 2px gap + running conic neon arc */
+/* Focus-visible ONLY: pill-shaped 2px cyan ring (slightly expand clip-path only to reveal the ring) */
 .btn-shiny:focus-visible,
 .btn-shiny.is-focus,
 .btn-cta:focus-visible,
@@ -285,17 +299,17 @@
   --g-percent: 20%;
   --g-angle-offset: 95deg;
   --g-shine: var(--accent-soft);
+  clip-path: inset(-3px round 999px);
   outline: none;
   outline-offset: 0;
-  box-shadow:
-    0 0 0 2px var(--abyss, #020911),
-    0 0 0 4px rgba(63, 214, 255, 0.7);
+  box-shadow: 0 0 0 2px rgba(63, 214, 255, 0.7);
 }
 
 /* Never show keyboard focus ring on mouse click */
 .btn-shiny:focus:not(:focus-visible),
 .btn-cta:focus:not(:focus-visible),
 .btn-text:focus:not(:focus-visible) {
+  clip-path: inset(0 round 999px);
   outline: none;
   outline-offset: 0;
   box-shadow: none;
@@ -309,7 +323,7 @@
 .btn-cta.is-hover::before,
 .btn-cta:focus-visible::before,
 .btn-cta.is-focus::before {
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 .btn-shiny:hover::after,
@@ -320,7 +334,7 @@
 .btn-cta.is-hover::after,
 .btn-cta:focus-visible::after,
 .btn-cta.is-focus::after {
-  opacity: 0.36;
+  opacity: 0.56;
 }
 
 .btn-shiny:hover > span::before,
@@ -331,7 +345,7 @@
 .btn-cta.is-hover > span::before,
 .btn-cta:focus-visible > span::before,
 .btn-cta.is-focus > span::before {
-  opacity: 0.48;
+  opacity: 0.45;
 }
 
 .btn-shiny:hover .btn-arrow,
@@ -353,12 +367,13 @@
 }
 
 /* Performance animation policy:
-   - .btn-shiny animates ONLY on hover and focus-visible (plain glass border at rest).
-   - .btn-cta animates continuously ONLY while in viewport (.is-visible). */
+   - Normal .btn-shiny animates ONLY on hover and focus-visible.
+   - .btn-cta and .btn-shiny.is-running animate continuously ONLY while in viewport (.is-visible). */
 .btn-shiny:hover,
 .btn-shiny.is-hover,
 .btn-shiny:focus-visible,
 .btn-shiny.is-focus,
+.btn-shiny.is-running.is-visible,
 .btn-cta.is-visible,
 .btn-cta:hover,
 .btn-cta.is-hover,
@@ -371,6 +386,7 @@
 .btn-shiny.is-hover::after,
 .btn-shiny:focus-visible::after,
 .btn-shiny.is-focus::after,
+.btn-shiny.is-running.is-visible::after,
 .btn-cta.is-visible::after,
 .btn-cta:hover::after,
 .btn-cta.is-hover::after,
@@ -383,6 +399,7 @@
 .btn-shiny.is-hover > span::before,
 .btn-shiny:focus-visible > span::before,
 .btn-shiny.is-focus > span::before,
+.btn-shiny.is-running.is-visible > span::before,
 .btn-cta.is-visible > span::before,
 .btn-cta:hover > span::before,
 .btn-cta.is-hover > span::before,
@@ -444,6 +461,10 @@
 /* Text variant: plain link with animated cyan-to-green underline */
 .btn-text {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  clip-path: inset(0 round 999px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -452,7 +473,6 @@
   padding: 4px 8px;
   background: transparent;
   border: none;
-  border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.1;
@@ -462,6 +482,7 @@
   cursor: pointer;
   user-select: none;
   outline: none;
+  outline-offset: 0;
   -webkit-tap-highlight-color: transparent;
   transition:
     color 200ms ease,
@@ -516,15 +537,16 @@
 .btn-text:hover,
 .btn-text.is-hover {
   outline: none;
+  outline-offset: 0;
   box-shadow: none;
 }
 
 .btn-text:focus-visible,
 .btn-text.is-focus {
+  clip-path: inset(-3px round 999px);
   outline: none;
-  box-shadow:
-    0 0 0 2px var(--abyss, #020911),
-    0 0 0 4px rgba(63, 214, 255, 0.7);
+  outline-offset: 0;
+  box-shadow: 0 0 0 2px rgba(63, 214, 255, 0.7);
 }
 
 .btn-text:hover::after,
@@ -580,9 +602,8 @@
     --g-angle-offset: 0deg;
     --g-shine: #ffffff;
     border-color: var(--accent);
-    box-shadow:
-      0 0 0 2px var(--abyss, #020911),
-      0 0 0 4px rgba(63, 214, 255, 0.7);
+    clip-path: inset(-3px round 999px);
+    box-shadow: 0 0 0 2px rgba(63, 214, 255, 0.7);
     transform: translateZ(0) !important;
   }
 

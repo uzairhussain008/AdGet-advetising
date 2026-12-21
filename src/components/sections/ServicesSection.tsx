@@ -191,6 +191,8 @@ const ServicesSection: React.FC = () => {
                       variant="shiny"
                       tone="green"
                       size="sm"
+                      running
+                      paused={isPaused}
                       href={buildWhatsAppMessageUrl(
                         t('messages.whatsappQuote', { service: fullTitle })
                       )}

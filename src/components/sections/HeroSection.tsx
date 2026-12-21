@@ -220,7 +220,7 @@ const HeroSection = () => {
             } as React.CSSProperties
           }
         >
-          <p className="relative z-10 text-[12px] leading-tight font-medium text-white truncate">
+          <p className="relative z-10 w-full text-center text-[12px] leading-tight font-medium text-white truncate">
             {t(`hero.cards.${card.slug}`)}
           </p>
           <div className="relative z-10 flex-1 min-h-0 mt-1.5">
@@ -236,7 +236,7 @@ const HeroSection = () => {
       key={`${keyPrefix}-${card.slug}`}
       className="hero-float-card rounded-[20px] p-2.5 w-[168px] h-[136px] flex flex-col justify-between shrink-0 mx-2"
     >
-      <p className="relative z-10 text-[12px] leading-tight font-medium text-white truncate">
+      <p className="relative z-10 w-full text-center text-[12px] leading-tight font-medium text-white truncate">
         {t(`hero.cards.${card.slug}`)}
       </p>
       <div className="relative z-10 flex-1 min-h-0 mt-1.5">

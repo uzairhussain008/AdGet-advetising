@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Brush,
   Check,
@@ -71,6 +71,36 @@ const PackagesSection: React.FC = () => {
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const monthlyBlockRef = useRef<HTMLDivElement>(null);
+  const [isMonthlyInView, setIsMonthlyInView] = useState<boolean>(true);
+  const [isDocHidden, setIsDocHidden] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = monthlyBlockRef.current;
+    if (!el || typeof window === 'undefined') return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          setIsMonthlyInView(entries.some((entry) => entry.isIntersecting));
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(el);
+    }
+
+    const onVisibility = () => {
+      setIsDocHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  const isMonthlyPaused = !isMonthlyInView || isDocHidden;
 
   const selectedPlan = useMemo(
     () => monthlyPlans.find((plan) => plan.id === selectedPlanId) ?? monthlyPlans[1],
@@ -382,7 +412,9 @@ const PackagesSection: React.FC = () => {
                   onKeyDown={(e) => handlePlanKeyDown(e, index)}
                   className={`spotlight-card plan-soft-card w-full h-full cursor-pointer select-none flex flex-col focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-cyan/70 ${
                     isStandard ? 'plan-soft-card--recommended' : ''
-                  } ${isSelected ? 'plan-soft-card--selected' : ''}`}
+                  } ${isStandard && isMonthlyPaused ? 'is-paused' : ''} ${
+                    isSelected ? 'plan-soft-card--selected' : ''
+                  }`}
                 >
                   {isStandard && (
                     <>
@@ -410,6 +442,9 @@ const PackagesSection: React.FC = () => {
                           strokeWidth="1"
                         />
                       </svg>
+                      <span aria-hidden="true" className="plan-recommended-sheen" />
+                      <span aria-hidden="true" className="plan-recommended-noise" />
+                      <span aria-hidden="true" className="plan-recommended-streak" />
                     </>
                   )}
                   <span aria-hidden="true" className="plan-glass-border-glow" />
@@ -478,6 +513,7 @@ const PackagesSection: React.FC = () => {
                         size="md"
                         fullWidth
                         arrow
+                        paused={isStandard ? isMonthlyPaused : undefined}
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedPlanId(plan.id);

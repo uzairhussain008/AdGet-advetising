@@ -12,6 +12,7 @@ interface SharedButtonProps {
   icon?: React.ReactNode;
   arrow?: boolean;
   fullWidth?: boolean;
+  running?: boolean;
   paused?: boolean;
   disabled?: boolean;
   className?: string;
@@ -70,6 +71,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       icon,
       arrow,
       fullWidth = false,
+      running = false,
       paused = false,
       disabled = false,
       className,
@@ -78,6 +80,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
     } = props;
 
     const showArrow = arrow ?? variant === 'cta';
+    const isContinuous = variant === 'cta' || (variant === 'shiny' && running);
     const innerRef = React.useRef<HTMLButtonElement | HTMLAnchorElement | null>(null);
     const [isInView, setIsInView] = React.useState(false);
 
@@ -95,7 +98,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
     );
 
     React.useEffect(() => {
-      if (variant !== 'cta' || disabled || paused) {
+      if (!isContinuous || disabled || paused) {
         setIsInView(false);
         return;
       }
@@ -112,13 +115,14 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
       );
       observer.observe(el);
       return () => observer.disconnect();
-    }, [variant, disabled, paused]);
+    }, [isContinuous, disabled, paused]);
 
     const classes = joinClasses(
       variant === 'shiny' && 'btn-shiny',
       variant === 'shiny' && `tone-${tone}`,
+      variant === 'shiny' && running && 'is-running',
       variant === 'cta' && 'btn-cta',
-      variant === 'cta' && isInView && 'is-visible',
+      isContinuous && isInView && 'is-visible',
       variant === 'text' && 'btn-text',
       size === 'sm' && 'btn-sm',
       fullWidth && 'btn-full',
