@@ -1,0 +1,31 @@
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+.xmas-bulb {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  box-shadow: 0 0 6px 1px currentColor;
+  opacity: 0.78;
+  will-change: opacity;
+  animation-name: xmas-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none !important;
+    opacity: 0.78;
+  }
+}

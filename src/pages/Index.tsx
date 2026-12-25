@@ -12,6 +12,7 @@ import BrandPollSection from '@/components/sections/BrandPollSection';
 import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import ChristmasEffect, { ChristmasGreeting } from '@/components/seasonal/ChristmasEffect';
 import { initSpotlight } from '@/lib/spotlight';
 import { approvedTestimonials } from '@/data/testimonials';
 import { hasQualifiedStats } from '@/data/stats';
@@ -65,6 +66,7 @@ const LazyTestimonialsWrapper: React.FC = () => {
 
 const Index = () => {
   const mainRef = useRef<HTMLElement>(null);
+  const [christmasActive, setChristmasActive] = useState(false);
 
   useEffect(() => {
     const hiddenElements = document.querySelectorAll('.animate-on-scroll');
@@ -105,10 +107,10 @@ const Index = () => {
   useEffect(() => initSpotlight(mainRef.current), []);
 
   return (
-    <div className="min-h-screen bg-brand-abyss text-white">
+    <div className="relative min-h-screen bg-brand-abyss text-white">
       <Navbar />
       <main id="main-content" ref={mainRef}>
-        <HeroSection />
+        <HeroSection seasonalGreeting={christmasActive ? <ChristmasGreeting /> : null} />
         <CompanyLogoSlider />
         {hasQualifiedStats && (
           <Suspense fallback={null}>
@@ -127,6 +129,7 @@ const Index = () => {
       </main>
       <Footer />
       <WhatsAppButton />
+      <ChristmasEffect onActiveChange={setChristmasActive} />
     </div>
   );
 };

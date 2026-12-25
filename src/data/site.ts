@@ -49,3 +49,10 @@ export const siteConfig: SiteConfig = {
   projectCount: null,
   socialLinks: socials,
 };
+
+export const SEASONAL = {
+  id: 'christmas-2026',
+  enabled: true,
+  until: '2026-12-28T00:00:00',
+} as const;
+

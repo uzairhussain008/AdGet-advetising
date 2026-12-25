@@ -6,6 +6,10 @@ import ServiceBentoScene from '@/components/services/ServiceBentoScene';
 import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/useI18n';
 
+interface HeroSectionProps {
+  seasonalGreeting?: React.ReactNode;
+}
+
 interface HeroCardSpec {
   slug: ServiceSlug;
   positionStyle: React.CSSProperties;
@@ -114,7 +118,7 @@ const renderHeroHeadline = (text: string, isVisible: boolean): React.ReactNode =
   return text;
 };
 
-const HeroSection = () => {
+const HeroSection: React.FC<HeroSectionProps> = ({ seasonalGreeting }) => {
   const { lang, t } = useI18n();
   const isRtl = lang === 'ar';
   const sectionRef = useRef<HTMLElement>(null);
@@ -325,6 +329,12 @@ const HeroSection = () => {
           <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
             {t('hero.subline')}
           </p>
+
+          {seasonalGreeting && (
+            <div className="!mt-0 relative h-0 flex justify-center">
+              {seasonalGreeting}
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <Button
