@@ -12,6 +12,7 @@ export interface LightboxEntry {
   thumb: string;
   ratio: number; // height / width
   title: string;
+  alt?: string;
   categoryLabel: string;
   behanceUrl?: string;
   gradient?: string;
@@ -269,7 +270,7 @@ const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
             {current.src ? (
               <img
                 src={current.src}
-                alt={current.title}
+                alt={current.alt || current.title}
                 className="max-h-[60vh] sm:max-h-[64vh] w-auto max-w-full object-contain block"
               />
             ) : (

@@ -29,6 +29,7 @@ interface WallTile {
   ratio: number; // height / width clamped 0.6..1.8
   hasExplicitDimensions: boolean;
   title: string;
+  alt?: string;
   countLabel?: string;
   behanceUrl?: string;
   gradient?: string;
@@ -260,6 +261,7 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
           ratio,
           hasExplicitDimensions: hasDims,
           title: setTitle,
+          alt: img.alt || `${setTitle} design ${idx + 1}`,
           behanceUrl: activeSet.link,
           project: activeSet,
           lightboxIndex: idx,
@@ -275,6 +277,7 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
         thumb: tile.thumb,
         ratio: tile.ratio,
         title: tile.title,
+        alt: tile.alt,
         categoryLabel,
         behanceUrl: tile.behanceUrl,
       }));
@@ -329,6 +332,7 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
           ratio,
           hasExplicitDimensions: hasDims,
           title: projTitle,
+          alt: img.alt || `${projTitle} design ${idx + 1}`,
           behanceUrl: proj.link,
           project: proj,
         };
@@ -349,6 +353,7 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
       thumb: tile.thumb,
       ratio: tile.ratio,
       title: tile.title,
+      alt: tile.alt,
       categoryLabel,
       behanceUrl: tile.behanceUrl,
     }));
@@ -441,7 +446,7 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
         {tile.thumb || tile.src ? (
           <img
             src={tile.thumb || tile.src}
-            alt={isDuplicate ? '' : tile.title}
+            alt={isDuplicate ? '' : tile.alt || tile.title}
             loading="lazy"
             decoding="async"
             onLoad={(e) => handleImageLoad(tile.id, tile.hasExplicitDimensions, e)}

@@ -1,0 +1,36 @@
+# Portfolio Pipeline
+
+Portfolio image optimization runs in a GitHub Action rather than during the site build.
+
+## How it works
+
+1. Upload raw, unoptimized image folders to the `portfolio-raw` branch under `portfolio-source/`.
+2. The GitHub Action runs `node scripts/build-portfolio.mjs --clean` against `portfolio-source/`.
+3. The script writes optimized WebP images (and `_t/` thumbnails) to `public/images/portfolio/` and updates `src/data/portfolio.generated.json`.
+4. The optimized images and generated data file are committed back to the repository.
+
+During normal site builds, `package.json` runs `node scripts/build-portfolio.mjs --if-source`, which exits immediately and leaves committed assets untouched whenever `portfolio-source/` is absent or empty.
+
+## Folder layout
+
+Top-level folders inside `portfolio-source/` match category names (case-insensitive):
+
+- `Social Media design`
+- `Logo & Branding`
+- `Custom T-Shirt Design`
+- `Digital Illustrations`
+- `Print Media-Design`
+- Also accepted aliases: `social media`, `reels and video`, `logo and branding`, `print media design`, `t-shirt`, `illustrations`, `websites`.
+
+Layout rules:
+
+- **Projects:** subfolders containing images become individual client sets. Loose images in the same category folder become one extra project named after the category.
+- **Gallery:** a category folder containing only loose images renders as a single gallery.
+- **Cover:** name an image `cover.*` to make it the project cover; otherwise the first image in natural sort order is used.
+- **Formats:** `jpg`, `jpeg`, `png`, `webp`, `avif`, `tif`, `tiff`, `heic` (any letter case). Animated GIFs, hidden/system files, and empty folders are skipped.
+
+## CLI options
+
+```bash
+node scripts/build-portfolio.mjs [--source <dir>] [--out <dir>] [--data <file>] [--clean] [--if-source]
+```

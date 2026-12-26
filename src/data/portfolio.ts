@@ -23,6 +23,7 @@ export interface PortfolioImage {
   thumb: string;
   w?: number;
   h?: number;
+  alt?: string;
 }
 
 export interface PortfolioItem {

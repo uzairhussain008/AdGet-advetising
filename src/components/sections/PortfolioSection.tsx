@@ -325,6 +325,7 @@ const PortfolioSection: React.FC = () => {
               thumb: img.thumb || img.src,
               ratio: img.w && img.h ? Math.min(1.8, Math.max(0.6, img.h / img.w)) : 1.25,
               title: itemTitle,
+              alt: img.alt || `${itemTitle} design ${idx + 1}`,
               categoryLabel: catLabel,
               behanceUrl: item.link,
             }))
