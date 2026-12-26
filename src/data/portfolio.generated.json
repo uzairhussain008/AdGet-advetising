@@ -1,3 +1,3650 @@
 {
-  "categories": []
+  "categories": [
+    {
+      "slug": "social-media",
+      "layout": "projects",
+      "projectCount": 18,
+      "imageCount": 173,
+      "previews": [
+        "/images/portfolio/social-media/accountibles/_t/1.webp",
+        "/images/portfolio/social-media/axis/_t/1-v3.webp",
+        "/images/portfolio/social-media/blinds-and-shutter/_t/post-02.webp",
+        "/images/portfolio/social-media/blooming-blossom-flowers/_t/8.webp"
+      ],
+      "projects": [
+        {
+          "id": "social-media--accountibles",
+          "title": "Accountibles",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/accountibles/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/accountibles/1.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/1.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/2.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/2.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/3.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/3.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/4.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/4.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/5.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/5.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/6.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/6.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/7.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/7.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/8.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/8.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/11-2.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/11-2.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/22.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/22.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/44.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/44.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/accountibles/88.webp",
+              "thumb": "/images/portfolio/social-media/accountibles/_t/88.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Accountibles design 12"
+            }
+          ]
+        },
+        {
+          "id": "social-media--axis",
+          "title": "AXIS",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/axis/_t/1-v3.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/axis/1-v3.webp",
+              "thumb": "/images/portfolio/social-media/axis/_t/1-v3.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "AXIS design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/axis/2.webp",
+              "thumb": "/images/portfolio/social-media/axis/_t/2.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "AXIS design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/axis/3.webp",
+              "thumb": "/images/portfolio/social-media/axis/_t/3.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "AXIS design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/axis/4444.webp",
+              "thumb": "/images/portfolio/social-media/axis/_t/4444.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "AXIS design 4"
+            }
+          ]
+        },
+        {
+          "id": "social-media--blinds-and-shutter",
+          "title": "Blinds & Shutter",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/blinds-and-shutter/_t/post-02.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-02.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-05.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-05.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-06.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-06.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-07.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-07.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-9-2.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-9-2.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-12.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-12.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-13.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-13.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-14.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-14.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-15.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-15.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/blinds-and-shutter/post-16.webp",
+              "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-16.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blinds & Shutter design 10"
+            }
+          ]
+        },
+        {
+          "id": "social-media--blooming-blossom-flowers",
+          "title": "Blooming Blossom Flowers",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/blooming-blossom-flowers/_t/8.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/8.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/8.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/33.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/33.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/330.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/330.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/af.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/af.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/blooming-blossom-prices-02.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/blooming-blossom-prices-02.webp",
+              "w": 1600,
+              "h": 1599,
+              "alt": "Blooming Blossom Flowers design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/blooming-blossom-02.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/blooming-blossom-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blooming Blossom Flowers design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/deal-jpg1.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/deal-jpg1.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/new-new-deal.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/new-new-deal.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/newww-01.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/newww-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blooming Blossom Flowers design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/special-offera-01.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/special-offera-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Blooming Blossom Flowers design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/ticket-a4-digi-02.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/ticket-a4-digi-02.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Blooming Blossom Flowers design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/uae.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/uae.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 12"
+            },
+            {
+              "src": "/images/portfolio/social-media/blooming-blossom-flowers/uae3.webp",
+              "thumb": "/images/portfolio/social-media/blooming-blossom-flowers/_t/uae3.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Blooming Blossom Flowers design 13"
+            }
+          ]
+        },
+        {
+          "id": "social-media--dai-shida",
+          "title": "Dai Shida",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/dai-shida/_t/13.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/dai-shida/13.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/13.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/a4-pam.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/a4-pam.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Dai Shida design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/post-1.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/post-1.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/post-2.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/post-2.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/post-7.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/post-7.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/post-9.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/post-9.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/dai-shida/post-11.webp",
+              "thumb": "/images/portfolio/social-media/dai-shida/_t/post-11.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Dai Shida design 7"
+            }
+          ]
+        },
+        {
+          "id": "social-media--discuss",
+          "title": "Discuss",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/discuss/_t/ad-3-01.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/discuss/ad-3-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/ad-3-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/ad-22-02.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/ad-22-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/ad-22-03.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/ad-22-03.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/ad-22-05.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/ad-22-05.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-1-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-1-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-6-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-6-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-8-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-8-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-10-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-10-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-13-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-13-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-18-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-18-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/discuss/untitled-44-01.webp",
+              "thumb": "/images/portfolio/social-media/discuss/_t/untitled-44-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Discuss design 11"
+            }
+          ]
+        },
+        {
+          "id": "social-media--global-peace-summit",
+          "title": "Global Peace Summit",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/global-peace-summit/_t/3.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/global-peace-summit/3.webp",
+              "thumb": "/images/portfolio/social-media/global-peace-summit/_t/3.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Global Peace Summit design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/global-peace-summit/4.webp",
+              "thumb": "/images/portfolio/social-media/global-peace-summit/_t/4.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Global Peace Summit design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/global-peace-summit/6.webp",
+              "thumb": "/images/portfolio/social-media/global-peace-summit/_t/6.webp",
+              "w": 1472,
+              "h": 1000,
+              "alt": "Global Peace Summit design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/global-peace-summit/55.webp",
+              "thumb": "/images/portfolio/social-media/global-peace-summit/_t/55.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Global Peace Summit design 4"
+            }
+          ]
+        },
+        {
+          "id": "social-media--gulf-fixit",
+          "title": "Gulf Fixit",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/gulf-fixit/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/1.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/1.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/2.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/2.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/3.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/3.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/4.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/4.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/9.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/9.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/10.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/10.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "Gulf Fixit design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/12.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/12.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/14.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/14.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "Gulf Fixit design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/15.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/15.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "Gulf Fixit design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/16.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/16.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "Gulf Fixit design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/17.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/17.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "Gulf Fixit design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/18.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/18.webp",
+              "w": 1269,
+              "h": 1600,
+              "alt": "Gulf Fixit design 12"
+            },
+            {
+              "src": "/images/portfolio/social-media/gulf-fixit/eid.webp",
+              "thumb": "/images/portfolio/social-media/gulf-fixit/_t/eid.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Gulf Fixit design 13"
+            }
+          ]
+        },
+        {
+          "id": "social-media--jht-energy-services",
+          "title": "JHT Energy Services",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/jht-energy-services/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/1.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/1.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/5cdb3137-30e0-4e7d-9cb9-24fca482d83a.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/5cdb3137-30e0-4e7d-9cb9-24fca482d83a.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/7.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/7.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "JHT Energy Services design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/11.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/11.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/99.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/99.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/post-4.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/post-4.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "JHT Energy Services design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/post-5.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/post-5.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "JHT Energy Services design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/post-66.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/post-66.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "JHT Energy Services design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/qr-post.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/qr-post.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "JHT Energy Services design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/whatsapp-image-2025-09-09-at-11-10-47-pm.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/whatsapp-image-2025-09-09-at-11-10-47-pm.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/whatsapp-image-2025-09-10-at-2-44-36-am.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/whatsapp-image-2025-09-10-at-2-44-36-am.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/whatsapp-image-2025-09-10-at-2-44-37-am.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/whatsapp-image-2025-09-10-at-2-44-37-am.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 12"
+            },
+            {
+              "src": "/images/portfolio/social-media/jht-energy-services/whatsapp-image-2025-09-11-at-3-43-08-am.webp",
+              "thumb": "/images/portfolio/social-media/jht-energy-services/_t/whatsapp-image-2025-09-11-at-3-43-08-am.webp",
+              "w": 1270,
+              "h": 1600,
+              "alt": "JHT Energy Services design 13"
+            }
+          ]
+        },
+        {
+          "id": "social-media--kumho-tyres",
+          "title": "Kumho Tyres",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/kumho-tyres/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/1.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/1.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/2.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/2.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Kumho Tyres design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/3.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/3.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/5.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/5.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/7.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/7.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/111.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/111.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/999.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/999.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/eco-8.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/eco-8.webp",
+              "w": 1564,
+              "h": 1600,
+              "alt": "Kumho Tyres design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/eid-1.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/eid-1.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/kumho-tyres/labor-day-22.webp",
+              "thumb": "/images/portfolio/social-media/kumho-tyres/_t/labor-day-22.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Kumho Tyres design 10"
+            }
+          ]
+        },
+        {
+          "id": "social-media--magical-star-parties",
+          "title": "Magical Star Parties",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/magical-star-parties/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/1.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/1.webp",
+              "w": 1275,
+              "h": 1275,
+              "alt": "Magical Star Parties design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/9.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/9.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Magical Star Parties design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/birth1.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/birth1.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/christmas.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/christmas.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/magic-star-post.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/magic-star-post.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/new-christmas.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/new-christmas.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/post-16-02.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/post-16-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/post-22-04.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/post-22-04.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Magical Star Parties design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/magical-star-parties/uae-day.webp",
+              "thumb": "/images/portfolio/social-media/magical-star-parties/_t/uae-day.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "Magical Star Parties design 9"
+            }
+          ]
+        },
+        {
+          "id": "social-media--manbhavan-restaurent",
+          "title": "Manbhavan Restaurent",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/manbhavan-restaurent/manbhavan-premium-1.webp",
+              "thumb": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-1.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Manbhavan Restaurent design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/manbhavan-restaurent/manbhavan-premium-2.webp",
+              "thumb": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-2.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Manbhavan Restaurent design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/manbhavan-restaurent/manbhavan-premium-11.webp",
+              "thumb": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-11.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Manbhavan Restaurent design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/manbhavan-restaurent/manbhavan-premium-222.webp",
+              "thumb": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-222.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Manbhavan Restaurent design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/manbhavan-restaurent/manbhavan-premium-fsdf2.webp",
+              "thumb": "/images/portfolio/social-media/manbhavan-restaurent/_t/manbhavan-premium-fsdf2.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Manbhavan Restaurent design 5"
+            }
+          ]
+        },
+        {
+          "id": "social-media--one-i-digital",
+          "title": "ONE I Digital",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/one-i-digital/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/1.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/1.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/2.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/2.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/3.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/3.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/4.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/4.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/5.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/5.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/7.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/7.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/8.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/8.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/9.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/9.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/one-i-digital/44.webp",
+              "thumb": "/images/portfolio/social-media/one-i-digital/_t/44.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "ONE I Digital design 9"
+            }
+          ]
+        },
+        {
+          "id": "social-media--pakistan-esg-policy-symposium",
+          "title": "Pakistan ESG Policy Symposium",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/pakistan-esg-policy-symposium/_t/2.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/pakistan-esg-policy-symposium/2.webp",
+              "thumb": "/images/portfolio/social-media/pakistan-esg-policy-symposium/_t/2.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Pakistan ESG Policy Symposium design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/pakistan-esg-policy-symposium/4.webp",
+              "thumb": "/images/portfolio/social-media/pakistan-esg-policy-symposium/_t/4.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Pakistan ESG Policy Symposium design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/pakistan-esg-policy-symposium/quote-template2.webp",
+              "thumb": "/images/portfolio/social-media/pakistan-esg-policy-symposium/_t/quote-template2.webp",
+              "w": 1080,
+              "h": 1350,
+              "alt": "Pakistan ESG Policy Symposium design 3"
+            }
+          ]
+        },
+        {
+          "id": "social-media--pennek",
+          "title": "Pennek",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/pennek/_t/post1-01.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/pennek/post1-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post1-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post2-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post2-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post4-03.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post4-03.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post5-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post5-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post7-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post7-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post12-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post12-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/pennek/post13-01.webp",
+              "thumb": "/images/portfolio/social-media/pennek/_t/post13-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Pennek design 7"
+            }
+          ]
+        },
+        {
+          "id": "social-media--summit-of-excellence",
+          "title": "Summit of Excellence",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/summit-of-excellence/_t/1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/1.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/1.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/2.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/2.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/3.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/3.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/4.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/4.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/11.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/11.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/22.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/22.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/33.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/33.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/44.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/44.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/agenda-01.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/agenda-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/ceo-quote-01.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/ceo-quote-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/combine-awardee-1.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/combine-awardee-1.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/dr-mariam-nominee-22.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/dr-mariam-nominee-22.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 12"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/event-poster-03.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/event-poster-03.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Summit of Excellence design 13"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/keynote-adnan-al-noorani-01.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/keynote-adnan-al-noorani-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 14"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/lara-tibet.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/lara-tibet.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 15"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/rasuls-gallery.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/rasuls-gallery.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 16"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/screen-background-milentina-01.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/screen-background-milentina-01.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Summit of Excellence design 17"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/size2-keynote-background-ceo-01.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/size2-keynote-background-ceo-01.webp",
+              "w": 1600,
+              "h": 622,
+              "alt": "Summit of Excellence design 18"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/sonia-bendjaffer2.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/sonia-bendjaffer2.webp",
+              "w": 1000,
+              "h": 1000,
+              "alt": "Summit of Excellence design 19"
+            },
+            {
+              "src": "/images/portfolio/social-media/summit-of-excellence/sonia-bendjaffer2222.webp",
+              "thumb": "/images/portfolio/social-media/summit-of-excellence/_t/sonia-bendjaffer2222.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Summit of Excellence design 20"
+            }
+          ]
+        },
+        {
+          "id": "social-media--super-moda-real-estate",
+          "title": "Super Moda Real Estate",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/super-moda-real-estate/_t/5-new-places-05.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/5-new-places-05.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/5-new-places-05.webp",
+              "w": 1599,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/5-new-places-06.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/5-new-places-06.webp",
+              "w": 1599,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/bighatti-whatsap22-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/bighatti-whatsap22-01.webp",
+              "w": 900,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/club-drive-post-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/club-drive-post-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/club-drive-post22-arabic-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/club-drive-post22-arabic-01.webp",
+              "w": 1599,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 5"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/dubai-market-2024-02.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/dubai-market-2024-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 6"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/dubai-market-2024-03.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/dubai-market-2024-03.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 7"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/farm-gardens-slider-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/farm-gardens-slider-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 8"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/just-rent-nad-al-sheba-4-01-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/just-rent-nad-al-sheba-4-01-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 9"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/just-soled-sobha2-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/just-soled-sobha2-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 10"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/mercedes-binghatti-slider-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/mercedes-binghatti-slider-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 11"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/mercedes-binghatti-slider-04.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/mercedes-binghatti-slider-04.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 12"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/mercedes-binghatti-slider-07.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/mercedes-binghatti-slider-07.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 13"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/rental-rates-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/rental-rates-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 14"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/rental-rates2-01.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/rental-rates2-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 15"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/weybridge-slider-03.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/weybridge-slider-03.webp",
+              "w": 1599,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 16"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/weybridge-slider-04.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/weybridge-slider-04.webp",
+              "w": 1599,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 17"
+            },
+            {
+              "src": "/images/portfolio/social-media/super-moda-real-estate/which-are-top-03.webp",
+              "thumb": "/images/portfolio/social-media/super-moda-real-estate/_t/which-are-top-03.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Super Moda Real Estate design 18"
+            }
+          ]
+        },
+        {
+          "id": "social-media--the-esg-summit",
+          "title": "The ESG Summit",
+          "category": "Social media",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/social-media/the-esg-summit/_t/1-11.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/social-media/the-esg-summit/1-11.webp",
+              "thumb": "/images/portfolio/social-media/the-esg-summit/_t/1-11.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "The ESG Summit design 1"
+            },
+            {
+              "src": "/images/portfolio/social-media/the-esg-summit/60.webp",
+              "thumb": "/images/portfolio/social-media/the-esg-summit/_t/60.webp",
+              "w": 1600,
+              "h": 1131,
+              "alt": "The ESG Summit design 2"
+            },
+            {
+              "src": "/images/portfolio/social-media/the-esg-summit/speaker-post.webp",
+              "thumb": "/images/portfolio/social-media/the-esg-summit/_t/speaker-post.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "The ESG Summit design 3"
+            },
+            {
+              "src": "/images/portfolio/social-media/the-esg-summit/speakers-post-2.webp",
+              "thumb": "/images/portfolio/social-media/the-esg-summit/_t/speakers-post-2.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "The ESG Summit design 4"
+            },
+            {
+              "src": "/images/portfolio/social-media/the-esg-summit/sponsor-post-2.webp",
+              "thumb": "/images/portfolio/social-media/the-esg-summit/_t/sponsor-post-2.webp",
+              "w": 1080,
+              "h": 1080,
+              "alt": "The ESG Summit design 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "logo-branding",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 158,
+      "previews": [
+        "/images/portfolio/logo-branding/_t/1-drum-01.webp",
+        "/images/portfolio/logo-branding/_t/1-final-01.webp",
+        "/images/portfolio/logo-branding/_t/01.webp",
+        "/images/portfolio/logo-branding/_t/2-fox-01.webp"
+      ],
+      "projects": [
+        {
+          "id": "logo-branding",
+          "title": "Logo & Branding",
+          "category": "Logo & Branding",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/logo-branding/_t/1-drum-01.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/logo-branding/1-drum-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/1-drum-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 1"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/1-final-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/1-final-01.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 2"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/01.webp",
+              "w": 1600,
+              "h": 1189,
+              "alt": "Logo & Branding design 3"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/2-fox-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/2-fox-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 4"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/2-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/2-03.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 5"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/02.webp",
+              "w": 1600,
+              "h": 1189,
+              "alt": "Logo & Branding design 6"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/3-final-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/3-final-01.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 7"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/3-vivian-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/3-vivian-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 8"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/4-final-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/4-final-01.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 9"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/4.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/4.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 10"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/11.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/11.webp",
+              "w": 1600,
+              "h": 1035,
+              "alt": "Logo & Branding design 11"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/136-13.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/136-13.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Logo & Branding design 12"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/222.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/222.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 13"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/224.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/224.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 14"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/abi3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/abi3-01.webp",
+              "w": 1600,
+              "h": 922,
+              "alt": "Logo & Branding design 15"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/aftre3-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/aftre3-03.webp",
+              "w": 1600,
+              "h": 818,
+              "alt": "Logo & Branding design 16"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/alpine-logo-06.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/alpine-logo-06.webp",
+              "w": 1600,
+              "h": 836,
+              "alt": "Logo & Branding design 17"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/bare4-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/bare4-02.webp",
+              "w": 1600,
+              "h": 854,
+              "alt": "Logo & Branding design 18"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/black3-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/black3-02.webp",
+              "w": 1600,
+              "h": 922,
+              "alt": "Logo & Branding design 19"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/black4-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/black4-01.webp",
+              "w": 1600,
+              "h": 921,
+              "alt": "Logo & Branding design 20"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/blai2-05.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/blai2-05.webp",
+              "w": 1600,
+              "h": 798,
+              "alt": "Logo & Branding design 21"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/board-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/board-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 22"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/botb8-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/botb8-01.webp",
+              "w": 877,
+              "h": 1600,
+              "alt": "Logo & Branding design 23"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/brandguide-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/brandguide-mockup.webp",
+              "w": 1600,
+              "h": 1024,
+              "alt": "Logo & Branding design 24"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/brothers-update-6-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/brothers-update-6-01.webp",
+              "w": 1563,
+              "h": 1600,
+              "alt": "Logo & Branding design 25"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/business-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/business-mockup.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 26"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/butt-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/butt-02.webp",
+              "w": 1600,
+              "h": 1049,
+              "alt": "Logo & Branding design 27"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/cake-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/cake-02.webp",
+              "w": 1600,
+              "h": 985,
+              "alt": "Logo & Branding design 28"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/carol-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/carol-02.webp",
+              "w": 1600,
+              "h": 876,
+              "alt": "Logo & Branding design 29"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/cella3-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/cella3-02.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Logo & Branding design 30"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/chubby6-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/chubby6-01.webp",
+              "w": 1600,
+              "h": 913,
+              "alt": "Logo & Branding design 31"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/cloudwise-05.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/cloudwise-05.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 32"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/cov2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/cov2-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 33"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/danie9-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/danie9-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 34"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/def-and-oil-logo-2-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/def-and-oil-logo-2-03.webp",
+              "w": 1576,
+              "h": 1600,
+              "alt": "Logo & Branding design 35"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/dirty2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/dirty2-01.webp",
+              "w": 1600,
+              "h": 911,
+              "alt": "Logo & Branding design 36"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/diva2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/diva2-01.webp",
+              "w": 1600,
+              "h": 1243,
+              "alt": "Logo & Branding design 37"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/eden-creek2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/eden-creek2-01.webp",
+              "w": 1600,
+              "h": 913,
+              "alt": "Logo & Branding design 38"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/els3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/els3-01.webp",
+              "w": 1600,
+              "h": 893,
+              "alt": "Logo & Branding design 39"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/enlight2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/enlight2-01.webp",
+              "w": 1600,
+              "h": 1066,
+              "alt": "Logo & Branding design 40"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/eren-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/eren-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 41"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/fancy-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/fancy-mockup.webp",
+              "w": 1600,
+              "h": 1080,
+              "alt": "Logo & Branding design 42"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/files-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/files-01.webp",
+              "w": 1595,
+              "h": 1600,
+              "alt": "Logo & Branding design 43"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/final-files-01-2.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/final-files-01-2.webp",
+              "w": 1600,
+              "h": 1495,
+              "alt": "Logo & Branding design 44"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/final-files-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/final-files-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 45"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/final-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/final-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 46"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/final-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/final-02.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 47"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/first-in2-05.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/first-in2-05.webp",
+              "w": 1600,
+              "h": 923,
+              "alt": "Logo & Branding design 48"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/floa3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/floa3-01.webp",
+              "w": 1600,
+              "h": 919,
+              "alt": "Logo & Branding design 49"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/fpf-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/fpf-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 50"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/fralmade-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/fralmade-03.webp",
+              "w": 1600,
+              "h": 1133,
+              "alt": "Logo & Branding design 51"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/fuzzy-cactus-2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/fuzzy-cactus-2-01.webp",
+              "w": 1600,
+              "h": 559,
+              "alt": "Logo & Branding design 52"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/geeked3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/geeked3-01.webp",
+              "w": 1600,
+              "h": 908,
+              "alt": "Logo & Branding design 53"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/geeked3-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/geeked3-02.webp",
+              "w": 1600,
+              "h": 907,
+              "alt": "Logo & Branding design 54"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/genius-leader-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/genius-leader-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 55"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/grant77-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/grant77-01.webp",
+              "w": 1600,
+              "h": 907,
+              "alt": "Logo & Branding design 56"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/grid-logo-3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/grid-logo-3-01.webp",
+              "w": 1384,
+              "h": 1600,
+              "alt": "Logo & Branding design 57"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/gu2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/gu2-01.webp",
+              "w": 1600,
+              "h": 966,
+              "alt": "Logo & Branding design 58"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/hare-haven-thumbnails-logo-green.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/hare-haven-thumbnails-logo-green.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 59"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/hbcu-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/hbcu-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 60"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/imperial-hat-04.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/imperial-hat-04.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 61"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/ingoude-business-card-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/ingoude-business-card-01.webp",
+              "w": 1400,
+              "h": 800,
+              "alt": "Logo & Branding design 62"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/ingoude-business-card-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/ingoude-business-card-02.webp",
+              "w": 1401,
+              "h": 800,
+              "alt": "Logo & Branding design 63"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/jmd2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/jmd2-01.webp",
+              "w": 1600,
+              "h": 724,
+              "alt": "Logo & Branding design 64"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/lady-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/lady-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 65"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/lake-anna4-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/lake-anna4-01.webp",
+              "w": 1600,
+              "h": 1017,
+              "alt": "Logo & Branding design 66"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/lily-card-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/lily-card-01.webp",
+              "w": 1050,
+              "h": 600,
+              "alt": "Logo & Branding design 67"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/listing3-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/listing3-02.webp",
+              "w": 1600,
+              "h": 861,
+              "alt": "Logo & Branding design 68"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/listing3-06.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/listing3-06.webp",
+              "w": 1600,
+              "h": 861,
+              "alt": "Logo & Branding design 69"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/little-and2-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/little-and2-02.webp",
+              "w": 1600,
+              "h": 961,
+              "alt": "Logo & Branding design 70"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/little-bees-presentation-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/little-bees-presentation-01.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 71"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/little-bees-presentation-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/little-bees-presentation-02.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 72"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/little-bees-thumbnails-logo-green.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/little-bees-thumbnails-logo-green.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 73"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/little-bickie-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/little-bickie-01.webp",
+              "w": 1600,
+              "h": 1139,
+              "alt": "Logo & Branding design 74"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/logo-1-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/logo-1-01.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 75"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/logo-2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/logo-2-01.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 76"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/logo-mock.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/logo-mock.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 77"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/logomockup-2.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/logomockup-2.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 78"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/long2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/long2-01.webp",
+              "w": 1600,
+              "h": 921,
+              "alt": "Logo & Branding design 79"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mehappy4-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mehappy4-01.webp",
+              "w": 1600,
+              "h": 940,
+              "alt": "Logo & Branding design 80"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mel2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mel2-01.webp",
+              "w": 1600,
+              "h": 1133,
+              "alt": "Logo & Branding design 81"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mock-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mock-03.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 82"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mock2.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mock2.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 83"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mock11.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mock11.webp",
+              "w": 1600,
+              "h": 996,
+              "alt": "Logo & Branding design 84"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mockpres-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mockpres-01.webp",
+              "w": 1600,
+              "h": 1082,
+              "alt": "Logo & Branding design 85"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mockup-2.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mockup-2.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Logo & Branding design 86"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mockup.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Logo & Branding design 87"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mockup2.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mockup2.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 88"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mosafckup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mosafckup.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 89"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mustache-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mustache-03.webp",
+              "w": 1600,
+              "h": 910,
+              "alt": "Logo & Branding design 90"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mybu6-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mybu6-01.webp",
+              "w": 1600,
+              "h": 921,
+              "alt": "Logo & Branding design 91"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/mymothers3-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/mymothers3-02.webp",
+              "w": 1600,
+              "h": 905,
+              "alt": "Logo & Branding design 92"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/n22-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/n22-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 93"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/new-logo22.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/new-logo22.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 94"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/no-sweat-final-files-2-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/no-sweat-final-files-2-02.webp",
+              "w": 1600,
+              "h": 1574,
+              "alt": "Logo & Branding design 95"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/nofox6-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/nofox6-01.webp",
+              "w": 1600,
+              "h": 1007,
+              "alt": "Logo & Branding design 96"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/nv3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/nv3-01.webp",
+              "w": 1600,
+              "h": 1066,
+              "alt": "Logo & Branding design 97"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/odd-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/odd-01.webp",
+              "w": 1550,
+              "h": 1600,
+              "alt": "Logo & Branding design 98"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/onda2-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/onda2-02.webp",
+              "w": 1600,
+              "h": 927,
+              "alt": "Logo & Branding design 99"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/ouja-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/ouja-01.webp",
+              "w": 1600,
+              "h": 863,
+              "alt": "Logo & Branding design 100"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/parties-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/parties-01.webp",
+              "w": 1600,
+              "h": 1048,
+              "alt": "Logo & Branding design 101"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/peach-and2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/peach-and2-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 102"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/pear8-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/pear8-01.webp",
+              "w": 1600,
+              "h": 918,
+              "alt": "Logo & Branding design 103"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/pop-and-pour-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/pop-and-pour-01.webp",
+              "w": 1600,
+              "h": 911,
+              "alt": "Logo & Branding design 104"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/pres-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/pres-01.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 105"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/prese-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/prese-03.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 106"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/present-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/present-01.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 107"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/present.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/present.webp",
+              "w": 1600,
+              "h": 1131,
+              "alt": "Logo & Branding design 108"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/presentation-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/presentation-01.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 109"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/presentation-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/presentation-02.webp",
+              "w": 1600,
+              "h": 1199,
+              "alt": "Logo & Branding design 110"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/radice6-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/radice6-01.webp",
+              "w": 1600,
+              "h": 927,
+              "alt": "Logo & Branding design 111"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/reap-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/reap-01.webp",
+              "w": 1600,
+              "h": 915,
+              "alt": "Logo & Branding design 112"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/rear2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/rear2-01.webp",
+              "w": 1600,
+              "h": 914,
+              "alt": "Logo & Branding design 113"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/resource-xchange-05-04.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/resource-xchange-05-04.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 114"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sabl-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sabl-02.webp",
+              "w": 1600,
+              "h": 946,
+              "alt": "Logo & Branding design 115"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/santap4-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/santap4-01.webp",
+              "w": 1441,
+              "h": 867,
+              "alt": "Logo & Branding design 116"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/scruffy6-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/scruffy6-03.webp",
+              "w": 1600,
+              "h": 913,
+              "alt": "Logo & Branding design 117"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/seco-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/seco-01.webp",
+              "w": 1561,
+              "h": 1600,
+              "alt": "Logo & Branding design 118"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sel-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sel-01.webp",
+              "w": 1600,
+              "h": 1541,
+              "alt": "Logo & Branding design 119"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sensative-touch-thumbnails-logo-mokcup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sensative-touch-thumbnails-logo-mokcup.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 120"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sensative-touch-thumbnails-notebook.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sensative-touch-thumbnails-notebook.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 121"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sgagvas.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sgagvas.webp",
+              "w": 1600,
+              "h": 1231,
+              "alt": "Logo & Branding design 122"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sharp2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sharp2-01.webp",
+              "w": 1600,
+              "h": 1021,
+              "alt": "Logo & Branding design 123"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sipcha-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sipcha-01.webp",
+              "w": 1600,
+              "h": 580,
+              "alt": "Logo & Branding design 124"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/skychase-llc-thumbnails-business-card.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/skychase-llc-thumbnails-business-card.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 125"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/skychase-llc-thumbnails-green-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/skychase-llc-thumbnails-green-mockup.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 126"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/skychase-llc-thumbnails-logo-green.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/skychase-llc-thumbnails-logo-green.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 127"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sofia-tarot-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sofia-tarot-01.webp",
+              "w": 1384,
+              "h": 1600,
+              "alt": "Logo & Branding design 128"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/st-john-ambulance-22-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/st-john-ambulance-22-01.webp",
+              "w": 1600,
+              "h": 804,
+              "alt": "Logo & Branding design 129"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/stationaffry-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/stationaffry-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 130"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/stationary-mockup.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/stationary-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Logo & Branding design 131"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/stitch4-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/stitch4-02.webp",
+              "w": 1600,
+              "h": 990,
+              "alt": "Logo & Branding design 132"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/styled-final-01-03.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/styled-final-01-03.webp",
+              "w": 1600,
+              "h": 1431,
+              "alt": "Logo & Branding design 133"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/sw4-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/sw4-01.webp",
+              "w": 1600,
+              "h": 921,
+              "alt": "Logo & Branding design 134"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/swish-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/swish-01.webp",
+              "w": 1600,
+              "h": 879,
+              "alt": "Logo & Branding design 135"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/taste-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/taste-02.webp",
+              "w": 1600,
+              "h": 1036,
+              "alt": "Logo & Branding design 136"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/tec3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/tec3-01.webp",
+              "w": 1193,
+              "h": 1600,
+              "alt": "Logo & Branding design 137"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/texas3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/texas3-01.webp",
+              "w": 1600,
+              "h": 1515,
+              "alt": "Logo & Branding design 138"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/the-doc-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/the-doc-01.webp",
+              "w": 1600,
+              "h": 920,
+              "alt": "Logo & Branding design 139"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/the-dominican-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/the-dominican-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 140"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/the-yuca-diaries-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/the-yuca-diaries-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 141"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/thought-well4-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/thought-well4-02.webp",
+              "w": 1600,
+              "h": 885,
+              "alt": "Logo & Branding design 142"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/torc-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/torc-02.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Logo & Branding design 143"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/true-building-logo-2-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/true-building-logo-2-01.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Logo & Branding design 144"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/tt-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/tt-02.webp",
+              "w": 1563,
+              "h": 1600,
+              "alt": "Logo & Branding design 145"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/tutti-fresh-ai-logo-02-jpg.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/tutti-fresh-ai-logo-02-jpg.webp",
+              "w": 714,
+              "h": 1600,
+              "alt": "Logo & Branding design 146"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/under-the-ssun-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/under-the-ssun-01.webp",
+              "w": 1600,
+              "h": 1236,
+              "alt": "Logo & Branding design 147"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/victory-esthetics-presentation-1-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/victory-esthetics-presentation-1-01.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 148"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/victory-esthetics-thumbnails-cards.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/victory-esthetics-thumbnails-cards.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Logo & Branding design 149"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/waggin3-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/waggin3-01.webp",
+              "w": 1600,
+              "h": 895,
+              "alt": "Logo & Branding design 150"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/warung11-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/warung11-02.webp",
+              "w": 698,
+              "h": 1600,
+              "alt": "Logo & Branding design 151"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/ween-01.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/ween-01.webp",
+              "w": 1600,
+              "h": 1028,
+              "alt": "Logo & Branding design 152"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/whatsapp-image-2023-11-07-at-1-36-51-pm-1.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/whatsapp-image-2023-11-07-at-1-36-51-pm-1.webp",
+              "w": 1600,
+              "h": 1230,
+              "alt": "Logo & Branding design 153"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/whatsapp-image-2023-11-07-at-1-36-52-pm.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/whatsapp-image-2023-11-07-at-1-36-52-pm.webp",
+              "w": 1600,
+              "h": 1230,
+              "alt": "Logo & Branding design 154"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/whatsapp-image-2026-11-02-at-11-34-28-pm.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/whatsapp-image-2026-11-02-at-11-34-28-pm.webp",
+              "w": 1374,
+              "h": 784,
+              "alt": "Logo & Branding design 155"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/whatsapp-image-2026-11-02-at-11-34-29-pm.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/whatsapp-image-2026-11-02-at-11-34-29-pm.webp",
+              "w": 1374,
+              "h": 784,
+              "alt": "Logo & Branding design 156"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/whiteh5-04.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/whiteh5-04.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Logo & Branding design 157"
+            },
+            {
+              "src": "/images/portfolio/logo-branding/zowie33-02.webp",
+              "thumb": "/images/portfolio/logo-branding/_t/zowie33-02.webp",
+              "w": 1600,
+              "h": 921,
+              "alt": "Logo & Branding design 158"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "print-media",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 94,
+      "previews": [
+        "/images/portfolio/print-media/_t/flyer-1.webp",
+        "/images/portfolio/print-media/_t/flyer-2.webp",
+        "/images/portfolio/print-media/_t/1-print-1.webp",
+        "/images/portfolio/print-media/_t/1.webp"
+      ],
+      "projects": [
+        {
+          "id": "print-media",
+          "title": "Print Media Designs",
+          "category": "Print Media Designs",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/print-media/_t/flyer-1.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/print-media/flyer-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-1.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 1"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer-2.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-2.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 2"
+            },
+            {
+              "src": "/images/portfolio/print-media/1-print-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/1-print-1.webp",
+              "w": 1147,
+              "h": 1600,
+              "alt": "Print Media Designs design 3"
+            },
+            {
+              "src": "/images/portfolio/print-media/1.webp",
+              "thumb": "/images/portfolio/print-media/_t/1.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 4"
+            },
+            {
+              "src": "/images/portfolio/print-media/2.webp",
+              "thumb": "/images/portfolio/print-media/_t/2.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 5"
+            },
+            {
+              "src": "/images/portfolio/print-media/11.webp",
+              "thumb": "/images/portfolio/print-media/_t/11.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 6"
+            },
+            {
+              "src": "/images/portfolio/print-media/14.webp",
+              "thumb": "/images/portfolio/print-media/_t/14.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 7"
+            },
+            {
+              "src": "/images/portfolio/print-media/22.webp",
+              "thumb": "/images/portfolio/print-media/_t/22.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 8"
+            },
+            {
+              "src": "/images/portfolio/print-media/60.webp",
+              "thumb": "/images/portfolio/print-media/_t/60.webp",
+              "w": 1600,
+              "h": 1131,
+              "alt": "Print Media Designs design 9"
+            },
+            {
+              "src": "/images/portfolio/print-media/222.webp",
+              "thumb": "/images/portfolio/print-media/_t/222.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 10"
+            },
+            {
+              "src": "/images/portfolio/print-media/a4-pam.webp",
+              "thumb": "/images/portfolio/print-media/_t/a4-pam.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 11"
+            },
+            {
+              "src": "/images/portfolio/print-media/app-banner-22-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/app-banner-22-02.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 12"
+            },
+            {
+              "src": "/images/portfolio/print-media/book-cover-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/book-cover-01.webp",
+              "w": 1248,
+              "h": 1600,
+              "alt": "Print Media Designs design 13"
+            },
+            {
+              "src": "/images/portfolio/print-media/brandguide-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/brandguide-mockup.webp",
+              "w": 1600,
+              "h": 1024,
+              "alt": "Print Media Designs design 14"
+            },
+            {
+              "src": "/images/portfolio/print-media/brittas-new5.webp",
+              "thumb": "/images/portfolio/print-media/_t/brittas-new5.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 15"
+            },
+            {
+              "src": "/images/portfolio/print-media/broacher3.webp",
+              "thumb": "/images/portfolio/print-media/_t/broacher3.webp",
+              "w": 1140,
+              "h": 1600,
+              "alt": "Print Media Designs design 16"
+            },
+            {
+              "src": "/images/portfolio/print-media/business-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/business-mockup.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Print Media Designs design 17"
+            },
+            {
+              "src": "/images/portfolio/print-media/card-mock.webp",
+              "thumb": "/images/portfolio/print-media/_t/card-mock.webp",
+              "w": 1600,
+              "h": 1100,
+              "alt": "Print Media Designs design 18"
+            },
+            {
+              "src": "/images/portfolio/print-media/card-mock2.webp",
+              "thumb": "/images/portfolio/print-media/_t/card-mock2.webp",
+              "w": 1600,
+              "h": 1100,
+              "alt": "Print Media Designs design 19"
+            },
+            {
+              "src": "/images/portfolio/print-media/chapt-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/chapt-01.webp",
+              "w": 1600,
+              "h": 749,
+              "alt": "Print Media Designs design 20"
+            },
+            {
+              "src": "/images/portfolio/print-media/collab-banner-single-single-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/collab-banner-single-single-01.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Print Media Designs design 21"
+            },
+            {
+              "src": "/images/portfolio/print-media/collab-banner-single-single-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/collab-banner-single-single-02.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Print Media Designs design 22"
+            },
+            {
+              "src": "/images/portfolio/print-media/collab-bannerfinal2-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/collab-bannerfinal2-01.webp",
+              "w": 1600,
+              "h": 840,
+              "alt": "Print Media Designs design 23"
+            },
+            {
+              "src": "/images/portfolio/print-media/discuss.webp",
+              "thumb": "/images/portfolio/print-media/_t/discuss.webp",
+              "w": 800,
+              "h": 1600,
+              "alt": "Print Media Designs design 24"
+            },
+            {
+              "src": "/images/portfolio/print-media/door-hanger-4-1x11inch-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/door-hanger-4-1x11inch-01.webp",
+              "w": 625,
+              "h": 1600,
+              "alt": "Print Media Designs design 25"
+            },
+            {
+              "src": "/images/portfolio/print-media/door-hanger-4-1x11inch.webp",
+              "thumb": "/images/portfolio/print-media/_t/door-hanger-4-1x11inch.webp",
+              "w": 625,
+              "h": 1600,
+              "alt": "Print Media Designs design 26"
+            },
+            {
+              "src": "/images/portfolio/print-media/ell-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/ell-01.webp",
+              "w": 1600,
+              "h": 1018,
+              "alt": "Print Media Designs design 27"
+            },
+            {
+              "src": "/images/portfolio/print-media/ell-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/ell-02.webp",
+              "w": 1495,
+              "h": 1600,
+              "alt": "Print Media Designs design 28"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer-back.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-back.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 29"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer-mesa-de-trabajo-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-mesa-de-trabajo-1.webp",
+              "w": 1141,
+              "h": 1600,
+              "alt": "Print Media Designs design 30"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 31"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer-01.webp",
+              "w": 1025,
+              "h": 1282,
+              "alt": "Print Media Designs design 32"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 33"
+            },
+            {
+              "src": "/images/portfolio/print-media/flyer2-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/flyer2-01.webp",
+              "w": 1141,
+              "h": 1600,
+              "alt": "Print Media Designs design 34"
+            },
+            {
+              "src": "/images/portfolio/print-media/hairtag2.webp",
+              "thumb": "/images/portfolio/print-media/_t/hairtag2.webp",
+              "w": 650,
+              "h": 1004,
+              "alt": "Print Media Designs design 35"
+            },
+            {
+              "src": "/images/portfolio/print-media/hoeizon-brochure-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/hoeizon-brochure-01.webp",
+              "w": 1144,
+              "h": 1600,
+              "alt": "Print Media Designs design 36"
+            },
+            {
+              "src": "/images/portfolio/print-media/hoeizon-brochure-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/hoeizon-brochure-02.webp",
+              "w": 1144,
+              "h": 1600,
+              "alt": "Print Media Designs design 37"
+            },
+            {
+              "src": "/images/portfolio/print-media/horizon-updat33-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/horizon-updat33-01.webp",
+              "w": 1600,
+              "h": 1241,
+              "alt": "Print Media Designs design 38"
+            },
+            {
+              "src": "/images/portfolio/print-media/ingoude-business-card-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/ingoude-business-card-01.webp",
+              "w": 1400,
+              "h": 800,
+              "alt": "Print Media Designs design 39"
+            },
+            {
+              "src": "/images/portfolio/print-media/ingoude-business-card-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/ingoude-business-card-02.webp",
+              "w": 1401,
+              "h": 800,
+              "alt": "Print Media Designs design 40"
+            },
+            {
+              "src": "/images/portfolio/print-media/js-menue.webp",
+              "thumb": "/images/portfolio/print-media/_t/js-menue.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 41"
+            },
+            {
+              "src": "/images/portfolio/print-media/label-7x2-04.webp",
+              "thumb": "/images/portfolio/print-media/_t/label-7x2-04.webp",
+              "w": 1118,
+              "h": 1014,
+              "alt": "Print Media Designs design 42"
+            },
+            {
+              "src": "/images/portfolio/print-media/label2-mesa-de-trabajo-1-copy.webp",
+              "thumb": "/images/portfolio/print-media/_t/label2-mesa-de-trabajo-1-copy.webp",
+              "w": 1600,
+              "h": 1557,
+              "alt": "Print Media Designs design 43"
+            },
+            {
+              "src": "/images/portfolio/print-media/label2-mesa-de-trabajo-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/label2-mesa-de-trabajo-1.webp",
+              "w": 1600,
+              "h": 1557,
+              "alt": "Print Media Designs design 44"
+            },
+            {
+              "src": "/images/portfolio/print-media/labels-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/labels-01.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 45"
+            },
+            {
+              "src": "/images/portfolio/print-media/lewi-label-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/lewi-label-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Print Media Designs design 46"
+            },
+            {
+              "src": "/images/portfolio/print-media/linkdin-size.webp",
+              "thumb": "/images/portfolio/print-media/_t/linkdin-size.webp",
+              "w": 1200,
+              "h": 628,
+              "alt": "Print Media Designs design 47"
+            },
+            {
+              "src": "/images/portfolio/print-media/little-bees-presentation-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/little-bees-presentation-02.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Print Media Designs design 48"
+            },
+            {
+              "src": "/images/portfolio/print-media/megazine-ad2.webp",
+              "thumb": "/images/portfolio/print-media/_t/megazine-ad2.webp",
+              "w": 1000,
+              "h": 750,
+              "alt": "Print Media Designs design 49"
+            },
+            {
+              "src": "/images/portfolio/print-media/menu-update22-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/menu-update22-01.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 50"
+            },
+            {
+              "src": "/images/portfolio/print-media/menue-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/menue-01.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Print Media Designs design 51"
+            },
+            {
+              "src": "/images/portfolio/print-media/menue-2.webp",
+              "thumb": "/images/portfolio/print-media/_t/menue-2.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 52"
+            },
+            {
+              "src": "/images/portfolio/print-media/menue3-mesa-de-trabajo-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/menue3-mesa-de-trabajo-1.webp",
+              "w": 1141,
+              "h": 1600,
+              "alt": "Print Media Designs design 53"
+            },
+            {
+              "src": "/images/portfolio/print-media/menue3-03.webp",
+              "thumb": "/images/portfolio/print-media/_t/menue3-03.webp",
+              "w": 1144,
+              "h": 1600,
+              "alt": "Print Media Designs design 54"
+            },
+            {
+              "src": "/images/portfolio/print-media/mock-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/mock-02.webp",
+              "w": 1600,
+              "h": 1190,
+              "alt": "Print Media Designs design 55"
+            },
+            {
+              "src": "/images/portfolio/print-media/mock.webp",
+              "thumb": "/images/portfolio/print-media/_t/mock.webp",
+              "w": 1600,
+              "h": 1243,
+              "alt": "Print Media Designs design 56"
+            },
+            {
+              "src": "/images/portfolio/print-media/mock1.webp",
+              "thumb": "/images/portfolio/print-media/_t/mock1.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 57"
+            },
+            {
+              "src": "/images/portfolio/print-media/mock2.webp",
+              "thumb": "/images/portfolio/print-media/_t/mock2.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 58"
+            },
+            {
+              "src": "/images/portfolio/print-media/mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/mockup.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 59"
+            },
+            {
+              "src": "/images/portfolio/print-media/moomoo-kulfi-presentation.webp",
+              "thumb": "/images/portfolio/print-media/_t/moomoo-kulfi-presentation.webp",
+              "w": 1600,
+              "h": 1174,
+              "alt": "Print Media Designs design 60"
+            },
+            {
+              "src": "/images/portfolio/print-media/moomoo-kulfi-presentation2.webp",
+              "thumb": "/images/portfolio/print-media/_t/moomoo-kulfi-presentation2.webp",
+              "w": 1600,
+              "h": 1174,
+              "alt": "Print Media Designs design 61"
+            },
+            {
+              "src": "/images/portfolio/print-media/moomoo-kulfi-presentation4.webp",
+              "thumb": "/images/portfolio/print-media/_t/moomoo-kulfi-presentation4.webp",
+              "w": 1495,
+              "h": 1600,
+              "alt": "Print Media Designs design 62"
+            },
+            {
+              "src": "/images/portfolio/print-media/newsletter.webp",
+              "thumb": "/images/portfolio/print-media/_t/newsletter.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Print Media Designs design 63"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-1-side-b-250cmx100cm.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-1-side-b-250cmx100cm.webp",
+              "w": 1600,
+              "h": 864,
+              "alt": "Print Media Designs design 64"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-1a-80cmx100cm-variant.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-1a-80cmx100cm-variant.webp",
+              "w": 1280,
+              "h": 1600,
+              "alt": "Print Media Designs design 65"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-2a-160cmx100cm-variant.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-2a-160cmx100cm-variant.webp",
+              "w": 1600,
+              "h": 1100,
+              "alt": "Print Media Designs design 66"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-2a-variant.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-2a-variant.webp",
+              "w": 1600,
+              "h": 1350,
+              "alt": "Print Media Designs design 67"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-c-500cmx120cm.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-c-500cmx120cm.webp",
+              "w": 1600,
+              "h": 432,
+              "alt": "Print Media Designs design 68"
+            },
+            {
+              "src": "/images/portfolio/print-media/panel-d-250cmx120cm.webp",
+              "thumb": "/images/portfolio/print-media/_t/panel-d-250cmx120cm.webp",
+              "w": 1600,
+              "h": 768,
+              "alt": "Print Media Designs design 69"
+            },
+            {
+              "src": "/images/portfolio/print-media/pof-flyer-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/pof-flyer-01.webp",
+              "w": 1132,
+              "h": 1600,
+              "alt": "Print Media Designs design 70"
+            },
+            {
+              "src": "/images/portfolio/print-media/pot-thought-cover.webp",
+              "thumb": "/images/portfolio/print-media/_t/pot-thought-cover.webp",
+              "w": 1131,
+              "h": 1600,
+              "alt": "Print Media Designs design 71"
+            },
+            {
+              "src": "/images/portfolio/print-media/project-flyer.webp",
+              "thumb": "/images/portfolio/print-media/_t/project-flyer.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 72"
+            },
+            {
+              "src": "/images/portfolio/print-media/project.webp",
+              "thumb": "/images/portfolio/print-media/_t/project.webp",
+              "w": 800,
+              "h": 1600,
+              "alt": "Print Media Designs design 73"
+            },
+            {
+              "src": "/images/portfolio/print-media/queen-bee-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/queen-bee-01.webp",
+              "w": 1134,
+              "h": 1600,
+              "alt": "Print Media Designs design 74"
+            },
+            {
+              "src": "/images/portfolio/print-media/queen-bee-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/queen-bee-02.webp",
+              "w": 1134,
+              "h": 1600,
+              "alt": "Print Media Designs design 75"
+            },
+            {
+              "src": "/images/portfolio/print-media/queen-bee-05.webp",
+              "thumb": "/images/portfolio/print-media/_t/queen-bee-05.webp",
+              "w": 1122,
+              "h": 1600,
+              "alt": "Print Media Designs design 76"
+            },
+            {
+              "src": "/images/portfolio/print-media/sarah-02.webp",
+              "thumb": "/images/portfolio/print-media/_t/sarah-02.webp",
+              "w": 1361,
+              "h": 1600,
+              "alt": "Print Media Designs design 77"
+            },
+            {
+              "src": "/images/portfolio/print-media/sensative-touch-thumbnails-notebook.webp",
+              "thumb": "/images/portfolio/print-media/_t/sensative-touch-thumbnails-notebook.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Print Media Designs design 78"
+            },
+            {
+              "src": "/images/portfolio/print-media/skychase-llc-thumbnails-business-card.webp",
+              "thumb": "/images/portfolio/print-media/_t/skychase-llc-thumbnails-business-card.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Print Media Designs design 79"
+            },
+            {
+              "src": "/images/portfolio/print-media/smile-01.webp",
+              "thumb": "/images/portfolio/print-media/_t/smile-01.webp",
+              "w": 1280,
+              "h": 1600,
+              "alt": "Print Media Designs design 80"
+            },
+            {
+              "src": "/images/portfolio/print-media/sou-03.webp",
+              "thumb": "/images/portfolio/print-media/_t/sou-03.webp",
+              "w": 1600,
+              "h": 1182,
+              "alt": "Print Media Designs design 81"
+            },
+            {
+              "src": "/images/portfolio/print-media/stationaffry-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/stationaffry-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 82"
+            },
+            {
+              "src": "/images/portfolio/print-media/stationary-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/stationary-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 83"
+            },
+            {
+              "src": "/images/portfolio/print-media/studio.webp",
+              "thumb": "/images/portfolio/print-media/_t/studio.webp",
+              "w": 1128,
+              "h": 1600,
+              "alt": "Print Media Designs design 84"
+            },
+            {
+              "src": "/images/portfolio/print-media/tag-mockup.webp",
+              "thumb": "/images/portfolio/print-media/_t/tag-mockup.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 85"
+            },
+            {
+              "src": "/images/portfolio/print-media/thankyou-card-mock.webp",
+              "thumb": "/images/portfolio/print-media/_t/thankyou-card-mock.webp",
+              "w": 1600,
+              "h": 1200,
+              "alt": "Print Media Designs design 86"
+            },
+            {
+              "src": "/images/portfolio/print-media/tutti-fresh-ai-logo-02-jpg.webp",
+              "thumb": "/images/portfolio/print-media/_t/tutti-fresh-ai-logo-02-jpg.webp",
+              "w": 714,
+              "h": 1600,
+              "alt": "Print Media Designs design 87"
+            },
+            {
+              "src": "/images/portfolio/print-media/tutti-panel-1.webp",
+              "thumb": "/images/portfolio/print-media/_t/tutti-panel-1.webp",
+              "w": 1600,
+              "h": 604,
+              "alt": "Print Media Designs design 88"
+            },
+            {
+              "src": "/images/portfolio/print-media/unit-c-and-diskus.webp",
+              "thumb": "/images/portfolio/print-media/_t/unit-c-and-diskus.webp",
+              "w": 1600,
+              "h": 1150,
+              "alt": "Print Media Designs design 89"
+            },
+            {
+              "src": "/images/portfolio/print-media/unit-c-flyer.webp",
+              "thumb": "/images/portfolio/print-media/_t/unit-c-flyer.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Print Media Designs design 90"
+            },
+            {
+              "src": "/images/portfolio/print-media/unit-c.webp",
+              "thumb": "/images/portfolio/print-media/_t/unit-c.webp",
+              "w": 800,
+              "h": 1600,
+              "alt": "Print Media Designs design 91"
+            },
+            {
+              "src": "/images/portfolio/print-media/victory-esthetics-thumbnails-cards.webp",
+              "thumb": "/images/portfolio/print-media/_t/victory-esthetics-thumbnails-cards.webp",
+              "w": 1600,
+              "h": 962,
+              "alt": "Print Media Designs design 92"
+            },
+            {
+              "src": "/images/portfolio/print-media/whatsapp-image-2026-11-02-at-11-34-28-pm.webp",
+              "thumb": "/images/portfolio/print-media/_t/whatsapp-image-2026-11-02-at-11-34-28-pm.webp",
+              "w": 1374,
+              "h": 784,
+              "alt": "Print Media Designs design 93"
+            },
+            {
+              "src": "/images/portfolio/print-media/whatsapp-image-2026-11-02-at-11-34-29-pm.webp",
+              "thumb": "/images/portfolio/print-media/_t/whatsapp-image-2026-11-02-at-11-34-29-pm.webp",
+              "w": 1374,
+              "h": 784,
+              "alt": "Print Media Designs design 94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tshirt-design",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 20,
+      "previews": [
+        "/images/portfolio/tshirt-design/_t/ashl-02.webp",
+        "/images/portfolio/tshirt-design/_t/es3-04.webp",
+        "/images/portfolio/tshirt-design/_t/es3-05.webp",
+        "/images/portfolio/tshirt-design/_t/hanging-t-shirt-mockup.webp"
+      ],
+      "projects": [
+        {
+          "id": "tshirt-design",
+          "title": "Custom T-Shirt Designs",
+          "category": "Custom T-Shirt Designs",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/tshirt-design/_t/ashl-02.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/tshirt-design/ashl-02.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/ashl-02.webp",
+              "w": 1600,
+              "h": 919,
+              "alt": "Custom T-Shirt Designs design 1"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/es3-04.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/es3-04.webp",
+              "w": 1600,
+              "h": 1368,
+              "alt": "Custom T-Shirt Designs design 2"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/es3-05.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/es3-05.webp",
+              "w": 1600,
+              "h": 1285,
+              "alt": "Custom T-Shirt Designs design 3"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/hanging-t-shirt-mockup.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/hanging-t-shirt-mockup.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Custom T-Shirt Designs design 4"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/round-neck-t-shirt-mockup.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/round-neck-t-shirt-mockup.webp",
+              "w": 1600,
+              "h": 1051,
+              "alt": "Custom T-Shirt Designs design 5"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/round-neck-t-shirt-mockup22.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/round-neck-t-shirt-mockup22.webp",
+              "w": 1600,
+              "h": 1051,
+              "alt": "Custom T-Shirt Designs design 6"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-2.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-2.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 7"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-3.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-3.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 8"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-4.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-4.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 9"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-5.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-5.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 10"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-6.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-6.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 11"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-7.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-7.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 12"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-8.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-8.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 13"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-9.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-9.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 14"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-10.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-10.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 15"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup-11.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup-11.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 16"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 17"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup2.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup2.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 18"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockup3.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockup3.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Custom T-Shirt Designs design 19"
+            },
+            {
+              "src": "/images/portfolio/tshirt-design/t-shirt-mockupblue.webp",
+              "thumb": "/images/portfolio/tshirt-design/_t/t-shirt-mockupblue.webp",
+              "w": 1084,
+              "h": 1600,
+              "alt": "Custom T-Shirt Designs design 20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "illustrations",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 25,
+      "previews": [
+        "/images/portfolio/illustrations/_t/4-illus-4-01.webp",
+        "/images/portfolio/illustrations/_t/4-illus-01.webp",
+        "/images/portfolio/illustrations/_t/5illu-2-01.webp",
+        "/images/portfolio/illustrations/_t/affia-update6.webp"
+      ],
+      "projects": [
+        {
+          "id": "illustrations",
+          "title": "Digital illustrations",
+          "category": "Digital illustrations",
+          "client": "",
+          "description": "",
+          "link": "",
+          "video": "",
+          "tags": [],
+          "cover": "/images/portfolio/illustrations/_t/4-illus-4-01.webp",
+          "images": [
+            {
+              "src": "/images/portfolio/illustrations/4-illus-4-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/4-illus-4-01.webp",
+              "w": 1600,
+              "h": 917,
+              "alt": "Digital illustrations design 1"
+            },
+            {
+              "src": "/images/portfolio/illustrations/4-illus-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/4-illus-01.webp",
+              "w": 1600,
+              "h": 917,
+              "alt": "Digital illustrations design 2"
+            },
+            {
+              "src": "/images/portfolio/illustrations/5illu-2-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/5illu-2-01.webp",
+              "w": 1600,
+              "h": 1061,
+              "alt": "Digital illustrations design 3"
+            },
+            {
+              "src": "/images/portfolio/illustrations/affia-update6.webp",
+              "thumb": "/images/portfolio/illustrations/_t/affia-update6.webp",
+              "w": 1172,
+              "h": 1600,
+              "alt": "Digital illustrations design 4"
+            },
+            {
+              "src": "/images/portfolio/illustrations/birthh8-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/birthh8-01.webp",
+              "w": 1600,
+              "h": 1180,
+              "alt": "Digital illustrations design 5"
+            },
+            {
+              "src": "/images/portfolio/illustrations/cella3-02.webp",
+              "thumb": "/images/portfolio/illustrations/_t/cella3-02.webp",
+              "w": 1600,
+              "h": 1067,
+              "alt": "Digital illustrations design 6"
+            },
+            {
+              "src": "/images/portfolio/illustrations/elia2-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/elia2-01.webp",
+              "w": 1600,
+              "h": 989,
+              "alt": "Digital illustrations design 7"
+            },
+            {
+              "src": "/images/portfolio/illustrations/final-02.webp",
+              "thumb": "/images/portfolio/illustrations/_t/final-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Digital illustrations design 8"
+            },
+            {
+              "src": "/images/portfolio/illustrations/groomingg3-02.webp",
+              "thumb": "/images/portfolio/illustrations/_t/groomingg3-02.webp",
+              "w": 1600,
+              "h": 1600,
+              "alt": "Digital illustrations design 9"
+            },
+            {
+              "src": "/images/portfolio/illustrations/holl-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/holl-01.webp",
+              "w": 1550,
+              "h": 1600,
+              "alt": "Digital illustrations design 10"
+            },
+            {
+              "src": "/images/portfolio/illustrations/mustache-03.webp",
+              "thumb": "/images/portfolio/illustrations/_t/mustache-03.webp",
+              "w": 1600,
+              "h": 910,
+              "alt": "Digital illustrations design 11"
+            },
+            {
+              "src": "/images/portfolio/illustrations/odd-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/odd-01.webp",
+              "w": 1550,
+              "h": 1600,
+              "alt": "Digital illustrations design 12"
+            },
+            {
+              "src": "/images/portfolio/illustrations/odd4-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/odd4-01.webp",
+              "w": 1550,
+              "h": 1600,
+              "alt": "Digital illustrations design 13"
+            },
+            {
+              "src": "/images/portfolio/illustrations/ruf2-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/ruf2-01.webp",
+              "w": 1544,
+              "h": 1600,
+              "alt": "Digital illustrations design 14"
+            },
+            {
+              "src": "/images/portfolio/illustrations/ssprk-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/ssprk-01.webp",
+              "w": 1600,
+              "h": 925,
+              "alt": "Digital illustrations design 15"
+            },
+            {
+              "src": "/images/portfolio/illustrations/the-doc-01.webp",
+              "thumb": "/images/portfolio/illustrations/_t/the-doc-01.webp",
+              "w": 1600,
+              "h": 920,
+              "alt": "Digital illustrations design 16"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-20-at-3-15-57-pm-1.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-20-at-3-15-57-pm-1.webp",
+              "w": 1280,
+              "h": 960,
+              "alt": "Digital illustrations design 17"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-20-at-3-15-58-pm-1.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-20-at-3-15-58-pm-1.webp",
+              "w": 1280,
+              "h": 1279,
+              "alt": "Digital illustrations design 18"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-20-at-3-15-58-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-20-at-3-15-58-pm.webp",
+              "w": 1280,
+              "h": 1279,
+              "alt": "Digital illustrations design 19"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-14-51-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-14-51-pm.webp",
+              "w": 956,
+              "h": 1280,
+              "alt": "Digital illustrations design 20"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-15-23-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-15-23-pm.webp",
+              "w": 1533,
+              "h": 1600,
+              "alt": "Digital illustrations design 21"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-15-57-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-15-57-pm.webp",
+              "w": 1327,
+              "h": 1600,
+              "alt": "Digital illustrations design 22"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-18-00-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-18-00-pm.webp",
+              "w": 1600,
+              "h": 1093,
+              "alt": "Digital illustrations design 23"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-18-41-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-18-41-pm.webp",
+              "w": 1600,
+              "h": 1289,
+              "alt": "Digital illustrations design 24"
+            },
+            {
+              "src": "/images/portfolio/illustrations/whatsapp-image-2026-12-21-at-1-20-09-pm.webp",
+              "thumb": "/images/portfolio/illustrations/_t/whatsapp-image-2026-12-21-at-1-20-09-pm.webp",
+              "w": 1600,
+              "h": 1330,
+              "alt": "Digital illustrations design 25"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
