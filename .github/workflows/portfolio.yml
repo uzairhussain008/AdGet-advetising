@@ -1,0 +1,47 @@
+name: Optimize portfolio
+on:
+  push:
+    branches: [portfolio-raw]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio
+  cancel-in-progress: true
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout site (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout raw images
+        uses: actions/checkout@v4
+        with:
+          ref: portfolio-raw
+          path: raw
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: site
+        run: npm install --no-audit --no-fund
+      - name: Optimize images
+        working-directory: site
+        run: node scripts/build-portfolio.mjs --source ../raw/portfolio-source --out public/images/portfolio --data src/data/portfolio.generated.json --clean
+      - name: Commit results
+        working-directory: site
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add -A public/images/portfolio src/data/portfolio.generated.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: optimize portfolio images"
+            git pull --rebase origin main
+            git push origin main
+          fi
