@@ -957,7 +957,6 @@
   "portal.guides.files.nameBodyLine": "\nName: {name}",
 
   "portfolio.featured.label": "Ausgewählte Arbeiten",
-  "portfolio.featured.hint": "Ziehen oder Pfeile nutzen · klicken zum Fokussieren, erneut zum Öffnen",
   "portfolio.featured.prev": "Vorheriges ausgewähltes Projekt",
   "portfolio.featured.next": "Nächstes ausgewähltes Projekt",
   "portfolio.featured.carouselAria": "Ausgewählte Portfolio-Projekte",

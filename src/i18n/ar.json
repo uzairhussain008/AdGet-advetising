@@ -958,7 +958,6 @@
   "portal.guides.files.nameBodyLine": "\nالاسم: {name}",
 
   "portfolio.featured.label": "أعمال مختارة",
-  "portfolio.featured.hint": "اسحب أو استخدم الأسهم · انقر للتركيز، وانقر مجدداً للفتح",
   "portfolio.featured.prev": "المشروع المميز السابق",
   "portfolio.featured.next": "المشروع المميز التالي",
   "portfolio.featured.carouselAria": "مشاريع المعرض المميزة",

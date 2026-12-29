@@ -99,7 +99,7 @@ const PortfolioSection: React.FC = () => {
   const { t } = useI18n();
   const displayItems = defaultDisplayItems;
 
-  const featuredItems = useMemo(() => getFeaturedPortfolioItems(portfolioItems, 9), []);
+  const featuredItems = useMemo(() => getFeaturedPortfolioItems(portfolioItems, 7), []);
 
   const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
   const [lightbox, setLightbox] = useState<ActiveLightboxState | null>(null);
@@ -223,6 +223,48 @@ const PortfolioSection: React.FC = () => {
         const meta = portfolioCategoryMetaByLabel[category];
         const generated = generatedCategoryByLabel.get(category);
 
+        const isPreferredPreview = (w?: number, h?: number) =>
+          Boolean(w && h && w > 0 && h > 0 && w / h >= 0.7 && w / h <= 1.0);
+
+        const previewSet = new Set<string>();
+        for (const proj of projects) {
+          if (previewSet.size >= 4) break;
+          const match = proj.images?.find((img) => isPreferredPreview(img.w, img.h));
+          const url = match?.mid || match?.thumb || match?.src;
+          if (url) previewSet.add(url);
+        }
+        if (previewSet.size < 4) {
+          for (const proj of projects) {
+            for (const img of proj.images ?? []) {
+              if (previewSet.size >= 4) break;
+              if (isPreferredPreview(img.w, img.h)) {
+                const url = img.mid || img.thumb || img.src;
+                if (url) previewSet.add(url);
+              }
+            }
+            if (previewSet.size >= 4) break;
+          }
+        }
+        if (previewSet.size < 4) {
+          for (const url of generated?.previews ?? []) {
+            if (previewSet.size >= 4) break;
+            if (url) previewSet.add(url);
+          }
+        }
+        if (previewSet.size < 4) {
+          for (const proj of projects) {
+            const imgs = proj.images?.map((img) => img.mid || img.thumb || img.src) ??
+              proj.gallery ??
+              (proj.cover ? [proj.cover] : []);
+            for (const url of imgs) {
+              if (previewSet.size >= 4) break;
+              if (url) previewSet.add(url);
+            }
+            if (previewSet.size >= 4) break;
+          }
+        }
+        const previews = Array.from(previewSet).slice(0, 4);
+
         if (generated) {
           return {
             category,
@@ -230,7 +272,7 @@ const PortfolioSection: React.FC = () => {
             layout: generated.layout,
             projectCount: generated.projectCount,
             imageCount: generated.imageCount,
-            previews: generated.previews.slice(0, 4),
+            previews,
             projects,
             isPlaceholder: false,
           };
@@ -240,14 +282,6 @@ const PortfolioSection: React.FC = () => {
           (sum, proj) => sum + (proj.images?.length ?? proj.gallery?.length ?? 1),
           0
         );
-        const previews = projects
-          .flatMap((proj) =>
-            proj.images?.map((img) => img.thumb || img.src) ??
-            proj.gallery ??
-            (proj.cover ? [proj.cover] : [])
-          )
-          .filter(Boolean)
-          .slice(0, 4);
 
         return {
           category,
@@ -322,7 +356,10 @@ const PortfolioSection: React.FC = () => {
           ? imgs.map((img, idx) => ({
               id: `${item.id}-f-${idx}`,
               src: img.src,
+              mid: img.mid,
               thumb: img.thumb || img.src,
+              w: img.w,
+              h: img.h,
               ratio: img.w && img.h ? Math.min(1.8, Math.max(0.6, img.h / img.w)) : 1.25,
               title: itemTitle,
               alt: img.alt || `${itemTitle} design ${idx + 1}`,
@@ -498,11 +535,11 @@ const PortfolioSection: React.FC = () => {
                                 <img
                                   src={thumb}
                                   alt=""
-                                  width={164}
-                                  height={204}
+                                  width={96}
+                                  height={124}
                                   loading="lazy"
                                   decoding="async"
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-cover object-top"
                                 />
                               ) : (
                                 <div

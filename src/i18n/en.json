@@ -956,7 +956,6 @@
   "portal.guides.files.nameBodyLine": "\nName: {name}",
 
   "portfolio.featured.label": "Featured work",
-  "portfolio.featured.hint": "Drag or use arrows · click to focus, click again to open",
   "portfolio.featured.prev": "Previous featured project",
   "portfolio.featured.next": "Next featured project",
   "portfolio.featured.carouselAria": "Featured portfolio projects",

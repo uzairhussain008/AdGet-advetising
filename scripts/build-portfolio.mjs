@@ -814,11 +814,32 @@ async function buildPortfolio() {
 
     if (builtProjects.length === 0) continue;
 
+    const isPreferredPreviewRatio = (img) =>
+      img.w > 0 && img.h > 0 && img.w / img.h >= 0.7 && img.w / img.h <= 1.0;
+
     const previewSet = new Set();
     for (const proj of builtProjects) {
       if (previewSet.size >= 4) break;
-      const firstMid = proj.images[0]?.mid;
-      if (firstMid) previewSet.add(firstMid);
+      const match = proj.images.find(isPreferredPreviewRatio);
+      if (match?.mid) previewSet.add(match.mid);
+    }
+    if (previewSet.size < 4) {
+      for (const proj of builtProjects) {
+        for (const img of proj.images) {
+          if (previewSet.size >= 4) break;
+          if (isPreferredPreviewRatio(img) && img.mid) {
+            previewSet.add(img.mid);
+          }
+        }
+        if (previewSet.size >= 4) break;
+      }
+    }
+    if (previewSet.size < 4) {
+      for (const proj of builtProjects) {
+        if (previewSet.size >= 4) break;
+        const firstMid = proj.images[0]?.mid;
+        if (firstMid) previewSet.add(firstMid);
+      }
     }
     if (previewSet.size < 4) {
       for (const proj of builtProjects) {

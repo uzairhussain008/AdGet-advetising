@@ -98,10 +98,10 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
         const cos = Math.cos(rad);
         const frontFactor = Math.max(0, cos);
         const scale = 0.88 + 0.24 * Math.pow(frontFactor, 1.5);
-        const opacity = 0.35 + 0.65 * ((cos + 1) / 2);
+        const opacity = i === closestIndex ? 1 : 0.7;
 
         slot.style.transform = `rotateY(${totalAngle.toFixed(2)}deg) translateZ(${radius}px) scale(${scale.toFixed(4)})`;
-        slot.style.opacity = opacity.toFixed(3);
+        slot.style.opacity = opacity.toFixed(2);
         slot.style.zIndex = String(Math.round((cos + 1) * 50));
         slot.style.pointerEvents = cos > -0.15 ? 'auto' : 'none';
       }
@@ -375,11 +375,50 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
     return null;
   }
 
-  const renderCardBody = (
+  const render3DCardBody = (
     entry: FeaturedPortfolioEntry,
     isFocused: boolean
   ) => {
-    const safeThumb = sanitizeHref(entry.thumb) ?? '';
+    const safeMid = sanitizeHref(entry.mid || entry.thumb) ?? '';
+    const title = getItemTitle(entry.item);
+
+    return (
+      <>
+        <div
+          className={`featured-rail-card-surface border flex items-center justify-center transition-colors duration-200 ${
+            isFocused
+              ? 'border-brand-cyan shadow-[0_14px_34px_rgba(2,9,17,0.75),0_0_22px_rgba(63,214,255,0.22)]'
+              : 'border-white/10 shadow-[0_10px_24px_rgba(2,9,17,0.55)]'
+          }`}
+        >
+          <img
+            src={safeMid}
+            alt={title}
+            width={entry.w || 200}
+            height={entry.h || 250}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            style={entry.w && entry.h ? { maxWidth: entry.w, maxHeight: entry.h } : undefined}
+            className="w-full h-full object-cover pointer-events-none select-none"
+          />
+        </div>
+        <span
+          className={`block mt-2.5 px-1 text-[13px] font-normal leading-snug text-[var(--text-muted)] text-center truncate transition-opacity duration-200 pointer-events-none ${
+            isFocused ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {title}
+        </span>
+      </>
+    );
+  };
+
+  const renderMobileCardBody = (
+    entry: FeaturedPortfolioEntry,
+    isFocused: boolean
+  ) => {
+    const safeThumb = sanitizeHref(entry.mid || entry.thumb) ?? '';
     const title = getItemTitle(entry.item);
     const catLabel = getCategoryLabel(entry.item.category);
 
@@ -440,27 +479,20 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
       aria-label={t('portfolio.featured.carouselAria')}
       className="mb-10 max-w-[1120px] mx-auto"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-baseline gap-2.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-cyan">
-            {t('portfolio.featured.label')}
-          </span>
-          {!isFlatMode && (
-            <span className="text-xs text-[var(--text-muted)]">
-              {t('portfolio.featured.hint')}
-            </span>
-          )}
-        </div>
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <h3 className="text-[24px] font-semibold normal-case tracking-normal text-white leading-tight">
+          {t('portfolio.featured.label')}
+        </h3>
 
         {!isFlatMode && count > 1 && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Button
               variant="shiny"
               tone="cyan"
               size="sm"
               onClick={() => stepRing(1)}
               aria-label={t('portfolio.featured.prev')}
-              className="!w-8 !h-8 !p-0"
+              className="!w-9 !h-9 !p-0"
             >
               <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Button>
@@ -470,7 +502,7 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
               size="sm"
               onClick={() => stepRing(-1)}
               aria-label={t('portfolio.featured.next')}
-              className="!w-8 !h-8 !p-0"
+              className="!w-9 !h-9 !p-0"
             >
               <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Button>
@@ -481,8 +513,12 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
       {!isFlatMode ? (
         <div
           onPointerDown={handlePointerDown}
-          className="featured-rail-stage cursor-grab active:cursor-grabbing rounded-[18px] border border-[var(--edge)] bg-[var(--surface-1)]/45"
+          className="featured-rail-stage cursor-grab active:cursor-grabbing"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[230px] bg-[radial-gradient(ellipse_at_50%_62%,rgba(63,214,255,0.08),transparent_68%)]"
+          />
           <div
             className="featured-rail-ring"
             style={{ transform: `translateZ(${-radius}px)` }}
@@ -503,9 +539,9 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
                     onClick={(e) => handle3DCardClick(idx, entry.item, e.currentTarget)}
                     aria-label={t('portfolio.featured.openProjectAria', { title })}
                     aria-pressed={isFocused}
-                    className="block w-[200px] h-[250px] rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                    className="block w-[200px] rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
                   >
-                    {renderCardBody(entry, isFocused)}
+                    {render3DCardBody(entry, isFocused)}
                   </button>
                 </div>
               );
@@ -533,7 +569,7 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
                   aria-label={t('portfolio.featured.openProjectAria', { title })}
                   className="shrink-0 w-[200px] h-[250px] snap-center rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
                 >
-                  {renderCardBody(entry, isFocused)}
+                  {renderMobileCardBody(entry, isFocused)}
                 </button>
               );
             })}

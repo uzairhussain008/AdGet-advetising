@@ -957,7 +957,6 @@
   "portal.guides.files.nameBodyLine": "\nNaam: {name}",
 
   "portfolio.featured.label": "Uitgelicht werk",
-  "portfolio.featured.hint": "Sleep of gebruik pijlen · klik om te focussen, klik nogmaals om te openen",
   "portfolio.featured.prev": "Vorig uitgelicht project",
   "portfolio.featured.next": "Volgend uitgelicht project",
   "portfolio.featured.carouselAria": "Uitgelichte portfolioprojecten",

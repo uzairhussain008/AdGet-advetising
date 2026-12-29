@@ -9,7 +9,10 @@ import { useI18n } from '@/i18n/useI18n';
 export interface LightboxEntry {
   id: string;
   src: string;
+  mid?: string;
   thumb: string;
+  w?: number;
+  h?: number;
   ratio: number; // height / width
   title: string;
   alt?: string;
@@ -58,10 +61,22 @@ const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
   const hasPlayedOpenRef = useRef(false);
 
   const [backdropShown, setBackdropShown] = useState(false);
+  const [loadedFullSrc, setLoadedFullSrc] = useState<string | null>(null);
+  const fullImgRef = useRef<HTMLImageElement | null>(null);
 
   const count = items.length;
   const safeIndex = count > 0 ? ((activeIndex % count) + count) % count : 0;
   const current = items[safeIndex];
+
+  useLayoutEffect(() => {
+    if (!current?.src) return;
+    const img = fullImgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoadedFullSrc(current.src);
+    } else {
+      setLoadedFullSrc((prev) => (prev === current.src ? prev : null));
+    }
+  }, [current?.src]);
 
   const isReducedMotion = () =>
     typeof window !== 'undefined' &&
@@ -263,16 +278,52 @@ const PortfolioLightbox: React.FC<PortfolioLightboxProps> = ({
             }`}
             style={
               current.src
-                ? undefined
+                ? current.w && current.h
+                  ? { maxWidth: `min(100%, ${current.w}px)`, maxHeight: `min(64vh, ${current.h}px)` }
+                  : { aspectRatio: `1 / ${current.ratio.toFixed(3)}` }
                 : { aspectRatio: `1 / ${current.ratio.toFixed(3)}` }
             }
           >
             {current.src ? (
-              <img
-                src={current.src}
-                alt={current.alt || current.title}
-                className="max-h-[60vh] sm:max-h-[64vh] w-auto max-w-full object-contain block"
-              />
+              (() => {
+                const placeholderSrc =
+                  current.mid && current.mid !== current.src
+                    ? current.mid
+                    : current.thumb && current.thumb !== current.src
+                      ? current.thumb
+                      : '';
+                const isFullLoaded =
+                  !placeholderSrc || loadedFullSrc === current.src;
+                return (
+                  <>
+                    {placeholderSrc && (
+                      <img
+                        src={placeholderSrc}
+                        alt=""
+                        aria-hidden="true"
+                        decoding="async"
+                        draggable={false}
+                        className={`absolute inset-0 w-full h-full object-contain pointer-events-none select-none transition-opacity duration-200 ${
+                          isFullLoaded ? 'opacity-0' : 'opacity-100'
+                        }`}
+                      />
+                    )}
+                    <img
+                      ref={fullImgRef}
+                      key={current.src}
+                      src={current.src}
+                      alt={current.alt || current.title}
+                      width={current.w}
+                      height={current.h}
+                      decoding="async"
+                      onLoad={() => setLoadedFullSrc(current.src)}
+                      className={`relative max-h-[60vh] sm:max-h-[64vh] w-auto h-auto max-w-full object-contain block transition-opacity duration-200 ${
+                        isFullLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </>
+                );
+              })()
             ) : (
               <div
                 className={`w-full h-full bg-gradient-to-br ${

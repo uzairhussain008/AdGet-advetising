@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import {
   getProjectPreviewImages,
@@ -25,7 +25,10 @@ interface WallTile {
   id: string;
   kind: 'image' | 'set' | 'dummy';
   src: string;
+  mid?: string;
   thumb: string;
+  w?: number;
+  h?: number;
   ratio: number; // height / width clamped 0.6..1.8
   hasExplicitDimensions: boolean;
   title: string;
@@ -73,6 +76,8 @@ const DUMMY_GRADIENTS = [
 
 const COLUMN_DURATIONS = [70, 90, 80, 100] as const;
 const MAX_TILES_PER_COLUMN = 12;
+const SET_SPEED_PX_PER_SEC = 18;
+const WALL_GAP_PX = 12;
 
 const clampRatio = (ratio: number): number => Math.min(1.8, Math.max(0.6, ratio));
 
@@ -130,15 +135,33 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
   const [isTouchPaused, setIsTouchPaused] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [colCount, setColCount] = useState(4);
+  const [viewportBand, setViewportBand] = useState<'mobile' | 'tablet' | 'desktop'>('desktop');
   const [loadedRatios, setLoadedRatios] = useState<Record<string, number>>({});
+  const [wallMetrics, setWallMetrics] = useState<{ width: number; height: number }>({
+    width: 1180,
+    height: 600,
+  });
+  const [groupHeights, setGroupHeights] = useState<Record<string, number>>({});
 
   const touchResumeTimerRef = useRef<number | null>(null);
   const backBtnRef = useRef<HTMLButtonElement | null>(null);
   const tileBtnRefs = useRef<Map<number, HTMLButtonElement | null>>(new Map());
+  const wallViewportRef = useRef<HTMLDivElement | null>(null);
+  const groupRefs = useRef<Array<HTMLDivElement | null>>([]);
   const prevSetIdRef = useRef<string | null>(null);
 
-  // Detect client hydration, reduced motion, and responsive column count (2 / 3 / 4)
+  const isInsideSet = activeSet !== null;
+  const colCount = isInsideSet
+    ? viewportBand === 'mobile'
+      ? 2
+      : 3
+    : viewportBand === 'desktop'
+      ? 4
+      : viewportBand === 'tablet'
+        ? 3
+        : 2;
+
+  // Detect client hydration, reduced motion, and responsive breakpoint band
   useEffect(() => {
     setIsHydrated(true);
     const mqMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -147,9 +170,9 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
 
     const sync = () => {
       setPrefersReducedMotion(Boolean(mqMotion?.matches));
-      if (mqLg?.matches) setColCount(4);
-      else if (mqSm?.matches) setColCount(3);
-      else setColCount(2);
+      if (mqLg?.matches) setViewportBand('desktop');
+      else if (mqSm?.matches) setViewportBand('tablet');
+      else setViewportBand('mobile');
     };
     sync();
 
@@ -257,7 +280,10 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
           id: `${activeSet.id}-img-${idx}`,
           kind: 'image',
           src: img.src,
+          mid: img.mid,
           thumb: img.thumb || img.src,
+          w: img.w,
+          h: img.h,
           ratio,
           hasExplicitDimensions: hasDims,
           title: setTitle,
@@ -274,7 +300,10 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
       const entries: LightboxEntry[] = shuffled.map((tile) => ({
         id: tile.id,
         src: tile.src,
+        mid: tile.mid,
         thumb: tile.thumb,
+        w: tile.w,
+        h: tile.h,
         ratio: tile.ratio,
         title: tile.title,
         alt: tile.alt,
@@ -303,7 +332,10 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
           id: `set-${proj.id}`,
           kind: 'set',
           src: first?.src || proj.cover || '',
+          mid: first?.mid,
           thumb: first?.thumb || first?.src || proj.cover || '',
+          w: first?.w,
+          h: first?.h,
           ratio,
           hasExplicitDimensions: hasDims,
           title: getItemTitle(proj),
@@ -328,7 +360,10 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
           id: `${proj.id}-g-${idx}`,
           kind: 'image' as const,
           src: img.src,
+          mid: img.mid,
           thumb: img.thumb || img.src,
+          w: img.w,
+          h: img.h,
           ratio,
           hasExplicitDimensions: hasDims,
           title: projTitle,
@@ -350,7 +385,10 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
     const entries: LightboxEntry[] = shuffled.map((tile) => ({
       id: tile.id,
       src: tile.src,
+      mid: tile.mid,
       thumb: tile.thumb,
+      w: tile.w,
+      h: tile.h,
       ratio: tile.ratio,
       title: tile.title,
       alt: tile.alt,
@@ -359,6 +397,8 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
     }));
     return { tiles: shuffled, lightboxEntries: entries, isSetWallView: false };
   }, [activeSet, categoryData, categoryGradient, categoryIcon, categoryLabel, formatDesignsOnly, getItemTitle]);
+
+  const isSmallStaticSet = isInsideSet && tiles.length > 0 && tiles.length < 3;
 
   // Distribute tiles across columns (capped at 12 distinct tiles per column)
   const columns = useMemo(() => {
@@ -369,6 +409,57 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
     });
     return buckets.filter((col) => col.length > 0);
   }, [tiles, colCount]);
+
+  // Measure wall viewport and column group heights for seamless >=2x track height and constant ~18px/s set speed
+  useLayoutEffect(() => {
+    const el = wallViewportRef.current;
+    if (!el || isSmallStaticSet || !isHydrated || prefersReducedMotion) return;
+
+    const measure = () => {
+      const width = el.clientWidth;
+      const height = el.clientHeight;
+      if (width > 0 && height > 0) {
+        setWallMetrics((prev) =>
+          Math.abs(prev.width - width) < 2 && Math.abs(prev.height - height) < 2
+            ? prev
+            : { width, height }
+        );
+      }
+
+      const nextHeights: Record<string, number> = {};
+      let changed = false;
+      const scopeKey = `${activeSet?.id ?? categoryData.slug}-${columns.length}`;
+      columns.forEach((_, idx) => {
+        const gEl = groupRefs.current[idx];
+        const h = gEl?.offsetHeight ?? 0;
+        const heightKey = `${scopeKey}-${idx}`;
+        if (h > 0) {
+          nextHeights[heightKey] = h;
+          if (Math.abs((groupHeights[heightKey] ?? 0) - h) >= 2) {
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        setGroupHeights(nextHeights);
+      }
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    columns.forEach((_, idx) => {
+      const gEl = groupRefs.current[idx];
+      if (gEl) observer.observe(gEl);
+    });
+    return () => observer.disconnect();
+  }, [activeSet?.id, categoryData.slug, columns, groupHeights, isHydrated, isSmallStaticSet, prefersReducedMotion]);
+
+  // Reset stored tile button refs cleanly when tile list changes
+  useEffect(() => {
+    tileBtnRefs.current.clear();
+  }, [tiles]);
 
   const handleImageLoad = useCallback(
     (tileId: string, hasExplicit: boolean, e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -407,7 +498,17 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
   const headerTitle = activeSet ? getItemTitle(activeSet) : categoryLabel;
   const activeSetCount = activeSet ? getProjectPreviewImages(activeSet).length : 0;
 
-  const renderTileButton = (tile: WallTile, isDuplicate: boolean) => {
+  const imgSizes = isInsideSet
+    ? '(min-width: 640px) 30vw, 46vw'
+    : '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw';
+
+  const colWidth = Math.max(
+    120,
+    (wallMetrics.width - WALL_GAP_PX * (Math.max(1, columns.length) - 1)) /
+      Math.max(1, columns.length)
+  );
+
+  const renderTileButton = (tile: WallTile, keyStr: string, isSecondaryCopy: boolean) => {
     const ratio = loadedRatios[tile.id] ?? tile.ratio;
     const ariaLabel =
       tile.kind === 'set'
@@ -425,52 +526,65 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
               index: String((tile.lightboxIndex ?? 0) + 1),
             });
 
+    const hasMid = Boolean(tile.mid && tile.thumb && tile.mid !== tile.thumb);
+    const imgSrc = tile.mid || tile.thumb || tile.src;
+    const imgSrcSet = hasMid ? `${tile.thumb} 480w, ${tile.mid} 960w` : undefined;
+
     return (
       <button
-        key={isDuplicate ? `${tile.id}-dup` : tile.id}
+        key={keyStr}
         ref={
-          !isDuplicate && tile.lightboxIndex !== undefined
+          !isSecondaryCopy && tile.lightboxIndex !== undefined
             ? (el) => {
                 tileBtnRefs.current.set(tile.lightboxIndex!, el);
               }
             : undefined
         }
         type="button"
-        tabIndex={isDuplicate ? -1 : 0}
-        aria-hidden={isDuplicate ? true : undefined}
-        aria-label={isDuplicate ? undefined : ariaLabel}
+        tabIndex={isSecondaryCopy ? -1 : 0}
+        aria-hidden={isSecondaryCopy ? true : undefined}
+        aria-label={isSecondaryCopy ? undefined : ariaLabel}
         onClick={(e) => handleTileClick(tile, e.currentTarget)}
         className="portfolio-wall-tile group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
-        style={{ aspectRatio: `1 / ${ratio.toFixed(3)}` }}
       >
-        {tile.thumb || tile.src ? (
-          <img
-            src={tile.thumb || tile.src}
-            alt={isDuplicate ? '' : tile.alt || tile.title}
-            loading="lazy"
-            decoding="async"
-            onLoad={(e) => handleImageLoad(tile.id, tile.hasExplicitDimensions, e)}
-            className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div
-            className={`w-full h-full bg-gradient-to-br ${
-              tile.gradient || categoryGradient
-            } relative flex items-center justify-center`}
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(circle_at_28%_22%,rgba(63,214,255,0.22),transparent_62%)]"
+        <div
+          className="relative w-full overflow-hidden flex items-center justify-center bg-[var(--surface-1)]"
+          style={{ aspectRatio: `1 / ${ratio.toFixed(3)}` }}
+        >
+          {imgSrc ? (
+            <img
+              src={imgSrc}
+              srcSet={imgSrcSet}
+              sizes={imgSrcSet ? imgSizes : undefined}
+              alt={isSecondaryCopy ? '' : tile.alt || tile.title}
+              width={tile.w}
+              height={tile.h}
+              loading="lazy"
+              decoding="async"
+              style={tile.w && tile.h ? { maxWidth: tile.w, maxHeight: tile.h } : undefined}
+              onLoad={(e) => handleImageLoad(tile.id, tile.hasExplicitDimensions, e)}
+              className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.03]"
             />
-            <span className="relative z-10 opacity-75 group-hover:opacity-100 transition-opacity">
-              {categoryIcon}
-            </span>
-          </div>
-        )}
+          ) : (
+            <div
+              className={`w-full h-full bg-gradient-to-br ${
+                tile.gradient || categoryGradient
+              } relative flex items-center justify-center`}
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_28%_22%,rgba(63,214,255,0.22),transparent_62%)]"
+              />
+              <span className="relative z-10 opacity-75 group-hover:opacity-100 transition-opacity">
+                {categoryIcon}
+              </span>
+            </div>
+          )}
+        </div>
 
-        {/* Set cover overlay (only for real project sets, never for dummy placeholders) */}
+        {/* Set cover label sits below the image (never overlaid on top of the image) */}
         {tile.kind === 'set' && (
-          <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#020911]/92 via-[#020911]/55 to-transparent text-start">
+          <div className="px-3 py-2.5 text-start border-t border-[var(--glass-border)] bg-[var(--surface-1)]">
             <p className="text-sm font-semibold text-white leading-snug line-clamp-2">
               {tile.title}
             </p>
@@ -522,61 +636,118 @@ const PortfolioWallView: React.FC<PortfolioWallViewProps> = ({
         )}
       </div>
 
-      {/* Drifting Masonry Wall (or static CSS columns under reduced motion / no JS) */}
-      <div
-        role="region"
-        aria-label={t('portfolio.wall.aria', {
-          title: isSetWallView ? categoryLabel : headerTitle,
-        })}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsFocused(false);
-          }
-        }}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={handleTouchEnd}
-        className={
-          useStaticMasonry
-            ? 'portfolio-wall-static'
-            : `portfolio-wall ${isWallPaused ? 'is-paused' : ''}`
-        }
-      >
-        {useStaticMasonry ? (
-          tiles.slice(0, colCount * MAX_TILES_PER_COLUMN).map((tile) => (
-            <div key={tile.id} className="mb-3 break-inside-avoid">
-              {renderTileButton(tile, false)}
+      {/* Small sets (< 3 images): static & centered */}
+      {isSmallStaticSet ? (
+        <div
+          role="region"
+          aria-label={t('portfolio.wall.aria', { title: headerTitle })}
+          className="flex flex-wrap items-center justify-center gap-4 max-w-[780px] mx-auto py-4"
+        >
+          {tiles.map((tile) => (
+            <div
+              key={tile.id}
+              className={
+                tiles.length === 1
+                  ? 'w-full max-w-[360px]'
+                  : 'w-[calc(50%-0.5rem)] max-w-[340px]'
+              }
+            >
+              {renderTileButton(tile, tile.id, false)}
             </div>
-          ))
-        ) : (
-          <div className="portfolio-wall-grid" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
-            {columns.map((colTiles, colIdx) => {
-              const isUp = colIdx % 2 === 0;
-              const duration = COLUMN_DURATIONS[colIdx % COLUMN_DURATIONS.length];
-              return (
-                <div key={`col-${colIdx}`} className="portfolio-wall-col">
-                  <div
-                    className={`portfolio-wall-track ${
-                      isUp ? 'portfolio-wall-track--up' : 'portfolio-wall-track--down'
-                    }`}
-                    style={{ '--wall-dur': `${duration}s` } as React.CSSProperties}
-                  >
-                    <div className="portfolio-wall-group">
-                      {colTiles.map((tile) => renderTileButton(tile, false))}
-                    </div>
-                    <div className="portfolio-wall-group" aria-hidden="true">
-                      {colTiles.map((tile) => renderTileButton(tile, true))}
+          ))}
+        </div>
+      ) : (
+        /* Drifting Masonry Wall (or static CSS columns under reduced motion / no JS) */
+        <div
+          ref={wallViewportRef}
+          role="region"
+          aria-label={t('portfolio.wall.aria', {
+            title: isSetWallView ? categoryLabel : headerTitle,
+          })}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setIsFocused(false);
+            }
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          className={
+            useStaticMasonry
+              ? `portfolio-wall-static ${isInsideSet ? 'portfolio-wall-static--set' : ''}`
+              : `portfolio-wall ${isWallPaused ? 'is-paused' : ''}`
+          }
+        >
+          {useStaticMasonry ? (
+            tiles.slice(0, colCount * MAX_TILES_PER_COLUMN).map((tile) => (
+              <div key={tile.id} className="mb-3 break-inside-avoid">
+                {renderTileButton(tile, tile.id, false)}
+              </div>
+            ))
+          ) : (
+            <div
+              className="portfolio-wall-grid"
+              style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+            >
+              {columns.map((colTiles, colIdx) => {
+                const isUp = colIdx % 2 === 0;
+                const singlePassHeight = colTiles.reduce((sum, tile) => {
+                  const ratio = loadedRatios[tile.id] ?? tile.ratio;
+                  const labelExtra = tile.kind === 'set' ? 58 : 0;
+                  return sum + colWidth * ratio + labelExtra + WALL_GAP_PX;
+                }, 0);
+                const repeatCount =
+                  singlePassHeight > 0
+                    ? Math.min(
+                        16,
+                        Math.max(1, Math.ceil((wallMetrics.height + WALL_GAP_PX) / singlePassHeight))
+                      )
+                    : 1;
+                const estimatedGroupHeight = singlePassHeight * repeatCount;
+                const heightKey = `${activeSet?.id ?? categoryData.slug}-${columns.length}-${colIdx}`;
+                const effectiveGroupHeight = groupHeights[heightKey] || estimatedGroupHeight;
+                const duration = isInsideSet
+                  ? Math.max(12, Math.round((effectiveGroupHeight / SET_SPEED_PX_PER_SEC) * 10) / 10)
+                  : COLUMN_DURATIONS[colIdx % COLUMN_DURATIONS.length];
+
+                const repeatedGroupTiles = Array.from({ length: repeatCount }, (_, rIdx) =>
+                  colTiles.map((tile) => ({ tile, rIdx }))
+                ).flat();
+
+                return (
+                  <div key={`col-${colIdx}`} className="portfolio-wall-col">
+                    <div
+                      className={`portfolio-wall-track ${
+                        isUp ? 'portfolio-wall-track--up' : 'portfolio-wall-track--down'
+                      }`}
+                      style={{ '--wall-dur': `${duration}s` } as React.CSSProperties}
+                    >
+                      <div
+                        ref={(el) => {
+                          groupRefs.current[colIdx] = el;
+                        }}
+                        className="portfolio-wall-group"
+                      >
+                        {repeatedGroupTiles.map(({ tile, rIdx }) =>
+                          renderTileButton(tile, `${tile.id}-g1-r${rIdx}`, rIdx > 0)
+                        )}
+                      </div>
+                      <div className="portfolio-wall-group" aria-hidden="true">
+                        {repeatedGroupTiles.map(({ tile, rIdx }) =>
+                          renderTileButton(tile, `${tile.id}-g2-r${rIdx}`, true)
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

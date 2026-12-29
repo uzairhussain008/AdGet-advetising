@@ -958,7 +958,6 @@
   "portal.guides.files.nameBodyLine": "\nNom : {name}",
 
   "portfolio.featured.label": "Projets phares",
-  "portfolio.featured.hint": "Glissez ou utilisez les flèches · cliquez pour centrer, puis pour ouvrir",
   "portfolio.featured.prev": "Projet phare précédent",
   "portfolio.featured.next": "Projet phare suivant",
   "portfolio.featured.carouselAria": "Projets phares du portfolio",

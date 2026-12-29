@@ -245,18 +245,25 @@ export const portfolioItems: PortfolioItem[] = portfolioCategories.flatMap(
 
 export interface FeaturedPortfolioEntry {
   item: PortfolioItem;
+  mid: string;
   thumb: string;
+  w?: number;
+  h?: number;
 }
+
+const getBrandKey = (item: PortfolioItem): string =>
+  (item.client || item.title || item.id).trim().toLowerCase();
 
 export const getFeaturedPortfolioItems = (
   items: PortfolioItem[] = portfolioItems,
-  maxItems = 9
+  maxItems = 7
 ): FeaturedPortfolioEntry[] => {
   const candidates = items
     .map((item) => {
       const firstImg = getProjectPreviewImages(item)[0];
-      const thumb = firstImg?.thumb || firstImg?.src || item.cover;
-      return thumb ? { item, thumb } : null;
+      const thumb = firstImg?.thumb || firstImg?.mid || firstImg?.src || item.cover;
+      const mid = firstImg?.mid || firstImg?.thumb || firstImg?.src || item.cover;
+      return mid ? { item, mid, thumb: thumb || mid, w: firstImg?.w, h: firstImg?.h } : null;
     })
     .filter((entry): entry is FeaturedPortfolioEntry => entry !== null);
 
@@ -264,12 +271,15 @@ export const getFeaturedPortfolioItems = (
 
   const selected: FeaturedPortfolioEntry[] = [];
   const selectedIds = new Set<string>();
+  const selectedBrands = new Set<string>();
 
   for (const entry of candidates) {
     if (selected.length >= maxItems) break;
-    if (entry.item.featured) {
+    const brand = getBrandKey(entry.item);
+    if (entry.item.featured && !selectedBrands.has(brand)) {
       selected.push(entry);
       selectedIds.add(entry.item.id);
+      selectedBrands.add(brand);
     }
   }
 
@@ -293,8 +303,12 @@ export const getFeaturedPortfolioItems = (
         const list = buckets.get(category);
         if (list && cursor < list.length) {
           const entry = list[cursor];
-          selected.push(entry);
-          selectedIds.add(entry.item.id);
+          const brand = getBrandKey(entry.item);
+          if (!selectedBrands.has(brand)) {
+            selected.push(entry);
+            selectedIds.add(entry.item.id);
+            selectedBrands.add(brand);
+          }
           addedInRound = true;
         }
       }
