@@ -29,6 +29,7 @@ jobs:
       - name: Install dependencies
         working-directory: site
         run: npm install --no-audit --no-fund
+      # Outputs three WebP sizes per image: _t/ (480px thumb), _m/ (960px medium), and full (1600px)
       - name: Optimize images
         working-directory: site
         run: node scripts/build-portfolio.mjs --source ../raw/portfolio-source --out public/images/portfolio --data src/data/portfolio.generated.json --clean

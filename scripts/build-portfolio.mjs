@@ -7,10 +7,14 @@ sharp.cache(false);
 
 const LIMIT_INPUT_PIXELS = 400_000_000;
 const FULL_MAX_SIDE = 1600;
+const MID_MAX_SIDE = 960;
 const THUMB_MAX_SIDE = 480;
 const FULL_MAX_BYTES = 450 * 1024;
 const FULL_QUALITIES = [80, 72, 64];
-const THUMB_QUALITY = 72;
+const MID_QUALITY = 78;
+const THUMB_QUALITY = 80;
+const WEBP_COMMON_OPTIONS = { smartSubsample: true, effort: 5 };
+const DOWNSCALE_SHARPEN_OPTIONS = { sigma: 0.6, m1: 0.8, m2: 2 };
 const CONCURRENCY = 3;
 const PROGRESS_INTERVAL = 25;
 
@@ -326,6 +330,26 @@ const isAnimatedGifBuffer = async (buffer, filePath) => {
   }
 };
 
+const buildResizedWebp = async (sourceBuffer, maxSide, quality, shouldSharpen) => {
+  let pipeline = sharp(sourceBuffer, { limitInputPixels: LIMIT_INPUT_PIXELS })
+    .rotate()
+    .resize({
+      width: maxSide,
+      height: maxSide,
+      fit: 'inside',
+      withoutEnlargement: true,
+      kernel: sharp.kernel.lanczos3,
+    });
+
+  if (shouldSharpen) {
+    pipeline = pipeline.sharpen(DOWNSCALE_SHARPEN_OPTIONS);
+  }
+
+  return pipeline
+    .webp({ quality, ...WEBP_COMMON_OPTIONS })
+    .toBuffer({ resolveWithObject: true });
+};
+
 const optimizeImageBuffer = async (sourceBuffer) => {
   let fullResult = null;
   let bestUnderLimit = null;
@@ -338,8 +362,9 @@ const optimizeImageBuffer = async (sourceBuffer) => {
         height: FULL_MAX_SIDE,
         fit: 'inside',
         withoutEnlargement: true,
+        kernel: sharp.kernel.lanczos3,
       })
-      .webp({ quality })
+      .webp({ quality, ...WEBP_COMMON_OPTIONS })
       .toBuffer({ resolveWithObject: true });
 
     fullResult = candidate;
@@ -352,23 +377,40 @@ const optimizeImageBuffer = async (sourceBuffer) => {
   }
 
   const chosenFull = bestUnderLimit ?? fullResult;
+  const fullLongSide = Math.max(chosenFull.info.width, chosenFull.info.height);
 
-  const thumbResult = await sharp(sourceBuffer, { limitInputPixels: LIMIT_INPUT_PIXELS })
-    .rotate()
-    .resize({
-      width: THUMB_MAX_SIDE,
-      height: THUMB_MAX_SIDE,
-      fit: 'inside',
-      withoutEnlargement: true,
-    })
-    .webp({ quality: THUMB_QUALITY })
-    .toBuffer({ resolveWithObject: true });
+  let midBuffer;
+  if (fullLongSide < MID_MAX_SIDE) {
+    midBuffer = chosenFull.data;
+  } else {
+    const midResult = await buildResizedWebp(
+      sourceBuffer,
+      MID_MAX_SIDE,
+      MID_QUALITY,
+      fullLongSide > MID_MAX_SIDE
+    );
+    midBuffer = midResult.data;
+  }
+
+  let thumbBuffer;
+  if (fullLongSide < THUMB_MAX_SIDE) {
+    thumbBuffer = chosenFull.data;
+  } else {
+    const thumbResult = await buildResizedWebp(
+      sourceBuffer,
+      THUMB_MAX_SIDE,
+      THUMB_QUALITY,
+      fullLongSide > THUMB_MAX_SIDE
+    );
+    thumbBuffer = thumbResult.data;
+  }
 
   return {
     fullBuffer: chosenFull.data,
     width: chosenFull.info.width,
     height: chosenFull.info.height,
-    thumbBuffer: thumbResult.data,
+    midBuffer,
+    thumbBuffer,
   };
 };
 
@@ -588,12 +630,15 @@ async function buildPortfolio() {
           const fileSlug = fileSlugger(getStem(entry.fileName));
           const outFileName = `${fileSlug}.webp`;
           const fullOutPath = path.resolve(outDir, outFileName);
+          const midOutPath = path.resolve(outDir, '_m', outFileName);
           const thumbOutPath = path.resolve(outDir, '_t', outFileName);
           const srcUrl = `${urlPrefix}/${outFileName}`;
+          const midUrl = `${urlPrefix}/_m/${outFileName}`;
           const thumbUrl = `${urlPrefix}/_t/${outFileName}`;
 
           const imageSlot = {
             src: srcUrl,
+            mid: midUrl,
             thumb: thumbUrl,
             w: 0,
             h: 0,
@@ -606,6 +651,7 @@ async function buildPortfolio() {
             srcPath: entry.srcPath,
             relSource: path.relative(opts.source, entry.srcPath),
             fullOutPath,
+            midOutPath,
             thumbOutPath,
             slot: imageSlot,
           });
@@ -710,9 +756,11 @@ async function buildPortfolio() {
       const result = await optimizeImageBuffer(sourceBuffer);
 
       await writeFileIfChanged(task.fullOutPath, result.fullBuffer);
+      await writeFileIfChanged(task.midOutPath, result.midBuffer);
       await writeFileIfChanged(task.thumbOutPath, result.thumbBuffer);
 
       expectedOutputFiles.add(task.fullOutPath);
+      expectedOutputFiles.add(task.midOutPath);
       expectedOutputFiles.add(task.thumbOutPath);
 
       task.slot.w = result.width;
@@ -739,6 +787,7 @@ async function buildPortfolio() {
         .filter((img) => img._ok)
         .map((img, idx) => ({
           src: img.src,
+          mid: img.mid,
           thumb: img.thumb,
           w: img.w,
           h: img.h,
@@ -768,13 +817,14 @@ async function buildPortfolio() {
     const previewSet = new Set();
     for (const proj of builtProjects) {
       if (previewSet.size >= 4) break;
-      if (proj.cover) previewSet.add(proj.cover);
+      const firstMid = proj.images[0]?.mid;
+      if (firstMid) previewSet.add(firstMid);
     }
     if (previewSet.size < 4) {
       for (const proj of builtProjects) {
         for (const img of proj.images) {
           if (previewSet.size >= 4) break;
-          previewSet.add(img.thumb);
+          previewSet.add(img.mid);
         }
         if (previewSet.size >= 4) break;
       }

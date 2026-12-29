@@ -6,7 +6,11 @@ Portfolio image optimization runs in a GitHub Action rather than during the site
 
 1. Upload raw, unoptimized image folders to the `portfolio-raw` branch under `portfolio-source/`.
 2. The GitHub Action runs `node scripts/build-portfolio.mjs --clean` against `portfolio-source/`.
-3. The script writes optimized WebP images (and `_t/` thumbnails) to `public/images/portfolio/` and updates `src/data/portfolio.generated.json`.
+3. The script writes three WebP sizes next to each other under `public/images/portfolio/` and updates `src/data/portfolio.generated.json`:
+   - **Thumbnail (`_t/`):** 480px long side, quality 80, Lanczos3 resize with sharpening (`sigma: 0.6, m1: 0.8, m2: 2`).
+   - **Medium (`_m/`):** 960px long side, quality 78, Lanczos3 resize with sharpening (`sigma: 0.6, m1: 0.8, m2: 2`), used for folder previews (`mid`).
+   - **Full:** 1600px long side, quality 80 (retried at 72 then 64 if over 450 KB), Lanczos3 resize without sharpening.
+   - Images smaller than a target size copy the full version instead of enlarging. Metadata is stripped and alpha channels are preserved.
 4. The optimized images and generated data file are committed back to the repository.
 
 During normal site builds, `package.json` runs `node scripts/build-portfolio.mjs --if-source`, which exits immediately and leaves committed assets untouched whenever `portfolio-source/` is absent or empty.

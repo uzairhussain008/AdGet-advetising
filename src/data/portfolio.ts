@@ -20,6 +20,7 @@ export type PortfolioCategorySlug =
 
 export interface PortfolioImage {
   src: string;
+  mid?: string;
   thumb: string;
   w?: number;
   h?: number;
