@@ -98,13 +98,11 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
       const rad = (diff * Math.PI) / 180;
       const cos = Math.cos(rad);
       const frontFactor = Math.max(0, cos);
-      // Front card 160x210px (scale 1); side cards ~120x160px (scale 0.75) at opacity 0.75
+      // Front card 160x210px (scale 1); side cards ~120x160px (scale 0.75) with full opacity
       const scale = 0.75 + 0.25 * Math.pow(frontFactor, 2.2);
-      const isFront = i === closestIndex;
-      const opacity = isFront ? 1 : 0.75;
 
       slot.style.transform = `rotateY(${totalAngle.toFixed(2)}deg) translateZ(${radius}px) scale(${scale.toFixed(4)})`;
-      slot.style.opacity = opacity.toFixed(2);
+      slot.style.opacity = '1';
       slot.style.zIndex = String(Math.round((cos + 1) * 50));
       slot.style.pointerEvents = cos > -0.25 ? 'auto' : 'none';
     }
@@ -462,8 +460,8 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
                     <div
                       className={`featured-rail-card-surface border flex items-center justify-center transition-colors duration-200 ${
                         isFocused
-                          ? 'rounded-[14px] border-brand-cyan/80 shadow-[0_12px_28px_rgba(2,9,17,0.72),0_0_18px_rgba(63,214,255,0.2)]'
-                          : 'rounded-[10px] border-white/10 shadow-[0_8px_20px_rgba(2,9,17,0.5)]'
+                          ? 'rounded-[14px] border-brand-cyan'
+                          : 'rounded-[10px] border-white/15'
                       }`}
                     >
                       <img
@@ -509,8 +507,8 @@ const PortfolioFeaturedRail: React.FC<PortfolioFeaturedRailProps> = ({
                 <div
                   className={`w-full h-full rounded-[10px] overflow-hidden bg-[var(--surface-1)] border transition-colors duration-200 ${
                     isFocused
-                      ? 'border-brand-cyan shadow-[0_10px_22px_rgba(2,9,17,0.75)]'
-                      : 'border-white/10 shadow-[0_8px_18px_rgba(2,9,17,0.6)]'
+                      ? 'border-brand-cyan'
+                      : 'border-white/15'
                   }`}
                 >
                   <img

@@ -628,12 +628,9 @@
     padding: 0 14px;
     margin-bottom: -1px;
     border-radius: 12px 12px 0 0;
-    background: linear-gradient(180deg, rgba(11, 39, 66, 0.86), rgba(7, 27, 46, 0.8));
-    border: 1px solid rgba(63, 214, 255, 0.2);
+    background-color: #09233b;
+    border: 1px solid rgba(63, 214, 255, 0.22);
     border-bottom-color: transparent;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: inset 0 1px 0 rgba(160, 232, 255, 0.22);
     transition: border-color 250ms ease;
   }
 
@@ -642,7 +639,6 @@
     height: 7px;
     border-radius: 9999px;
     background-color: #2be38b;
-    box-shadow: 0 0 8px rgba(43, 227, 139, 0.72);
   }
 
   .portfolio-folder-body {
@@ -654,15 +650,10 @@
     width: 100%;
     min-height: 224px;
     border-radius: 0 16px 16px 16px;
-    background: linear-gradient(180deg, rgba(7, 27, 46, 0.76) 0%, rgba(4, 18, 33, 0.88) 100%);
-    border: 1px solid rgba(63, 214, 255, 0.16);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow:
-      inset 0 1px 0 rgba(160, 232, 255, 0.2),
-      0 14px 30px -14px rgba(2, 9, 17, 0.85);
+    background-color: #051829;
+    border: 1px solid rgba(63, 214, 255, 0.2);
     overflow: hidden;
-    transition: border-color 250ms ease, box-shadow 250ms ease;
+    transition: border-color 250ms ease;
   }
 
   [dir='rtl'] .portfolio-folder-body {
@@ -671,16 +662,12 @@
 
   .portfolio-folder-card:hover .portfolio-folder-body,
   .portfolio-folder-card:focus-visible .portfolio-folder-body {
-    border-color: rgba(63, 214, 255, 0.42);
-    box-shadow:
-      inset 0 1px 0 rgba(160, 232, 255, 0.32),
-      0 18px 34px -12px rgba(2, 9, 17, 0.9),
-      0 0 26px -8px rgba(63, 214, 255, 0.25);
+    border-color: rgba(63, 214, 255, 0.55);
   }
 
   .portfolio-folder-card:hover .portfolio-folder-tab,
   .portfolio-folder-card:focus-visible .portfolio-folder-tab {
-    border-color: rgba(63, 214, 255, 0.42);
+    border-color: rgba(63, 214, 255, 0.55);
     border-bottom-color: transparent;
   }
 
@@ -776,14 +763,9 @@
   .portfolio-folder-pocket {
     position: relative;
     z-index: 4;
-    padding: 14px 16px 15px;
-    background: linear-gradient(180deg, rgba(11, 39, 66, 0.88) 0%, rgba(7, 27, 46, 0.94) 100%);
-    border-top: 1px solid rgba(63, 214, 255, 0.24);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow:
-      inset 0 1px 0 rgba(160, 232, 255, 0.22),
-      0 -10px 24px -10px rgba(2, 9, 17, 0.85);
+    padding: 13px 14px 14px;
+    background-color: #071b2e;
+    border-top: 1px solid rgba(63, 214, 255, 0.22);
     transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
@@ -810,22 +792,31 @@
   /* Portfolio Drifting Masonry Wall */
   .portfolio-wall {
     position: relative;
-    height: min(70vh, 640px);
+    height: 72svh;
+    min-height: 520px;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 6%,
-      #000 94%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 6%,
-      #000 94%,
-      transparent 100%
-    );
+    border-top: 1px solid rgba(63, 214, 255, 0.22);
+    border-bottom: 1px solid rgba(63, 214, 255, 0.22);
+    touch-action: pan-x;
+    overscroll-behavior: contain;
+    user-select: none;
+  }
+
+  .portfolio-wall:focus-visible {
+    outline: 2px solid #3fd6ff;
+    outline-offset: 2px;
+  }
+
+  .portfolio-wall--reduced {
+    overflow-y: auto;
+    touch-action: pan-y;
+    user-select: auto;
+  }
+
+  @media (min-width: 640px) {
+    .portfolio-wall {
+      height: clamp(560px, 88vh, 980px);
+    }
   }
 
   .portfolio-wall-grid {
@@ -845,23 +836,6 @@
     display: flex;
     flex-direction: column;
     will-change: transform;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-duration: var(--wall-dur, 80s);
-  }
-
-  .portfolio-wall-track--up {
-    animation-name: portfolio-wall-up;
-  }
-
-  .portfolio-wall-track--down {
-    animation-name: portfolio-wall-down;
-  }
-
-  .portfolio-wall.is-paused .portfolio-wall-track,
-  .portfolio-wall:hover .portfolio-wall-track,
-  .portfolio-wall:focus-within .portfolio-wall-track {
-    animation-play-state: paused;
   }
 
   .portfolio-wall-group {
@@ -879,45 +853,38 @@
     border-radius: 16px;
     overflow: hidden;
     padding: 0;
-    background: var(--surface-1);
-    border: 1px solid var(--glass-border);
-    box-shadow:
-      inset 0 1px 0 var(--glass-top-edge),
-      0 10px 24px -16px rgba(2, 9, 17, 0.88);
+    background-color: #071b2e;
+    border: 1px solid rgba(63, 214, 255, 0.22);
     cursor: pointer;
-    transition:
-      border-color 220ms ease,
-      box-shadow 220ms ease;
+    transition: border-color 200ms ease;
   }
 
   .portfolio-wall-tile:hover,
   .portfolio-wall-tile:focus-visible {
-    border-color: rgba(63, 214, 255, 0.52);
-    box-shadow:
-      inset 0 1px 0 var(--glass-top-edge),
-      0 0 22px -6px rgba(63, 214, 255, 0.35),
-      0 14px 28px -16px rgba(2, 9, 17, 0.92);
+    border-color: rgba(63, 214, 255, 0.62);
   }
 
-  /* Static CSS-columns masonry fallback (reduced motion / no JS) */
+  /* Static masonry grid (loading skeleton / small sets / SSR) */
   .portfolio-wall-static {
-    columns: 2;
-    column-gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
   }
 
   @media (min-width: 640px) {
     .portfolio-wall-static {
-      columns: 3;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .portfolio-wall-static {
-      columns: 4;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .portfolio-wall-static--set {
-      columns: 3;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -2266,24 +2233,6 @@
   }
 }
 
-@keyframes portfolio-wall-up {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
-@keyframes portfolio-wall-down {
-  0% {
-    transform: translate3d(0, -50%, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @keyframes service-float-4 {
   0%,
   100% {
@@ -2540,7 +2489,6 @@
   }
 
   .portfolio-wall-track {
-    animation: none !important;
     transform: none !important;
   }
 

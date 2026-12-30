@@ -325,11 +325,11 @@ const PortfolioSection: React.FC = () => {
     [activeCategory, categorySummaries]
   );
 
-  const scrollSectionIntoViewIfNeeded = useCallback(() => {
+  const scrollSectionIntoView = useCallback((onlyIfAbove = false) => {
     const el = sectionRef.current;
     if (!el || typeof window === 'undefined') return;
     const rect = el.getBoundingClientRect();
-    if (rect.top < 0) {
+    if (!onlyIfAbove || rect.top < 0 || rect.top > 120) {
       const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       el.scrollIntoView({
         behavior: reducedMotion ? 'auto' : 'smooth',
@@ -346,9 +346,9 @@ const PortfolioSection: React.FC = () => {
         void loadWallView();
       }
       setActiveCategory(next);
-      scrollSectionIntoViewIfNeeded();
+      scrollSectionIntoView(true);
     },
-    [ensureFullDataLoaded, scrollSectionIntoViewIfNeeded]
+    [ensureFullDataLoaded, scrollSectionIntoView]
   );
 
   const openLightbox = useCallback(
@@ -430,24 +430,34 @@ const PortfolioSection: React.FC = () => {
     activeCategoryData !== null && !activeCategoryData.isPlaceholder && !fullData && isFullLoading;
 
   return (
-    <section ref={sectionRef} id="portfolio" className="section-padding bg-brand-abyss">
+    <section
+      ref={sectionRef}
+      id="portfolio"
+      className={`${
+        activeCategory === 'All' ? 'section-padding' : 'py-10'
+      } bg-brand-abyss`}
+    >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-10">
-          <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
-            {t('portfolio.eyebrow')}
-          </p>
-          <h2 className="font-bold mb-3 text-white">
-            {t('portfolio.titleStart')}{' '}
-            <span className="text-gradient">{t('portfolio.titleAccent')}</span>
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-base">
-            {t('portfolio.subtitle')}
-          </p>
+        <div className={activeCategory === 'All' ? 'text-center mb-10' : 'text-center mb-4'}>
+          {activeCategory === 'All' && (
+            <>
+              <p className="text-sm font-medium tracking-wider text-brand-cyan mb-2">
+                {t('portfolio.eyebrow')}
+              </p>
+              <h2 className="font-bold mb-3 text-white">
+                {t('portfolio.titleStart')}{' '}
+                <span className="text-gradient">{t('portfolio.titleAccent')}</span>
+              </h2>
+              <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-base">
+                {t('portfolio.subtitle')}
+              </p>
+            </>
+          )}
 
           {filterTabs.length > 1 && (
-            <div className="mt-7 space-y-2.5">
+            <div className={activeCategory === 'All' ? 'mt-7 space-y-2.5' : 'space-y-1.5'}>
               <div
-                className="flex flex-nowrap overflow-x-auto justify-start sm:flex-wrap sm:justify-center gap-2.5 pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex flex-nowrap overflow-x-auto justify-start sm:flex-wrap sm:justify-center gap-2 pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 role="group"
                 aria-label={t('portfolio.filterAria')}
               >
@@ -482,7 +492,9 @@ const PortfolioSection: React.FC = () => {
                   );
                 })}
               </div>
-              <p className="text-xs text-[var(--text-muted)]">{t('portfolio.moreBeingAdded')}</p>
+              {activeCategory === 'All' && (
+                <p className="text-xs text-[var(--text-muted)]">{t('portfolio.moreBeingAdded')}</p>
+              )}
             </div>
           )}
         </div>
@@ -591,24 +603,31 @@ const PortfolioSection: React.FC = () => {
                       </div>
 
                       <div className="portfolio-folder-pocket">
-                        <h3 className="text-[17px] font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
+                        <h3 className="text-[16px] sm:text-[17px] font-semibold text-white group-hover:text-brand-cyan transition-colors leading-snug line-clamp-2">
                           {catLabel}
                         </h3>
-                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
                           {cat.isPlaceholder ? (
-                            <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug">
+                            <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug min-w-0">
                               {catDescriptor}
                             </p>
                           ) : (
-                            <p className="text-xs font-medium text-brand-cyan/90 tabular-nums truncate">
+                            <p className="text-[11px] sm:text-xs font-medium text-[var(--text-muted)] tabular-nums truncate min-w-0">
                               {catCounts}
                             </p>
                           )}
-                          <ArrowRight
-                            size={15}
-                            className="portfolio-folder-arrow shrink-0 text-brand-cyan rtl:rotate-180"
-                            aria-hidden="true"
-                          />
+                          <span className="ms-auto inline-flex items-center gap-1.5 shrink-0">
+                            {!cat.isPlaceholder && (
+                              <span className="inline-flex items-center rounded-full border border-[rgba(63,214,255,0.28)] bg-[#0A2540] px-2 py-0.5 text-[11px] font-medium text-brand-cyan tabular-nums group-hover:border-brand-cyan group-hover:text-white transition-colors">
+                                {t('portfolio.seeAllCount', { count: String(cat.imageCount) })}
+                              </span>
+                            )}
+                            <ArrowRight
+                              size={14}
+                              className="portfolio-folder-arrow shrink-0 text-brand-cyan rtl:rotate-180"
+                              aria-hidden="true"
+                            />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -655,6 +674,7 @@ const PortfolioSection: React.FC = () => {
               getItemTitle={getItemTitle}
               formatDesignsOnly={formatDesignsOnly}
               onBackToAll={() => selectCategory('All')}
+              onBackToTop={() => scrollSectionIntoView(false)}
               onOpenLightbox={openLightbox}
             />
           </Suspense>
