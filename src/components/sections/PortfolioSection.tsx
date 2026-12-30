@@ -11,13 +11,16 @@ import {
   Shirt,
 } from 'lucide-react';
 import {
-  generatedCategoryByLabel,
+  buildPortfolioItemsFromData,
+  getCachedFullPortfolioData,
   getFeaturedPortfolioItems,
   getProjectPreviewImages,
+  loadFullPortfolioData,
   portfolioCategories,
   portfolioCategoryMetaByLabel,
-  portfolioItems,
+  portfolioSummaryByLabel,
   type DisplayPortfolioItem,
+  type GeneratedPortfolioData,
   type OriginRect,
   type PortfolioCategory,
 } from '@/data/portfolio';
@@ -75,13 +78,6 @@ const samplePortfolioItems: DisplayPortfolioItem[] = portfolioCategories.map((ca
   sampleGradient: categoryGradients[category],
 }));
 
-const defaultDisplayItems: DisplayPortfolioItem[] =
-  portfolioItems.length > 0
-    ? portfolioItems
-    : SHOW_PORTFOLIO_SAMPLES
-      ? samplePortfolioItems
-      : [];
-
 const FOLDER_PREVIEW_SLOTS = [
   'portfolio-folder-preview--left',
   'portfolio-folder-preview--center',
@@ -97,10 +93,13 @@ interface ActiveLightboxState {
 
 const PortfolioSection: React.FC = () => {
   const { t } = useI18n();
-  const displayItems = defaultDisplayItems;
 
-  const featuredItems = useMemo(() => getFeaturedPortfolioItems(portfolioItems, 7), []);
+  const featuredItems = useMemo(() => getFeaturedPortfolioItems(5), []);
 
+  const [fullData, setFullData] = useState<GeneratedPortfolioData | null>(() =>
+    getCachedFullPortfolioData()
+  );
+  const [isFullLoading, setIsFullLoading] = useState(false);
   const [activeCategory, setActiveCategory] = useState<'All' | PortfolioCategory>('All');
   const [lightbox, setLightbox] = useState<ActiveLightboxState | null>(null);
   const [railShouldMount, setRailShouldMount] = useState(false);
@@ -109,7 +108,31 @@ const PortfolioSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const railSentinelRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const fullLoadTriggeredRef = useRef(Boolean(getCachedFullPortfolioData()));
 
+  const ensureFullDataLoaded = useCallback(() => {
+    const cached = getCachedFullPortfolioData();
+    if (cached) {
+      setFullData(cached);
+      setIsFullLoading(false);
+      return;
+    }
+    if (fullLoadTriggeredRef.current || typeof window === 'undefined') return;
+    fullLoadTriggeredRef.current = true;
+    setIsFullLoading(true);
+    loadFullPortfolioData()
+      .then((data) => {
+        setFullData(data);
+      })
+      .catch(() => {
+        fullLoadTriggeredRef.current = false;
+      })
+      .finally(() => {
+        setIsFullLoading(false);
+      });
+  }, []);
+
+  // Track visibility (for pausing drifting wall animations offscreen)
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
@@ -127,6 +150,30 @@ const PortfolioSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Fetch /portfolio-data/portfolio.json only when #portfolio is within 600px of viewport
+  useEffect(() => {
+    if (fullData || typeof window === 'undefined') return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      ensureFullDataLoaded();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          ensureFullDataLoaded();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ensureFullDataLoaded, fullData]);
+
+  // Mount Featured rail when approaching viewport
   useEffect(() => {
     if (featuredItems.length === 0 || railShouldMount || typeof window === 'undefined') {
       return;
@@ -151,6 +198,11 @@ const PortfolioSection: React.FC = () => {
     observer.observe(el);
     return () => observer.disconnect();
   }, [featuredItems.length, railShouldMount]);
+
+  const fullItems = useMemo<DisplayPortfolioItem[]>(
+    () => (fullData ? buildPortfolioItemsFromData(fullData) : []),
+    [fullData]
+  );
 
   const getCategoryLabel = useCallback(
     (cat: PortfolioCategory) => t(portfolioCategoryMetaByLabel[cat].labelKey),
@@ -217,85 +269,48 @@ const PortfolioSection: React.FC = () => {
   const categorySummaries = useMemo<PortfolioCategorySummary[]>(() => {
     return portfolioCategories
       .map((category): PortfolioCategorySummary | null => {
-        const projects = displayItems.filter((item) => item.category === category);
-        if (projects.length === 0) return null;
-
         const meta = portfolioCategoryMetaByLabel[category];
-        const generated = generatedCategoryByLabel.get(category);
+        const summary = portfolioSummaryByLabel.get(category);
 
-        const isPreferredPreview = (w?: number, h?: number) =>
-          Boolean(w && h && w > 0 && h > 0 && w / h >= 0.7 && w / h <= 1.0);
+        if (summary) {
+          const projects = fullItems.filter((item) => item.category === category);
+          const previews = (summary.previews ?? [])
+            .map((p) => p?.mid || p?.thumb)
+            .filter((src): src is string => Boolean(src))
+            .slice(0, 3);
 
-        const previewSet = new Set<string>();
-        for (const proj of projects) {
-          if (previewSet.size >= 4) break;
-          const match = proj.images?.find((img) => isPreferredPreview(img.w, img.h));
-          const url = match?.mid || match?.thumb || match?.src;
-          if (url) previewSet.add(url);
-        }
-        if (previewSet.size < 4) {
-          for (const proj of projects) {
-            for (const img of proj.images ?? []) {
-              if (previewSet.size >= 4) break;
-              if (isPreferredPreview(img.w, img.h)) {
-                const url = img.mid || img.thumb || img.src;
-                if (url) previewSet.add(url);
-              }
-            }
-            if (previewSet.size >= 4) break;
-          }
-        }
-        if (previewSet.size < 4) {
-          for (const url of generated?.previews ?? []) {
-            if (previewSet.size >= 4) break;
-            if (url) previewSet.add(url);
-          }
-        }
-        if (previewSet.size < 4) {
-          for (const proj of projects) {
-            const imgs = proj.images?.map((img) => img.mid || img.thumb || img.src) ??
-              proj.gallery ??
-              (proj.cover ? [proj.cover] : []);
-            for (const url of imgs) {
-              if (previewSet.size >= 4) break;
-              if (url) previewSet.add(url);
-            }
-            if (previewSet.size >= 4) break;
-          }
-        }
-        const previews = Array.from(previewSet).slice(0, 4);
-
-        if (generated) {
           return {
             category,
-            slug: generated.slug,
-            layout: generated.layout,
-            projectCount: generated.projectCount,
-            imageCount: generated.imageCount,
+            slug: summary.slug,
+            layout: summary.layout,
+            projectCount: summary.projectCount,
+            imageCount: summary.imageCount,
             previews,
             projects,
             isPlaceholder: false,
           };
         }
 
-        const totalImages = projects.reduce(
-          (sum, proj) => sum + (proj.images?.length ?? proj.gallery?.length ?? 1),
-          0
-        );
+        if (!SHOW_PORTFOLIO_SAMPLES) {
+          return null;
+        }
+
+        const sample = samplePortfolioItems.find((item) => item.category === category);
+        if (!sample) return null;
 
         return {
           category,
           slug: meta.slug,
           layout: meta.defaultLayout,
-          projectCount: projects.length,
-          imageCount: totalImages,
-          previews,
-          projects,
-          isPlaceholder: projects.every((proj) => Boolean(proj.isSample)),
+          projectCount: 1,
+          imageCount: 1,
+          previews: [],
+          projects: [sample],
+          isPlaceholder: true,
         };
       })
       .filter((entry): entry is PortfolioCategorySummary => entry !== null);
-  }, [displayItems]);
+  }, [fullItems]);
 
   const filterTabs: Array<'All' | PortfolioCategory> = useMemo(
     () => ['All', ...categorySummaries.map((entry) => entry.category)],
@@ -326,10 +341,14 @@ const PortfolioSection: React.FC = () => {
   const selectCategory = useCallback(
     (next: 'All' | PortfolioCategory) => {
       setLightbox(null);
+      if (next !== 'All') {
+        ensureFullDataLoaded();
+        void loadWallView();
+      }
       setActiveCategory(next);
       scrollSectionIntoViewIfNeeded();
     },
-    [scrollSectionIntoViewIfNeeded]
+    [ensureFullDataLoaded, scrollSectionIntoViewIfNeeded]
   );
 
   const openLightbox = useCallback(
@@ -347,14 +366,17 @@ const PortfolioSection: React.FC = () => {
   );
 
   const openFeaturedItem = useCallback(
-    (item: DisplayPortfolioItem, trigger: HTMLButtonElement) => {
-      const imgs = getProjectPreviewImages(item);
-      const itemTitle = getItemTitle(item);
-      const catLabel = getCategoryLabel(item.category);
+    (summaryItem: DisplayPortfolioItem, trigger: HTMLButtonElement) => {
+      ensureFullDataLoaded();
+      const resolvedItem =
+        fullItems.find((candidate) => candidate.id === summaryItem.id) ?? summaryItem;
+      const imgs = getProjectPreviewImages(resolvedItem);
+      const itemTitle = getItemTitle(resolvedItem);
+      const catLabel = getCategoryLabel(resolvedItem.category);
       const entries: LightboxEntry[] =
         imgs.length > 0
           ? imgs.map((img, idx) => ({
-              id: `${item.id}-f-${idx}`,
+              id: `${resolvedItem.id}-f-${idx}`,
               src: img.src,
               mid: img.mid,
               thumb: img.thumb || img.src,
@@ -364,19 +386,19 @@ const PortfolioSection: React.FC = () => {
               title: itemTitle,
               alt: img.alt || `${itemTitle} design ${idx + 1}`,
               categoryLabel: catLabel,
-              behanceUrl: item.link,
+              behanceUrl: resolvedItem.link,
             }))
           : [
               {
-                id: `${item.id}-f-0`,
+                id: `${resolvedItem.id}-f-0`,
                 src: '',
                 thumb: '',
                 ratio: 1.25,
                 title: itemTitle,
                 categoryLabel: catLabel,
-                gradient: categoryGradients[item.category],
+                gradient: categoryGradients[resolvedItem.category],
                 isPlaceholder: true,
-                icon: categoryIcons[item.category],
+                icon: categoryIcons[resolvedItem.category],
               },
             ];
       const rect = trigger.getBoundingClientRect();
@@ -388,7 +410,7 @@ const PortfolioSection: React.FC = () => {
           : null
       );
     },
-    [getCategoryLabel, getItemTitle, openLightbox]
+    [ensureFullDataLoaded, fullItems, getCategoryLabel, getItemTitle, openLightbox]
   );
 
   const closeLightbox = useCallback(() => {
@@ -398,12 +420,14 @@ const PortfolioSection: React.FC = () => {
     });
   }, []);
 
-  if (displayItems.length === 0) {
+  if (categorySummaries.length === 0) {
     return null;
   }
 
   const behanceUrl = sanitizeHref(socials.behance);
   const isLightboxOpen = lightbox !== null;
+  const isWallDataLoading =
+    activeCategoryData !== null && !activeCategoryData.isPlaceholder && !fullData && isFullLoading;
 
   return (
     <section ref={sectionRef} id="portfolio" className="section-padding bg-brand-abyss">
@@ -436,10 +460,16 @@ const PortfolioSection: React.FC = () => {
                       tone={isActive ? 'green' : 'cyan'}
                       size="sm"
                       onMouseEnter={() => {
-                        if (category !== 'All') void loadWallView();
+                        if (category !== 'All') {
+                          void loadWallView();
+                          ensureFullDataLoaded();
+                        }
                       }}
                       onFocus={() => {
-                        if (category !== 'All') void loadWallView();
+                        if (category !== 'All') {
+                          void loadWallView();
+                          ensureFullDataLoaded();
+                        }
                       }}
                       onClick={() => selectCategory(category)}
                       aria-pressed={isActive}
@@ -457,23 +487,22 @@ const PortfolioSection: React.FC = () => {
           )}
         </div>
 
-        {/* "All" View: 7 Glass Folder Cards (+ optional lazy 3D Featured Rail) */}
+        {/* "All" View: 7 Glass Folder Cards + Compact Minimal Featured Ring */}
         {activeCategory === 'All' && (
           <>
             {featuredItems.length > 0 && (
               <div ref={railSentinelRef} className="content-vis-auto">
                 {railShouldMount ? (
-                  <Suspense fallback={<div className="mb-10 h-[360px]" aria-hidden="true" />}>
+                  <Suspense fallback={<div className="mb-4 h-[316px]" aria-hidden="true" />}>
                     <PortfolioFeaturedRail
                       items={featuredItems}
                       isPaused={isLightboxOpen || !isSectionInView}
                       getItemTitle={getItemTitle}
-                      getCategoryLabel={getCategoryLabel}
                       onOpenItem={openFeaturedItem}
                     />
                   </Suspense>
                 ) : (
-                  <div className="mb-10 h-[360px]" aria-hidden="true" />
+                  <div className="mb-4 h-[316px]" aria-hidden="true" />
                 )}
               </div>
             )}
@@ -508,8 +537,14 @@ const PortfolioSection: React.FC = () => {
                   <button
                     key={cat.slug}
                     type="button"
-                    onMouseEnter={() => void loadWallView()}
-                    onFocus={() => void loadWallView()}
+                    onMouseEnter={() => {
+                      void loadWallView();
+                      ensureFullDataLoaded();
+                    }}
+                    onFocus={() => {
+                      void loadWallView();
+                      ensureFullDataLoaded();
+                    }}
                     onClick={() => selectCategory(cat.category)}
                     aria-label={t('portfolio.folderOpenAria', {
                       category: catLabel,
@@ -535,8 +570,8 @@ const PortfolioSection: React.FC = () => {
                                 <img
                                   src={thumb}
                                   alt=""
-                                  width={96}
-                                  height={124}
+                                  width={80}
+                                  height={100}
                                   loading="lazy"
                                   decoding="async"
                                   className="w-full h-full object-cover object-top"
@@ -585,11 +620,15 @@ const PortfolioSection: React.FC = () => {
             <div className="sr-only">
               <h3>{t('portfolio.indexHeading')}</h3>
               <ul>
-                {displayItems.map((item) => (
-                  <li key={`index-${item.id}`}>
-                    {getItemTitle(item)} ({getCategoryLabel(item.category)})
-                  </li>
-                ))}
+                {fullItems.length > 0
+                  ? fullItems.map((item) => (
+                      <li key={`index-${item.id}`}>
+                        {getItemTitle(item)} ({getCategoryLabel(item.category)})
+                      </li>
+                    ))
+                  : categorySummaries.map((cat) => (
+                      <li key={`index-cat-${cat.slug}`}>{getCategoryLabel(cat.category)}</li>
+                    ))}
               </ul>
             </div>
           </>
@@ -610,6 +649,7 @@ const PortfolioSection: React.FC = () => {
               )}
               categoryIcon={categoryIcons[activeCategoryData.category]}
               categoryGradient={categoryGradients[activeCategoryData.category]}
+              isLoading={isWallDataLoading || (!activeCategoryData.isPlaceholder && !fullData)}
               isSectionInView={isSectionInView}
               isLightboxOpen={isLightboxOpen}
               getItemTitle={getItemTitle}

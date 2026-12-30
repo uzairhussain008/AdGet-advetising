@@ -169,6 +169,7 @@
   "services.branding.howItWorks.2.description": "Après validation, nous finalisons votre guide de style, la papeterie et le dossier complet.",
 
   "services.web-design.title": "Conception et développement web",
+  "services.web-design.cardTitle": "Design web",
   "services.web-design.serviceType": "Conception et développement de sites web",
   "services.web-design.eyebrow": "Design & Dev Web",
   "services.web-design.summary": "Sites web et pages d'atterrissage sur mesure pensés pour la clarté du message, le mobile et la prise de contact.",
@@ -957,7 +958,7 @@
   "portal.guides.files.nameDashSuffix": " — {name}",
   "portal.guides.files.nameBodyLine": "\nNom : {name}",
 
-  "portfolio.featured.label": "Projets phares",
+  "portfolio.featured.label": "Sélection",
   "portfolio.featured.prev": "Projet phare précédent",
   "portfolio.featured.next": "Projet phare suivant",
   "portfolio.featured.carouselAria": "Projets phares du portfolio",

@@ -1,6 +1,7 @@
 {
   "categories": [
     {
+      "label": "Social media",
       "slug": "social-media",
       "layout": "projects",
       "projectCount": 18,
@@ -8,8 +9,7 @@
       "previews": [
         "/images/portfolio/social-media/accountibles/_m/1.webp",
         "/images/portfolio/social-media/axis/_m/1-v3.webp",
-        "/images/portfolio/social-media/blinds-and-shutter/_m/post-02.webp",
-        "/images/portfolio/social-media/blooming-blossom-flowers/_m/8.webp"
+        "/images/portfolio/social-media/blinds-and-shutter/_m/post-02.webp"
       ],
       "projects": [
         {
@@ -1633,15 +1633,15 @@
       ]
     },
     {
+      "label": "Logo & Branding",
       "slug": "logo-branding",
       "layout": "gallery",
       "projectCount": 1,
       "imageCount": 158,
       "previews": [
         "/images/portfolio/logo-branding/_m/1-drum-01.webp",
-        "/images/portfolio/logo-branding/_m/1-final-01.webp",
-        "/images/portfolio/logo-branding/_m/01.webp",
-        "/images/portfolio/logo-branding/_m/2-fox-01.webp"
+        "/images/portfolio/logo-branding/_m/2-fox-01.webp",
+        "/images/portfolio/logo-branding/_m/3-vivian-01.webp"
       ],
       "projects": [
         {
@@ -2924,15 +2924,15 @@
       ]
     },
     {
+      "label": "Print Media Designs",
       "slug": "print-media",
       "layout": "gallery",
       "projectCount": 1,
       "imageCount": 94,
       "previews": [
-        "/images/portfolio/print-media/_m/flyer-1.webp",
-        "/images/portfolio/print-media/_m/flyer-2.webp",
         "/images/portfolio/print-media/_m/1-print-1.webp",
-        "/images/portfolio/print-media/_m/1.webp"
+        "/images/portfolio/print-media/_m/14.webp",
+        "/images/portfolio/print-media/_m/a4-pam.webp"
       ],
       "projects": [
         {
@@ -3703,6 +3703,7 @@
       ]
     },
     {
+      "label": "Custom T-Shirt Designs",
       "slug": "tshirt-design",
       "layout": "gallery",
       "projectCount": 1,
@@ -3710,8 +3711,7 @@
       "previews": [
         "/images/portfolio/tshirt-design/_m/ashl-02.webp",
         "/images/portfolio/tshirt-design/_m/es3-04.webp",
-        "/images/portfolio/tshirt-design/_m/es3-05.webp",
-        "/images/portfolio/tshirt-design/_m/hanging-t-shirt-mockup.webp"
+        "/images/portfolio/tshirt-design/_m/es3-05.webp"
       ],
       "projects": [
         {
@@ -3890,15 +3890,15 @@
       ]
     },
     {
+      "label": "Digital illustrations",
       "slug": "illustrations",
       "layout": "gallery",
       "projectCount": 1,
       "imageCount": 25,
       "previews": [
-        "/images/portfolio/illustrations/_m/4-illus-4-01.webp",
-        "/images/portfolio/illustrations/_m/4-illus-01.webp",
-        "/images/portfolio/illustrations/_m/5illu-2-01.webp",
-        "/images/portfolio/illustrations/_m/affia-update6.webp"
+        "/images/portfolio/illustrations/_m/affia-update6.webp",
+        "/images/portfolio/illustrations/_m/final-02.webp",
+        "/images/portfolio/illustrations/_m/groomingg3-02.webp"
       ],
       "projects": [
         {

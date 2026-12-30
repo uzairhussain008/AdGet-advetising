@@ -167,6 +167,7 @@
   "services.branding.howItWorks.2.description": "Once approved, we assemble your guidelines, stationery layouts, and complete file package.",
 
   "services.web-design.title": "Website Design & Development",
+  "services.web-design.cardTitle": "Website Design",
   "services.web-design.serviceType": "Website Design and Development",
   "services.web-design.eyebrow": "Web Design & Dev",
   "services.web-design.summary": "Custom websites and landing pages structured around clear messaging, mobile responsiveness, and lead capture.",
@@ -955,7 +956,7 @@
   "portal.guides.files.nameDashSuffix": " — {name}",
   "portal.guides.files.nameBodyLine": "\nName: {name}",
 
-  "portfolio.featured.label": "Featured work",
+  "portfolio.featured.label": "Featured",
   "portfolio.featured.prev": "Previous featured project",
   "portfolio.featured.next": "Next featured project",
   "portfolio.featured.carouselAria": "Featured portfolio projects",

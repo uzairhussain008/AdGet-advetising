@@ -169,6 +169,7 @@
   "services.branding.howItWorks.2.description": "بعد الاعتماد، نجهز الدليل الإرشادي وتصاميم المطبوعات وحزمة الملفات الكاملة.",
 
   "services.web-design.title": "تصميم وتطوير المواقع الإلكترونية",
+  "services.web-design.cardTitle": "تصميم المواقع",
   "services.web-design.serviceType": "تصميم وتطوير المواقع الإلكترونية",
   "services.web-design.eyebrow": "تصميم وتطوير الويب",
   "services.web-design.summary": "مواقع إلكترونية وصفحات هبوط مخصصة مبنية على رسالة واضحة وتجاوب مع الجوال وجذب الاستفسارات.",
@@ -957,7 +958,7 @@
   "portal.guides.files.nameDashSuffix": " — {name}",
   "portal.guides.files.nameBodyLine": "\nالاسم: {name}",
 
-  "portfolio.featured.label": "أعمال مختارة",
+  "portfolio.featured.label": "مختارة",
   "portfolio.featured.prev": "المشروع المميز السابق",
   "portfolio.featured.next": "المشروع المميز التالي",
   "portfolio.featured.carouselAria": "مشاريع المعرض المميزة",

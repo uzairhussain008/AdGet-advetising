@@ -441,9 +441,9 @@
   }
 
   .featured-rail-stage {
-    perspective: 1200px;
-    perspective-origin: 50% 44%;
-    height: 360px;
+    perspective: 1100px;
+    perspective-origin: 50% 45%;
+    height: 236px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -455,8 +455,8 @@
 
   .featured-rail-ring {
     position: relative;
-    width: 200px;
-    height: 250px;
+    width: 160px;
+    height: 210px;
     transform-style: preserve-3d;
     will-change: transform;
   }
@@ -464,8 +464,8 @@
   .featured-rail-card-3d {
     position: absolute;
     inset: 0;
-    width: 200px;
-    height: 250px;
+    width: 160px;
+    height: 210px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     will-change: transform, opacity;
@@ -473,9 +473,9 @@
   }
 
   .featured-rail-card-surface {
-    width: 200px;
-    height: 250px;
-    border-radius: 16px;
+    width: 160px;
+    height: 210px;
+    border-radius: 14px;
     background-color: var(--surface-1);
     overflow: hidden;
     position: relative;
@@ -686,7 +686,7 @@
 
   .portfolio-folder-previews {
     position: relative;
-    height: 104px;
+    height: 82px;
     width: 100%;
     pointer-events: none;
   }
@@ -694,10 +694,10 @@
   .portfolio-folder-preview {
     position: absolute;
     left: 50%;
-    bottom: -18px;
-    width: 76px;
-    height: 98px;
-    margin-left: -38px;
+    bottom: -24px;
+    width: 64px;
+    height: 82px;
+    margin-left: -32px;
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -709,7 +709,7 @@
 
   .portfolio-folder-preview--left {
     z-index: 1;
-    transform: translate3d(-58px, 5px, 0) rotate(-5deg);
+    transform: translate3d(-44px, 5px, 0) rotate(-5deg);
   }
 
   .portfolio-folder-preview--center {
@@ -719,57 +719,57 @@
 
   .portfolio-folder-preview--right {
     z-index: 2;
-    transform: translate3d(58px, 5px, 0) rotate(5deg);
+    transform: translate3d(44px, 5px, 0) rotate(5deg);
   }
 
   .portfolio-folder-card:hover .portfolio-folder-preview--left,
   .portfolio-folder-card:focus-visible .portfolio-folder-preview--left {
-    transform: translate3d(-66px, -8px, 0) rotate(-9deg);
+    transform: translate3d(-54px, -7px, 0) rotate(-9deg);
   }
 
   .portfolio-folder-card:hover .portfolio-folder-preview--center,
   .portfolio-folder-card:focus-visible .portfolio-folder-preview--center {
-    transform: translate3d(0, -14px, 0) rotate(0deg) scale(1.03);
+    transform: translate3d(0, -12px, 0) rotate(0deg) scale(1.03);
   }
 
   .portfolio-folder-card:hover .portfolio-folder-preview--right,
   .portfolio-folder-card:focus-visible .portfolio-folder-preview--right {
-    transform: translate3d(66px, -8px, 0) rotate(9deg);
+    transform: translate3d(54px, -7px, 0) rotate(9deg);
   }
 
   @media (min-width: 640px) {
     .portfolio-folder-previews {
-      height: 128px;
+      height: 102px;
     }
 
     .portfolio-folder-preview {
-      bottom: -24px;
-      width: 96px;
-      height: 124px;
-      margin-left: -48px;
+      bottom: -30px;
+      width: 80px;
+      height: 100px;
+      margin-left: -40px;
     }
 
     .portfolio-folder-preview--left {
-      transform: translate3d(-72px, 6px, 0) rotate(-5deg);
+      transform: translate3d(-56px, 6px, 0) rotate(-5deg);
     }
 
     .portfolio-folder-preview--right {
-      transform: translate3d(72px, 6px, 0) rotate(5deg);
+      transform: translate3d(56px, 6px, 0) rotate(5deg);
     }
 
     .portfolio-folder-card:hover .portfolio-folder-preview--left,
     .portfolio-folder-card:focus-visible .portfolio-folder-preview--left {
-      transform: translate3d(-84px, -10px, 0) rotate(-10deg);
+      transform: translate3d(-68px, -10px, 0) rotate(-10deg);
     }
 
     .portfolio-folder-card:hover .portfolio-folder-preview--center,
     .portfolio-folder-card:focus-visible .portfolio-folder-preview--center {
-      transform: translate3d(0, -16px, 0) rotate(0deg) scale(1.03);
+      transform: translate3d(0, -14px, 0) rotate(0deg) scale(1.03);
     }
 
     .portfolio-folder-card:hover .portfolio-folder-preview--right,
     .portfolio-folder-card:focus-visible .portfolio-folder-preview--right {
-      transform: translate3d(84px, -10px, 0) rotate(10deg);
+      transform: translate3d(68px, -10px, 0) rotate(10deg);
     }
   }
 
@@ -1064,7 +1064,7 @@
     }
   }
 
-  @container (max-width: 229px) {
+  @container (max-width: 250px) {
     .service-bento-actions {
       flex-wrap: wrap;
     }
@@ -1078,6 +1078,13 @@
     flex-shrink: 0;
     margin-top: auto;
     overflow: hidden;
+  }
+
+  .service-cq-web-design {
+    width: 85%;
+    height: 132px;
+    margin-top: 16px;
+    margin-inline-start: auto;
   }
 
   .service-cq-scene > svg {
@@ -1112,9 +1119,11 @@
     }
 
     .service-cq-web-design {
-      inset-inline: 0;
-      width: 100%;
-      height: 46%;
+      inset-inline-end: 0;
+      inset-inline-start: auto;
+      margin-top: 0;
+      width: 85%;
+      height: 39%;
     }
 
     .service-cq-seo {
@@ -2553,7 +2562,7 @@
 
   .portfolio-folder-card:hover .portfolio-folder-preview--left,
   .portfolio-folder-card:focus-visible .portfolio-folder-preview--left {
-    transform: translate3d(-58px, 5px, 0) rotate(-5deg) !important;
+    transform: translate3d(-44px, 5px, 0) rotate(-5deg) !important;
   }
 
   .portfolio-folder-card:hover .portfolio-folder-preview--center,
@@ -2563,18 +2572,18 @@
 
   .portfolio-folder-card:hover .portfolio-folder-preview--right,
   .portfolio-folder-card:focus-visible .portfolio-folder-preview--right {
-    transform: translate3d(58px, 5px, 0) rotate(5deg) !important;
+    transform: translate3d(44px, 5px, 0) rotate(5deg) !important;
   }
 
   @media (min-width: 640px) {
     .portfolio-folder-card:hover .portfolio-folder-preview--left,
     .portfolio-folder-card:focus-visible .portfolio-folder-preview--left {
-      transform: translate3d(-72px, 6px, 0) rotate(-5deg) !important;
+      transform: translate3d(-56px, 6px, 0) rotate(-5deg) !important;
     }
 
     .portfolio-folder-card:hover .portfolio-folder-preview--right,
     .portfolio-folder-card:focus-visible .portfolio-folder-preview--right {
-      transform: translate3d(72px, 6px, 0) rotate(5deg) !important;
+      transform: translate3d(56px, 6px, 0) rotate(5deg) !important;
     }
   }
 

@@ -32,13 +32,13 @@ jobs:
       # Outputs three WebP sizes per image: _t/ (480px thumb), _m/ (960px medium), and full (1600px)
       - name: Optimize images
         working-directory: site
-        run: node scripts/build-portfolio.mjs --source ../raw/portfolio-source --out public/images/portfolio --data src/data/portfolio.generated.json --clean
+        run: node scripts/build-portfolio.mjs --source ../raw/portfolio-source --out public/images/portfolio --data public/portfolio-data/portfolio.json --summary src/data/portfolio.summary.json --clean
       - name: Commit results
         working-directory: site
         run: |
           git config user.name "portfolio-bot"
           git config user.email "portfolio-bot@users.noreply.github.com"
-          git add -A public/images/portfolio src/data/portfolio.generated.json
+          git add -A public/images/portfolio public/portfolio-data/portfolio.json src/data/portfolio.summary.json
           if git diff --cached --quiet; then
             echo "No changes"
           else

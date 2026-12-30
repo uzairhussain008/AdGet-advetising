@@ -170,7 +170,8 @@ const parseArgs = (argv) => {
   const opts = {
     source: path.resolve(rootDir, 'portfolio-source'),
     out: path.resolve(rootDir, 'public', 'images', 'portfolio'),
-    data: path.resolve(rootDir, 'src', 'data', 'portfolio.generated.json'),
+    data: path.resolve(rootDir, 'public', 'portfolio-data', 'portfolio.json'),
+    summary: path.resolve(rootDir, 'src', 'data', 'portfolio.summary.json'),
     clean: false,
     ifSource: false,
   };
@@ -193,6 +194,10 @@ const parseArgs = (argv) => {
       opts.data = path.resolve(rootDir, argv[++i]);
     } else if (arg.startsWith('--data=')) {
       opts.data = path.resolve(rootDir, arg.slice('--data='.length));
+    } else if (arg === '--summary' && i + 1 < argv.length) {
+      opts.summary = path.resolve(rootDir, argv[++i]);
+    } else if (arg.startsWith('--summary=')) {
+      opts.summary = path.resolve(rootDir, arg.slice('--summary='.length));
     } else if (arg === '--help' || arg === '-h') {
       console.log(
         [
@@ -201,7 +206,8 @@ const parseArgs = (argv) => {
           'Options:',
           '  --source <dir>   Source folder (default: portfolio-source)',
           '  --out <dir>      Output images folder (default: public/images/portfolio)',
-          '  --data <file>    Output JSON file (default: src/data/portfolio.generated.json)',
+          '  --data <file>    Output full JSON file (default: public/portfolio-data/portfolio.json)',
+          '  --summary <file> Output summary JSON file (default: src/data/portfolio.summary.json)',
           '  --clean          Delete output folders/files no longer present in source',
           '  --if-source      Exit 0 without modifying outputs if source is missing or has no images',
         ].join('\n')
@@ -817,51 +823,150 @@ async function buildPortfolio() {
     const isPreferredPreviewRatio = (img) =>
       img.w > 0 && img.h > 0 && img.w / img.h >= 0.7 && img.w / img.h <= 1.0;
 
-    const previewSet = new Set();
+    const previewImgByMid = new Map();
+    const previewOrder = [];
+    const addPreviewImg = (img) => {
+      if (!img || previewOrder.length >= 3) return;
+      const key = img.mid || img.thumb || img.src;
+      if (!key || previewImgByMid.has(key)) return;
+      previewImgByMid.set(key, {
+        mid: img.mid || img.thumb || img.src,
+        thumb: img.thumb || img.mid || img.src,
+        w: img.w,
+        h: img.h,
+      });
+      previewOrder.push(key);
+    };
+
     for (const proj of builtProjects) {
-      if (previewSet.size >= 4) break;
+      if (previewOrder.length >= 3) break;
       const match = proj.images.find(isPreferredPreviewRatio);
-      if (match?.mid) previewSet.add(match.mid);
+      if (match) addPreviewImg(match);
     }
-    if (previewSet.size < 4) {
+    if (previewOrder.length < 3) {
       for (const proj of builtProjects) {
         for (const img of proj.images) {
-          if (previewSet.size >= 4) break;
-          if (isPreferredPreviewRatio(img) && img.mid) {
-            previewSet.add(img.mid);
-          }
+          if (previewOrder.length >= 3) break;
+          if (isPreferredPreviewRatio(img)) addPreviewImg(img);
         }
-        if (previewSet.size >= 4) break;
+        if (previewOrder.length >= 3) break;
       }
     }
-    if (previewSet.size < 4) {
+    if (previewOrder.length < 3) {
       for (const proj of builtProjects) {
-        if (previewSet.size >= 4) break;
-        const firstMid = proj.images[0]?.mid;
-        if (firstMid) previewSet.add(firstMid);
+        if (previewOrder.length >= 3) break;
+        addPreviewImg(proj.images[0]);
       }
     }
-    if (previewSet.size < 4) {
+    if (previewOrder.length < 3) {
       for (const proj of builtProjects) {
         for (const img of proj.images) {
-          if (previewSet.size >= 4) break;
-          previewSet.add(img.mid);
+          if (previewOrder.length >= 3) break;
+          addPreviewImg(img);
         }
-        if (previewSet.size >= 4) break;
+        if (previewOrder.length >= 3) break;
       }
     }
 
+    const previewItems = previewOrder.map((key) => previewImgByMid.get(key));
     const imageCount = builtProjects.reduce((sum, proj) => sum + proj.images.length, 0);
+    const catDef = CATEGORY_DEFINITIONS.find((d) => d.slug === cat.slug);
 
     categories.push({
+      label: catDef ? catDef.label : cat.slug,
       slug: cat.slug,
       layout: cat.layout,
       projectCount: builtProjects.length,
       imageCount,
-      previews: Array.from(previewSet).slice(0, 4),
+      previews: previewItems.map((p) => p.mid),
+      previewImages: previewItems,
       projects: builtProjects,
     });
   }
+
+  // Build compact summary file (categories with 3 previews + 7 featured items across different brands)
+  const MAX_FEATURED = 7;
+  const featuredCandidates = categories.flatMap((cat) =>
+    cat.projects
+      .filter((proj) => proj.images.length > 0)
+      .map((proj) => {
+        const firstImg = proj.images[0];
+        return {
+          id: proj.id,
+          title: proj.title,
+          category: proj.category,
+          ...(proj.client ? { client: proj.client } : {}),
+          ...(proj.link ? { link: proj.link } : {}),
+          ...(proj.featured ? { featured: true } : {}),
+          mid: firstImg.mid || firstImg.thumb || firstImg.src,
+          thumb: firstImg.thumb || firstImg.mid || firstImg.src,
+          src: firstImg.src,
+          w: firstImg.w,
+          h: firstImg.h,
+          alt: firstImg.alt,
+        };
+      })
+  );
+
+  const selectedFeatured = [];
+  const selectedIds = new Set();
+  const selectedBrands = new Set();
+  const getBrand = (entry) => (entry.client || entry.title || entry.id).trim().toLowerCase();
+
+  for (const entry of featuredCandidates) {
+    if (selectedFeatured.length >= MAX_FEATURED) break;
+    const brand = getBrand(entry);
+    if (entry.featured && !selectedBrands.has(brand)) {
+      selectedFeatured.push(entry);
+      selectedIds.add(entry.id);
+      selectedBrands.add(brand);
+    }
+  }
+
+  if (selectedFeatured.length < MAX_FEATURED) {
+    const byCategory = new Map();
+    for (const cat of categories) {
+      byCategory.set(cat.label, []);
+    }
+    for (const entry of featuredCandidates) {
+      if (!selectedIds.has(entry.id)) {
+        byCategory.get(entry.category)?.push(entry);
+      }
+    }
+
+    let cursor = 0;
+    let added = true;
+    while (selectedFeatured.length < MAX_FEATURED && added) {
+      added = false;
+      for (const cat of categories) {
+        if (selectedFeatured.length >= MAX_FEATURED) break;
+        const list = byCategory.get(cat.label);
+        if (list && cursor < list.length) {
+          const entry = list[cursor];
+          const brand = getBrand(entry);
+          if (!selectedBrands.has(brand)) {
+            selectedFeatured.push(entry);
+            selectedIds.add(entry.id);
+            selectedBrands.add(brand);
+          }
+          added = true;
+        }
+      }
+      cursor += 1;
+    }
+  }
+
+  const summary = {
+    categories: categories.map((cat) => ({
+      label: cat.label,
+      slug: cat.slug,
+      layout: cat.layout,
+      projectCount: cat.projectCount,
+      imageCount: cat.imageCount,
+      previews: cat.previewImages,
+    })),
+    featured: selectedFeatured,
+  };
 
   if (opts.clean) {
     const removed = await cleanStaleOutputs(opts.out, expectedOutputFiles);
@@ -870,13 +975,18 @@ async function buildPortfolio() {
     }
   }
 
-  const outputJson = `${JSON.stringify({ categories }, null, 2)}\n`;
+  const fullDataPayload = {
+    categories: categories.map(({ previewImages: _unused, ...rest }) => rest),
+  };
+  const outputJson = `${JSON.stringify(fullDataPayload, null, 2)}\n`;
+  const summaryJson = `${JSON.stringify(summary, null, 2)}\n`;
   await writeFileIfChanged(opts.data, outputJson);
+  await writeFileIfChanged(opts.summary, summaryJson);
 
   const totalProjects = categories.reduce((sum, cat) => sum + cat.projectCount, 0);
   const totalImages = categories.reduce((sum, cat) => sum + cat.imageCount, 0);
   console.log(
-    `[build-portfolio] Done: ${categories.length} categories, ${totalProjects} projects, ${totalImages} images (${skippedCount} skipped) -> ${path.relative(rootDir, opts.data) || opts.data}`
+    `[build-portfolio] Done: ${categories.length} categories, ${totalProjects} projects, ${totalImages} images (${skippedCount} skipped) -> ${path.relative(rootDir, opts.data) || opts.data} & ${path.relative(rootDir, opts.summary) || opts.summary}`
   );
 }
 

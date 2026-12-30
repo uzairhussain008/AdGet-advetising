@@ -168,6 +168,7 @@
   "services.branding.howItWorks.2.description": "Nach Freigabe stellen wir Richtlinien, Geschäftsausstattung und alle finalen Dateien zusammen.",
 
   "services.web-design.title": "Webdesign & Webentwicklung",
+  "services.web-design.cardTitle": "Webdesign",
   "services.web-design.serviceType": "Webdesign und Webentwicklung",
   "services.web-design.eyebrow": "Webdesign & Dev",
   "services.web-design.summary": "Individuelle Websites und Landingpages mit klarer Botschaft, mobiler Optimierung und Lead-Erfassung.",
@@ -956,7 +957,7 @@
   "portal.guides.files.nameDashSuffix": " — {name}",
   "portal.guides.files.nameBodyLine": "\nName: {name}",
 
-  "portfolio.featured.label": "Ausgewählte Arbeiten",
+  "portfolio.featured.label": "Ausgewählt",
   "portfolio.featured.prev": "Vorheriges ausgewähltes Projekt",
   "portfolio.featured.next": "Nächstes ausgewähltes Projekt",
   "portfolio.featured.carouselAria": "Ausgewählte Portfolio-Projekte",

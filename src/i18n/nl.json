@@ -168,6 +168,7 @@
   "services.branding.howItWorks.2.description": "Na goedkeuring stellen we uw richtlijnen, drukwerk en volledige bestandenpakket samen.",
 
   "services.web-design.title": "Websiteontwerp & ontwikkeling",
+  "services.web-design.cardTitle": "Webdesign",
   "services.web-design.serviceType": "Websiteontwerp en ontwikkeling",
   "services.web-design.eyebrow": "Webdesign & Dev",
   "services.web-design.summary": "Maatwerk websites en landingspagina's gebouwd rond heldere boodschappen, mobiele weergave en leadgeneratie.",
@@ -956,7 +957,7 @@
   "portal.guides.files.nameDashSuffix": " — {name}",
   "portal.guides.files.nameBodyLine": "\nNaam: {name}",
 
-  "portfolio.featured.label": "Uitgelicht werk",
+  "portfolio.featured.label": "Uitgelicht",
   "portfolio.featured.prev": "Vorig uitgelicht project",
   "portfolio.featured.next": "Volgend uitgelicht project",
   "portfolio.featured.carouselAria": "Uitgelichte portfolioprojecten",

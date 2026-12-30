@@ -1,0 +1,218 @@
+{
+  "categories": [
+    {
+      "label": "Social media",
+      "slug": "social-media",
+      "layout": "projects",
+      "projectCount": 18,
+      "imageCount": 173,
+      "previews": [
+        {
+          "mid": "/images/portfolio/social-media/accountibles/_m/1.webp",
+          "thumb": "/images/portfolio/social-media/accountibles/_t/1.webp",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "mid": "/images/portfolio/social-media/axis/_m/1-v3.webp",
+          "thumb": "/images/portfolio/social-media/axis/_t/1-v3.webp",
+          "w": 1600,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/social-media/blinds-and-shutter/_m/post-02.webp",
+          "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-02.webp",
+          "w": 1600,
+          "h": 1600
+        }
+      ]
+    },
+    {
+      "label": "Logo & Branding",
+      "slug": "logo-branding",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 158,
+      "previews": [
+        {
+          "mid": "/images/portfolio/logo-branding/_m/1-drum-01.webp",
+          "thumb": "/images/portfolio/logo-branding/_t/1-drum-01.webp",
+          "w": 1600,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/logo-branding/_m/2-fox-01.webp",
+          "thumb": "/images/portfolio/logo-branding/_t/2-fox-01.webp",
+          "w": 1600,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/logo-branding/_m/3-vivian-01.webp",
+          "thumb": "/images/portfolio/logo-branding/_t/3-vivian-01.webp",
+          "w": 1600,
+          "h": 1600
+        }
+      ]
+    },
+    {
+      "label": "Print Media Designs",
+      "slug": "print-media",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 94,
+      "previews": [
+        {
+          "mid": "/images/portfolio/print-media/_m/1-print-1.webp",
+          "thumb": "/images/portfolio/print-media/_t/1-print-1.webp",
+          "w": 1147,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/print-media/_m/14.webp",
+          "thumb": "/images/portfolio/print-media/_t/14.webp",
+          "w": 1131,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/print-media/_m/a4-pam.webp",
+          "thumb": "/images/portfolio/print-media/_t/a4-pam.webp",
+          "w": 1131,
+          "h": 1600
+        }
+      ]
+    },
+    {
+      "label": "Custom T-Shirt Designs",
+      "slug": "tshirt-design",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 20,
+      "previews": [
+        {
+          "mid": "/images/portfolio/tshirt-design/_m/ashl-02.webp",
+          "thumb": "/images/portfolio/tshirt-design/_t/ashl-02.webp",
+          "w": 1600,
+          "h": 919
+        },
+        {
+          "mid": "/images/portfolio/tshirt-design/_m/es3-04.webp",
+          "thumb": "/images/portfolio/tshirt-design/_t/es3-04.webp",
+          "w": 1600,
+          "h": 1368
+        },
+        {
+          "mid": "/images/portfolio/tshirt-design/_m/es3-05.webp",
+          "thumb": "/images/portfolio/tshirt-design/_t/es3-05.webp",
+          "w": 1600,
+          "h": 1285
+        }
+      ]
+    },
+    {
+      "label": "Digital illustrations",
+      "slug": "illustrations",
+      "layout": "gallery",
+      "projectCount": 1,
+      "imageCount": 25,
+      "previews": [
+        {
+          "mid": "/images/portfolio/illustrations/_m/affia-update6.webp",
+          "thumb": "/images/portfolio/illustrations/_t/affia-update6.webp",
+          "w": 1172,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/illustrations/_m/final-02.webp",
+          "thumb": "/images/portfolio/illustrations/_t/final-02.webp",
+          "w": 1600,
+          "h": 1600
+        },
+        {
+          "mid": "/images/portfolio/illustrations/_m/groomingg3-02.webp",
+          "thumb": "/images/portfolio/illustrations/_t/groomingg3-02.webp",
+          "w": 1600,
+          "h": 1600
+        }
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "id": "social-media--accountibles",
+      "title": "Accountibles",
+      "category": "Social media",
+      "mid": "/images/portfolio/social-media/accountibles/_m/1.webp",
+      "thumb": "/images/portfolio/social-media/accountibles/_t/1.webp",
+      "src": "/images/portfolio/social-media/accountibles/1.webp",
+      "w": 1080,
+      "h": 1350,
+      "alt": "Accountibles design 1"
+    },
+    {
+      "id": "logo-branding",
+      "title": "Logo & Branding",
+      "category": "Logo & Branding",
+      "mid": "/images/portfolio/logo-branding/_m/1-drum-01.webp",
+      "thumb": "/images/portfolio/logo-branding/_t/1-drum-01.webp",
+      "src": "/images/portfolio/logo-branding/1-drum-01.webp",
+      "w": 1600,
+      "h": 1600,
+      "alt": "Logo & Branding design 1"
+    },
+    {
+      "id": "print-media",
+      "title": "Print Media Designs",
+      "category": "Print Media Designs",
+      "mid": "/images/portfolio/print-media/_m/flyer-1.webp",
+      "thumb": "/images/portfolio/print-media/_t/flyer-1.webp",
+      "src": "/images/portfolio/print-media/flyer-1.webp",
+      "w": 1600,
+      "h": 1200,
+      "alt": "Print Media Designs design 1"
+    },
+    {
+      "id": "tshirt-design",
+      "title": "Custom T-Shirt Designs",
+      "category": "Custom T-Shirt Designs",
+      "mid": "/images/portfolio/tshirt-design/_m/ashl-02.webp",
+      "thumb": "/images/portfolio/tshirt-design/_t/ashl-02.webp",
+      "src": "/images/portfolio/tshirt-design/ashl-02.webp",
+      "w": 1600,
+      "h": 919,
+      "alt": "Custom T-Shirt Designs design 1"
+    },
+    {
+      "id": "illustrations",
+      "title": "Digital illustrations",
+      "category": "Digital illustrations",
+      "mid": "/images/portfolio/illustrations/_m/4-illus-4-01.webp",
+      "thumb": "/images/portfolio/illustrations/_t/4-illus-4-01.webp",
+      "src": "/images/portfolio/illustrations/4-illus-4-01.webp",
+      "w": 1600,
+      "h": 917,
+      "alt": "Digital illustrations design 1"
+    },
+    {
+      "id": "social-media--axis",
+      "title": "AXIS",
+      "category": "Social media",
+      "mid": "/images/portfolio/social-media/axis/_m/1-v3.webp",
+      "thumb": "/images/portfolio/social-media/axis/_t/1-v3.webp",
+      "src": "/images/portfolio/social-media/axis/1-v3.webp",
+      "w": 1600,
+      "h": 1600,
+      "alt": "AXIS design 1"
+    },
+    {
+      "id": "social-media--blinds-and-shutter",
+      "title": "Blinds & Shutter",
+      "category": "Social media",
+      "mid": "/images/portfolio/social-media/blinds-and-shutter/_m/post-02.webp",
+      "thumb": "/images/portfolio/social-media/blinds-and-shutter/_t/post-02.webp",
+      "src": "/images/portfolio/social-media/blinds-and-shutter/post-02.webp",
+      "w": 1600,
+      "h": 1600,
+      "alt": "Blinds & Shutter design 1"
+    }
+  ]
+}

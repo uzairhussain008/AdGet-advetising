@@ -1,4 +1,4 @@
-import rawGeneratedPortfolio from './portfolio.generated.json';
+import rawPortfolioSummary from './portfolio.summary.json';
 
 export type PortfolioCategory =
   | 'Social media'
@@ -71,6 +71,7 @@ export interface GeneratedPortfolioProject {
 }
 
 export interface GeneratedPortfolioCategory {
+  label?: string;
   slug: string;
   layout: 'projects' | 'gallery';
   projectCount: number;
@@ -81,6 +82,42 @@ export interface GeneratedPortfolioCategory {
 
 export interface GeneratedPortfolioData {
   categories: GeneratedPortfolioCategory[];
+}
+
+export interface PortfolioSummaryPreview {
+  mid: string;
+  thumb: string;
+  w?: number;
+  h?: number;
+}
+
+export interface PortfolioSummaryCategory {
+  label: string;
+  slug: string;
+  layout: 'projects' | 'gallery';
+  projectCount: number;
+  imageCount: number;
+  previews: PortfolioSummaryPreview[];
+}
+
+export interface PortfolioFeaturedSummary {
+  id: string;
+  title: string;
+  category: string;
+  client?: string;
+  link?: string;
+  featured?: boolean;
+  mid: string;
+  thumb: string;
+  src: string;
+  w?: number;
+  h?: number;
+  alt?: string;
+}
+
+export interface PortfolioSummaryData {
+  categories: PortfolioSummaryCategory[];
+  featured: PortfolioFeaturedSummary[];
 }
 
 export interface PortfolioCategoryMeta {
@@ -174,21 +211,21 @@ export const portfolioCategoryBySlug: Record<PortfolioCategorySlug, PortfolioCat
   websites: 'Websites',
 };
 
-export const generatedPortfolio: GeneratedPortfolioData =
-  rawGeneratedPortfolio && Array.isArray(rawGeneratedPortfolio.categories)
-    ? (rawGeneratedPortfolio as GeneratedPortfolioData)
-    : { categories: [] };
+export const portfolioSummary: PortfolioSummaryData =
+  rawPortfolioSummary &&
+  Array.isArray((rawPortfolioSummary as PortfolioSummaryData).categories)
+    ? (rawPortfolioSummary as PortfolioSummaryData)
+    : { categories: [], featured: [] };
 
-const categoryMap = new Map<PortfolioCategory, GeneratedPortfolioCategory>();
-for (const cat of generatedPortfolio.categories) {
-  const mappedLabel =
-    portfolioCategoryBySlug[cat.slug as PortfolioCategorySlug];
+const summaryMap = new Map<PortfolioCategory, PortfolioSummaryCategory>();
+for (const cat of portfolioSummary.categories) {
+  const mappedLabel = portfolioCategoryBySlug[cat.slug as PortfolioCategorySlug];
   if (mappedLabel) {
-    categoryMap.set(mappedLabel, cat);
+    summaryMap.set(mappedLabel, cat);
   }
 }
 
-export const generatedCategoryByLabel = categoryMap;
+export const portfolioSummaryByLabel = summaryMap;
 
 export const getProjectPreviewImages = (
   item: Pick<PortfolioItem, 'cover' | 'gallery' | 'images'>
@@ -205,8 +242,18 @@ export const getProjectPreviewImages = (
   return [];
 };
 
-export const portfolioItems: PortfolioItem[] = portfolioCategories.flatMap(
-  (categoryLabel) => {
+export const buildPortfolioItemsFromData = (
+  data: GeneratedPortfolioData
+): PortfolioItem[] => {
+  const categoryMap = new Map<PortfolioCategory, GeneratedPortfolioCategory>();
+  for (const cat of data.categories) {
+    const mappedLabel = portfolioCategoryBySlug[cat.slug as PortfolioCategorySlug];
+    if (mappedLabel) {
+      categoryMap.set(mappedLabel, cat);
+    }
+  }
+
+  return portfolioCategories.flatMap((categoryLabel) => {
     const generatedCategory = categoryMap.get(categoryLabel);
     if (!generatedCategory || !Array.isArray(generatedCategory.projects)) {
       return [];
@@ -232,16 +279,51 @@ export const portfolioItems: PortfolioItem[] = portfolioCategories.flatMap(
         video: proj.video?.trim() || undefined,
         description: proj.description?.trim() || undefined,
         tags:
-          Array.isArray(proj.tags) && proj.tags.length > 0
-            ? proj.tags
-            : undefined,
+          Array.isArray(proj.tags) && proj.tags.length > 0 ? proj.tags : undefined,
         link: proj.link?.trim() || undefined,
         year: cleanYear,
         featured: proj.featured === true ? true : undefined,
       };
     });
+  });
+};
+
+let cachedFullData: GeneratedPortfolioData | null = null;
+let inflightFullDataPromise: Promise<GeneratedPortfolioData> | null = null;
+
+export const getCachedFullPortfolioData = (): GeneratedPortfolioData | null =>
+  cachedFullData;
+
+export const loadFullPortfolioData = async (): Promise<GeneratedPortfolioData> => {
+  if (cachedFullData) {
+    return cachedFullData;
   }
-);
+
+  if (inflightFullDataPromise) {
+    return inflightFullDataPromise;
+  }
+
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+    return { categories: [] };
+  }
+
+  inflightFullDataPromise = fetch('/portfolio-data/portfolio.json')
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`Failed to fetch portfolio data (${res.status})`);
+      }
+      const json = (await res.json()) as GeneratedPortfolioData;
+      const normalized: GeneratedPortfolioData =
+        json && Array.isArray(json.categories) ? json : { categories: [] };
+      cachedFullData = normalized;
+      return normalized;
+    })
+    .finally(() => {
+      inflightFullDataPromise = null;
+    });
+
+  return inflightFullDataPromise;
+};
 
 export interface FeaturedPortfolioEntry {
   item: PortfolioItem;
@@ -251,69 +333,54 @@ export interface FeaturedPortfolioEntry {
   h?: number;
 }
 
-const getBrandKey = (item: PortfolioItem): string =>
-  (item.client || item.title || item.id).trim().toLowerCase();
+const getBrandKey = (entry: { client?: string; title?: string; id: string }): string =>
+  (entry.client || entry.title || entry.id).trim().toLowerCase();
 
 export const getFeaturedPortfolioItems = (
-  items: PortfolioItem[] = portfolioItems,
-  maxItems = 7
+  maxItems = 5
 ): FeaturedPortfolioEntry[] => {
-  const candidates = items
-    .map((item) => {
-      const firstImg = getProjectPreviewImages(item)[0];
-      const thumb = firstImg?.thumb || firstImg?.mid || firstImg?.src || item.cover;
-      const mid = firstImg?.mid || firstImg?.thumb || firstImg?.src || item.cover;
-      return mid ? { item, mid, thumb: thumb || mid, w: firstImg?.w, h: firstImg?.h } : null;
-    })
-    .filter((entry): entry is FeaturedPortfolioEntry => entry !== null);
-
-  if (candidates.length === 0) return [];
-
+  const entries = Array.isArray(portfolioSummary.featured)
+    ? portfolioSummary.featured
+    : [];
   const selected: FeaturedPortfolioEntry[] = [];
-  const selectedIds = new Set<string>();
-  const selectedBrands = new Set<string>();
+  const seenBrands = new Set<string>();
 
-  for (const entry of candidates) {
+  for (const entry of entries) {
     if (selected.length >= maxItems) break;
-    const brand = getBrandKey(entry.item);
-    if (entry.item.featured && !selectedBrands.has(brand)) {
-      selected.push(entry);
-      selectedIds.add(entry.item.id);
-      selectedBrands.add(brand);
-    }
-  }
+    const brand = getBrandKey(entry);
+    if (seenBrands.has(brand)) continue;
+    const categoryLabel =
+      portfolioCategories.find((c) => c === entry.category) || 'Social media';
+    const mid = entry.mid || entry.thumb || entry.src;
+    const thumb = entry.thumb || mid || entry.src;
+    if (!mid) continue;
 
-  if (selected.length < maxItems) {
-    const buckets = new Map<PortfolioCategory, FeaturedPortfolioEntry[]>();
-    for (const category of portfolioCategories) {
-      buckets.set(category, []);
-    }
-    for (const entry of candidates) {
-      if (!selectedIds.has(entry.item.id)) {
-        buckets.get(entry.item.category)?.push(entry);
-      }
-    }
-
-    let cursor = 0;
-    let addedInRound = true;
-    while (selected.length < maxItems && addedInRound) {
-      addedInRound = false;
-      for (const category of portfolioCategories) {
-        if (selected.length >= maxItems) break;
-        const list = buckets.get(category);
-        if (list && cursor < list.length) {
-          const entry = list[cursor];
-          const brand = getBrandKey(entry.item);
-          if (!selectedBrands.has(brand)) {
-            selected.push(entry);
-            selectedIds.add(entry.item.id);
-            selectedBrands.add(brand);
-          }
-          addedInRound = true;
-        }
-      }
-      cursor += 1;
-    }
+    seenBrands.add(brand);
+    selected.push({
+      item: {
+        id: entry.id,
+        title: entry.title,
+        category: categoryLabel,
+        client: entry.client,
+        cover: thumb,
+        link: entry.link,
+        featured: entry.featured,
+        images: [
+          {
+            src: entry.src || mid,
+            mid,
+            thumb,
+            w: entry.w,
+            h: entry.h,
+            alt: entry.alt,
+          },
+        ],
+      },
+      mid,
+      thumb,
+      w: entry.w,
+      h: entry.h,
+    });
   }
 
   return selected;

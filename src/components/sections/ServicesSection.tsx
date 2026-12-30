@@ -54,6 +54,7 @@ const bentoConfigBySlug: Record<ServiceSlug, BentoCardConfig> = {
     copyClass: 'p-4 pb-2 w-full',
     sceneClass: 'service-cq-web-design',
     descClampClass: 'line-clamp-2',
+    cardTitleKey: 'services.web-design.cardTitle',
   },
   seo: {
     gridClass: 'md:col-span-1 lg:col-span-2 lg:row-span-1',
@@ -160,6 +161,8 @@ const ServicesSection: React.FC = () => {
                         config.isLarge
                           ? 'text-[22px] leading-[1.2]'
                           : 'text-[18px] leading-[1.22]'
+                      } ${
+                        service.slug === 'web-design' ? 'whitespace-nowrap truncate' : ''
                       } font-medium tracking-[-0.015em] text-white group-hover/title:text-brand-cyan transition-colors duration-200`}
                     >
                       {cardTitle}
@@ -206,7 +209,10 @@ const ServicesSection: React.FC = () => {
 
                 {/* Fixed-frame SVG scene scaled uniformly by height */}
                 <div className={`service-cq-scene z-10 pointer-events-none ${config.sceneClass}`}>
-                  <ServiceBentoScene slug={service.slug} />
+                  <ServiceBentoScene
+                    slug={service.slug}
+                    hideTags={service.slug === 'web-design'}
+                  />
                 </div>
               </article>
             );
